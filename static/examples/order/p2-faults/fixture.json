@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "provider": "SQLite",
+  "modelRevision": "1.2.0",
+  "sessions": {
+    "a": {
+      "actor": "ACTOR-A",
+      "tenant": "TENANT-A",
+      "buyer": "BUYER-A"
+    },
+    "b": {
+      "actor": "ACTOR-B",
+      "tenant": "TENANT-A",
+      "buyer": "BUYER-B"
+    },
+    "c": {
+      "actor": "ACTOR-C",
+      "tenant": "TENANT-B",
+      "buyer": "BUYER-A"
+    }
+  },
+  "tenants": [
+    {
+      "key": "TENANT-A",
+      "available": 5
+    },
+    {
+      "key": "TENANT-B",
+      "available": 11
+    }
+  ],
+  "buyers": [
+    "BUYER-A",
+    "BUYER-B"
+  ],
+  "orders": [
+    {
+      "number": "ORD-STOCK-001",
+      "quantity": 4
+    },
+    {
+      "number": "ORD-STOCK-002",
+      "quantity": 4
+    },
+    {
+      "number": "ORD-STOCK-003",
+      "quantity": 6
+    },
+    {
+      "number": "ORD-STOCK-004",
+      "quantity": 5
+    }
+  ],
+  "sku": "SKU-WIDGET",
+  "unitPriceMinor": 1250,
+  "controlSku": "SKU-CONTROL",
+  "controlAvailable": 9,
+  "maxQuantity": 10,
+  "maxRetries": 3,
+  "concurrentRounds": 3,
+  "atomicBoundary": "commerce_platform reservation_sequence CAS; loaded order/inventory and new receipt are one transaction; Rust uses native explicit transaction"
+}

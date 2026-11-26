@@ -1,0 +1,17 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+--- FAIL: TestSchoolFilteredRelationParentIsolation (0.01s)
+    --- FAIL: TestSchoolFilteredRelationParentIsolation/wrapper=false/probes=true/active=false/descending=false (0.00s)
+        school_relation_probe_test.go:99: parent-specific results = map[PRIMARY:[] SECONDARY:[]], want map[PRIMARY:[] SECONDARY:[Hill]]
+    --- FAIL: TestSchoolFilteredRelationParentIsolation/wrapper=false/probes=true/active=true/descending=false (0.00s)
+        school_relation_probe_test.go:99: parent-specific results = map[PRIMARY:[Riverside West] SECONDARY:[]], want map[PRIMARY:[Riverside West] SECONDARY:[Lakeside]]
+    --- FAIL: TestSchoolFilteredRelationParentIsolation/wrapper=false/probes=true/active=true/descending=true (0.00s)
+        school_relation_probe_test.go:99: parent-specific results = map[PRIMARY:[] SECONDARY:[Lakeside]], want map[PRIMARY:[Riverside West] SECONDARY:[Lakeside]]
+    --- FAIL: TestSchoolFilteredRelationParentIsolation/wrapper=true/probes=true/active=false/descending=false (0.00s)
+        school_relation_probe_test.go:99: parent-specific results = map[PRIMARY:[] SECONDARY:[]], want map[PRIMARY:[] SECONDARY:[Hill]]
+    --- FAIL: TestSchoolFilteredRelationParentIsolation/wrapper=true/probes=true/active=true/descending=false (0.00s)
+        school_relation_probe_test.go:99: parent-specific results = map[PRIMARY:[Riverside West] SECONDARY:[]], want map[PRIMARY:[Riverside West] SECONDARY:[Lakeside]]
+    --- FAIL: TestSchoolFilteredRelationParentIsolation/wrapper=true/probes=true/active=true/descending=true (0.00s)
+        school_relation_probe_test.go:99: parent-specific results = map[PRIMARY:[] SECONDARY:[Lakeside]], want map[PRIMARY:[Riverside West] SECONDARY:[Lakeside]]
+FAIL
+FAIL	github.com/teaql/teaql-golang/provider/sqlite	1.164s
+FAIL

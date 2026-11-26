@@ -1,0 +1,86 @@
+{
+  "scope": "Eight native console cases per runtime, with a stale-child rollback control inside draft-edit; SQLite only.",
+  "runtimeQualifications": {
+    "go": "workspace-pending-release",
+    "typescript": "published-runtime; generated nullable CustomerOrder fix pending deployment"
+  },
+  "retainedSchoolMarkers": [
+    "go",
+    "typescript",
+    "rust",
+    "python",
+    "dotnet"
+  ],
+  "repairs": [
+    {
+      "category": "generator",
+      "languages": [
+        "typescript"
+      ],
+      "issue": "Published generator updateOrderNote accepted only string for nullable KSML order_note.",
+      "fix": "Regenerate CustomerOrder from generator main 8200534e plus the captured nullable patch; all other TypeScript domain files remain identical to published output.",
+      "qualification": "generator-workspace-pending-deployment"
+    },
+    {
+      "category": "generator-guide",
+      "languages": [
+        "typescript",
+        "python",
+        "dotnet",
+        "swift",
+        "go"
+      ],
+      "issue": "Four console archives omitted AGENTS.md; Go guide described Rust.",
+      "fix": "Locally generated application instructions, correct Go Assist key, preserved original generation fingerprints.",
+      "qualification": "generator-workspace-pending-deployment"
+    },
+    {
+      "category": "assist",
+      "languages": [
+        "rust"
+      ],
+      "issue": "Published update Assist passed Option<String> directly to a Value-based setter.",
+      "fix": "Explicit Option-to-Value conversion in Assist; generated Rust library stays unchanged.",
+      "qualification": "generator-workspace-pending-deployment"
+    },
+    {
+      "category": "runtime",
+      "languages": [
+        "go"
+      ],
+      "issue": "Published v0.3.1 lacks GenerateInternalId and EnsureInternalIdFloor required by the generated library.",
+      "fix": "Use the existing workspace runtime, preserving the published compile failure and resolved module identity.",
+      "qualification": "workspace-pending-release"
+    },
+    {
+      "category": "superseded-generator-attempt",
+      "languages": [
+        "typescript"
+      ],
+      "issue": "An older generator feature branch lacked the deployed request-intent APIs; partial and full regeneration from that branch failed.",
+      "fix": "Discard that generated output, restore byte-verified published files and regenerate only nullable CustomerOrder from current main. These attempts are not runtime regressions.",
+      "qualification": "resolved-in-example"
+    },
+    {
+      "category": "application",
+      "languages": [
+        "swift"
+      ],
+      "issue": "Saving a value-type entity left the original object with a temporary ID; items initially referenced 0.",
+      "fix": "Reload the saved order by business key and take the authoritative generated ID before creating items. The independent database oracle caught the incorrect relation.",
+      "qualification": "resolved-in-example"
+    },
+    {
+      "category": "harness-and-application",
+      "languages": [
+        "java",
+        "rust",
+        "go",
+        "swift"
+      ],
+      "issue": "Initial iterations exposed Java conflict exception naming, Rust preload diagnostic wording, Go SmartList.Data and Swift list-only query APIs.",
+      "fix": "Localized repairs; retain all original logs and unsuccessful attempts, then rerun the unchanged acceptance outcomes.",
+      "qualification": "resolved-in-example"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+TeaQL mutation policy warning code=MUTATION-POLICY-001 request_key=CommercePlatform.saveGraph source=generated_default approval=not_applicable
+Traceback (most recent call last):
+  File "<frozen runpy>", line 201, in _run_module_as_main
+  File "<frozen runpy>", line 87, in _run_code
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/app/main.py", line 112, in <module>
+    if __name__=='__main__':asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/lib/python3.15/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/lib/python3.15/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/lib/python3.15/asyncio/base_events.py", line 724, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/app/main.py", line 102, in main
+    if phase=='seed':await seed(context)
+                     ^^^^^^^^^^^^^^^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/app/main.py", line 86, in seed
+    root.update_name('Tenant '+tenant[-1]);root.update_tenant_key(tenant);saved=await root.audit_as(SEED).save(context)
+                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/models/commerce_platform.py", line 129, in save
+    return await context.execute_graph_save(lambda graph: self._teaql_preflight_and_save(graph), comment=self._comment)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/lib/python3.15/site-packages/teaql/runtime/context.py", line 272, in execute_graph_save
+    return await observe_runtime_operation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._runtime_telemetry, RuntimeOperation('mutation', 'graph.save'),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        lambda: self._execute_graph_transaction(work, intent, GraphMutationSession))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/lib/python3.15/site-packages/teaql/runtime/telemetry.py", line 200, in observe_runtime_operation
+    result = await work()
+             ^^^^^^^^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/lib/python3.15/site-packages/teaql/runtime/context.py", line 299, in _execute_graph_transaction
+    await session.committed()
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/lib/python3.15/site-packages/teaql/runtime/graph_session.py", line 105, in committed
+    raise GraphCommittedError(failures)
+teaql.runtime.graph_session.GraphCommittedError: graph committed; one or more completion actions failed
+[TeaQL SQL][select][1016us] 1 rows returned outcome=success comment='what: locate generated bootstrap entity' purpose='why: idempotent runtime bootstrap' auditReason=None tracePath=[TraceNode(entity_type='', entity_id=None, comment='query', kind='operation', name='CommercePlatform'), TraceNode(entity_type='', entity_id=None, comment='', kind='request', name='CommercePlatform'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='select')] traceChain=(TraceNode(entity_type='', entity_id=None, comment='why: idempotent runtime bootstrap', kind='purpose', name='CommercePlatform'), TraceNode(entity_type='', entity_id=None, comment='what: locate generated bootstrap entity', kind='comment', name='CommercePlatform'))
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, create_time, update_time, tenant_key, version FROM commerce_platform_data WHERE ((version >= 1) AND (id = 1)) LIMIT 1
+[TeaQL SQL][select][1116us] 1 rows returned outcome=success comment='what: locate generated bootstrap entity' purpose='why: idempotent runtime bootstrap' auditReason=None tracePath=[TraceNode(entity_type='', entity_id=None, comment='query', kind='operation', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='', kind='request', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='select')] traceChain=(TraceNode(entity_type='', entity_id=None, comment='why: idempotent runtime bootstrap', kind='purpose', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='what: locate generated bootstrap entity', kind='comment', name='OrderStatus'))
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT commerce_platform, id, name, code, display_order, version FROM order_status_data WHERE ((version >= 1) AND (id = 1001)) LIMIT 1
+[TeaQL SQL][select][846us] 1 rows returned outcome=success comment='what: locate generated bootstrap entity' purpose='why: idempotent runtime bootstrap' auditReason=None tracePath=[TraceNode(entity_type='', entity_id=None, comment='query', kind='operation', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='', kind='request', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='select')] traceChain=(TraceNode(entity_type='', entity_id=None, comment='why: idempotent runtime bootstrap', kind='purpose', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='what: locate generated bootstrap entity', kind='comment', name='OrderStatus'))
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT commerce_platform, id, name, code, display_order, version FROM order_status_data WHERE ((version >= 1) AND (id = 1002)) LIMIT 1
+[TeaQL SQL][select][887us] 1 rows returned outcome=success comment='what: locate generated bootstrap entity' purpose='why: idempotent runtime bootstrap' auditReason=None tracePath=[TraceNode(entity_type='', entity_id=None, comment='query', kind='operation', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='', kind='request', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='select')] traceChain=(TraceNode(entity_type='', entity_id=None, comment='why: idempotent runtime bootstrap', kind='purpose', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='what: locate generated bootstrap entity', kind='comment', name='OrderStatus'))
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT commerce_platform, id, name, code, display_order, version FROM order_status_data WHERE ((version >= 1) AND (id = 1003)) LIMIT 1
+[TeaQL SQL][select][794us] 1 rows returned outcome=success comment='Read initialized tenant root' purpose='Seed isolated Order fixture' auditReason=None tracePath=[TraceNode(entity_type='', entity_id=None, comment='query', kind='operation', name='CommercePlatform'), TraceNode(entity_type='', entity_id=None, comment='', kind='request', name='CommercePlatform'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='select')] traceChain=(TraceNode(entity_type='', entity_id=None, comment='Seed isolated Order fixture', kind='purpose', name='CommercePlatform'), TraceNode(entity_type='', entity_id=None, comment='Read initialized tenant root', kind='comment', name='CommercePlatform'))
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, create_time, update_time, tenant_key, version FROM commerce_platform_data WHERE (version >= 1) LIMIT 2
+[TeaQL SQL][update][736us] 1 rows affected outcome=success comment='Seed isolated tenant Order fixture' purpose=None auditReason='Seed isolated tenant Order fixture' tracePath=[TraceNode(entity_type='', entity_id=None, comment='mutation', kind='operation', name='CommercePlatform'), TraceNode(entity_type='', entity_id=None, comment='', kind='entity', name='CommercePlatform'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='update')] traceChain=()
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+UPDATE commerce_platform_data SET name = 'Tenant A', update_time = 1793114215497, tenant_key = 'TENANT-A', version = 2 WHERE id = 1 AND version = 1
+[TeaQL SQL][select][270us] 1 rows returned outcome=success comment='Seed isolated tenant Order fixture' purpose='verify the persisted mutation result' auditReason='Seed isolated tenant Order fixture' tracePath=[TraceNode(entity_type='', entity_id=None, comment='query', kind='operation', name='CommercePlatform'), TraceNode(entity_type='', entity_id=None, comment='', kind='request', name='CommercePlatform'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='select')] traceChain=()
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, create_time, update_time, tenant_key, version FROM commerce_platform_data WHERE id = 1

@@ -1,0 +1,112 @@
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:2: error: package org.junit does not exist
+import org.junit.Test;
+                ^
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:9: error: package org.junit does not exist
+import static org.junit.Assert.*;
+                       ^
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:12: error: cannot find symbol
+ @Test public void sqliteCommitBusyRollsBackBeforeConnectionReleaseAndCanRetry() throws Exception {
+  ^
+  symbol:   class Test
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:30: error: cannot find symbol
+ @Test public void rollbackFailureCannotReplaceCommitFailureOrEnableAutoCommit() throws Exception {
+  ^
+  symbol:   class Test
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:44: error: cannot find symbol
+ @Test public void cancellationKeepsItsIdentityWhenRollbackAlsoFails() throws Exception {
+  ^
+  symbol:   class Test
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:21: error: cannot find symbol
+     try{reader.setAutoCommit(false);try(var statement=reader.createStatement();var rows=statement.executeQuery("SELECT * FROM order_probe")){assertTrue(rows.next());assertEquals(10,rows.getInt("amount"));}}catch(SQLException e){throw new RuntimeException(e);}
+                                                                                                                                              ^
+  symbol:   method assertTrue(boolean)
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:21: error: cannot find symbol
+     try{reader.setAutoCommit(false);try(var statement=reader.createStatement();var rows=statement.executeQuery("SELECT * FROM order_probe")){assertTrue(rows.next());assertEquals(10,rows.getInt("amount"));}}catch(SQLException e){throw new RuntimeException(e);}
+                                                                                                                                                                      ^
+  symbol:   method assertEquals(int,int)
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:22: error: cannot find symbol
+    });fail("Native COMMIT must fail while the reader retains its SHARED lock");
+       ^
+  symbol:   method fail(String)
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:23: error: cannot find symbol
+   }catch(RuntimeException failure){assertTrue(failure.getCause() instanceof SQLException);assertTrue(failure.getCause().getMessage().toLowerCase().contains("locked"));}
+                                    ^
+  symbol:   method assertTrue(boolean)
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:23: error: cannot find symbol
+   }catch(RuntimeException failure){assertTrue(failure.getCause() instanceof SQLException);assertTrue(failure.getCause().getMessage().toLowerCase().contains("locked"));}
+                                                                                           ^
+  symbol:   method assertTrue(boolean)
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:24: error: cannot find symbol
+   assertFalse(executor.hasActiveTransaction());reader.rollback();reader.setAutoCommit(true);
+   ^
+  symbol:   method assertFalse(boolean)
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:25: error: cannot find symbol
+   assertEquals(10,((Number)executor.queryForList("SELECT amount FROM order_probe WHERE id=1",new Object[0]).get(0).get("amount")).intValue());
+   ^
+  symbol:   method assertEquals(int,int)
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:27: error: cannot find symbol
+   assertEquals(30,((Number)executor.queryForList("SELECT amount FROM order_probe WHERE id=1",new Object[0]).get(0).get("amount")).intValue());
+   ^
+  symbol:   method assertEquals(int,int)
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:41: error: cannot find symbol
+  try{executor.executeInTransaction(()->{});fail("Must retain commit failure");}catch(RuntimeException error){assertSame(commitFailure,error.getCause());assertArrayEquals(new Throwable[]{rollbackFailure},commitFailure.getSuppressed());}
+                                            ^
+  symbol:   method fail(String)
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:41: error: cannot find symbol
+  try{executor.executeInTransaction(()->{});fail("Must retain commit failure");}catch(RuntimeException error){assertSame(commitFailure,error.getCause());assertArrayEquals(new Throwable[]{rollbackFailure},commitFailure.getSuppressed());}
+                                                                                                              ^
+  symbol:   method assertSame(SQLException,Throwable)
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:41: error: cannot find symbol
+  try{executor.executeInTransaction(()->{});fail("Must retain commit failure");}catch(RuntimeException error){assertSame(commitFailure,error.getCause());assertArrayEquals(new Throwable[]{rollbackFailure},commitFailure.getSuppressed());}
+                                                                                                                                                         ^
+  symbol:   method assertArrayEquals(Throwable[],Throwable[])
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:42: error: cannot find symbol
+  assertEquals(List.of("auto:false","commit","rollback","close"),calls);assertFalse(executor.hasActiveTransaction());
+  ^
+  symbol:   method assertEquals(List<String>,List<String>)
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:42: error: cannot find symbol
+  assertEquals(List.of("auto:false","commit","rollback","close"),calls);assertFalse(executor.hasActiveTransaction());
+                                                                        ^
+  symbol:   method assertFalse(boolean)
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:50: error: cannot find symbol
+  JdbcSqlExecutor executor=new JdbcSqlExecutor(source);try{executor.executeInTransaction(()->{throw cancellation;});fail("Cancellation expected");}catch(java.util.concurrent.CancellationException actual){assertSame(cancellation,actual);assertArrayEquals(new Throwable[]{cleanup},actual.getSuppressed());}assertEquals(List.of("rollback","close"),calls);assertFalse(executor.hasActiveTransaction());
+                                                                                                                    ^
+  symbol:   method fail(String)
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:50: error: cannot find symbol
+  JdbcSqlExecutor executor=new JdbcSqlExecutor(source);try{executor.executeInTransaction(()->{throw cancellation;});fail("Cancellation expected");}catch(java.util.concurrent.CancellationException actual){assertSame(cancellation,actual);assertArrayEquals(new Throwable[]{cleanup},actual.getSuppressed());}assertEquals(List.of("rollback","close"),calls);assertFalse(executor.hasActiveTransaction());
+                                                                                                                                                                                                            ^
+  symbol:   method assertSame(CancellationException,CancellationException)
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:50: error: cannot find symbol
+  JdbcSqlExecutor executor=new JdbcSqlExecutor(source);try{executor.executeInTransaction(()->{throw cancellation;});fail("Cancellation expected");}catch(java.util.concurrent.CancellationException actual){assertSame(cancellation,actual);assertArrayEquals(new Throwable[]{cleanup},actual.getSuppressed());}assertEquals(List.of("rollback","close"),calls);assertFalse(executor.hasActiveTransaction());
+                                                                                                                                                                                                                                            ^
+  symbol:   method assertArrayEquals(Throwable[],Throwable[])
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:50: error: cannot find symbol
+  JdbcSqlExecutor executor=new JdbcSqlExecutor(source);try{executor.executeInTransaction(()->{throw cancellation;});fail("Cancellation expected");}catch(java.util.concurrent.CancellationException actual){assertSame(cancellation,actual);assertArrayEquals(new Throwable[]{cleanup},actual.getSuppressed());}assertEquals(List.of("rollback","close"),calls);assertFalse(executor.hasActiveTransaction());
+                                                                                                                                                                                                                                                                                                                ^
+  symbol:   method assertEquals(List<String>,List<String>)
+  location: class JdbcCommitFailureTest
+/Users/Philip/githome/teaql-java/teaql-provider-jdbc/src/test/java/io/teaql/provider/jdbc/JdbcCommitFailureTest.java:50: error: cannot find symbol
+  JdbcSqlExecutor executor=new JdbcSqlExecutor(source);try{executor.executeInTransaction(()->{throw cancellation;});fail("Cancellation expected");}catch(java.util.concurrent.CancellationException actual){assertSame(cancellation,actual);assertArrayEquals(new Throwable[]{cleanup},actual.getSuppressed());}assertEquals(List.of("rollback","close"),calls);assertFalse(executor.hasActiveTransaction());
+                                                                                                                                                                                                                                                                                                                                                                ^
+  symbol:   method assertFalse(boolean)
+  location: class JdbcCommitFailureTest
+23 errors

@@ -1,0 +1,833 @@
+[
+  {
+    "label": "java-toolchain",
+    "executable": "java",
+    "args": [
+      "-version"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/java/target",
+      "GOWORK": "off",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "isolation-java-toolchain-1793113956293.log",
+    "startedAt": "2026-10-27T15:12:36.294Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:36.335Z"
+  },
+  {
+    "label": "java-library",
+    "executable": "mvn",
+    "args": [
+      "-o",
+      "-B",
+      "-Dmaven.repo.local=/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/maven-repository",
+      "install",
+      "-DskipTests"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/java/java-lib-core/lib",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/java/target",
+      "GOWORK": "off",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "isolation-java-library-1793113956335.log",
+    "startedAt": "2026-10-27T15:12:36.335Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:41.697Z"
+  },
+  {
+    "label": "java-build",
+    "executable": "mvn",
+    "args": [
+      "-o",
+      "-B",
+      "-Dmaven.repo.local=/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/maven-repository",
+      "package",
+      "-DskipTests"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/java/target",
+      "GOWORK": "off",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "isolation-java-build-1793113961697.log",
+    "startedAt": "2026-10-27T15:12:41.697Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:48.095Z"
+  },
+  {
+    "label": "python-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-python-pagination",
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-python-runtime-rev-parse-1793113968125.log",
+    "startedAt": "2026-10-27T15:12:48.125Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:48.143Z"
+  },
+  {
+    "label": "python-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-python-pagination",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-python-runtime-rev-parse-1793113968144.log",
+    "startedAt": "2026-10-27T15:12:48.144Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:48.160Z"
+  },
+  {
+    "label": "python-runtime-status",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-python-pagination",
+      "status",
+      "--porcelain",
+      "--",
+      ".",
+      ":(exclude)src/teaql.egg-info/**"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-python-runtime-status-1793113968160.log",
+    "startedAt": "2026-10-27T15:12:48.160Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:48.185Z"
+  },
+  {
+    "label": "python-runtime-ls-files",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-python-pagination",
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-python-runtime-ls-files-1793113968185.log",
+    "startedAt": "2026-10-27T15:12:48.185Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:48.204Z"
+  },
+  {
+    "label": "python-toolchain",
+    "executable": "python3",
+    "args": [
+      "--version"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/target",
+      "GOWORK": "off",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "isolation-python-toolchain-1793113968310.log",
+    "startedAt": "2026-10-27T15:12:48.310Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:48.323Z"
+  },
+  {
+    "label": "python-runtime-install",
+    "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/bin/python",
+    "args": [
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-deps",
+      "--force-reinstall",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/python/runtime-workspace-vgcWRW/teaql-0.3.1-py3-none-any.whl"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/target",
+      "GOWORK": "off",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "isolation-python-runtime-install-1793113968323.log",
+    "startedAt": "2026-10-27T15:12:48.323Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:48.854Z"
+  },
+  {
+    "label": "python-build",
+    "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/bin/python",
+    "args": [
+      "-m",
+      "compileall",
+      "-q",
+      "app"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/target",
+      "GOWORK": "off",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "isolation-python-build-1793113968854.log",
+    "startedAt": "2026-10-27T15:12:48.854Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:48.909Z"
+  },
+  {
+    "label": "python-resolved-dependencies",
+    "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/bin/python",
+    "args": [
+      "-m",
+      "pip",
+      "freeze"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/target",
+      "GOWORK": "off",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "isolation-python-resolved-dependencies-1793113968909.log",
+    "startedAt": "2026-10-27T15:12:48.910Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:49.087Z"
+  },
+  {
+    "label": "python-runtime-artifact-check",
+    "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/bin/python",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/scripts/school-runtime-archive.py",
+      "python",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/python/runtime-workspace-vgcWRW/teaql-0.3.1-py3-none-any.whl"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-python-runtime-artifact-check-1793113969088.log",
+    "startedAt": "2026-10-27T15:12:49.088Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:49.155Z"
+  },
+  {
+    "label": "python-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-python-pagination",
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-python-runtime-rev-parse-1793113969156.log",
+    "startedAt": "2026-10-27T15:12:49.156Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:49.171Z"
+  },
+  {
+    "label": "python-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-python-pagination",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-python-runtime-rev-parse-1793113969172.log",
+    "startedAt": "2026-10-27T15:12:49.172Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:49.187Z"
+  },
+  {
+    "label": "python-runtime-status",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-python-pagination",
+      "status",
+      "--porcelain",
+      "--",
+      ".",
+      ":(exclude)src/teaql.egg-info/**"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-python-runtime-status-1793113969187.log",
+    "startedAt": "2026-10-27T15:12:49.187Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:49.208Z"
+  },
+  {
+    "label": "python-runtime-ls-files",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-python-pagination",
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-python-runtime-ls-files-1793113969208.log",
+    "startedAt": "2026-10-27T15:12:49.209Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:49.227Z"
+  },
+  {
+    "label": "typescript-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-typescript-runtime-rev-parse-1793113969248.log",
+    "startedAt": "2026-10-27T15:12:49.248Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:49.263Z"
+  },
+  {
+    "label": "typescript-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-typescript-runtime-rev-parse-1793113969264.log",
+    "startedAt": "2026-10-27T15:12:49.264Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:49.279Z"
+  },
+  {
+    "label": "typescript-runtime-status",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "status",
+      "--porcelain",
+      "--",
+      ".",
+      ":(exclude)dist/**"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-typescript-runtime-status-1793113969279.log",
+    "startedAt": "2026-10-27T15:12:49.279Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:49.303Z"
+  },
+  {
+    "label": "typescript-runtime-ls-files",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-typescript-runtime-ls-files-1793113969303.log",
+    "startedAt": "2026-10-27T15:12:49.304Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:49.324Z"
+  },
+  {
+    "label": "typescript-toolchain",
+    "executable": "node",
+    "args": [
+      "--version"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "isolation-typescript-toolchain-1793113969427.log",
+    "startedAt": "2026-10-27T15:12:49.427Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:49.444Z"
+  },
+  {
+    "label": "typescript-runtime-install-package",
+    "executable": "npm",
+    "args": [
+      "install",
+      "--offline",
+      "--ignore-scripts",
+      "--no-save",
+      "--package-lock=false",
+      "--no-audit",
+      "--no-fund",
+      "teaql-ts@file:/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/runtime-workspace-KuW91i/teaql-teaql-0.3.1.tgz"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "isolation-typescript-runtime-install-package-1793113969444.log",
+    "startedAt": "2026-10-27T15:12:49.444Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:12:50.454Z"
+  },
+  {
+    "label": "typescript-sqlite-native-build",
+    "executable": "npm",
+    "args": [
+      "rebuild",
+      "better-sqlite3",
+      "--offline",
+      "--build-from-source"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "isolation-typescript-sqlite-native-build-1793113970454.log",
+    "startedAt": "2026-10-27T15:12:50.454Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:13:10.216Z"
+  },
+  {
+    "label": "typescript-build",
+    "executable": "npm",
+    "args": [
+      "run",
+      "build"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "isolation-typescript-build-1793113990217.log",
+    "startedAt": "2026-10-27T15:13:10.218Z",
+    "exitCode": 2,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:13:11.391Z"
+  },
+  {
+    "label": "dotnet-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-dotnet",
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-dotnet-runtime-rev-parse-1793113991398.log",
+    "startedAt": "2026-10-27T15:13:11.398Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:13:11.415Z"
+  },
+  {
+    "label": "dotnet-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-dotnet",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-dotnet-runtime-rev-parse-1793113991416.log",
+    "startedAt": "2026-10-27T15:13:11.416Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:13:11.433Z"
+  },
+  {
+    "label": "dotnet-runtime-status",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-dotnet",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-dotnet-runtime-status-1793113991433.log",
+    "startedAt": "2026-10-27T15:13:11.433Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:13:11.459Z"
+  },
+  {
+    "label": "dotnet-runtime-ls-files",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-dotnet",
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-dotnet-runtime-ls-files-1793113991459.log",
+    "startedAt": "2026-10-27T15:13:11.459Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:13:11.479Z"
+  },
+  {
+    "label": "dotnet-toolchain",
+    "executable": "/tmp/teaql-school-tools/dotnet/dotnet",
+    "args": [
+      "--version"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/dotnet-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/target",
+      "GOWORK": "off",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/runtime-insights-97nCoF/nuget"
+    },
+    "log": "isolation-dotnet-toolchain-1793113991585.log",
+    "startedAt": "2026-10-27T15:13:11.585Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:13:11.735Z"
+  },
+  {
+    "label": "dotnet-restore",
+    "executable": "/tmp/teaql-school-tools/dotnet/dotnet",
+    "args": [
+      "restore",
+      "-m:1",
+      "--source",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/runtime-insights-97nCoF/feed",
+      "--ignore-failed-sources",
+      "-p:NuGetAudit=false"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/dotnet-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/target",
+      "GOWORK": "off",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/runtime-insights-97nCoF/nuget"
+    },
+    "log": "isolation-dotnet-restore-1793113991735.log",
+    "startedAt": "2026-10-27T15:13:11.735Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:13:12.304Z"
+  },
+  {
+    "label": "dotnet-build",
+    "executable": "/tmp/teaql-school-tools/dotnet/dotnet",
+    "args": [
+      "build",
+      "--no-restore",
+      "-p:UseSharedCompilation=false"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/dotnet-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/target",
+      "GOWORK": "off",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/runtime-insights-97nCoF/nuget"
+    },
+    "log": "isolation-dotnet-build-1793113992305.log",
+    "startedAt": "2026-10-27T15:13:12.305Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:13:14.461Z"
+  },
+  {
+    "label": "dotnet-runtime-artifact-check",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/scripts/school-runtime-archive.py",
+      "dotnet",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/dotnet-app-console",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/runtime-insights-97nCoF/feed/TeaQL.Core.0.3.1.nupkg",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/runtime-insights-97nCoF/feed/TeaQL.DataService.0.3.1.nupkg",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/runtime-insights-97nCoF/feed/TeaQL.Provider.Sqlite.0.3.1.nupkg",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/runtime-insights-97nCoF/feed/TeaQL.Runtime.0.3.1.nupkg",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/runtime-insights-97nCoF/feed/TeaQL.Sql.0.3.1.nupkg"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-dotnet-runtime-artifact-check-1793113994462.log",
+    "startedAt": "2026-10-27T15:13:14.462Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:13:14.514Z"
+  },
+  {
+    "label": "dotnet-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-dotnet",
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-dotnet-runtime-rev-parse-1793113994514.log",
+    "startedAt": "2026-10-27T15:13:14.514Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:13:14.530Z"
+  },
+  {
+    "label": "dotnet-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-dotnet",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-dotnet-runtime-rev-parse-1793113994532.log",
+    "startedAt": "2026-10-27T15:13:14.534Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:13:14.549Z"
+  },
+  {
+    "label": "dotnet-runtime-status",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-dotnet",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-dotnet-runtime-status-1793113994549.log",
+    "startedAt": "2026-10-27T15:13:14.550Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:13:14.572Z"
+  },
+  {
+    "label": "dotnet-runtime-ls-files",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-dotnet",
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-dotnet-runtime-ls-files-1793113994573.log",
+    "startedAt": "2026-10-27T15:13:14.573Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:13:14.592Z"
+  }
+]

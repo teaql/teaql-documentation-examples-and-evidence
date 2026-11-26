@@ -1,0 +1,114 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {UserContext} from "teaql-ts";
+import {SQLiteTeaQLClient} from "teaql-ts/sql/sqlite";
+import {GENERATED_RUNTIME_MODULE} from "./runtime-module";
+import {Q} from "./generated/Q";
+import {E} from "./generated/E";
+
+const SEED = "Seed the Order workflow fixture";
+const EDIT = "Edit draft Order quantity and totals atomically";
+const report = (name: string, value: unknown) => console.log("ORDER_CASE " + JSON.stringify({case:name,value}));
+function required<T>(value:T|null|undefined):T { assert(value!==null && value!==undefined,"Required loaded value"); return value; }
+interface Item { sku_code:string; product_name:string; quantity:number; unit_price_minor:number; line_total_minor:number }
+interface Order { order_number:string; buyer_reference:string; currency_code:string; total_minor:number; order_note:string|null; items:Item[] }
+
+async function load(context:UserContext) {
+  const rows=await Q.customerOrders().withOrderNumberIs("ORD-2026-1001").withOrderStatusIsDraft()
+    .selectOrderItemListWith(Q.orderItems().orderBySkuCodeAscending().orderByIdAscending().limit(101)).limit(2)
+    .comment("Load full draft order and complete bounded items").purpose("Validate and edit one draft order").executeForList(context);
+  assert.equal(rows.length,1); const order=rows[0]; assert(order.orderItemList().length<=100,"Order item limit exceeded"); return order;
+}
+async function graph(context:UserContext) {
+  const orders=await Q.customerOrders().orderByOrderNumberAscending().orderByIdAscending()
+    .selectOrderItemListWith(Q.orderItems().orderBySkuCodeAscending().orderByIdAscending().limit(101)).limit(10)
+    .comment("Read bounded orders with full item graphs").purpose("Verify persisted Order workflow results").executeForList(context);
+  return orders.map(order=>({orderNumber:E.customerOrder(order).orderNumber().eval(),
+    totalMinor:E.customerOrder(order).totalMinor().eval(),note:E.customerOrder(order).orderNote().eval()??null,
+    version:E.customerOrder(order).version().eval(),items:order.orderItemList().map(item=>({
+      sku:E.orderItem(item).skuCode().eval(),productName:E.orderItem(item).productName().eval(),
+      quantity:E.orderItem(item).quantity().eval(),unitPriceMinor:E.orderItem(item).unitPriceMinor().eval(),
+      lineTotalMinor:E.orderItem(item).lineTotalMinor().eval(),version:E.orderItem(item).version().eval()}))}));
+}
+async function edit(context:UserContext,quantity:number,rollback=false) {
+  if(!Number.isSafeInteger(quantity)||quantity<1||quantity>100) throw new RangeError("Quantity must be an integer in [1, 100]");
+  const order=await load(context); assert.equal(E.customerOrder(order).currencyCode().eval(),"USD");
+  const items=order.orderItemList();
+  const matches=items.filter(item=>E.orderItem(item).skuCode().eval()==="SKU-NOTEBOOK"); assert.equal(matches.length,1);
+  const changed=matches[0]; let total=0;
+  for(const item of items) {
+    const price=required(E.orderItem(item).unitPriceMinor().eval()), units=required(E.orderItem(item).quantity().eval());
+    assert(Number.isSafeInteger(price)&&price>=0&&price<=100000&&Number.isSafeInteger(units)&&units>=1&&units<=100);
+    assert.equal(E.orderItem(item).lineTotalMinor().eval(),units*price);
+    total+=(item===changed?quantity:units)*price;
+  }
+  assert(Number.isSafeInteger(total)&&total<=1000000000);
+  if(rollback) {
+    const winner=required(await Q.orderItems().withIdIs(required(E.orderItem(changed).id().eval())).limit(2)
+      .comment("Load independent item revision").purpose("Probe atomic rollback on stale child").executeForOne(context));
+    winner.updateProductName("Notebook (concurrent winner)");
+    await winner.auditAs("Advance Order item before stale graph probe").save(context);
+  }
+  changed.updateQuantity(quantity); changed.updateLineTotalMinor(quantity*required(E.orderItem(changed).unitPriceMinor().eval()));
+  order.updateTotalMinor(total); console.log("ORDER_GRAPH_ATTEMPT");
+  await order.auditAs(EDIT).save(context);
+}
+function missing(expression:()=>unknown) {
+  try { expression(); } catch(error) { assert(error instanceof Error); return {type:error.name,message:String(error)}; }
+  throw new Error("NotLoaded expression unexpectedly succeeded");
+}
+async function main() {
+  const phase=process.argv[2], database=required(process.env.ORDER_DATABASE);
+  const provider=new SQLiteTeaQLClient(database,{}); provider.install(GENERATED_RUNTIME_MODULE);
+  const context=new UserContext().insertResource("dataService",provider); await context.ensureSchema();
+  if(phase==="bootstrap") {}
+  else if(phase==="seed") {
+    const fixture:{orders:Order[]}=JSON.parse(fs.readFileSync(required(process.env.ORDER_FIXTURE),"utf8"));
+    for(const input of fixture.orders) {
+      const order=Q.customerOrders().comment("Create fixture order").purpose("Seed Order workflow").newEntity(context);
+      order.updateCommercePlatform(1); order.updateOrderStatusToDraft(); order.updateOrderNumber(input.order_number);
+      order.updateBuyerReference(input.buyer_reference); order.updateCurrencyCode(input.currency_code);
+      order.updateTotalMinor(input.total_minor); order.updateOrderNote(input.order_note);
+      const saved=await order.auditAs(SEED).save(context);
+      for(const inputItem of input.items) {
+        const item=Q.orderItems().comment("Create fixture order item").purpose("Seed Order workflow").newEntity(context);
+        item.updateCustomerOrder(required(E.customerOrder(saved).id().eval())); item.updateSkuCode(inputItem.sku_code);
+        item.updateProductName(inputItem.product_name); item.updateQuantity(inputItem.quantity);
+        item.updateUnitPriceMinor(inputItem.unit_price_minor); item.updateLineTotalMinor(inputItem.line_total_minor);
+        await item.auditAs(SEED).save(context);
+      }
+    }
+  }
+  // scenario: draft-graph, restart-readback
+  else if(phase==="draft-graph"||phase==="restart-readback") report(phase,await graph(context));
+  // scenario: note-value, note-null, note-empty
+  else if(["note-value","note-null","note-empty"].includes(phase)) {
+    const number=phase==="note-null"?"ORD-2026-1002":phase==="note-empty"?"ORD-2026-1003":"ORD-2026-1001";
+    const order=required(await Q.customerOrdersWithMinimalFields().selectOrderNote().withOrderNumberIs(number).limit(2)
+      .comment("Select nullable order note").purpose("Verify loaded note and null-only default").executeForOne(context));
+    const expression=E.customerOrder(order).orderNote(); report(phase,{value:expression.eval()??null,fallback:expression.orElse("No note")});
+  }
+  // scenario: note-not-loaded
+  else if(phase==="note-not-loaded") {
+    const order=required(await Q.customerOrdersWithMinimalFields().selectOrderNumber().withOrderNumberIs("ORD-2026-1001").limit(2)
+      .comment("Omit order note from projection").purpose("Expose missing-field errors").executeForOne(context));
+    report(phase,{eval:missing(()=>E.customerOrder(order).orderNote().eval()),fallback:missing(()=>E.customerOrder(order).orderNote().orElse("No note"))});
+  }
+  // scenario: invalid-quantity
+  else if(phase==="invalid-quantity") {
+    const results=[];
+    for(const quantity of [0,-1,1.5,101]) {
+      try { await edit(context,quantity); throw new Error("Invalid quantity accepted"); }
+      catch(error) { assert(error instanceof RangeError); results.push({quantity,rejected:true,reason:error.message}); }
+    }
+    report(phase,results);
+  }
+  // scenario: draft-edit
+  else if(phase==="draft-edit") { await edit(context,3); report(phase,await graph(context)); }
+  else if(phase==="rollback-probe") {
+    let reason=""; try { await edit(context,3,true); } catch(error) { reason=String(error); }
+    assert(reason,"Stale child accepted"); report(phase,{rejected:true,reason});
+  } else throw new Error("Unknown phase: "+phase);
+  console.log("ORDER_OK phase="+phase);
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});

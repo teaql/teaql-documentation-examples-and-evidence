@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "modelRevision": "1.2.0",
+  "cases": [
+    {
+      "id": "transaction-lifecycle",
+      "priority": "P2",
+      "title": "Request cancellation, provider and commit failures",
+      "acceptance": "Cancel before admission and after real Order/inventory writes; abort a late provider statement; force native COMMIT failure with a held reader. Verify full rollback, independent lock release and a same-provider retry. Bounded repetitions; sustained stress is separate.",
+      "modelRequirement": "stock-v1.2.0"
+    }
+  ],
+  "modes": [
+    "pre-cancel",
+    "control",
+    "cancel",
+    "provider",
+    "commit"
+  ],
+  "repetitions": 3,
+  "request": {
+    "requestKey": "REQ-FAULT",
+    "orderNumber": "ORD-STOCK-001",
+    "sku": "SKU-WIDGET",
+    "quantity": 4
+  },
+  "providerFault": "ORDER_PROVIDER_TEST_ABORT",
+  "barrierTimeoutSeconds": 45
+}

@@ -1,0 +1,70 @@
+{
+  "mode": "retained-exact-model-local-generation-and-local-runtime-spi",
+  "onlineModelTransmission": false,
+  "freshOnlineEvaluation": false,
+  "freshGeneration": false,
+  "modelSha256": "435870bf335d1e90b909d5284dfc8d453ecd3c2297f8d659661d98a2fa7d260e",
+  "fixtureSha256": "d8014f4c20aeb3a8140cac01042fdc258e2858f1f2b1ce1f240b2a613b7c5590",
+  "retainedFaultsReceipt": {
+    "path": "static/examples/order/p2-faults/evidence/native-sqlite-2026-10-28.json",
+    "sha256": "155b9aaecd9008d37177ae7bd81265dfcd9fa0a05f47f9a79349bdd16dd780cc"
+  },
+  "retainedEvaluation": {
+    "path": "static/examples/order/p2-stock/discovery/evaluation.json",
+    "sha256": "c18a625ae2314fd25b2960dac5164ec5cdd7a5752fbf55225af5407a9432b778",
+    "errors": 0,
+    "warnings": 0,
+    "suggestions": 2
+  },
+  "retainedAssist": {
+    "path": "static/examples/order/p2-stock/discovery/manifest.json",
+    "sha256": "2a9d8103db16cd9620925b5a380a328325ffc1141acd7869e64af2db40c71691",
+    "scopesPerLanguage": 49,
+    "totalScopes": 343
+  },
+  "generatedDomainSourceEditedManually": false,
+  "generatedDomainSourceUsedForApiDiscovery": false,
+  "resourceApiSources": [
+    {
+      "source": "/Users/Philip/githome/teaql-code-gen/generator/src/main/resources/generator/golang-lib-core/runtime/index.stg",
+      "copy": "golang-runtime-template.stg",
+      "sha256": "e6769fe5bbe540bc8c1b30e69b37784572fa6709b3c544476c0f78b52dac59d5"
+    },
+    {
+      "source": "/Users/Philip/githome/teaql-code-gen/generator/src/main/resources/generator/rust-lib-core/runtime/index.stg",
+      "copy": "rust-runtime-template.stg",
+      "sha256": "590214978302c3af88142572b7a54a129d0fcd5b303cc57d51a0e954f508fe1e"
+    },
+    {
+      "source": "/Users/Philip/githome/teaql-ts/src/sql/sqlite.ts",
+      "copy": "typescript-sqlite.ts",
+      "sha256": "8bb181d000fcdb35c4c4c4582c103761d8c6289c64f3a9845ba57f9f2513cca1"
+    },
+    {
+      "source": "/private/tmp/teaql-school-tools/teaql-python-pagination/src/teaql/provider/sqlite/transport.py",
+      "copy": "python-sqlite-transport.py",
+      "sha256": "f60c6db13d57b2a1249dff674f31c43fc8ed0e247088797655bc734edf352f49"
+    },
+    {
+      "source": "/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-provider-sqlite/src/lib.rs",
+      "copy": "rust-sqlite-provider.rs",
+      "sha256": "39a7d3951d19e7521851d73c76fc03374c9e913998c3193298d4a485f41b35f0"
+    },
+    {
+      "source": "artifacts/order-faults/2026-10-28/swift/swift-app-console/.build/checkouts/teaql-swift/Sources/TeaQLSQLite/SQLiteDataService.swift",
+      "copy": "swift-sqlite-provider.swift",
+      "sha256": "00c046b649ff2559a4d35c06c436e915272280a0e0721841428d8b5cc9be4c85"
+    },
+    {
+      "source": "/Users/Philip/githome/teaql-golang/sql/executor.go",
+      "copy": "go-sql-executor.go",
+      "sha256": "cba2ef866168af64fbf1eeee949dcd4aea8ae012ac274daaa41f06da006b3dc3"
+    },
+    {
+      "source": "/Users/Philip/githome/teaql-golang/provider/sqlite/sqlite.go",
+      "copy": "go-sqlite-provider.go",
+      "sha256": "2528f415c13398681b618677e0eaea315e96601703aa39f8b5878a308e3954dd"
+    }
+  ],
+  "qualification": "Same cached runtime identities as lifecycle; Java, Go, TypeScript, Rust, Python and .NET workspace pending release; Swift published 0.3.1"
+}

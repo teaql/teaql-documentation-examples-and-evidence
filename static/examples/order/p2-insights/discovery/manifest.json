@@ -1,0 +1,796 @@
+{
+  "mode": "local-generator-render",
+  "modelSha256": "889a3da34df2edaf359ff169ec5dc8c146acbdd79297ed08cdeda3205e0397b4",
+  "testLogSha256": "530373549985101f222291ac4905a39ef9a58f2416a7296649a523387c43a0df",
+  "tests": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "command": [
+    "mvn",
+    "-o",
+    "-pl",
+    "generator",
+    "-am",
+    "-Dtest=OrderInsightsAssistTest",
+    "-Dsurefire.failIfNoSpecifiedTests=false",
+    "-Dorder.insights.model=/Users/Philip/githome/teaql-io-site/static/examples/order/model.xml",
+    "-Dorder.insights.output=/Users/Philip/githome/teaql-io-site/static/examples/order/p2-insights/discovery",
+    "test"
+  ],
+  "generator": {
+    "commit": "54f1f9c6f4cf9c651f7fa6419413baadc4f6bc17",
+    "dirty": true,
+    "status": "workspace-tested-pending-deployment",
+    "sources": [
+      {
+        "source": "generator/src/main/java/com/skynet/codegenerator/AdvancedQueryAssist.java",
+        "copy": "generator-source/AdvancedQueryAssist.java",
+        "sha256": "8083b75593fae07218fede1b9c6fbe3fe88514c838a21f9325dc979e37e3a2c9"
+      },
+      {
+        "source": "generator/src/main/java/com/skynet/codegenerator/TemplatePreviewService.java",
+        "copy": "generator-source/TemplatePreviewService.java",
+        "sha256": "8442f036d432fa27eb93903332586d6f2a01fbaff2896f84a92ed104693d244e"
+      },
+      {
+        "source": "generator/src/test/java/com/skynet/codegenerator/OrderInsightsAssistTest.java",
+        "copy": "generator-source/OrderInsightsAssistTest.java",
+        "sha256": "989084b15d775fbbab64086a37fbb12c2dd767d5c9a4016588d8290db8014751"
+      }
+    ]
+  },
+  "runtimes": [
+    {
+      "runtime": "java",
+      "language": "java",
+      "guideSha256": "bb6d47a735443f42a53d20ea29dfd60cb58ddf7a99d8ab954c5d39f5f8b9cc72",
+      "calls": [
+        {
+          "scope": "expression/customer_order",
+          "file": "java/expression-customer_order.md",
+          "sha256": "bf20d1eb83813a3c41b867155a24671d1e96044aec457e8247a660ee45e6ec53"
+        },
+        {
+          "scope": "expression/order_item",
+          "file": "java/expression-order_item.md",
+          "sha256": "dd39d5105277efc2caf495d2c9dce64a74d9c27e78f48d3e1c8e58825023f2d8"
+        },
+        {
+          "scope": "expression/order_status",
+          "file": "java/expression-order_status.md",
+          "sha256": "0d17da0dad3a83945ad4faf5f02d1173fc82acb0bf19e87f36959332c4728987"
+        },
+        {
+          "scope": "list/page-customer_order",
+          "file": "java/list-page-customer_order.md",
+          "sha256": "6794d76942f676acdf1b19651161ba4c022aea7a193061c68030e229a4f7e4de"
+        },
+        {
+          "scope": "query/customer_order.buyer_reference",
+          "file": "java/query-customer_order.buyer_reference.md",
+          "sha256": "2a82a68ba8d8adae13d57f48fdd49bfb6e9f59d01b777d234e981048a793fffa"
+        },
+        {
+          "scope": "query/customer_order.currency_code",
+          "file": "java/query-customer_order.currency_code.md",
+          "sha256": "78d62eef2d35413e19df4161481436eb7269ad467f6a147ed7b5b0e68a54152d"
+        },
+        {
+          "scope": "query/customer_order.id",
+          "file": "java/query-customer_order.id.md",
+          "sha256": "3df61ca68157269885b0692bfb81bc485b686ed2b9e1651794dfeabcebe94123"
+        },
+        {
+          "scope": "query/customer_order",
+          "file": "java/query-customer_order.md",
+          "sha256": "9af53ee384e9368d017284b67655093fe3708f75122418b39bc89661562158a9"
+        },
+        {
+          "scope": "query/customer_order.order_item_list",
+          "file": "java/query-customer_order.order_item_list.md",
+          "sha256": "fda989c7f5d8b597e06b9ae9d64c2fd2e1fd0b661a767b72b81038e0fe1298be"
+        },
+        {
+          "scope": "query/customer_order.order_number",
+          "file": "java/query-customer_order.order_number.md",
+          "sha256": "c3fdffdad8d832078d136a27fdf53d35cf2916994bf1af8683be899c2a49f680"
+        },
+        {
+          "scope": "query/customer_order.order_status",
+          "file": "java/query-customer_order.order_status.md",
+          "sha256": "64d7a55505299e01174486929c8d156db0a40371407957cec64bde63bc68c8d6"
+        },
+        {
+          "scope": "query/customer_order.total_minor",
+          "file": "java/query-customer_order.total_minor.md",
+          "sha256": "95dbb9157289315fe9ad3ae585edfc19f38b468e882f0862048dd9aa319622d8"
+        },
+        {
+          "scope": "query/order_item.id",
+          "file": "java/query-order_item.id.md",
+          "sha256": "3eab6d50faa21399a7a892e7272fa6eedc3cc1c6fde0509a883a7d89ac3cf5f1"
+        },
+        {
+          "scope": "query/order_item.line_total_minor",
+          "file": "java/query-order_item.line_total_minor.md",
+          "sha256": "573c1a5a51c4bd7e07750c7599b0a0accab85eb34d3be5f4da6b36155fa7e0f2"
+        },
+        {
+          "scope": "query/order_item",
+          "file": "java/query-order_item.md",
+          "sha256": "1c01b4356f0e1ea1bdcf58dc01cb19ed3026c013c9e4cbaf773baa65080298e2"
+        },
+        {
+          "scope": "query/order_item.sku_code",
+          "file": "java/query-order_item.sku_code.md",
+          "sha256": "6c08f0a7af6892691f7a0bbd5c0a707309ef16ced6b33f9ccda070ace8926a92"
+        },
+        {
+          "scope": "query/order_status.code",
+          "file": "java/query-order_status.code.md",
+          "sha256": "3469b0498cb055a7937faa6053a3064458abf20ad294271bb2dfaf6300102388"
+        },
+        {
+          "scope": "query/order_status.customer_order_list",
+          "file": "java/query-order_status.customer_order_list.md",
+          "sha256": "5f13603b226a9ca80e6f447e0fc08ea1a85583b366333866f9ced302b42124b7"
+        },
+        {
+          "scope": "query/order_status.display_order",
+          "file": "java/query-order_status.display_order.md",
+          "sha256": "f8ff88d8b23d79e362bc83c36cd104a9fce3eb5b1b775bd1bad5d678200976af"
+        },
+        {
+          "scope": "query/order_status",
+          "file": "java/query-order_status.md",
+          "sha256": "754d81ce12775e2fa07167067ba1bc8dbfc02c05dc70b92a675977653bcbaa3a"
+        }
+      ]
+    },
+    {
+      "runtime": "rust",
+      "language": "rust",
+      "guideSha256": "cc07e2c1e393349ac26e232e4c968b444a61fce22a3b2d102cdf67c841f05b98",
+      "calls": [
+        {
+          "scope": "expression/customer_order",
+          "file": "rust/expression-customer_order.md",
+          "sha256": "684ba5d3f3e30c61484e99d8bc9175efa18714783e1bdb9d15b99cdd2e42ee0c"
+        },
+        {
+          "scope": "expression/order_item",
+          "file": "rust/expression-order_item.md",
+          "sha256": "053a9c19badd5bd2449cfdb5c7cec2d77ab97a8f87150e00692e0eaa31f829bc"
+        },
+        {
+          "scope": "expression/order_status",
+          "file": "rust/expression-order_status.md",
+          "sha256": "86fecf990b098324010eb725ee2124cd907878b1a51934f7c53696092ff1dc39"
+        },
+        {
+          "scope": "list/page-customer_order",
+          "file": "rust/list-page-customer_order.md",
+          "sha256": "ef13b3946a8dcf749cdffd421bd11fb6d69186cb061b79f7360ea0cdb7b6b5a2"
+        },
+        {
+          "scope": "query/customer_order.buyer_reference",
+          "file": "rust/query-customer_order.buyer_reference.md",
+          "sha256": "4ef2665b66cf4b2ab7ae228509d193589498cf65912b2c164a7d300f8e4fdeb6"
+        },
+        {
+          "scope": "query/customer_order.currency_code",
+          "file": "rust/query-customer_order.currency_code.md",
+          "sha256": "10d15b8f23baeda2c85256e25b311a1a36fea2982795b49378c5be6ef261ce2d"
+        },
+        {
+          "scope": "query/customer_order.id",
+          "file": "rust/query-customer_order.id.md",
+          "sha256": "467174cd17752e7b01c166f2c6bb697503e015276531e09ee32d338b9a94255a"
+        },
+        {
+          "scope": "query/customer_order",
+          "file": "rust/query-customer_order.md",
+          "sha256": "5402820431d36d5c46377b7e63bcd6d97596e379afea5901716a2009fa37438c"
+        },
+        {
+          "scope": "query/customer_order.order_item_list",
+          "file": "rust/query-customer_order.order_item_list.md",
+          "sha256": "b485fc97538e234640d2ed7ba581ff621db7d1df3b23d1ded23991aa5653a996"
+        },
+        {
+          "scope": "query/customer_order.order_number",
+          "file": "rust/query-customer_order.order_number.md",
+          "sha256": "6b0716610eed71dac68fa4774fe1a68392d8e62bb8dc6dfe4aed17faa8e3a0ca"
+        },
+        {
+          "scope": "query/customer_order.order_status",
+          "file": "rust/query-customer_order.order_status.md",
+          "sha256": "ad12de38f8d54b39ef8abd4556cb1c9d9fafad307680221b63f5348991c0da2e"
+        },
+        {
+          "scope": "query/customer_order.total_minor",
+          "file": "rust/query-customer_order.total_minor.md",
+          "sha256": "d63ae84cea6cf2f3fef41f23b15b87788b24e885f1c4f2a6e445ae9b1226b646"
+        },
+        {
+          "scope": "query/order_item.id",
+          "file": "rust/query-order_item.id.md",
+          "sha256": "445e2c49bf3b6aa2fabdc69b3f37efb69d88de5f4309dd5bda59b83c009dc29f"
+        },
+        {
+          "scope": "query/order_item.line_total_minor",
+          "file": "rust/query-order_item.line_total_minor.md",
+          "sha256": "0f0085770272f5d854ac38c26d181bebc19ca679e64535eef3b0f3aa234abfb8"
+        },
+        {
+          "scope": "query/order_item",
+          "file": "rust/query-order_item.md",
+          "sha256": "1c8a205d69645e2e32f3ec979b78a3ea170168c5b4281ba8386b692e67521edf"
+        },
+        {
+          "scope": "query/order_item.sku_code",
+          "file": "rust/query-order_item.sku_code.md",
+          "sha256": "0cedcb92dbd4af8e342ca888f1aa7f2d56d70dddc1840a93c0630f0d523c12b5"
+        },
+        {
+          "scope": "query/order_status.code",
+          "file": "rust/query-order_status.code.md",
+          "sha256": "17aa350111cab3e327bcb360322d822f48024711abd122c0f2c6eeea5d67a943"
+        },
+        {
+          "scope": "query/order_status.customer_order_list",
+          "file": "rust/query-order_status.customer_order_list.md",
+          "sha256": "08686c7230b11af3073a07b2ed49b4ca2b74ad38381e6e4ef75e9ddf7a9b45e9"
+        },
+        {
+          "scope": "query/order_status.display_order",
+          "file": "rust/query-order_status.display_order.md",
+          "sha256": "21fdf291c6aca886443d996819141276dfeebf39b919744fd30ca2e4109d4f78"
+        },
+        {
+          "scope": "query/order_status",
+          "file": "rust/query-order_status.md",
+          "sha256": "28ad38a8ea2eda4a3f709a1fddf8713fdae7bc0d97e44cb2ce82981b9859a111"
+        }
+      ]
+    },
+    {
+      "runtime": "typescript",
+      "language": "typescript",
+      "guideSha256": "080e47fb207faa440595cce14c9049b78e945ebd48614b04e68b6940ce7a9eaf",
+      "calls": [
+        {
+          "scope": "expression/customer_order",
+          "file": "typescript/expression-customer_order.md",
+          "sha256": "05225614d07870f3888e67f6ad970be634e30f609e89bd73af5d30844df7d55b"
+        },
+        {
+          "scope": "expression/order_item",
+          "file": "typescript/expression-order_item.md",
+          "sha256": "7e6faffc905e80d5daf7794e390c5b51da5c1ad5096d9c02ee2676a2dce0e5d4"
+        },
+        {
+          "scope": "expression/order_status",
+          "file": "typescript/expression-order_status.md",
+          "sha256": "7622a9dcb1df7d2270de9eff12cdfdcb2c1df530172e9a04277c56013fec953c"
+        },
+        {
+          "scope": "list/page-customer_order",
+          "file": "typescript/list-page-customer_order.md",
+          "sha256": "8dd38eb8c26abd4e41dfa94771307e3cd326e571e0134462352066e2b867a771"
+        },
+        {
+          "scope": "query/customer_order.buyer_reference",
+          "file": "typescript/query-customer_order.buyer_reference.md",
+          "sha256": "981a7b34adf942dff230e70cd71e0bc0ce1a5713fbbc3ed9793dbf2448dd40b4"
+        },
+        {
+          "scope": "query/customer_order.currency_code",
+          "file": "typescript/query-customer_order.currency_code.md",
+          "sha256": "4c6f3faf18c9c3c5122c31ab8b7e9e928c4b563e672a7df94cafec7b76b82308"
+        },
+        {
+          "scope": "query/customer_order.id",
+          "file": "typescript/query-customer_order.id.md",
+          "sha256": "85652106700a8cbe76096b03c84a246e72dc82bbe7156ace71075f3d94457fe5"
+        },
+        {
+          "scope": "query/customer_order",
+          "file": "typescript/query-customer_order.md",
+          "sha256": "1f9755f8c3e29040ba68f56ebaad360e5bf50818a4be6335241da2eaab1f1914"
+        },
+        {
+          "scope": "query/customer_order.order_item_list",
+          "file": "typescript/query-customer_order.order_item_list.md",
+          "sha256": "972a48aa079fc5fc04f6588514dfdf69d9cf7f5b843bcac2bdbe8dc0ceb9a8f0"
+        },
+        {
+          "scope": "query/customer_order.order_number",
+          "file": "typescript/query-customer_order.order_number.md",
+          "sha256": "f432b62ba66c64e9f1bfa80b72494a36696daaf6dfc5141ca929705aeb18af1c"
+        },
+        {
+          "scope": "query/customer_order.order_status",
+          "file": "typescript/query-customer_order.order_status.md",
+          "sha256": "6affaa6ff4c455b81916fa2cb7346eca1800483616fadc9e5b8a617935937154"
+        },
+        {
+          "scope": "query/customer_order.total_minor",
+          "file": "typescript/query-customer_order.total_minor.md",
+          "sha256": "2de3a642181babc0108c7b485eee2265efdab9077c85bb8c8345c52467bfa5ef"
+        },
+        {
+          "scope": "query/order_item.id",
+          "file": "typescript/query-order_item.id.md",
+          "sha256": "1d66393ebb22dd9e74e5b20f81176c63c4e77d06e92fdf829468f59ab27f999d"
+        },
+        {
+          "scope": "query/order_item.line_total_minor",
+          "file": "typescript/query-order_item.line_total_minor.md",
+          "sha256": "3527f924ad2f64ff9f7d5057cc05b4919ee3de9f3c7b53f057a99d4ed9090b4c"
+        },
+        {
+          "scope": "query/order_item",
+          "file": "typescript/query-order_item.md",
+          "sha256": "8fd364c37fc52cc595e74584ac26eca6c195821e57ca9d21ba80da1661018271"
+        },
+        {
+          "scope": "query/order_item.sku_code",
+          "file": "typescript/query-order_item.sku_code.md",
+          "sha256": "a0e5260ff07139d398c0e86c1f2087cf4d0d64728151ccb1e13e9edb797daca5"
+        },
+        {
+          "scope": "query/order_status.code",
+          "file": "typescript/query-order_status.code.md",
+          "sha256": "7cf7c38e0a1057a24e1d8e05db86ae79916086de38c8ac96193d795bde73e072"
+        },
+        {
+          "scope": "query/order_status.customer_order_list",
+          "file": "typescript/query-order_status.customer_order_list.md",
+          "sha256": "9040575e2a7a6a86315e2358793678fcd412c39f005693a1af2ab756d813a454"
+        },
+        {
+          "scope": "query/order_status.display_order",
+          "file": "typescript/query-order_status.display_order.md",
+          "sha256": "8e838a68cb5deceffe422fb75f8fb47e3b0e6b9d0c71e8f316c4de2b2169eee7"
+        },
+        {
+          "scope": "query/order_status",
+          "file": "typescript/query-order_status.md",
+          "sha256": "9a4d077b8c837bcd8fccceffb3cffc264b954db3efdb6d234133251428457c64"
+        }
+      ]
+    },
+    {
+      "runtime": "python",
+      "language": "python",
+      "guideSha256": "f82254af1d5e0a285c639b0486fb391a13d2d7ef2af9050b8bf1562d9b9e4c15",
+      "calls": [
+        {
+          "scope": "expression/customer_order",
+          "file": "python/expression-customer_order.md",
+          "sha256": "59387db6dc69040de27dc932096a4dd2e5efa05b2212f00cb6c4e5e16d05ea4a"
+        },
+        {
+          "scope": "expression/order_item",
+          "file": "python/expression-order_item.md",
+          "sha256": "040c6b71b70978485e95506525a2ebeadff7153c3bc8919fe075b781dd520b81"
+        },
+        {
+          "scope": "expression/order_status",
+          "file": "python/expression-order_status.md",
+          "sha256": "082219dcc1081a7b3af74ff991314d2397ebe97122a11b9361d9e0e703cac013"
+        },
+        {
+          "scope": "list/page-customer_order",
+          "file": "python/list-page-customer_order.md",
+          "sha256": "93c65738cf580cf89617cd94a80d96c9450362cf7a8e96afc9223af1f49fb2a2"
+        },
+        {
+          "scope": "query/customer_order.buyer_reference",
+          "file": "python/query-customer_order.buyer_reference.md",
+          "sha256": "75249f6dde0b41dc0c78e69cb04ec3b5c3d9af692493febee42e215148e6dc9a"
+        },
+        {
+          "scope": "query/customer_order.currency_code",
+          "file": "python/query-customer_order.currency_code.md",
+          "sha256": "3ddcbd1c104add6b90f90010b275b92bedceedf88b711bd644c2c710e9f35bac"
+        },
+        {
+          "scope": "query/customer_order.id",
+          "file": "python/query-customer_order.id.md",
+          "sha256": "3228ff1aaa6394120941e0f273119cb7d277a4ec8bb5567aae859a2f45d83df9"
+        },
+        {
+          "scope": "query/customer_order",
+          "file": "python/query-customer_order.md",
+          "sha256": "9d6b6699b0bb0f75000ac12902e8dc3e4df497942e9980cb008d9274e7e1cb25"
+        },
+        {
+          "scope": "query/customer_order.order_item_list",
+          "file": "python/query-customer_order.order_item_list.md",
+          "sha256": "e297b2fcafe1db4f0c3b17109bdb2afa0fcc779d3113b48b0e3d36a10bea90dc"
+        },
+        {
+          "scope": "query/customer_order.order_number",
+          "file": "python/query-customer_order.order_number.md",
+          "sha256": "ae0a3df85b577cae06e171ea7f927b39edfdad84943d6a0dce55945bfbbf0402"
+        },
+        {
+          "scope": "query/customer_order.order_status",
+          "file": "python/query-customer_order.order_status.md",
+          "sha256": "6a2e547ea55c8142e76fd80723d0eb4c5177ff9581aec839a4e592fcb59c1818"
+        },
+        {
+          "scope": "query/customer_order.total_minor",
+          "file": "python/query-customer_order.total_minor.md",
+          "sha256": "541a7a38b4d000895c110ca9a36a7b39998579b79681389f49ae8b895e0188e2"
+        },
+        {
+          "scope": "query/order_item.id",
+          "file": "python/query-order_item.id.md",
+          "sha256": "e1dd400fb7c46d310bacbdcb4707dda4cc5e218e9b99c02fa8f88957a64431d2"
+        },
+        {
+          "scope": "query/order_item.line_total_minor",
+          "file": "python/query-order_item.line_total_minor.md",
+          "sha256": "510d25343c64024744657072a2f4be0820b5fc3df5e5073a8b429933ba31b0ca"
+        },
+        {
+          "scope": "query/order_item",
+          "file": "python/query-order_item.md",
+          "sha256": "a21ce906b1925402a687fa88361f6cca857c10c2be8117f42ad0c8b666231c2b"
+        },
+        {
+          "scope": "query/order_item.sku_code",
+          "file": "python/query-order_item.sku_code.md",
+          "sha256": "8397924b69c040f49880c86bffdd303914414789807a492cdf3fd22a95a63875"
+        },
+        {
+          "scope": "query/order_status.code",
+          "file": "python/query-order_status.code.md",
+          "sha256": "7a007950617abfd8ebf860912a42f7a72acc79289099576d96190a08554e0888"
+        },
+        {
+          "scope": "query/order_status.customer_order_list",
+          "file": "python/query-order_status.customer_order_list.md",
+          "sha256": "76df51cd9e0952e9803238ed06b754622ed1d8b834098cd90543bddef18164c8"
+        },
+        {
+          "scope": "query/order_status.display_order",
+          "file": "python/query-order_status.display_order.md",
+          "sha256": "69c43f351fa187486798ab202ce9dbd3491f5e08dd11c166ce64993a335658f3"
+        },
+        {
+          "scope": "query/order_status",
+          "file": "python/query-order_status.md",
+          "sha256": "8dc1d1f9a6ebf1ec84ad8399ade6901953fb5f0d76e594de071deeb602ba7d1e"
+        }
+      ]
+    },
+    {
+      "runtime": "go",
+      "language": "golang",
+      "guideSha256": "08d0ef725f55953324e23c81798de28981c21773c36189fb2f74715612607482",
+      "calls": [
+        {
+          "scope": "expression/customer_order",
+          "file": "golang/expression-customer_order.md",
+          "sha256": "d26e14c9788e13294e5014effdec1c5155ef3e4bb41fd10e8e9822dcc4a683e4"
+        },
+        {
+          "scope": "expression/order_item",
+          "file": "golang/expression-order_item.md",
+          "sha256": "229c2f779ee67b202592f74fc92b6a9dc5d38f9f6502f14d3472c7d83884fc17"
+        },
+        {
+          "scope": "expression/order_status",
+          "file": "golang/expression-order_status.md",
+          "sha256": "c5f147a8db988e72d008672a1045d01916c1efb0688d8cc7701530ab9b0073b6"
+        },
+        {
+          "scope": "list/page-customer_order",
+          "file": "golang/list-page-customer_order.md",
+          "sha256": "6ad51165f467b079f218d6df86088a5dc429c975ac159fe9f75435a8bf545708"
+        },
+        {
+          "scope": "query/customer_order.buyer_reference",
+          "file": "golang/query-customer_order.buyer_reference.md",
+          "sha256": "66ec1a937828901c741c4787f4088ca69c44b31b3746ffbc8347a5d2b3d9a6da"
+        },
+        {
+          "scope": "query/customer_order.currency_code",
+          "file": "golang/query-customer_order.currency_code.md",
+          "sha256": "9229351beb4087ed3b48d4958c399b713feded429b88a0b9c01b7ddd3928eedf"
+        },
+        {
+          "scope": "query/customer_order.id",
+          "file": "golang/query-customer_order.id.md",
+          "sha256": "0cd18e602c7147a8aa3dcab260c231545c8337aa115e1ab748f8c320743cf136"
+        },
+        {
+          "scope": "query/customer_order",
+          "file": "golang/query-customer_order.md",
+          "sha256": "5ea7a61771b27ee8854e7f223a4cbe5024bf40adb3a0c5401ba6da76059e6bb8"
+        },
+        {
+          "scope": "query/customer_order.order_item_list",
+          "file": "golang/query-customer_order.order_item_list.md",
+          "sha256": "fcad0a411b6168dde2e2895be52b02c024f42db3c8cf5428e7c967b5e3efedd3"
+        },
+        {
+          "scope": "query/customer_order.order_number",
+          "file": "golang/query-customer_order.order_number.md",
+          "sha256": "f28c04196a9998b2e2a6fd6fa66714919b73a19b868910786cc35f08298c99e2"
+        },
+        {
+          "scope": "query/customer_order.order_status",
+          "file": "golang/query-customer_order.order_status.md",
+          "sha256": "6d0fdd4c0ac2234bc9ce3d30f2ebfa099dfafdc4f43fff62892a90d6c369b463"
+        },
+        {
+          "scope": "query/customer_order.total_minor",
+          "file": "golang/query-customer_order.total_minor.md",
+          "sha256": "79adcfed0db46cd276ba8989f089dd7a2d55015bbd4849db714669ea97a809c5"
+        },
+        {
+          "scope": "query/order_item.id",
+          "file": "golang/query-order_item.id.md",
+          "sha256": "05ca1a8fc015a8e065dd3f9a381dc3c20bf07bce7f83dc9aac2269dc5201dda1"
+        },
+        {
+          "scope": "query/order_item.line_total_minor",
+          "file": "golang/query-order_item.line_total_minor.md",
+          "sha256": "aac4f52e66fd0c2e8ea13c9c446a93bb61b6be28aa694ee577330c4d088da1f0"
+        },
+        {
+          "scope": "query/order_item",
+          "file": "golang/query-order_item.md",
+          "sha256": "5e9b00230a18bc24242212584c24b5a4a5aa1a453b13adc74ba35d4165c38bf6"
+        },
+        {
+          "scope": "query/order_item.sku_code",
+          "file": "golang/query-order_item.sku_code.md",
+          "sha256": "3e444b2e3d97f5c572ebf9c80e23077a40528e9cbd1bbd8d83bba25a91b9d1d1"
+        },
+        {
+          "scope": "query/order_status.code",
+          "file": "golang/query-order_status.code.md",
+          "sha256": "45d09109b25b42bd00bbbb5be33769fe731f5d3664c74bee6aa05e85a95c580f"
+        },
+        {
+          "scope": "query/order_status.customer_order_list",
+          "file": "golang/query-order_status.customer_order_list.md",
+          "sha256": "c2fe05a712f63e1911aa46934b7aa85f224fa30ed32886a1f90e63e2dfee497a"
+        },
+        {
+          "scope": "query/order_status.display_order",
+          "file": "golang/query-order_status.display_order.md",
+          "sha256": "189477be16adf22aac5d5ac6d7be8d3409966e7c1110d568f6298a9418a41920"
+        },
+        {
+          "scope": "query/order_status",
+          "file": "golang/query-order_status.md",
+          "sha256": "b2f72484009461a9edc7cffaeac784656b28866498aba636aa1e3a96736e5d53"
+        }
+      ]
+    },
+    {
+      "runtime": "dotnet",
+      "language": "dotnet",
+      "guideSha256": "8b4b584004647ee952a04b1915a3485fb6f927c29e8f9a1278c4e364669db90a",
+      "calls": [
+        {
+          "scope": "expression/customer_order",
+          "file": "dotnet/expression-customer_order.md",
+          "sha256": "5d6dd5049ee1c4a795346b5aba01384395bb6735f0f7c3ad6c1a32970b4444b7"
+        },
+        {
+          "scope": "expression/order_item",
+          "file": "dotnet/expression-order_item.md",
+          "sha256": "17b71f360a2c4da5a81f08df7f7940dabf5320f0ce76a6e99f411be6f53e7fbf"
+        },
+        {
+          "scope": "expression/order_status",
+          "file": "dotnet/expression-order_status.md",
+          "sha256": "cf39e75475ac3102bad965339f5d875fc9451b39b8748879582f95cc3f770097"
+        },
+        {
+          "scope": "list/page-customer_order",
+          "file": "dotnet/list-page-customer_order.md",
+          "sha256": "9debb00bb0df24bacee7efbd8567b2ee140c05231b5da1a2d9455c2efe05c679"
+        },
+        {
+          "scope": "query/customer_order.buyer_reference",
+          "file": "dotnet/query-customer_order.buyer_reference.md",
+          "sha256": "e40ad4bdf6e9d0fa6de3918bc724db5af60281df96c3541ae77b1bef965359cd"
+        },
+        {
+          "scope": "query/customer_order.currency_code",
+          "file": "dotnet/query-customer_order.currency_code.md",
+          "sha256": "474806dfcdffd4e81da2a089289d127b164a9b210128f6b6bf702b114c4eadb6"
+        },
+        {
+          "scope": "query/customer_order.id",
+          "file": "dotnet/query-customer_order.id.md",
+          "sha256": "f776035505cab1c753f619423dd7998a07b4bb257cf7b82e6490befffbcea4bb"
+        },
+        {
+          "scope": "query/customer_order",
+          "file": "dotnet/query-customer_order.md",
+          "sha256": "b9b2c310633bbd0c9ad8a1156f7de7f3dc79e3920020b8521961f19a538e8c6c"
+        },
+        {
+          "scope": "query/customer_order.order_item_list",
+          "file": "dotnet/query-customer_order.order_item_list.md",
+          "sha256": "0ee957ceb68bf8669722181b67397801506deaef6f2133e0412e99ee40dd53e1"
+        },
+        {
+          "scope": "query/customer_order.order_number",
+          "file": "dotnet/query-customer_order.order_number.md",
+          "sha256": "a34dcfc0e08c82d3bc634e329d3bd77878ce95ae978864e5e28513fe048dcf97"
+        },
+        {
+          "scope": "query/customer_order.order_status",
+          "file": "dotnet/query-customer_order.order_status.md",
+          "sha256": "452e181f37c83b7c19f1386fda772a5914a68d936f6a9e91c86a0ddba60014a7"
+        },
+        {
+          "scope": "query/customer_order.total_minor",
+          "file": "dotnet/query-customer_order.total_minor.md",
+          "sha256": "3d56cfaf2da485cbe5c3f32f48da54cbb160b8aba110f56fe574afd4b74b0a09"
+        },
+        {
+          "scope": "query/order_item.id",
+          "file": "dotnet/query-order_item.id.md",
+          "sha256": "f7d86e5cf263c49697758acf82f08800983055be6fa8379f292e7a5a81f8d4da"
+        },
+        {
+          "scope": "query/order_item.line_total_minor",
+          "file": "dotnet/query-order_item.line_total_minor.md",
+          "sha256": "d19718b16e95d4c8936164317151c55abced5e30db5e2a20981af3f630e3700c"
+        },
+        {
+          "scope": "query/order_item",
+          "file": "dotnet/query-order_item.md",
+          "sha256": "58f95317fb673def6464b822bd8bff2dccbfde4d77e36f6e2f52f6ca1bccc0c5"
+        },
+        {
+          "scope": "query/order_item.sku_code",
+          "file": "dotnet/query-order_item.sku_code.md",
+          "sha256": "3827c85cb574792e8a59bbbb3689e843f57d58c8c3cf8fc7178424b3bddc761a"
+        },
+        {
+          "scope": "query/order_status.code",
+          "file": "dotnet/query-order_status.code.md",
+          "sha256": "1391ee043f9de07db5a3676ad8769d927e1c93ecebe4f1fbc87b18578673170a"
+        },
+        {
+          "scope": "query/order_status.customer_order_list",
+          "file": "dotnet/query-order_status.customer_order_list.md",
+          "sha256": "8a9d595e2624ed667942d0479897e93b58c6216ccd245fe260d8c43ded436b49"
+        },
+        {
+          "scope": "query/order_status.display_order",
+          "file": "dotnet/query-order_status.display_order.md",
+          "sha256": "8ab045a423fe2e1712606634eb59156426851ce73cd6195fb27ec2bf0bb418bb"
+        },
+        {
+          "scope": "query/order_status",
+          "file": "dotnet/query-order_status.md",
+          "sha256": "60dcf4fc4ee19305f9e732d1208a39bdeb93054c62b80bd3d2bff4355cdf9e1e"
+        }
+      ]
+    },
+    {
+      "runtime": "swift",
+      "language": "swift",
+      "guideSha256": "4e65cd185890c7c54fe1f1c73e3826646b5babfde7b9bb4ca296bdd7414bc1f6",
+      "calls": [
+        {
+          "scope": "expression/customer_order",
+          "file": "swift/expression-customer_order.md",
+          "sha256": "ea67de73b56c583158585a36f42166b8e19ef584a79f3ae3c0c30c0facc32ef2"
+        },
+        {
+          "scope": "expression/order_item",
+          "file": "swift/expression-order_item.md",
+          "sha256": "4628791a9578fbb462de03b81bc0062e4b5ae989afb7535ca52c8b9d68552919"
+        },
+        {
+          "scope": "expression/order_status",
+          "file": "swift/expression-order_status.md",
+          "sha256": "bdb83e055e8ab9ec2c448f76c5e886a1b21b2b07e2075ccfd90e76a69743c353"
+        },
+        {
+          "scope": "list/page-customer_order",
+          "file": "swift/list-page-customer_order.md",
+          "sha256": "d5daebe24c497737339df4f6e1555c7bbd375d519bb4c36051c29d1679398596"
+        },
+        {
+          "scope": "query/customer_order.buyer_reference",
+          "file": "swift/query-customer_order.buyer_reference.md",
+          "sha256": "8e711b1a3c906e96e610a568f9a7eae0738ee8fe07ee6b5f59177e44be920dc6"
+        },
+        {
+          "scope": "query/customer_order.currency_code",
+          "file": "swift/query-customer_order.currency_code.md",
+          "sha256": "81fcb41b5c1e9f7ef6370f17afca5845902a2a9d93e04bba5d97eebe9dc6311e"
+        },
+        {
+          "scope": "query/customer_order.id",
+          "file": "swift/query-customer_order.id.md",
+          "sha256": "edb5fb887420f572889141b3fe82c7414f67029a4ec1bc37b59aeefcf22b4771"
+        },
+        {
+          "scope": "query/customer_order",
+          "file": "swift/query-customer_order.md",
+          "sha256": "ea496d5dd7e3a877c3932d07c3372b34c408e2c4edf3ec70956596b7aaa4eeff"
+        },
+        {
+          "scope": "query/customer_order.order_item_list",
+          "file": "swift/query-customer_order.order_item_list.md",
+          "sha256": "129d917b79354084613a2293af15e9220a6f523d810e9e96825dfc54aea9f9f1"
+        },
+        {
+          "scope": "query/customer_order.order_number",
+          "file": "swift/query-customer_order.order_number.md",
+          "sha256": "66813dce74501c9dfd6edeeab04093f8c298247f9e427ea1687dabda3eaceb09"
+        },
+        {
+          "scope": "query/customer_order.order_status",
+          "file": "swift/query-customer_order.order_status.md",
+          "sha256": "38284392b16db683ed3e55ff8c8d801768995f0f5de5c258da56f7974a6e7df8"
+        },
+        {
+          "scope": "query/customer_order.total_minor",
+          "file": "swift/query-customer_order.total_minor.md",
+          "sha256": "32842f8cc4d4164cd92c5828b198e2645b2fc229e1d10de5929dcc876697a510"
+        },
+        {
+          "scope": "query/order_item.id",
+          "file": "swift/query-order_item.id.md",
+          "sha256": "29385685788fbc87849709a38915e4f8bfa44aac15bddef779d418351df54239"
+        },
+        {
+          "scope": "query/order_item.line_total_minor",
+          "file": "swift/query-order_item.line_total_minor.md",
+          "sha256": "056774ad988920089c2497dd752fb8e0f880eba23abf2ab8cc877232f4f0ffe0"
+        },
+        {
+          "scope": "query/order_item",
+          "file": "swift/query-order_item.md",
+          "sha256": "bc5d5f3c0852a3c996cfd898c77ca1db16b4e5dfac000330bdb6d9b2c17b107c"
+        },
+        {
+          "scope": "query/order_item.sku_code",
+          "file": "swift/query-order_item.sku_code.md",
+          "sha256": "6392de94ad20ad77e0ccf6b6cd1a07e531ca24de7dc78ff3ae97c49aa54b85cd"
+        },
+        {
+          "scope": "query/order_status.code",
+          "file": "swift/query-order_status.code.md",
+          "sha256": "ed9fe2be7c2da0e7e5661992a0a6755cf129694396c251f96e61d9eb50f15bfc"
+        },
+        {
+          "scope": "query/order_status.customer_order_list",
+          "file": "swift/query-order_status.customer_order_list.md",
+          "sha256": "f0d8308b41b0d567f0410367fc0566704d0476105d79855d815e08f1d78dab70"
+        },
+        {
+          "scope": "query/order_status.display_order",
+          "file": "swift/query-order_status.display_order.md",
+          "sha256": "82c777b534da16a253c77de20172a0e1c0327616971a4b652f4cf8916cbca18b"
+        },
+        {
+          "scope": "query/order_status",
+          "file": "swift/query-order_status.md",
+          "sha256": "53e83953e2c85ba812fefd844583df1cab51ad639e270fa9970fc4596ecb43f7"
+        }
+      ]
+    }
+  ]
+}

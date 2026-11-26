@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "modelRevision": "1.2.0",
+  "cases": [
+    {
+      "id": "inventory-reservation",
+      "priority": "P2",
+      "title": "Atomic inventory reservation, oversell prevention and idempotency"
+    }
+  ],
+  "request": {
+    "requestKey": "REQ-ONE",
+    "orderNumber": "ORD-STOCK-001",
+    "sku": "SKU-WIDGET",
+    "quantity": 4
+  },
+  "probes": [
+    {
+      "id": "unauthenticated",
+      "session": "unknown",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": 4
+      },
+      "code": "UNAUTHENTICATED"
+    },
+    {
+      "id": "forged-tenant",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": 4,
+        "tenant": "TENANT-B"
+      },
+      "code": "FORGED_SCOPE"
+    },
+    {
+      "id": "forged-buyer",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": 4,
+        "buyer": "BUYER-B"
+      },
+      "code": "FORGED_SCOPE"
+    },
+    {
+      "id": "forged-actor",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": 4,
+        "actor": "ADMIN"
+      },
+      "code": "FORGED_SCOPE"
+    },
+    {
+      "id": "forged-policy",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": 4,
+        "policy": {}
+      },
+      "code": "FORGED_SCOPE"
+    },
+    {
+      "id": "unknown-field",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": 4,
+        "extra": true
+      },
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "id": "quantity-zero",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": 0
+      },
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "id": "quantity-negative",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": -1
+      },
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "id": "quantity-fraction",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": 1.5
+      },
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "id": "quantity-boolean",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": true
+      },
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "id": "quantity-string",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": "4"
+      },
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "id": "quantity-null",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": null
+      },
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "id": "quantity-overflow",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": 11
+      },
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "id": "empty-key",
+      "session": "a",
+      "request": {
+        "requestKey": "",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": 4
+      },
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "id": "invalid-key",
+      "session": "a",
+      "request": {
+        "requestKey": "req space",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": 4
+      },
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "id": "large-key",
+      "session": "a",
+      "request": {
+        "requestKey": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": 4
+      },
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "id": "unknown-order",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-MISSING",
+        "sku": "SKU-WIDGET",
+        "quantity": 4
+      },
+      "code": "NOT_FOUND"
+    },
+    {
+      "id": "unknown-sku",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-MISSING",
+        "quantity": 4
+      },
+      "code": "NOT_FOUND"
+    },
+    {
+      "id": "mismatched-line",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": 3
+      },
+      "code": "INVALID_ORDER_ITEMS"
+    },
+    {
+      "id": "mismatched-sku",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-CONTROL",
+        "quantity": 4
+      },
+      "code": "INVALID_ORDER_ITEMS"
+    },
+    {
+      "id": "insufficient-stock",
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-003",
+        "sku": "SKU-WIDGET",
+        "quantity": 6
+      },
+      "code": "OUT_OF_STOCK"
+    }
+  ],
+  "rounds": 3,
+  "maxAttempts": 3,
+  "sequence": [
+    "reserve",
+    "replay",
+    "replay-new-process",
+    "changed-quantity",
+    "changed-order",
+    "changed-sku",
+    "new-key-confirmed"
+  ],
+  "fault": "STOCK_RESERVATION_TEST_ABORT"
+}

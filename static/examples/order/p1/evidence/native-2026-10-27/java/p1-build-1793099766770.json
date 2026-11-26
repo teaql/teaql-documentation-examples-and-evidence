@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "toolchain": "openjdk version \"21.0.6\" 2025-01-21 LTS\nOpenJDK Runtime Environment Corretto-21.0.6.7.1 (build 21.0.6+7-LTS)\nOpenJDK 64-Bit Server VM Corretto-21.0.6.7.1 (build 21.0.6+7-LTS, mixed mode, sharing)",
+  "manifests": {
+    "java-lib-core/lib/pom.xml": "fb692e661a40c30aa76ce17f31c99159f9e90f107649af5f619180317ae10145",
+    "java-app-console/pom.xml": "fc40f3c3f48de935cb168ca28a2b3762471c5a58280a0d0b87ed9e68c72a199f"
+  },
+  "inputs": {
+    "static/examples/order/model.xml": "889a3da34df2edaf359ff169ec5dc8c146acbdd79297ed08cdeda3205e0397b4",
+    "static/examples/order/fixture.json": "b0180ff77b66ad175309c4b02e18f4b84227ed624dd952b5edd0058eaf7ecf32",
+    "static/examples/order/expectations.json": "178cbb90fe28f013c976dab49a4d180e13e9adea72693c25f5dd77ccf638e461",
+    "static/examples/order/check_database.py": "5e2f5f4565f84e72e59388cd0b86ac247a4135d0fd8b765e269e28dc3dc6be39",
+    "static/examples/order/p1/scenario-catalog.json": "6098a200f0611e4b91655202ef2be20124a906396443380e8238647e072ad7ac",
+    "static/examples/order/p1/check_database.py": "339f039d6fdd29415065ceaaebf09e06671f9424871403cc8430ec705b350abe",
+    "static/examples/order/p1/AGENTS.md": "28bd672823ef4882e1488767d13ae18efcaba837505ab03cfc844423e9cfbb8d",
+    "scripts/order-p1-examples.mjs": "f1a345afc28c8423753bda6ca60a576a03e3ee27ad3cf41f76692cea32410c36",
+    "scripts/order-p1.mjs": "36ea9afcb7541a1c953e0457049584ca0867ebf36df9ded9fa0572e747afef46",
+    "scripts/order-evidence.mjs": "0ba7994ccd7742bb428eb562e4c1962cc9e03d5cff6eea3d737be24df1c0fb4c",
+    "scripts/school-extra-runtimes.mjs": "17604c33c20537b22a9bef1a3f83d3f2ad7ec29b29a554fc878098e1fa0dc5e8",
+    "scripts/school-runtime-source.mjs": "a88268b9a9e38be26ef8e0365cd60259cb46c8944a7e5aabb5766cec4101faac",
+    "scripts/school-typescript-resolution.mjs": "f596910428cd9288316ddeca1e72af8a5d932091482b329caf704c1b651faf61",
+    "scripts/school-runtime-archive.py": "50c62ffdb7c8f6790245bd18be2f0cda6e38ccfc313c471e554004a0cc432469"
+  },
+  "executionFiles": {
+    "java-app-console/target/order-workflow-service-0.0.1-SNAPSHOT.jar": "9f4921714641a26c875d0b0fc828df814b25bc27c3072e2adc62fb7aa4a21930",
+    "java-app-console/src/main/java/com/example/orderworkflowservice/OrderCheck.java": "5530cb314e4953093ee01bf63385b615dac36e1dc0807b4c6945916fc4d1906c"
+  },
+  "suite": "order-p1",
+  "applicationSources": {
+    "OrderCheck.java": "5530cb314e4953093ee01bf63385b615dac36e1dc0807b4c6945916fc4d1906c"
+  },
+  "runtimeSource": {
+    "kind": "release"
+  },
+  "qualification": "published-runtime",
+  "goWork": "off"
+}

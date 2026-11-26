@@ -1,0 +1,131 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Detecting the operating system and CPU architecture
+[INFO] ------------------------------------------------------------------------
+[INFO] os.detected.name: osx
+[INFO] os.detected.arch: aarch_64
+[INFO] os.detected.bitness: 64
+[INFO] os.detected.version: 26.6
+[INFO] os.detected.version.major: 26
+[INFO] os.detected.version.minor: 6
+[INFO] os.detected.classifier: osx-aarch_64
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] code-generator                                                     [pom]
+[INFO] codegen-core                                                       [jar]
+[INFO] generator                                                          [jar]
+[INFO] 
+[INFO] ----------------------< io.teaql:code-generator >-----------------------
+[INFO] Building code-generator 1.1.0                                      [1/3]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ code-generator ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] -----------------------< io.teaql:codegen-core >------------------------
+[INFO] Building codegen-core 1.1.0                                        [2/3]
+[INFO]   from model/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ codegen-core ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- protobuf:0.6.1:compile (default) @ codegen-core ---
+[INFO] Compiling 1 proto file(s) to /private/tmp/teaql-order-generator/model/target/generated-sources/protobuf/java
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ codegen-core ---
+[INFO] Copying 12 resources from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/proto to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ codegen-core ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 147 source files with javac [debug release 17] to target/classes
+[INFO] /private/tmp/teaql-order-generator/model/src/main/java/com/skynet/codegenerator/AbstractGenerator.java: Some input files use unchecked or unsafe operations.
+[INFO] /private/tmp/teaql-order-generator/model/src/main/java/com/skynet/codegenerator/AbstractGenerator.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- protobuf:0.6.1:test-compile (default) @ codegen-core ---
+[INFO] /private/tmp/teaql-order-generator/model/src/test/proto does not exist. Review the configuration or consider disabling the plugin.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ codegen-core ---
+[INFO] skip non existing resourceDirectory /private/tmp/teaql-order-generator/model/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ codegen-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 24 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ codegen-core ---
+[INFO] 
+[INFO] -------------------------< io.teaql:generator >-------------------------
+[INFO] Building generator 1.1.0                                           [3/3]
+[INFO]   from generator/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ generator ---
+[INFO] 
+[INFO] --- exec:3.1.0:exec (generate-version-info) @ generator ---
+[INFO] 
+[INFO] --- exec:3.1.0:exec (generate-git-commits) @ generator ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ generator ---
+[INFO] Copying 366 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ generator ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 211 source files with javac [debug release 17] to target/classes
+[INFO] /private/tmp/teaql-order-generator/generator/src/main/java/com/skynet/codegenerator/DomainGenerationService.java: /private/tmp/teaql-order-generator/generator/src/main/java/com/skynet/codegenerator/DomainGenerationService.java uses or overrides a deprecated API.
+[INFO] /private/tmp/teaql-order-generator/generator/src/main/java/com/skynet/codegenerator/DomainGenerationService.java: Recompile with -Xlint:deprecation for details.
+[INFO] /private/tmp/teaql-order-generator/generator/src/main/java/com/skynet/codegenerator/TemplatePreviewService.java: Some input files use unchecked or unsafe operations.
+[INFO] /private/tmp/teaql-order-generator/generator/src/main/java/com/skynet/codegenerator/TemplatePreviewService.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ generator ---
+[INFO] Copying 54 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ generator ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 169 source files with javac [debug release 17] to target/test-classes
+[INFO] /private/tmp/teaql-order-generator/generator/src/test/java/com/skynet/codegenerator/AssistPredicateVocabularyTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /private/tmp/teaql-order-generator/generator/src/test/java/com/skynet/codegenerator/AssistPredicateVocabularyTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ generator ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.skynet.codegenerator.OrderNullableContractTest
+18:43:22.402 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files started: domainName=order-workflow-service, scope=typescript-app-console
+18:43:22.485 [main] INFO com.skynet.codegenerator.DomainGenerationService - Total generators found: 132
+18:43:22.487 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptExpressionGenerator
+18:43:22.586 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptExpressionGenerator, fileCount=1
+18:43:22.587 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptRequestGenerator
+18:43:22.667 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptRequestGenerator, fileCount=4
+18:43:22.668 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptWorkspaceI18nGenerator
+18:43:22.673 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptWorkspaceI18nGenerator, fileCount=1
+18:43:22.674 [main] INFO com.skynet.codegenerator.DomainGenerationService - PojoGenerator skipped. scope=typescript-app-console, generator.getScopes()=[java-lib-core]
+18:43:22.675 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptModelGenerator
+18:43:22.697 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptModelGenerator, fileCount=4
+18:43:22.698 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptQGenerator
+18:43:22.699 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptQGenerator, fileCount=1
+18:43:22.700 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptWorkspaceGenerator
+18:43:22.723 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptWorkspaceGenerator, fileCount=10
+18:43:22.724 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files completed: domainName=order-workflow-service, scope=typescript-app-console, fileCount=22
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.649 s -- in com.skynet.codegenerator.OrderNullableContractTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for code-generator 1.1.0:
+[INFO] 
+[INFO] code-generator ..................................... SUCCESS [  0.136 s]
+[INFO] codegen-core ....................................... SUCCESS [  2.904 s]
+[INFO] generator .......................................... SUCCESS [  3.302 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.568 s
+[INFO] Finished at: 2026-10-27T18:43:22+08:00
+[INFO] ------------------------------------------------------------------------

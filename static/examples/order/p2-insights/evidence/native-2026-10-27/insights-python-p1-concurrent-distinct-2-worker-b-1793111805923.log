@@ -1,0 +1,16 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+TeaQL mutation policy warning code=MUTATION-POLICY-001 request_key=CustomerOrder.saveGraph source=generated_default approval=not_applicable
+[TeaQL SQL][select][1056us] 1 rows returned outcome=success comment='Load complete Order before write barrier' purpose='Retain original version for concurrent note update' auditReason=None tracePath=[TraceNode(entity_type='', entity_id=None, comment='query', kind='operation', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='', kind='request', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='select')] traceChain=(TraceNode(entity_type='', entity_id=None, comment='Retain original version for concurrent note update', kind='purpose', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='Load complete Order before write barrier', kind='comment', name='CustomerOrder'))
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, commerce_platform, order_status, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version FROM customer_order_data WHERE ((version >= 1) AND (order_number = 'ORD-2026-1002')) LIMIT 2
+[TeaQL SQL][update][553us] 1 rows affected outcome=success comment='Revise Order note with optimistic version' purpose=None auditReason='Revise Order note with optimistic version' tracePath=[TraceNode(entity_type='', entity_id=None, comment='mutation', kind='operation', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='', kind='entity', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='update')] traceChain=()
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+UPDATE customer_order_data SET order_note = 'Delivery note from writer B', update_time = 1793111806150, version = 2 WHERE id = 2 AND version = 1
+[TeaQL SQL][select][296us] 1 rows returned outcome=success comment='Revise Order note with optimistic version' purpose='verify the persisted mutation result' auditReason='Revise Order note with optimistic version' tracePath=[TraceNode(entity_type='', entity_id=None, comment='query', kind='operation', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='', kind='request', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='select')] traceChain=()
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, commerce_platform, order_status, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version FROM customer_order_data WHERE id = 2
+ORDER_WORKER {"worker": "b", "target": "ORD-2026-1002", "note": "Delivery note from writer B", "pid": 51288, "observedVersion": 1, "observedNote": null, "outcome": "committed", "conflictReason": ""}
+ORDER_OK phase=worker

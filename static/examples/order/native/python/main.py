@@ -1,0 +1,168 @@
+"""Order acceptance through generated Q/E and the native SQLite provider."""
+import asyncio
+import json
+import math
+import os
+import sys
+from Q import Q
+from E import E
+from runtime_module import GENERATED_RUNTIME_MODULE
+from teaql.provider.sqlite import create_sqlite_service
+from teaql.runtime import UserContext
+
+SEED = "Seed the Order workflow fixture"
+EDIT = "Edit draft Order quantity and totals atomically"
+
+
+class InvalidQuantity(ValueError):
+    pass
+
+
+def report(case, value):
+    print("ORDER_CASE " + json.dumps({"case": case, "value": value}))
+
+
+async def load(context):
+    rows = await (Q.customer_orders().with_order_number_is("ORD-2026-1001").with_order_status_is_draft()
+        .select_order_item_list_with(Q.order_items().order_by_sku_code_ascending().order_by_id_ascending().limit(101))
+        .limit(2).comment("Load full draft order and complete bounded items")
+        .purpose("Validate and edit one draft order").execute_for_list(context))
+    assert len(rows) == 1
+    order = rows[0]
+    assert len(order.order_item_list()) <= 100, "Order item limit exceeded"
+    return order
+
+
+async def graph(context):
+    orders = await (Q.customer_orders().order_by_order_number_ascending().order_by_id_ascending()
+        .select_order_item_list_with(Q.order_items().order_by_sku_code_ascending().order_by_id_ascending().limit(101))
+        .limit(10).comment("Read bounded orders with full item graphs")
+        .purpose("Verify persisted Order workflow results").execute_for_list(context))
+    return [{"orderNumber": E.customer_order(order).order_number().eval(),
+        "totalMinor": E.customer_order(order).total_minor().eval(),
+        "note": E.customer_order(order).order_note().eval(), "version": E.customer_order(order).version().eval(),
+        "items": [{"sku": E.order_item(item).sku_code().eval(),
+            "productName": E.order_item(item).product_name().eval(), "quantity": E.order_item(item).quantity().eval(),
+            "unitPriceMinor": E.order_item(item).unit_price_minor().eval(),
+            "lineTotalMinor": E.order_item(item).line_total_minor().eval(), "version": E.order_item(item).version().eval()}
+            for item in order.order_item_list()]} for order in orders]
+
+
+async def edit(context, quantity, rollback=False):
+    if isinstance(quantity, bool) or not isinstance(quantity, (int, float)) or not math.isfinite(quantity) or quantity % 1 or quantity < 1 or quantity > 100:
+        raise InvalidQuantity("Quantity must be an integer in [1, 100]")
+    quantity = int(quantity)
+    order = await load(context)
+    assert E.customer_order(order).currency_code().eval() == "USD"
+    items = order.order_item_list()
+    matches = [item for item in items if E.order_item(item).sku_code().eval() == "SKU-NOTEBOOK"]
+    assert len(matches) == 1
+    changed, total = matches[0], 0
+    for item in items:
+        price, units = E.order_item(item).unit_price_minor().eval(), E.order_item(item).quantity().eval()
+        assert isinstance(price, int) and 0 <= price <= 100000 and isinstance(units, int) and 1 <= units <= 100
+        assert E.order_item(item).line_total_minor().eval() == price * units
+        total += price * (quantity if item is changed else units)
+    assert total <= 1000000000
+    if rollback:
+        winner = await (Q.order_items().with_id_is(E.order_item(changed).id().eval()).limit(2)
+            .comment("Load independent item revision").purpose("Probe atomic rollback on stale child").execute_for_one(context))
+        assert winner is not None
+        winner.update_product_name("Notebook (concurrent winner)")
+        await winner.audit_as("Advance Order item before stale graph probe").save(context)
+    changed.update_quantity(quantity)
+    changed.update_line_total_minor(quantity * E.order_item(changed).unit_price_minor().eval())
+    order.update_total_minor(total)
+    print("ORDER_GRAPH_ATTEMPT", flush=True)
+    await order.audit_as(EDIT).save(context)
+
+
+def missing(expression):
+    try:
+        expression()
+    except Exception as error:
+        return {"type": type(error).__name__, "message": str(error)}
+    raise AssertionError("NotLoaded expression unexpectedly succeeded")
+
+
+async def main():
+    if not __debug__:
+        raise RuntimeError("Verification requires Python assertions")
+    phase = sys.argv[1]
+    context = UserContext.new().install(GENERATED_RUNTIME_MODULE)
+    context.insert_resource("dataService", create_sqlite_service(os.environ["ORDER_DATABASE"]))
+    await context.ensure_schema()
+    if phase == "bootstrap":
+        pass
+    elif phase == "seed":
+        with open(os.environ["ORDER_FIXTURE"]) as stream:
+            fixture = json.load(stream)
+        roots = await (Q.commerce_platforms_minimal().limit(2).comment("Read initialized commerce root")
+            .purpose("Seed Order fixture").execute_for_list(context))
+        assert len(roots) == 1
+        for data in fixture["orders"]:
+            order = Q.customer_orders().comment("Create fixture order").purpose("Seed Order workflow").new_entity(context)
+            order.update_commerce_platform(roots[0])
+            order.update_order_status_to_draft()
+            order.update_order_number(data["order_number"])
+            order.update_buyer_reference(data["buyer_reference"])
+            order.update_currency_code(data["currency_code"])
+            order.update_total_minor(data["total_minor"])
+            order.update_order_note(data["order_note"])
+            saved = await order.audit_as(SEED).save(context)
+            for line in data["items"]:
+                item = Q.order_items().comment("Create fixture order item").purpose("Seed Order workflow").new_entity(context)
+                item.update_customer_order(saved)
+                item.update_sku_code(line["sku_code"])
+                item.update_product_name(line["product_name"])
+                item.update_quantity(line["quantity"])
+                item.update_unit_price_minor(line["unit_price_minor"])
+                item.update_line_total_minor(line["line_total_minor"])
+                await item.audit_as(SEED).save(context)
+    # scenario: draft-graph, restart-readback
+    elif phase in ("draft-graph", "restart-readback"):
+        report(phase, await graph(context))
+    # scenario: note-value, note-null, note-empty
+    elif phase in ("note-value", "note-null", "note-empty"):
+        number = "ORD-2026-1002" if phase == "note-null" else "ORD-2026-1003" if phase == "note-empty" else "ORD-2026-1001"
+        order = await (Q.customer_orders_minimal().select_order_note().with_order_number_is(number).limit(2)
+            .comment("Select nullable order note").purpose("Verify loaded note and null-only default").execute_for_one(context))
+        assert order is not None
+        expression = E.customer_order(order).order_note()
+        report(phase, {"value": expression.eval(), "fallback": expression.or_if_null("No note")})
+    # scenario: note-not-loaded
+    elif phase == "note-not-loaded":
+        order = await (Q.customer_orders_minimal().select_order_number().with_order_number_is("ORD-2026-1001").limit(2)
+            .comment("Omit order note from projection").purpose("Expose missing-field errors").execute_for_one(context))
+        assert order is not None
+        report(phase, {"eval": missing(lambda: E.customer_order(order).order_note().eval()),
+            "fallback": missing(lambda: E.customer_order(order).order_note().or_if_null("No note"))})
+    # scenario: invalid-quantity
+    elif phase == "invalid-quantity":
+        results = []
+        for quantity in (0, -1, 1.5, 101):
+            try:
+                await edit(context, quantity)
+            except InvalidQuantity as error:
+                results.append({"quantity": quantity, "rejected": True, "reason": str(error)})
+            else:
+                raise AssertionError("Invalid quantity accepted")
+        report(phase, results)
+    # scenario: draft-edit
+    elif phase == "draft-edit":
+        await edit(context, 3)
+        report(phase, await graph(context))
+    elif phase == "rollback-probe":
+        try:
+            await edit(context, 3, True)
+        except Exception as error:
+            report(phase, {"rejected": True, "reason": str(error)})
+        else:
+            raise AssertionError("Stale child accepted")
+    else:
+        raise ValueError("Unknown phase: " + phase)
+    print("ORDER_OK phase=" + phase)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

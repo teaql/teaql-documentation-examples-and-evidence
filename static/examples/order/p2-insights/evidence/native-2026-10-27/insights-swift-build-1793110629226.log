@@ -1,0 +1,55 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+warning: /Users/Philip/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /Users/Philip/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+warning: /Users/Philip/Library/Caches/org.swift.swiftpm is not accessible or not writable, disabling user-level cache features.
+warning: 'swift-app-console': failed storing manifest for 'swift-app-console' in cache: attempt to write a readonly database
+warning: 'teaql-swift': failed storing manifest for 'teaql-swift' in cache: attempt to write a readonly database
+warning: 'opentelemetry-swift-core': failed storing manifest for 'opentelemetry-swift-core' in cache: attempt to write a readonly database
+warning: 'opentelemetry-swift': failed storing manifest for 'opentelemetry-swift' in cache: attempt to write a readonly database
+warning: 'swift-distributed-tracing': failed storing manifest for 'swift-distributed-tracing' in cache: attempt to write a readonly database
+warning: 'swift-nio': failed storing manifest for 'swift-nio' in cache: attempt to write a readonly database
+warning: 'grpc-swift': failed storing manifest for 'grpc-swift' in cache: attempt to write a readonly database
+warning: 'swift-protobuf': failed storing manifest for 'swift-protobuf' in cache: attempt to write a readonly database
+warning: 'thrift-swift': failed storing manifest for 'thrift-swift' in cache: attempt to write a readonly database
+warning: 'opentracing-objc': failed storing manifest for 'opentracing-objc' in cache: attempt to write a readonly database
+warning: 'swift-log': failed storing manifest for 'swift-log' in cache: attempt to write a readonly database
+warning: 'swift-metrics': failed storing manifest for 'swift-metrics' in cache: attempt to write a readonly database
+warning: 'swift-atomics': failed storing manifest for 'swift-atomics' in cache: attempt to write a readonly database
+warning: 'swift-nio-transport-services': failed storing manifest for 'swift-nio-transport-services' in cache: attempt to write a readonly database
+warning: 'swift-nio-ssl': failed storing manifest for 'swift-nio-ssl' in cache: attempt to write a readonly database
+warning: 'swift-collections': failed storing manifest for 'swift-collections' in cache: attempt to write a readonly database
+warning: 'swift-nio-http2': failed storing manifest for 'swift-nio-http2' in cache: attempt to write a readonly database
+warning: 'swift-nio-extras': failed storing manifest for 'swift-nio-extras' in cache: attempt to write a readonly database
+warning: 'swift-http-types': failed storing manifest for 'swift-http-types' in cache: attempt to write a readonly database
+warning: 'swift-async-algorithms': failed storing manifest for 'swift-async-algorithms' in cache: attempt to write a readonly database
+warning: 'swift-http-structured-headers': failed storing manifest for 'swift-http-structured-headers' in cache: attempt to write a readonly database
+warning: 'swift-asn1': failed storing manifest for 'swift-asn1' in cache: attempt to write a readonly database
+warning: 'swift-service-lifecycle': failed storing manifest for 'swift-service-lifecycle' in cache: attempt to write a readonly database
+warning: 'swift-certificates': failed storing manifest for 'swift-certificates' in cache: attempt to write a readonly database
+warning: 'swift-algorithms': failed storing manifest for 'swift-algorithms' in cache: attempt to write a readonly database
+warning: 'swift-crypto': failed storing manifest for 'swift-crypto' in cache: attempt to write a readonly database
+warning: 'swift-numerics': failed storing manifest for 'swift-numerics' in cache: attempt to write a readonly database
+warning: 'swift-system': failed storing manifest for 'swift-system' in cache: attempt to write a readonly database
+[0/1] Planning build
+[1/1] Compiling plugin SwiftProtobufPlugin
+[2/2] Compiling plugin GRPCSwiftPlugin
+Building for debugging...
+[2/6] Write sources
+[3/6] Write swift-version--1AB21518FC5DEDBE.txt
+[5/8] Emitting module TeaQLConsole
+[6/8] Compiling TeaQLConsole main.swift
+/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/Sources/TeaQLConsole/main.swift:217:90: error: cannot convert value of type 'SmartList<CustomerOrder>' to expected argument type '[CustomerOrder]'
+215 |             .comment("Read retained Order IDs").purpose("Verify random jumps and retained-set lifecycle").executeForList(context)
+216 |         let observed=await context.idSetPaginationObservation()
+217 |         pages.append(["offset":offset,"buyer":buyer,"currency":"USD","rows":try pageRows(page,false),"total":try required(page.totalCount),"plan":observed.plan,"observedCount":observed.count])
+    |                                                                                          `- error: cannot convert value of type 'SmartList<CustomerOrder>' to expected argument type '[CustomerOrder]'
+218 |     }
+219 |     let events=await store.snapshot();return ["mode":mode,"pages":pages,"events":events.map{$0.mapValues{$0.value}}]
+
+/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/Sources/TeaQLConsole/main.swift:238:34: error: cannot convert value of type 'SmartList<CustomerOrder>' to expected argument type '[CustomerOrder]'
+236 |             .comment("Read Order status buckets and bounded item previews").purpose("Keep rows facets and counts on the same filtered set").executeForList(context)
+237 |         sets.append(try Dictionary(uniqueKeysWithValues:required(page.facet("statuses")).map{(try required($0["code"]?.stringValue),try aggregateNumber($0,"count"))}))
+238 |         if all{rows=try pageRows(page,true);total=Int64(try required(page.totalCount))}
+    |                                  `- error: cannot convert value of type 'SmartList<CustomerOrder>' to expected argument type '[CustomerOrder]'
+239 |     }
+240 |     let summaryRows:[[String:Any]]=try summary.map{r in ["count":try aggregateNumber(r,"count"),"totalMinor":r["totalMinor"]?.decimalValue.map{NSDecimalNumber(decimal:$0).doubleValue as Any} ?? NSNull()]}

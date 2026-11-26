@@ -1,0 +1,16 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+ORDER_ISOLATION_BEGIN
+[TeaQL SQL][query][44us] 1 rows returned outcome=success comment="Resolve tenant from trusted server session" purpose="Bind the authorized Order scope" auditReason="" traceChain=[purpose:Tenant Commerce Platform=Bind the authorized Order scope comment:Tenant Commerce Platform=Resolve tenant from trusted server session] tracePath=[operation:Tenant Commerce Platform=query request:Tenant Commerce Platform= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, create_time, update_time, tenant_key, version FROM commerce_platform_data WHERE ((version >= 1) AND (tenant_key = 'TENANT-A')) LIMIT 2
+[TeaQL SQL][query][27us] 1 rows returned outcome=success comment="Load authorized Orders and bounded owned items" purpose="Apply trusted tenant and buyer predicates before provider access" auditReason="" traceChain=[purpose:Customer Order=Apply trusted tenant and buyer predicates before provider access comment:Customer Order=Load authorized Orders and bounded owned items] tracePath=[operation:Customer Order=query request:Customer Order= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT COUNT(id) AS __teaql_total FROM customer_order_data WHERE ((version >= 1) AND (commerce_platform = 1) AND (buyer_reference = 'BUYER-A') AND (id = 999999)) LIMIT 10000
+[TeaQL SQL][query][23us] 0 rows returned outcome=success comment="Load authorized Orders and bounded owned items" purpose="Apply trusted tenant and buyer predicates before provider access" auditReason="" traceChain=[purpose:Customer Order=Apply trusted tenant and buyer predicates before provider access comment:Customer Order=Load authorized Orders and bounded owned items] tracePath=[operation:Customer Order=query request:Customer Order= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE ((version >= 1) AND (commerce_platform = 1) AND (buyer_reference = 'BUYER-A') AND (id = 999999)) ORDER BY id ASC LIMIT 2
+ORDER_ISOLATION_RESULT {"code":"NOT_FOUND"}
+ORDER_OK phase=request

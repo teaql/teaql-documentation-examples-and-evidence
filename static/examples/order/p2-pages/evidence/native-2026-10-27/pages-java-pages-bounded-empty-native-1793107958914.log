@@ -1,0 +1,28 @@
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Oct 27, 2026 9:32:39 PM io.teaql.runtime.TelemetryStartup notice
+INFO: TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+[TeaQL SQL][query][3688us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated Domain Root purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:CommercePlatform=why: idempotent runtime bootstrap -> 1:COMMENT:CommercePlatform=what: locate generated Domain Root] tracePath=[0:OPERATION:CommercePlatform=query -> 1:REQUEST:CommercePlatform= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, name, create_time, update_time, version FROM commerce_platform_data WHERE (version > 0) AND (id = 1) LIMIT 1000 OFFSET 0
+[TeaQL SQL][query][692us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated constant purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:OrderStatus=why: idempotent runtime bootstrap -> 1:COMMENT:OrderStatus=what: locate generated constant] tracePath=[0:OPERATION:OrderStatus=query -> 1:REQUEST:OrderStatus= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT commerce_platform, id, name, code, display_order, version FROM order_status_data WHERE (version > 0) AND (id = 1001) LIMIT 1000 OFFSET 0
+[TeaQL SQL][query][253us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated constant purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:OrderStatus=why: idempotent runtime bootstrap -> 1:COMMENT:OrderStatus=what: locate generated constant] tracePath=[0:OPERATION:OrderStatus=query -> 1:REQUEST:OrderStatus= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT commerce_platform, id, name, code, display_order, version FROM order_status_data WHERE (version > 0) AND (id = 1002) LIMIT 1000 OFFSET 0
+[TeaQL SQL][query][404us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated constant purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:OrderStatus=why: idempotent runtime bootstrap -> 1:COMMENT:OrderStatus=what: locate generated constant] tracePath=[0:OPERATION:OrderStatus=query -> 1:REQUEST:OrderStatus= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT commerce_platform, id, name, code, display_order, version FROM order_status_data WHERE (version > 0) AND (id = 1003) LIMIT 1000 OFFSET 0
+TeaQL schema ensured explicitly.
+TeaQL Console Application Started!
+ORDER_PAGES_BEGIN
+[TeaQL SQL][query][965us] 0 rows returned outcome=success batchOutcome=not_applicable comment=Read bounded Order pages purpose=Compare filtered totals and per-order item previews auditReason= traceChain=[0:PURPOSE:CustomerOrder=Compare filtered totals and per-order item previews -> 1:COMMENT:CustomerOrder=Read bounded Order pages] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, commerce_platform, order_status, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version FROM customer_order_data WHERE (version > 0) AND (buyer_reference = 'BUYER-MISSING') ORDER BY total_minor ASC, id ASC LIMIT 3 OFFSET 0
+[TeaQL SQL][query][220us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Read bounded Order pages purpose=Compare filtered totals and per-order item previews auditReason= traceChain=[0:PURPOSE:CustomerOrder=Compare filtered totals and per-order item previews -> 1:COMMENT:CustomerOrder=Read bounded Order pages -> 2:COMMENT:CustomerOrder=count()] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT count(id) AS root_list_count_Kh3pH FROM customer_order_data WHERE (version > 0) AND (buyer_reference = 'BUYER-MISSING')
+ORDER_CASE {"case":"pages-bounded","value":{"offset":0,"limit":3,"buyer":"BUYER-MISSING","total":0,"rows":[]}}
+ORDER_OK phase=pages-bounded

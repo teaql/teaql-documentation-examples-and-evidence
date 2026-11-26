@@ -1,0 +1,233 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+[TeaQL SQL][query][47us] 1 rows returned outcome=success comment="what: locate generated bootstrap entity" purpose="why: idempotent runtime bootstrap" auditReason="" traceChain=[purpose:Tenant Commerce Platform=why: idempotent runtime bootstrap comment:Tenant Commerce Platform=what: locate generated bootstrap entity] tracePath=[operation:Tenant Commerce Platform=query request:Tenant Commerce Platform= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, create_time, update_time, tenant_key, version FROM commerce_platform_data WHERE ((version >= 1) AND (id = 1)) LIMIT 1
+[TeaQL SQL][query][26us] 1 rows returned outcome=success comment="what: locate generated bootstrap entity" purpose="why: idempotent runtime bootstrap" auditReason="" traceChain=[purpose:Order Status=why: idempotent runtime bootstrap comment:Order Status=what: locate generated bootstrap entity] tracePath=[operation:Order Status=query request:Order Status= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, code, display_order, version, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version >= 1) AND (id = 1001)) LIMIT 1
+[TeaQL SQL][query][63us] 1 rows returned outcome=success comment="what: locate generated bootstrap entity" purpose="why: idempotent runtime bootstrap" auditReason="" traceChain=[purpose:Order Status=why: idempotent runtime bootstrap comment:Order Status=what: locate generated bootstrap entity] tracePath=[operation:Order Status=query request:Order Status= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, code, display_order, version, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version >= 1) AND (id = 1002)) LIMIT 1
+[TeaQL SQL][query][36us] 1 rows returned outcome=success comment="what: locate generated bootstrap entity" purpose="why: idempotent runtime bootstrap" auditReason="" traceChain=[purpose:Order Status=why: idempotent runtime bootstrap comment:Order Status=what: locate generated bootstrap entity] tracePath=[operation:Order Status=query request:Order Status= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, code, display_order, version, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version >= 1) AND (id = 1003)) LIMIT 1
+[TeaQL SQL][query][32us] 1 rows returned outcome=success comment="Read initialized tenant root" purpose="Seed isolated Order fixture" auditReason="" traceChain=[purpose:Tenant Commerce Platform=Seed isolated Order fixture comment:Tenant Commerce Platform=Read initialized tenant root] tracePath=[operation:Tenant Commerce Platform=query request:Tenant Commerce Platform= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, create_time, update_time, tenant_key, version FROM commerce_platform_data WHERE (version >= 1) LIMIT 2
+[TeaQL Mutation Policy][WARN] code=MUTATION-POLICY-001 requestKey=Tenant Commerce Platform.saveGraph source=generated_default approval=not_applicable
+[TeaQL SQL][update][376us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Tenant Commerce Platform=mutation entity:Tenant Commerce Platform= provider:sqlite= sql:update=] mutationLineage=[auditReason:Tenant Commerce Platform#1=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+UPDATE commerce_platform_data SET name = 'Tenant A', update_time = 1793114906203, tenant_key = 'TENANT-A', version = 2 WHERE id = 1 AND version = 1
+[TeaQL SQL][query][34us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Tenant Commerce Platform=query request:Tenant Commerce Platform= provider:sqlite= sql:select=] mutationLineage=[auditReason:Tenant Commerce Platform#1=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, create_time, update_time, tenant_key, version FROM commerce_platform_data WHERE (id = 1)
+[TeaQL Mutation Policy][WARN] code=MUTATION-POLICY-001 requestKey=Customer Order.saveGraph source=generated_default approval=not_applicable
+[TeaQL SQL][insert][90us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Customer Order=mutation entity:Customer Order= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Customer Order#1=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO customer_order_data (id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform, order_status) VALUES (1, 'ORD-SHARED-001', 'BUYER-A', 'USD', 3850, 'Original TENANT-A BUYER-A', 1793114906206, 1793114906206, 1, 1, 1001)
+[TeaQL SQL][query][31us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Customer Order=query request:Customer Order= provider:sqlite= sql:select=] mutationLineage=[auditReason:Customer Order#1=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 1)
+[TeaQL Mutation Policy][WARN] code=MUTATION-POLICY-001 requestKey=Order Item.saveGraph source=generated_default approval=not_applicable
+[TeaQL SQL][insert][79us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Order Item#1=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (1, 'SKU-NOTEBOOK', 'SKU-NOTEBOOK', 2, 1250, 2500, 1793114906208, 1793114906208, 1, 1)
+[TeaQL SQL][query][24us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#1=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 1)
+[TeaQL SQL][insert][58us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Order Item#2=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (2, 'SKU-PEN', 'SKU-PEN', 3, 450, 1350, 1793114906209, 1793114906209, 1, 1)
+[TeaQL SQL][query][26us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#2=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 2)
+[TeaQL SQL][insert][75us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Customer Order=mutation entity:Customer Order= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Customer Order#2=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO customer_order_data (id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform, order_status) VALUES (2, 'ORD-SHARED-002', 'BUYER-A', 'USD', 3850, 'Original TENANT-A BUYER-A', 1793114906209, 1793114906209, 1, 1, 1001)
+[TeaQL SQL][query][27us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Customer Order=query request:Customer Order= provider:sqlite= sql:select=] mutationLineage=[auditReason:Customer Order#2=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 2)
+[TeaQL SQL][insert][59us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Order Item#3=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (3, 'SKU-NOTEBOOK', 'SKU-NOTEBOOK', 2, 1250, 2500, 1793114906210, 1793114906210, 1, 2)
+[TeaQL SQL][query][24us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#3=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 3)
+[TeaQL SQL][insert][58us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Order Item#4=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (4, 'SKU-PEN', 'SKU-PEN', 3, 450, 1350, 1793114906211, 1793114906211, 1, 2)
+[TeaQL SQL][query][58us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#4=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 4)
+[TeaQL SQL][insert][308us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Customer Order=mutation entity:Customer Order= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Customer Order#3=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO customer_order_data (id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform, order_status) VALUES (3, 'ORD-SHARED-001', 'BUYER-B', 'USD', 3850, 'Original TENANT-A BUYER-B', 1793114906212, 1793114906212, 1, 1, 1001)
+[TeaQL SQL][query][58us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Customer Order=query request:Customer Order= provider:sqlite= sql:select=] mutationLineage=[auditReason:Customer Order#3=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 3)
+[TeaQL SQL][insert][103us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Order Item#5=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (5, 'SKU-NOTEBOOK', 'SKU-NOTEBOOK', 2, 1250, 2500, 1793114906213, 1793114906213, 1, 3)
+[TeaQL SQL][query][27us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#5=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 5)
+[TeaQL SQL][insert][126us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Order Item#6=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (6, 'SKU-PEN', 'SKU-PEN', 3, 450, 1350, 1793114906214, 1793114906214, 1, 3)
+[TeaQL SQL][query][24us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#6=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 6)
+[TeaQL SQL][insert][72us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Customer Order=mutation entity:Customer Order= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Customer Order#4=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO customer_order_data (id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform, order_status) VALUES (4, 'ORD-SHARED-002', 'BUYER-B', 'USD', 3850, 'Original TENANT-A BUYER-B', 1793114906214, 1793114906214, 1, 1, 1001)
+[TeaQL SQL][query][60us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Customer Order=query request:Customer Order= provider:sqlite= sql:select=] mutationLineage=[auditReason:Customer Order#4=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 4)
+[TeaQL SQL][insert][107us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Order Item#7=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (7, 'SKU-NOTEBOOK', 'SKU-NOTEBOOK', 2, 1250, 2500, 1793114906215, 1793114906215, 1, 4)
+[TeaQL SQL][query][26us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#7=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 7)
+[TeaQL SQL][insert][121us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Order Item#8=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (8, 'SKU-PEN', 'SKU-PEN', 3, 450, 1350, 1793114906216, 1793114906216, 1, 4)
+[TeaQL SQL][query][46us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#8=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 8)
+[TeaQL SQL][insert][75us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Tenant Commerce Platform=mutation entity:Tenant Commerce Platform= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Tenant Commerce Platform#2=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO commerce_platform_data (id, name, create_time, update_time, tenant_key, version) VALUES (2, 'Tenant B', 1793114906217, 1793114906217, 'TENANT-B', 1)
+[TeaQL SQL][query][20us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Tenant Commerce Platform=query request:Tenant Commerce Platform= provider:sqlite= sql:select=] mutationLineage=[auditReason:Tenant Commerce Platform#2=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, create_time, update_time, tenant_key, version FROM commerce_platform_data WHERE (id = 2)
+[TeaQL SQL][insert][121us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Customer Order=mutation entity:Customer Order= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Customer Order#5=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO customer_order_data (id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform, order_status) VALUES (5, 'ORD-SHARED-001', 'BUYER-A', 'USD', 3850, 'Original TENANT-B BUYER-A', 1793114906218, 1793114906218, 1, 2, 1001)
+[TeaQL SQL][query][31us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Customer Order=query request:Customer Order= provider:sqlite= sql:select=] mutationLineage=[auditReason:Customer Order#5=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 5)
+[TeaQL SQL][insert][95us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Order Item#9=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (9, 'SKU-NOTEBOOK', 'SKU-NOTEBOOK', 2, 1250, 2500, 1793114906219, 1793114906219, 1, 5)
+[TeaQL SQL][query][22us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#9=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 9)
+[TeaQL SQL][insert][61us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Order Item#10=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (10, 'SKU-PEN', 'SKU-PEN', 3, 450, 1350, 1793114906220, 1793114906220, 1, 5)
+[TeaQL SQL][query][23us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#10=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 10)
+[TeaQL SQL][insert][69us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Customer Order=mutation entity:Customer Order= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Customer Order#6=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO customer_order_data (id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform, order_status) VALUES (6, 'ORD-SHARED-002', 'BUYER-A', 'USD', 3850, 'Original TENANT-B BUYER-A', 1793114906221, 1793114906221, 1, 2, 1001)
+[TeaQL SQL][query][30us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Customer Order=query request:Customer Order= provider:sqlite= sql:select=] mutationLineage=[auditReason:Customer Order#6=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 6)
+[TeaQL SQL][insert][60us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Order Item#11=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (11, 'SKU-NOTEBOOK', 'SKU-NOTEBOOK', 2, 1250, 2500, 1793114906222, 1793114906222, 1, 6)
+[TeaQL SQL][query][26us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#11=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 11)
+[TeaQL SQL][insert][63us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Order Item#12=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (12, 'SKU-PEN', 'SKU-PEN', 3, 450, 1350, 1793114906223, 1793114906223, 1, 6)
+[TeaQL SQL][query][20us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#12=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 12)
+[TeaQL SQL][insert][66us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Customer Order=mutation entity:Customer Order= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Customer Order#7=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO customer_order_data (id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform, order_status) VALUES (7, 'ORD-SHARED-001', 'BUYER-B', 'USD', 3850, 'Original TENANT-B BUYER-B', 1793114906224, 1793114906224, 1, 2, 1001)
+[TeaQL SQL][query][22us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Customer Order=query request:Customer Order= provider:sqlite= sql:select=] mutationLineage=[auditReason:Customer Order#7=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 7)
+[TeaQL SQL][insert][68us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Order Item#13=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (13, 'SKU-NOTEBOOK', 'SKU-NOTEBOOK', 2, 1250, 2500, 1793114906225, 1793114906225, 1, 7)
+[TeaQL SQL][query][22us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#13=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 13)
+[TeaQL SQL][insert][78us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Order Item#14=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (14, 'SKU-PEN', 'SKU-PEN', 3, 450, 1350, 1793114906225, 1793114906225, 1, 7)
+[TeaQL SQL][query][21us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#14=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 14)
+[TeaQL SQL][insert][68us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Customer Order=mutation entity:Customer Order= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Customer Order#8=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO customer_order_data (id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform, order_status) VALUES (8, 'ORD-SHARED-002', 'BUYER-B', 'USD', 3850, 'Original TENANT-B BUYER-B', 1793114906226, 1793114906226, 1, 2, 1001)
+[TeaQL SQL][query][21us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Customer Order=query request:Customer Order= provider:sqlite= sql:select=] mutationLineage=[auditReason:Customer Order#8=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 8)
+[TeaQL SQL][insert][63us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Order Item#15=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (15, 'SKU-NOTEBOOK', 'SKU-NOTEBOOK', 2, 1250, 2500, 1793114906227, 1793114906227, 1, 8)
+[TeaQL SQL][query][24us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#15=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 15)
+[TeaQL SQL][insert][56us] 1 rows affected outcome=success comment="Seed isolated tenant Order fixture" purpose="" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:insert=] mutationLineage=[auditReason:Order Item#16=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (16, 'SKU-PEN', 'SKU-PEN', 3, 450, 1350, 1793114906227, 1793114906227, 1, 8)
+[TeaQL SQL][query][20us] 1 rows returned outcome=success comment="Seed isolated tenant Order fixture" purpose="verify the persisted mutation result" auditReason="Seed isolated tenant Order fixture" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#16=Seed isolated tenant Order fixture :=Seed isolated tenant Order fixture]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 16)
+ORDER_OK phase=seed

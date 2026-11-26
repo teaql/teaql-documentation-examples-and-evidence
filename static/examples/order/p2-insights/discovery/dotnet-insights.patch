@@ -1,0 +1,79 @@
+--- a/src/TeaQL.Runtime/RuntimeDataService.cs
++++ b/src/TeaQL.Runtime/RuntimeDataService.cs
+@@ -307,13 +307,36 @@
+         normalized.CommentText = null;
+         normalized.TraceChain.Clear();
+         normalized.IdSetPagination = null;
+-        var identity = string.Join("|", namespaceName, _context.IdSetSecurityScope(),
+-            _provider.GetType().FullName,
++        // Record.ToString() prints List<Expr>'s type, losing AND/OR operands
++        // and list values. Preserve the typed AST recursively in cache identity.
++        var identity = System.Text.Json.JsonSerializer.Serialize(new object?[] {
++            namespaceName, _context.IdSetSecurityScope(), _provider.GetType().FullName,
+             System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(_provider),
+-            normalized.Entity, normalized.SearchText, normalized.FilterCondition?.ToString(),
+-            string.Join(",", normalized.OrderByItems.Select(order => order.ToString())),
+-            string.Join(",", normalized.RawSqlSearchCriteriaItems));
+-        return "teaql:id-set:v1:" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(identity))).ToLowerInvariant();
++            normalized.Entity, normalized.SearchText, new { Filter = normalized.FilterCondition },
++            normalized.OrderByItems, normalized.RawSqlSearchCriteriaItems
++        }, CacheIdentityJson);
++        return "teaql:id-set:v2:" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(identity))).ToLowerInvariant();
++    }
++
++    private static readonly System.Text.Json.JsonSerializerOptions CacheIdentityJson = new()
++    {
++        Converters = { new IdentityNodeConverter<Expr>(), new IdentityNodeConverter<Value>() }
++    };
++
++    // Only intercept the abstract base; writing the concrete type lets the
++    // serializer traverse each node while this converter handles its children.
++    private sealed class IdentityNodeConverter<T> : System.Text.Json.Serialization.JsonConverter<T>
++    {
++        public override bool CanConvert(Type type) => type == typeof(T);
++        public override T? Read(ref System.Text.Json.Utf8JsonReader reader, Type type, System.Text.Json.JsonSerializerOptions options)
++            => throw new NotSupportedException("Query identity is write-only");
++        public override void Write(System.Text.Json.Utf8JsonWriter writer, T value, System.Text.Json.JsonSerializerOptions options)
++        {
++            writer.WriteStartArray();
++            writer.WriteStringValue(value!.GetType().FullName);
++            System.Text.Json.JsonSerializer.Serialize(writer, value, value.GetType(), options);
++            writer.WriteEndArray();
++        }
+     }
+ 
+     public async Task<MutationResult> MutateAsync(MutationRequest request)
+--- a/src/TeaQL.Runtime.Tests/IdSetPaginationTests.cs
++++ b/src/TeaQL.Runtime.Tests/IdSetPaginationTests.cs
+@@ -172,6 +172,31 @@
+         Assert.Equal(1, provider.IdBuildCalls);
+     }
+ 
++    [Fact]
++    public async Task CompoundPredicatesAndListValuesDoNotShareRetainedSets()
++    {
++        var provider = new DynamicDataService(5, 4, 3, 2, 1);
++        var context = Context(provider, new InMemoryIdSetStore(), "compound-filters");
++        var service = context.RequireResource<IDataService>();
++        var filters = new Expr[] {
++            Expr.Eq("buyer", "A").And(Expr.Eq("currency", "USD")),
++            Expr.Eq("buyer", "B").And(Expr.Eq("currency", "USD")),
++            Expr.Eq("buyer", "A").And(Expr.Eq("currency", "EUR")),
++            new Expr.OrExpr(new() { Expr.Eq("buyer", "A"), Expr.Eq("currency", "USD") }),
++            Expr.In("id", new object[] { 1, 2 }), Expr.In("id", new object[] { 1, 3 }),
++            new Expr.OrExpr(new() { Expr.Eq("buyer", "A"), Expr.Eq("buyer", "B") }),
++            new Expr.OrExpr(new() { Expr.Eq("buyer", "A"), Expr.Eq("buyer", "C") })
++        };
++        foreach (var filter in filters)
++        {
++            await service.QueryAsync(PageRequest(Query(0).AndFilter(filter)));
++            Assert.Equal("ID_SET_BUILD", context.IdSetPlan);
++        }
++        await service.QueryAsync(PageRequest(Query(2).AndFilter(filters[0])));
++        Assert.Equal("ID_SET_HIT", context.IdSetPlan);
++        Assert.Equal(filters.Length, provider.IdBuildCalls);
++    }
++
+     private static QueryRequest PageRequest(SelectQuery query) => new(query,
+         new QueryIntent("load retained school page", "verify ID set pagination behavior"));
+ 

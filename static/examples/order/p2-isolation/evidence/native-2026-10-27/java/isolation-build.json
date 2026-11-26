@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "toolchain": "openjdk version \"21.0.6\" 2025-01-21 LTS\nOpenJDK Runtime Environment Corretto-21.0.6.7.1 (build 21.0.6+7-LTS)\nOpenJDK 64-Bit Server VM Corretto-21.0.6.7.1 (build 21.0.6+7-LTS, mixed mode, sharing)",
+  "manifests": {
+    "java-lib-core/lib/pom.xml": "b2d0d93612ce51e55bf064398a63a57a443defd0eceb76aaac200d2df93801c1",
+    "java-app-console/pom.xml": "e3047e0edf3012c1ddf2a271d18691643716458a042bfeff2ad3778297bd01eb"
+  },
+  "inputs": {
+    "static/examples/order/p2-isolation/model.xml": "0b58f5ba0c8d2a9afbb8977659bd8ac5d3425d9a8609bc1a102fd49ac17e1009",
+    "static/examples/order/p2-isolation/fixture.json": "17fc796b5039927f1fd88d85a5d53ae699408639be05c5e2873534105b60f6ba",
+    "static/examples/order/p2-isolation/scenario-catalog.json": "9252e2c444b468105f04a1dad5703bde6fd232622021bbc6d7e50264b852c097",
+    "static/examples/order/p2-isolation/check_database.py": "b665550c05d586012c0e4e77ad919cf48c1e3b481b341a8b82fc67abe3c87cc5",
+    "static/examples/order/p2-isolation/AGENTS.md": "b29fb3b4db874bac411a0805172ae43bbe4d634988d7c947449173c794a2ec2e",
+    "scripts/order-isolation-examples.mjs": "db28481849aa92fc16da442f923ea30cf1c495cd65d3f91615aa1886563e1ccd",
+    "scripts/order-isolation.mjs": "a9205377926e264584989545633b9646345ddad7346047076e38104d9db8ca95",
+    "scripts/school-extra-runtimes.mjs": "17604c33c20537b22a9bef1a3f83d3f2ad7ec29b29a554fc878098e1fa0dc5e8",
+    "scripts/school-runtime-source.mjs": "a88268b9a9e38be26ef8e0365cd60259cb46c8944a7e5aabb5766cec4101faac",
+    "scripts/school-typescript-resolution.mjs": "f596910428cd9288316ddeca1e72af8a5d932091482b329caf704c1b651faf61",
+    "scripts/school-runtime-archive.py": "50c62ffdb7c8f6790245bd18be2f0cda6e38ccfc313c471e554004a0cc432469"
+  },
+  "executionFiles": {
+    "java-app-console/target/order-workflow-service-0.0.1-SNAPSHOT.jar": "577f5ef5ace0cea13c0c5b05007eb62898e3d3535f762427c9307594563af564",
+    "java-app-console/src/main/java/com/example/orderworkflowservice/OrderCheck.java": "cd4291e678a96adbf5775c28d221904c51b90cb6a88b02247d252fe1b96af4e7"
+  },
+  "suite": "order-isolation",
+  "applicationSources": {
+    "OrderCheck.java": "cd4291e678a96adbf5775c28d221904c51b90cb6a88b02247d252fe1b96af4e7"
+  },
+  "runtimeSource": {
+    "kind": "release"
+  },
+  "qualification": "published-runtime",
+  "goWork": "off"
+}

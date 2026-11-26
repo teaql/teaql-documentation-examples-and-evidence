@@ -1,0 +1,264 @@
+{
+  "status": "FAIL",
+  "passed": 0,
+  "total": 1,
+  "steps": [],
+  "checkpoints": [],
+  "errors": [
+    "go-isolation-bootstrap-native failed: 2; see /Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/isolation-go-isolation-bootstrap-native-1793114369645.log"
+  ],
+  "suite": "order-isolation",
+  "provider": "SQLite",
+  "runtimeSource": {
+    "kind": "workspace",
+    "path": "/Users/Philip/githome/teaql-golang",
+    "commit": "aed59b7babb30008e22a95f1234785d57f1797d2",
+    "dirty": true,
+    "sourceSha256": "c0660b20349e1ac349d7636c0a8928a5876b8b303257bab50d24be0e7c59b41b"
+  },
+  "qualification": "workspace-pending-release",
+  "generatedFiles": {
+    "status": "PASS",
+    "applicationGuideSha256": "ebb8b61b45a43297ab4bb0719c107584f810446b623a4619d89bab64db4d05ef",
+    "mode": "local-generator",
+    "files": {
+      "golang-app-console/.gitignore": "48fc3a4590eaf6568ce898f8b1925998d7076eea091d05787063e266e0253e5f",
+      "golang-app-console/AGENTS.md": "ebb8b61b45a43297ab4bb0719c107584f810446b623a4619d89bab64db4d05ef",
+      "golang-app-console/Makefile": "cfce38caa8a3c79e8f3f13a409b9504fd8e46b7868eaf4a71c212d62f4045456",
+      "golang-app-console/README.md": "a1523507ed751bf96ea9057f368ebab2143c9366a36234dc97f908af6f093f87",
+      "golang-app-console/RUNTIME_CUSTOM_GUIDE.md": "68c7ea245b673efcf4fc7bb560a645c2592bf712403eaec8e651a0dc8f98740c",
+      "golang-app-console/TOOL_API_GUIDE.md": "cf2d189d7d9c460d9fce5c6cbffb47c5232e5a34aa8aa3649fac9d52caf4a3e6",
+      "golang-app-console/go.mod": "c17543905384d6cd246102eb4e3a17b55d455dd15ab329869694de12d47ac2de",
+      "golang-app-console/src/main.go": "3fc47d134af35d7a58474a6518bfe90e1deda818ecdef511ebbd5d4ae9e28bd7",
+      "golang-app-console/teaql-i18n.json": "323d8cecdce493eff834ad86d428614c975c5d63ad826247a4af8c753d283b11",
+      "golang-lib-core/commerce_platform/behavior.go": "3b900c94d801b10720936cf327a6d6df64e0dc7cab7316d1bf55b92ad80be78b",
+      "golang-lib-core/commerce_platform/checker.go": "ad2db2adb1fa49dc3363f64f67c58cdd084fbb6b8acfc5ad21ba21c6c98bfdf5",
+      "golang-lib-core/commerce_platform/entity.go": "65bf61ff17fe17fe763fc5064d7ab0cb99fecb6db2f00ae7527adbdbc56edcac",
+      "golang-lib-core/commerce_platform/expression.go": "110e0ca5e33586f3839e9f1c6d2391476e8a3ec853b07db72383bd18df25ea44",
+      "golang-lib-core/commerce_platform/request.go": "9056c4a11aed50a646940e451f7138c0e8d12908fb545cd5f050e0d2f788378e",
+      "golang-lib-core/customer_order/behavior.go": "fc0f1cee247d602428a1dab95836106976e137375b5ba1fa4d295dfbd562612c",
+      "golang-lib-core/customer_order/checker.go": "6c93030644a04f0f89a2f01b12207189110623051812a081270efe5c9f583dd6",
+      "golang-lib-core/customer_order/entity.go": "131a7c1b62a4b19c3fa0b48b4d6ff1a0329108a7c477fc3299daf8a670601ada",
+      "golang-lib-core/customer_order/expression.go": "fb6d80d79afdb7b5b34afae21985c55311ded6c5329d70b0cee6bbc154a234f2",
+      "golang-lib-core/customer_order/request.go": "49d3da5f975fb152420ed9013d6f4ad76a172f9f6621af7d2b2ce30f803557ed",
+      "golang-lib-core/e.go": "27ea367128e106ef8287295813d1f7d9c97294f078e0c1dc288e9f48ff5cd3cd",
+      "golang-lib-core/go.mod": "533305c3bd8c27d0b10d1c0f67be47b89b518e93e14857b603f82ef829fd8429",
+      "golang-lib-core/lib.go": "6476dc5385953a88f80ba6c56244a9c8fac8ad549bacaed0cf68bf6065f89330",
+      "golang-lib-core/order_item/behavior.go": "0d1c08bf44cc8f2268b5b5c998fae61e24b6a6c07589bb0b49337e5882d9dc6a",
+      "golang-lib-core/order_item/checker.go": "02e151227137a4eb1df8824d4ba83bcd08057bc88c57beb33f63096a0b0434af",
+      "golang-lib-core/order_item/entity.go": "bdd782a343234a953d6528f24cfa29164f2d959f313f7b5c7a56abebff11adc8",
+      "golang-lib-core/order_item/expression.go": "72aca777ad77d66f9c2f91bc4c24001bbcaa7ac4de0874ffdded72b60de9738a",
+      "golang-lib-core/order_item/request.go": "91375755daffd1afbb7c8edbe28cb92633b3cbd2ca5984f0b9ddef18d930730a",
+      "golang-lib-core/order_status/behavior.go": "5b06d271ff1d4717142d9dcb3b7c798943c87884f4e2dd7c19c5fa5cd5506ad3",
+      "golang-lib-core/order_status/checker.go": "079c517ae72dc93bad8875c8596086f3f7cc56bdc6e3d047ec21810b4210f6f7",
+      "golang-lib-core/order_status/entity.go": "0a9bc2b12af3fa4a9489e307ec39e6317acbf70ca4aedc6b7bb866d47bcb61b3",
+      "golang-lib-core/order_status/expression.go": "138ef947033c06569cf7a3e56f67f6fb225abd6fcd4aa74977a98ad9c9138122",
+      "golang-lib-core/order_status/request.go": "0826702547bbf533f8cae7a6746ce3b17a896b3add5c5607fcff53c24ed2cf7c",
+      "golang-lib-core/q.go": "9c0f87638c5b872d8af5cdc6d2b0e6f28167862b48097ae17456395ce46cbeb5",
+      "golang-lib-core/runtime.go": "094bca704709be1ec5ea3b63f708d1dd48d86d86009f07c8d4d2329ae3d0e7b0"
+    }
+  },
+  "inputs": {
+    "static/examples/order/p2-isolation/model.xml": "0b58f5ba0c8d2a9afbb8977659bd8ac5d3425d9a8609bc1a102fd49ac17e1009",
+    "static/examples/order/p2-isolation/fixture.json": "17fc796b5039927f1fd88d85a5d53ae699408639be05c5e2873534105b60f6ba",
+    "static/examples/order/p2-isolation/scenario-catalog.json": "9252e2c444b468105f04a1dad5703bde6fd232622021bbc6d7e50264b852c097",
+    "static/examples/order/p2-isolation/check_database.py": "b665550c05d586012c0e4e77ad919cf48c1e3b481b341a8b82fc67abe3c87cc5",
+    "static/examples/order/p2-isolation/AGENTS.md": "b29fb3b4db874bac411a0805172ae43bbe4d634988d7c947449173c794a2ec2e",
+    "scripts/order-isolation-examples.mjs": "db28481849aa92fc16da442f923ea30cf1c495cd65d3f91615aa1886563e1ccd",
+    "scripts/order-isolation.mjs": "a9205377926e264584989545633b9646345ddad7346047076e38104d9db8ca95",
+    "scripts/school-extra-runtimes.mjs": "17604c33c20537b22a9bef1a3f83d3f2ad7ec29b29a554fc878098e1fa0dc5e8",
+    "scripts/school-runtime-source.mjs": "a88268b9a9e38be26ef8e0365cd60259cb46c8944a7e5aabb5766cec4101faac",
+    "scripts/school-typescript-resolution.mjs": "f596910428cd9288316ddeca1e72af8a5d932091482b329caf704c1b651faf61",
+    "scripts/school-runtime-archive.py": "50c62ffdb7c8f6790245bd18be2f0cda6e38ccfc313c471e554004a0cc432469"
+  },
+  "executionFiles": {
+    "golang-app-console/src/main.go": "f260a6f1b8a3ca3cc0ff763b609793c3fff3be964150d96980679cfc52287d12",
+    "order": "549edf143a92f6372c98527fe61b86484138256465bac1d303d17e13b18cfb1f"
+  },
+  "logs": [
+    {
+      "label": "go-runtime-rev-parse",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/Users/Philip/githome/teaql-golang",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-go-runtime-rev-parse-1793114369522.log",
+      "startedAt": "2026-10-27T15:19:29.522Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:19:29.539Z",
+      "sha256": "37ec5016e8afa4b89c99a01d50cd7c77b0ce86cca95da87903bdfc56724ff5b2"
+    },
+    {
+      "label": "go-runtime-rev-parse",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/Users/Philip/githome/teaql-golang",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-go-runtime-rev-parse-1793114369540.log",
+      "startedAt": "2026-10-27T15:19:29.540Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:19:29.559Z",
+      "sha256": "d574c801090fb799df071534c30153ed260619efb1af1b41650a891620cc75d7"
+    },
+    {
+      "label": "go-runtime-status",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/Users/Philip/githome/teaql-golang",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-go-runtime-status-1793114369560.log",
+      "startedAt": "2026-10-27T15:19:29.560Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:19:29.586Z",
+      "sha256": "ca01cf0659aad05a043178d2883b71d273698c5830574b74688d62b22e369f10"
+    },
+    {
+      "label": "go-runtime-ls-files",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/Users/Philip/githome/teaql-golang",
+        "ls-files",
+        "-z",
+        "--cached",
+        "--others",
+        "--exclude-standard"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-go-runtime-ls-files-1793114369587.log",
+      "startedAt": "2026-10-27T15:19:29.587Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:19:29.609Z",
+      "sha256": "70d3e09e0beca5d4e8a596beb6686c5dfb19f5445104c8221fe4ee517462d304"
+    },
+    {
+      "label": "go-isolation-bootstrap-native",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/golang/order",
+      "args": [
+        "bootstrap"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/golang/golang-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/golang/target",
+        "GOWORK": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/golang/runtime-workspace-b7Yjw4/go.work",
+        "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "CARGO_NET_OFFLINE": "true",
+        "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+        "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+        "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+        "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/golang/isolation-rounds-E7JAyj/seed.sqlite",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/golang/isolation-rounds-E7JAyj/seed.sqlite"
+      },
+      "log": "isolation-go-isolation-bootstrap-native-1793114369645.log",
+      "startedAt": "2026-10-27T15:19:29.645Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:19:30.793Z",
+      "sha256": "6f6f92c4c15834c3462f54b636bf4cb3a5fd806891f5e30a301336f9f5a3669e"
+    },
+    {
+      "label": "go-runtime-rev-parse",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/Users/Philip/githome/teaql-golang",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-go-runtime-rev-parse-1793114370794.log",
+      "startedAt": "2026-10-27T15:19:30.794Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:19:30.810Z",
+      "sha256": "37ec5016e8afa4b89c99a01d50cd7c77b0ce86cca95da87903bdfc56724ff5b2"
+    },
+    {
+      "label": "go-runtime-rev-parse",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/Users/Philip/githome/teaql-golang",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-go-runtime-rev-parse-1793114370811.log",
+      "startedAt": "2026-10-27T15:19:30.811Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:19:30.827Z",
+      "sha256": "d574c801090fb799df071534c30153ed260619efb1af1b41650a891620cc75d7"
+    },
+    {
+      "label": "go-runtime-status",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/Users/Philip/githome/teaql-golang",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-go-runtime-status-1793114370828.log",
+      "startedAt": "2026-10-27T15:19:30.828Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:19:30.850Z",
+      "sha256": "ca01cf0659aad05a043178d2883b71d273698c5830574b74688d62b22e369f10"
+    },
+    {
+      "label": "go-runtime-ls-files",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/Users/Philip/githome/teaql-golang",
+        "ls-files",
+        "-z",
+        "--cached",
+        "--others",
+        "--exclude-standard"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-go-runtime-ls-files-1793114370852.log",
+      "startedAt": "2026-10-27T15:19:30.852Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:19:30.871Z",
+      "sha256": "70d3e09e0beca5d4e8a596beb6686c5dfb19f5445104c8221fe4ee517462d304"
+    }
+  ]
+}

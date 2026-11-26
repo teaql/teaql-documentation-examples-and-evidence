@@ -1,0 +1,327 @@
+diff --git a/src/teaql/runtime/context.py b/src/teaql/runtime/context.py
+index f816b70..f6d54a4 100644
+--- a/src/teaql/runtime/context.py
++++ b/src/teaql/runtime/context.py
+@@ -98,6 +98,41 @@ class InMemoryIdSetStore:
+ _default_id_set_store = InMemoryIdSetStore()
+ 
+ 
++@dataclass(frozen=True)
++class ContinuousPageCursor:
++    query_key: str
++    next_offset: int
++    boundary_id: int
++    expires_at: float
++
++
++class InMemoryContinuousPageCursorStore:
++    """Bounded, context-local cursor storage; expires entries before reuse."""
++    def __init__(self, max_entries: int = 128):
++        if max_entries < 1:
++            raise ValueError("max_entries must be positive")
++        self._max_entries = max_entries
++        self._cursors = {}
++        self._lock = threading.RLock()
++
++    def get(self, query_key: str, offset: int):
++        with self._lock:
++            cursor = self._cursors.get((query_key, offset))
++            if cursor is not None and cursor.expires_at <= time.time():
++                self._cursors.pop((query_key, offset), None)
++                return None
++            return cursor
++
++    def put(self, cursor: ContinuousPageCursor):
++        with self._lock:
++            now = time.time()
++            self._cursors = {k: v for k, v in self._cursors.items() if v.expires_at > now}
++            key = (cursor.query_key, cursor.next_offset)
++            if key not in self._cursors and len(self._cursors) >= self._max_entries:
++                self._cursors.pop(min(self._cursors, key=lambda k: self._cursors[k].expires_at))
++            self._cursors[key] = cursor
++
++
+ class UserContext:
+     def __init__(self):
+         self._resources: Dict[str, Any] = {}
+@@ -114,6 +149,8 @@ class UserContext:
+         self._managed_entities: List[Any] = []
+         from .telemetry_startup import default_telemetry
+         self._runtime_telemetry = default_telemetry()
++        self._continuous_page_store = InMemoryContinuousPageCursorStore()
++        self._continuous_page_plan = "DISABLED"
+         self._id_set_store = _default_id_set_store
+         self._id_set_plan = "ID_SET_DISABLED"
+         self._id_set_count = 0
+@@ -347,6 +384,20 @@ class UserContext:
+     def runtime_telemetry(self) -> RuntimeTelemetryAdapter:
+         return self._runtime_telemetry
+ 
++    def set_continuous_page_cursor_store(self, store: Any) -> None:
++        if store is None:
++            raise ValueError("continuous page store must not be None")
++        self._continuous_page_store = store
++
++    def continuous_page_cursor_store(self) -> Any:
++        return self._continuous_page_store
++
++    def observe_continuous_page(self, plan: str) -> None:
++        self._continuous_page_plan = plan
++
++    def continuous_page_plan(self) -> str:
++        return self._continuous_page_plan
++
+     def set_id_set_store(self, store: Any) -> None:
+         if store is None:
+             raise ValueError("ID set store must not be None")
+diff --git a/src/teaql/runtime/query_list.py b/src/teaql/runtime/query_list.py
+index e741472..ccf477b 100644
+--- a/src/teaql/runtime/query_list.py
++++ b/src/teaql/runtime/query_list.py
+@@ -75,7 +75,9 @@ async def execute_typed_list(context, request: QueryRequest, hydrate: Callable[[
+             if root.query.id_set_pagination is not None:
+                 row_result = await service.query(context, rows_request)
+                 retained, accuracy = context.id_set_count()
++                plan = context.id_set_plan()
+                 total = retained if accuracy == 'EXACT' else await count()
++                context.observe_id_set(plan, accuracy, retained)
+             else:
+                 total = await count()
+                 row_result = await service.query(context, rows_request)
+diff --git a/src/teaql/sql/executor.py b/src/teaql/sql/executor.py
+index 28f571c..2738d7c 100644
+--- a/src/teaql/sql/executor.py
++++ b/src/teaql/sql/executor.py
+@@ -26,13 +26,13 @@ from teaql.core.expr import (
+     AndExpr, BetweenExpr, BinaryExpr, BinaryOp, FunctionExpr, IsNotNullExpr,
+     IsNullExpr, NotExpr, OrExpr, SubQueryExpr, ColumnExpr, ValueExpr,
+ )
+-from teaql.core.query import Aggregate, AggregateFunction, SelectQuery
++from teaql.core.query import Aggregate, AggregateFunction, SelectQuery, SortDirection
+ from teaql.core.request_tree import QueryOperation
+ from teaql.core.value import DataType, Value
+ from teaql.core.trace import canonical_sql_trace_path, physical_readback_path, trace_name
+ from teaql.runtime.telemetry import RuntimeOperation, observe_runtime_operation, start_runtime_operation
+ from teaql.runtime.query_list import observe_query_operation
+-from teaql.runtime.context import RetainedIdSet
++from teaql.runtime.context import RetainedIdSet, ContinuousPageCursor
+ 
+ _id_set_build_locks = {}
+ _id_set_build_locks_guard = threading.RLock()
+@@ -472,6 +472,7 @@ class SqlDataServiceExecutor(QueryExecutor, MutationExecutor):
+         self._sync_generated_schema(context)
+         request.query.prepare_for_list()
+         execution_query, retained_order, retained_empty = await self._prepare_id_set_page(context, request)
++        execution_query, continuous = self._prepare_continuous_page(context, execution_query)
+         if retained_empty:
+             now = datetime.now()
+             provider = self._backend_name()
+@@ -528,6 +529,7 @@ class SqlDataServiceExecutor(QueryExecutor, MutationExecutor):
+         metadata = self._record_statement(context, request, compiled, start,
+                                           DataServiceOperation.Query, 'success', result_count=len(rows), correlation=statement.correlation)
+ 
++        self._register_continuous_page(context, continuous, rows)
+         self._normalize_loaded_dates(rows, entity_desc, request.query)
+ 
+         if assembly is not None:
+@@ -642,6 +644,65 @@ class SqlDataServiceExecutor(QueryExecutor, MutationExecutor):
+             facets[facet.name] = SmartList(facet_rows, facets=nested_result.facets)
+         return facets
+ 
++    def _prepare_continuous_page(self, context, query):
++        options = getattr(query, "continuous_page_fetch", None)
++        if context is None or options is None:
++            if context is not None:
++                context.observe_continuous_page("DISABLED")
++            return query, None
++        if (query.slice is None or not query.slice.limit or query.slice.offset < 0):
++            context.observe_continuous_page("OFFSET_FALLBACK:INVALID_SLICE")
++            return query, None
++        if (query.partition_by is not None or query.aggregates or query.group_by_items or
++                query.raw_sql is not None or getattr(query, "id_set_pagination", None) is not None):
++            context.observe_continuous_page("OFFSET_FALLBACK:UNSUPPORTED_QUERY_SHAPE")
++            return query, None
++        if (len(query.order_by_items) != 1 or query.order_by_items[0].field_name != "id" or
++                query.order_by_items[0].expr is not None or
++                (query.projection and "id" not in query.projection)):
++            context.observe_continuous_page("OFFSET_FALLBACK:ORDER_NOT_SEEKABLE_ID")
++            return query, None
++        namespace, ttl = options
++        # Reuse the canonical predicate/security identity; add transport and page
++        # size, since cursor offsets are valid only for this provider and slice.
++        identity = (self._id_set_query_key(context, query, namespace),
++                    id(self.transport), query.slice.limit)
++        key = "teaql:continuous-page:v1:" + hashlib.sha256(repr(identity).encode()).hexdigest()
++        execution = (key, query.slice.offset, query.slice.limit, ttl)
++        if query.slice.offset == 0:
++            context.observe_continuous_page("OFFSET_FALLBACK:FIRST_PAGE")
++            return query, execution
++        try:
++            cursor = context.continuous_page_cursor_store().get(key, query.slice.offset)
++        except Exception:
++            context.observe_continuous_page("OFFSET_FALLBACK:STORE_UNAVAILABLE")
++            return query, None
++        if cursor is None:
++            context.observe_continuous_page("OFFSET_FALLBACK:CACHE_MISS")
++            return query, execution
++        if (cursor.query_key != key or cursor.next_offset != query.slice.offset or
++                cursor.expires_at <= time.time()):
++            context.observe_continuous_page("OFFSET_FALLBACK:CURSOR_INVALID")
++            return query, execution
++        page = deepcopy(query)
++        page.slice.offset = 0
++        op = BinaryOp.Gt if query.order_by_items[0].direction == SortDirection.Asc else BinaryOp.Lt
++        page.and_filter(BinaryExpr(ColumnExpr("id"), op, ValueExpr(Value.from_any(cursor.boundary_id))))
++        context.observe_continuous_page("CURSOR_SEEK")
++        return page, execution
++
++    def _register_continuous_page(self, context, execution, rows):
++        if execution is None:
++            return
++        key, offset, size, ttl = execution
++        if not rows or len(rows) != size or rows[-1].get("id") is None:
++            return
++        try:
++            context.continuous_page_cursor_store().put(ContinuousPageCursor(
++                key, offset + size, int(rows[-1]["id"]), time.time() + ttl))
++        except Exception:
++            context.observe_continuous_page("OFFSET_FALLBACK:STORE_UNAVAILABLE")
++
+     async def _prepare_id_set_page(self, context, request: QueryRequest):
+         query = request.query
+         options = getattr(query, "id_set_pagination", None)
+@@ -692,6 +753,7 @@ class SqlDataServiceExecutor(QueryExecutor, MutationExecutor):
+                     id_query.limit(options.max_ids + 1)
+                     id_query.hard_limit_value = options.max_ids + 1
+                     id_query.id_set_pagination = None
++                    id_query.continuous_page_fetch = None
+                     id_result = await self._query(context, request.derive_helper(
+                         id_query, 'collect ' + query.entity + ' IDs for pagination'))
+                     try:
+@@ -722,6 +784,7 @@ class SqlDataServiceExecutor(QueryExecutor, MutationExecutor):
+         page = deepcopy(query)
+         page.slice = None
+         page.id_set_pagination = None
++        page.continuous_page_fetch = None
+         page.and_filter(BinaryExpr(
+             ColumnExpr("id"), BinaryOp.In,
+             ValueExpr(Value.List([Value.from_any(entity_id) for entity_id in page_ids]))))
+diff --git a/tests/provider/sqlite/test_continuous_pagination.py b/tests/provider/sqlite/test_continuous_pagination.py
+new file mode 100644
+index 0000000..7f2df5b
+--- /dev/null
++++ b/tests/provider/sqlite/test_continuous_pagination.py
+@@ -0,0 +1,113 @@
++import pytest
++from teaql.core.query import SelectQuery
++from teaql.core.expr import Expr
++from teaql.core.meta import EntityDescriptor, PropertyDescriptor
++from teaql.core.value import DataType
++from teaql.core.mutation import InsertCommand, MutationRequest, TraceNode
++from teaql.data_service import QueryRequest
++from teaql.runtime import RuntimeModule
++from teaql.runtime.context import InMemoryContinuousPageCursorStore
++from teaql.provider.sqlite import create_sqlite_service, SimpleSchemaProvider
++
++@pytest.fixture
++async def paging(tmp_path):
++    entity = EntityDescriptor('School')
++    entity.table_name_val = 'schools'
++    for name in ['id', 'version', 'capacity']:
++        prop = PropertyDescriptor(name, DataType.I64)
++        prop.column_name = name
++        entity.properties.append(prop)
++    schema = SimpleSchemaProvider(); schema.register_entity(entity)
++    service = create_sqlite_service(str(tmp_path / 'school.db'), schema)
++    context = RuntimeModule.new().entity(entity).into_context().with_schema_provider(service)
++    await context.ensure_schema()
++    for i in range(1, 6):
++        command = InsertCommand('School').value('id', i).value('version', 1).value('capacity', i * 100)
++        command.trace_chain = [TraceNode(comment='Seed runtime pagination fixture')]
++        await service.mutate(context, MutationRequest(command, "Seed runtime pagination fixture"))
++    statements = []
++    fetch = service.transport.fetch_all_sql
++    async def capture(query):
++        statements.append(query.sql)
++        return await fetch(query)
++    service.transport.fetch_all_sql = capture
++    return service, context, statements
++
++async def page(service, context, offset, descending=False, threshold=0, namespace='schools'):
++    query = SelectQuery('School').projects(['id', 'version', 'capacity']).filter(Expr.gte('capacity', threshold))
++    (query.order_desc if descending else query.order_asc)('id')
++    query.offset(offset).limit(2).optimize_for_continuous_page_fetch_with(namespace, 60)
++    rows = (await service.query(context, QueryRequest(query, _comment='Page Schools', _purpose='Check cursor semantics'))).rows
++    # prepare_for_list may add the normal version predicate, but the user's offset stays unchanged.
++    assert query.slice.offset == offset
++    return [r['id'] for r in rows]
++
++@pytest.mark.parametrize('descending,expected', [(False, [[1,2],[3,4],[5]]),(True,[[5,4],[3,2],[1]])])
++async def test_real_sqlite_cursor_seek(paging, descending, expected):
++    service, context, sql = paging
++    actual=[]
++    for offset in [0,2,4]:
++        actual.append(await page(service, context, offset, descending))
++        assert context.continuous_page_plan() == ('OFFSET_FALLBACK:FIRST_PAGE' if offset == 0 else 'CURSOR_SEEK')
++        if offset:
++            assert 'OFFSET 2' not in sql[-1].upper() and 'OFFSET 4' not in sql[-1].upper()
++            assert (' < ' if descending else ' > ') in sql[-1]
++    assert actual == expected
++
++async def test_cache_miss_then_seek_and_predicate_isolation(paging):
++    service, context, _ = paging
++    assert await page(service, context, 2) == [3,4]
++    assert context.continuous_page_plan() == 'OFFSET_FALLBACK:CACHE_MISS'
++    assert await page(service, context, 4) == [5]
++    assert context.continuous_page_plan() == 'CURSOR_SEEK'
++    assert await page(service, context, 2, threshold=300) == [5]
++    assert context.continuous_page_plan() == 'OFFSET_FALLBACK:CACHE_MISS'
++
++async def test_expiry_and_bounded_store(paging, monkeypatch):
++    service, context, _ = paging
++    store = InMemoryContinuousPageCursorStore(max_entries=1)
++    context.set_continuous_page_cursor_store(store)
++    await page(service, context, 0)
++    import teaql.runtime.context as module
++    now = module.time.time()
++    monkeypatch.setattr(module.time, 'time', lambda: now + 61)
++    assert await page(service, context, 2) == [3,4]
++    assert context.continuous_page_plan() == 'OFFSET_FALLBACK:CACHE_MISS'
++    await page(service, context, 0, namespace='other')
++    assert len(store._cursors) == 1
++
++async def test_store_failure_falls_back(paging):
++    service, context, _ = paging
++    class Broken:
++        def get(self, *args): raise OSError('unavailable')
++        def put(self, *args): raise OSError('unavailable')
++    context.set_continuous_page_cursor_store(Broken())
++    assert await page(service, context, 0) == [1,2]
++    assert context.continuous_page_plan() == 'OFFSET_FALLBACK:STORE_UNAVAILABLE'
++    assert await page(service, context, 2) == [3,4]
++    assert context.continuous_page_plan() == 'OFFSET_FALLBACK:STORE_UNAVAILABLE'
++
++async def test_composite_sort_falls_back_and_disabled_is_default(paging):
++    service, context, _ = paging
++    query = SelectQuery('School').order_desc('capacity').order_asc('id').offset(2).limit(2)
++    async def run(q):
++        return (await service.query(context, QueryRequest(q, _comment='Page Schools', _purpose='Check unsupported shape'))).rows
++    assert [r['id'] for r in await run(query)] == [3,2]
++    assert context.continuous_page_plan() == 'DISABLED'
++    query.optimize_for_continuous_page_fetch_with('unsupported', 60)
++    assert [r['id'] for r in await run(query)] == [3,2]
++    assert context.continuous_page_plan() == 'OFFSET_FALLBACK:ORDER_NOT_SEEKABLE_ID'
++
++async def test_counted_id_set_overflow_preserves_row_observation(paging):
++    from teaql.runtime.query_list import execute_typed_list
++    from teaql.core.request_tree import QueryOperation
++    service, context, _ = paging
++    context.insert_resource('dataService', service)
++    query = (SelectQuery('School').order_asc('id').offset(2).limit(2)
++             .optimize_pagination_with_id_set_config('counted-overflow', 60, 3)
++             .count_field('id', 'n').comment('Browse Schools').purpose('Check counted fallback'))
++    result = await execute_typed_list(context, QueryRequest(query), lambda row: row,
++        count_operation=QueryOperation('named-count', 'count_as', 'n'), count_alias='n')
++    assert [row['id'] for row in result] == [3,4] and result.total_count == 5
++    assert context.id_set_plan() == 'ID_SET_FALLBACK_LIMIT_EXCEEDED'
++    assert context.id_set_count() == (4, 'LOWER_BOUND')

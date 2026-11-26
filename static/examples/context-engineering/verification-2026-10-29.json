@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-10-29",
+  "timeZone": "Asia/Shanghai",
+  "sourceRepository": "https://github.com/teaql/teaql-agent-kit",
+  "sourceCommit": "76d4e2d474f91b8c2eeff63db871b622afe4a771",
+  "packageVersion": "0.5.0",
+  "nodeVersion": "v22.23.4",
+  "piSdkVersion": "1.4.0",
+  "verificationScope": "Local protocol and provider-boundary fixtures using Pi runtime with a deterministic faux provider. No network model, generation or database execution in this verification.",
+  "commands": [
+    "node --test --experimental-strip-types packages/agent-context-kit/test/integration/pi-runtime.test.ts packages/agent-context-kit/test/integration/pi-context.test.ts tests/context-runtime/skill-contract.test.mjs",
+    "node --experimental-strip-types packages/agent-context-kit/scripts/pi-runtime-trace.ts <trace-output.jsonl>"
+  ],
+  "checks": {
+    "tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  "committedSkill": {
+    "utf8Bytes": 20230,
+    "unicodeCodePoints": 20210,
+    "blocks": [
+      {
+        "id": "phase_modeling",
+        "contentUtf8Bytes": 11481,
+        "contentUnicodeCodePoints": 11469
+      },
+      {
+        "id": "phase_codegen",
+        "contentUtf8Bytes": 1859,
+        "contentUnicodeCodePoints": 1859
+      }
+    ],
+    "currentWorkspaceSkillDiffersFromCommit": true,
+    "measurement": "Source census only; these are not measured prompt-token savings. The focused actual-Skill test used the current workspace Skill; the census above uses the pinned committed Skill."
+  },
+  "providerRequests": [
+    {
+      "request": 1,
+      "activeBlockIds": [
+        "phase_modeling"
+      ],
+      "blockVisible": true,
+      "sourceBlockStillInSystemPrompt": false,
+      "ephemeralState": "absent"
+    },
+    {
+      "request": 2,
+      "activeBlockIds": [
+        "phase_modeling"
+      ],
+      "blockVisible": true,
+      "sourceBlockStillInSystemPrompt": false,
+      "ephemeralState": "original"
+    },
+    {
+      "request": 3,
+      "activeBlockIds": [
+        "phase_modeling"
+      ],
+      "blockVisible": true,
+      "sourceBlockStillInSystemPrompt": false,
+      "ephemeralState": "tombstone"
+    },
+    {
+      "request": 4,
+      "activeBlockIds": [],
+      "blockVisible": false,
+      "sourceBlockStillInSystemPrompt": false,
+      "ephemeralState": "tombstone"
+    }
+  ],
+  "persistentTranscript": {
+    "kind": "persistent_transcript",
+    "originalEphemeralPreserved": true,
+    "tombstonePersisted": false,
+    "activeBlockIdsAfterDiscard": []
+  },
+  "rawTraceSha256": "36a80f493be07ab29a921adab019ad5a1da2865ea932f45e815a0a1e607f506d",
+  "retainedOrderExample": {
+    "source": "/examples/order/p2-insights/native/java/OrderCheck.java",
+    "sourceSha256": "2fb30ece078532bca29556cda82af2916b8127254d24347033c7971ef98ae037",
+    "receipt": "/examples/order/p2-insights/evidence/native-sqlite-2026-10-27.json",
+    "qualification": "published-runtime"
+  },
+  "sourceFiles": [
+    {
+      "path": "skills/build-teaql-app/SKILL.md",
+      "sourceUrl": "https://github.com/teaql/teaql-agent-kit/blob/76d4e2d474f91b8c2eeff63db871b622afe4a771/skills/build-teaql-app/SKILL.md",
+      "committedSha256": "741899165cf706095add73bf8de2539384e93b395033283cf2ac10e13dd308ef"
+    },
+    {
+      "path": "packages/agent-context-kit/docs/protocol-v1.md",
+      "sourceUrl": "https://github.com/teaql/teaql-agent-kit/blob/76d4e2d474f91b8c2eeff63db871b622afe4a771/packages/agent-context-kit/docs/protocol-v1.md",
+      "committedSha256": "10b1897113937dd582969371f0814f20e2ce0db2e4b00429a965e983bc2f141e"
+    },
+    {
+      "path": "packages/agent-context-kit/docs/context-access.md",
+      "sourceUrl": "https://github.com/teaql/teaql-agent-kit/blob/76d4e2d474f91b8c2eeff63db871b622afe4a771/packages/agent-context-kit/docs/context-access.md",
+      "committedSha256": "4da3f1735d5e30254b3834840333520cfa1349cabbfb715851763069f4f85e02"
+    },
+    {
+      "path": "packages/agent-context-kit/test/integration/pi-runtime.test.ts",
+      "sourceUrl": "https://github.com/teaql/teaql-agent-kit/blob/76d4e2d474f91b8c2eeff63db871b622afe4a771/packages/agent-context-kit/test/integration/pi-runtime.test.ts",
+      "committedSha256": "87af428310844dac3b9592338c03ceb6f25822c8e8dcee8af4c626e035522910"
+    },
+    {
+      "path": "packages/agent-context-kit/test/integration/pi-context.test.ts",
+      "sourceUrl": "https://github.com/teaql/teaql-agent-kit/blob/76d4e2d474f91b8c2eeff63db871b622afe4a771/packages/agent-context-kit/test/integration/pi-context.test.ts",
+      "committedSha256": "979dd45ff67444e87c30d9f8d454145da2fb6ec7b9739458b1625a176ec5d723"
+    },
+    {
+      "path": "packages/agent-context-kit/scripts/pi-runtime-trace.ts",
+      "sourceUrl": "https://github.com/teaql/teaql-agent-kit/blob/76d4e2d474f91b8c2eeff63db871b622afe4a771/packages/agent-context-kit/scripts/pi-runtime-trace.ts",
+      "committedSha256": "47a48bc01282835a7ba24919567c9bbd8e64ba0444557395a755db3994287e9e"
+    },
+    {
+      "path": "docs/agent-feature-activation.md",
+      "sourceUrl": "https://github.com/teaql/teaql-agent-kit/blob/76d4e2d474f91b8c2eeff63db871b622afe4a771/docs/agent-feature-activation.md",
+      "committedSha256": "5e47e1aae832c7ab4605a1ba02af6905823c0f0ca57e8198b392298294c2dc05"
+    },
+    {
+      "path": "docs/t003-business-repair-verification.md",
+      "sourceUrl": "https://github.com/teaql/teaql-agent-kit/blob/76d4e2d474f91b8c2eeff63db871b622afe4a771/docs/t003-business-repair-verification.md",
+      "committedSha256": "e438e54325157e6f1cb2108222dddcfceaa34ed3a47d62b5a09b0ca4ad09769f"
+    }
+  ],
+  "limitations": [
+    "No production token, billing, latency or task-success uplift is measured.",
+    "The lifecycle fixture and dedicated marker-policy fixture exercise different entry points; this does not prove a fully composed seven-language workflow.",
+    "Trusted discard and marker enforcement require the selected host integration. A Skill declaration alone does not activate enforcement.",
+    "Published runtime and generator pending-release qualifications in existing School/Order receipts remain unchanged."
+  ],
+  "status": "PASS"
+}

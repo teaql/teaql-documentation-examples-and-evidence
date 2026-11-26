@@ -1,0 +1,3576 @@
+[
+  {
+    "label": "typescript-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-runtime-rev-parse-1793104073819.log",
+    "startedAt": "2026-10-27T12:27:53.820Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:27:53.838Z"
+  },
+  {
+    "label": "typescript-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-runtime-rev-parse-1793104073838.log",
+    "startedAt": "2026-10-27T12:27:53.838Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:27:53.854Z"
+  },
+  {
+    "label": "typescript-runtime-status",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "status",
+      "--porcelain",
+      "--",
+      ".",
+      ":(exclude)dist/**"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-runtime-status-1793104073854.log",
+    "startedAt": "2026-10-27T12:27:53.855Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:27:53.875Z"
+  },
+  {
+    "label": "typescript-runtime-ls-files",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-runtime-ls-files-1793104073876.log",
+    "startedAt": "2026-10-27T12:27:53.876Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:27:53.894Z"
+  },
+  {
+    "label": "typescript-resolved-dependencies",
+    "executable": "node",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/scripts/school-typescript-resolution.mjs",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {},
+    "log": "complete-typescript-resolved-dependencies-1793104073907.log",
+    "startedAt": "2026-10-27T12:27:53.907Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:27:53.962Z"
+  },
+  {
+    "label": "typescript-bootstrap",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "bootstrap"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite"
+    },
+    "log": "complete-typescript-bootstrap-1793104073966.log",
+    "startedAt": "2026-10-27T12:27:53.966Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:27:55.241Z"
+  },
+  {
+    "label": "typescript-database-bootstrap",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "bootstrap",
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-database-bootstrap-1793104075241.log",
+    "startedAt": "2026-10-27T12:27:55.241Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:27:55.301Z"
+  },
+  {
+    "label": "typescript-bootstrap",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "bootstrap"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite"
+    },
+    "log": "complete-typescript-bootstrap-1793104075302.log",
+    "startedAt": "2026-10-27T12:27:55.302Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:27:56.573Z"
+  },
+  {
+    "label": "typescript-database-bootstrap",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "bootstrap",
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-database-bootstrap-1793104076573.log",
+    "startedAt": "2026-10-27T12:27:56.573Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:27:56.634Z"
+  },
+  {
+    "label": "typescript-seed",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "seed"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite"
+    },
+    "log": "complete-typescript-seed-1793104076635.log",
+    "startedAt": "2026-10-27T12:27:56.635Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:27:57.909Z"
+  },
+  {
+    "label": "typescript-database-seed",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "seed",
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-database-seed-1793104077909.log",
+    "startedAt": "2026-10-27T12:27:57.909Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:27:57.967Z"
+  },
+  {
+    "label": "typescript-clone-rollback",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys; from pathlib import Path; source=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True); target=sqlite3.connect(sys.argv[2]); source.backup(target); target.close(); source.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/rollback-1793104077967.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-clone-rollback-1793104077967.log",
+    "startedAt": "2026-10-27T12:27:57.967Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:27:58.026Z"
+  },
+  {
+    "label": "typescript-rollback-probe",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "rollback-probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/rollback-1793104077967.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/rollback-1793104077967.sqlite"
+    },
+    "log": "complete-typescript-rollback-probe-1793104078027.log",
+    "startedAt": "2026-10-27T12:27:58.027Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:27:59.275Z"
+  },
+  {
+    "label": "typescript-database-rollback-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/rollback-1793104077967.sqlite",
+      "rollback-probe",
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-database-rollback-probe-1793104079276.log",
+    "startedAt": "2026-10-27T12:27:59.276Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:27:59.336Z"
+  },
+  {
+    "label": "typescript-complete-omission-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys; from pathlib import Path; source=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True); target=sqlite3.connect(sys.argv[2]); source.backup(target); target.close(); source.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/omission.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-omission-clone-1793104079337.log",
+    "startedAt": "2026-10-27T12:27:59.337Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:27:59.400Z"
+  },
+  {
+    "label": "typescript-complete-omission-before-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/omission.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/omission-before-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/omission-before-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-omission-before-database-1793104079400.log",
+    "startedAt": "2026-10-27T12:27:59.400Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:27:59.462Z"
+  },
+  {
+    "label": "typescript-complete-omission-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "omission-probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/omission.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/omission.sqlite"
+    },
+    "log": "complete-typescript-complete-omission-native-1793104079463.log",
+    "startedAt": "2026-10-27T12:27:59.463Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:00.725Z"
+  },
+  {
+    "label": "typescript-complete-omission-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/omission.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/omission-after-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/omission-after-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-omission-after-database-1793104080726.log",
+    "startedAt": "2026-10-27T12:28:00.726Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:00.784Z"
+  },
+  {
+    "label": "typescript-complete-omission-read-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "complete-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/omission.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/omission.sqlite"
+    },
+    "log": "complete-typescript-complete-omission-read-native-1793104080785.log",
+    "startedAt": "2026-10-27T12:28:00.785Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:02.044Z"
+  },
+  {
+    "label": "typescript-complete-omission-readback-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/omission.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/omission-readback-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/omission-readback-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-omission-readback-database-1793104082052.log",
+    "startedAt": "2026-10-27T12:28:02.052Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:02.112Z"
+  },
+  {
+    "label": "typescript-complete-remove-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys; from pathlib import Path; source=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True); target=sqlite3.connect(sys.argv[2]); source.backup(target); target.close(); source.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-remove-clone-1793104082112.log",
+    "startedAt": "2026-10-27T12:28:02.112Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:02.173Z"
+  },
+  {
+    "label": "typescript-complete-remove-before-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-before-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-before-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-remove-before-database-1793104082174.log",
+    "startedAt": "2026-10-27T12:28:02.174Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:02.234Z"
+  },
+  {
+    "label": "typescript-complete-remove-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "remove-line"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove.sqlite"
+    },
+    "log": "complete-typescript-complete-remove-native-1793104082234.log",
+    "startedAt": "2026-10-27T12:28:02.234Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:03.489Z"
+  },
+  {
+    "label": "typescript-complete-remove-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-after-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-after-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-remove-after-database-1793104083489.log",
+    "startedAt": "2026-10-27T12:28:03.489Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:03.546Z"
+  },
+  {
+    "label": "typescript-complete-remove-read-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "complete-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove.sqlite"
+    },
+    "log": "complete-typescript-complete-remove-read-native-1793104083547.log",
+    "startedAt": "2026-10-27T12:28:03.547Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:04.799Z"
+  },
+  {
+    "label": "typescript-complete-remove-readback-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-readback-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-readback-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-remove-readback-database-1793104084799.log",
+    "startedAt": "2026-10-27T12:28:04.799Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:04.859Z"
+  },
+  {
+    "label": "typescript-complete-remove-conflict-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys; from pathlib import Path; source=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True); target=sqlite3.connect(sys.argv[2]); source.backup(target); target.close(); source.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-conflict.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-remove-conflict-clone-1793104084859.log",
+    "startedAt": "2026-10-27T12:28:04.859Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:04.921Z"
+  },
+  {
+    "label": "typescript-complete-remove-conflict-before-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-conflict.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-conflict-before-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-conflict-before-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-remove-conflict-before-database-1793104084921.log",
+    "startedAt": "2026-10-27T12:28:04.921Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:04.980Z"
+  },
+  {
+    "label": "typescript-complete-remove-conflict-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "remove-conflict"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-conflict.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-conflict.sqlite"
+    },
+    "log": "complete-typescript-complete-remove-conflict-native-1793104084980.log",
+    "startedAt": "2026-10-27T12:28:04.980Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:06.258Z"
+  },
+  {
+    "label": "typescript-complete-remove-conflict-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-conflict.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-conflict-after-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-conflict-after-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-remove-conflict-after-database-1793104086258.log",
+    "startedAt": "2026-10-27T12:28:06.258Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:06.319Z"
+  },
+  {
+    "label": "typescript-complete-remove-conflict-read-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "complete-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-conflict.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-conflict.sqlite"
+    },
+    "log": "complete-typescript-complete-remove-conflict-read-native-1793104086319.log",
+    "startedAt": "2026-10-27T12:28:06.320Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:07.571Z"
+  },
+  {
+    "label": "typescript-complete-remove-conflict-readback-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-conflict.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-conflict-readback-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/remove-conflict-readback-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-remove-conflict-readback-database-1793104087572.log",
+    "startedAt": "2026-10-27T12:28:07.572Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:07.632Z"
+  },
+  {
+    "label": "typescript-complete-states-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys; from pathlib import Path; source=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True); target=sqlite3.connect(sys.argv[2]); source.backup(target); target.close(); source.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-states-clone-1793104087633.log",
+    "startedAt": "2026-10-27T12:28:07.633Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:07.695Z"
+  },
+  {
+    "label": "typescript-complete-states-before-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states-before-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states-before-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-states-before-database-1793104087695.log",
+    "startedAt": "2026-10-27T12:28:07.695Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:07.757Z"
+  },
+  {
+    "label": "typescript-complete-state-draft-repeat-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "transition"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NEXT_STATUS": "1001"
+    },
+    "log": "complete-typescript-complete-state-draft-repeat-native-1793104087757.log",
+    "startedAt": "2026-10-27T12:28:07.757Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:09.034Z"
+  },
+  {
+    "label": "typescript-complete-state-draft-repeat-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-draft-repeat-after-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-draft-repeat-after-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-draft-repeat-after-database-1793104089034.log",
+    "startedAt": "2026-10-27T12:28:09.035Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:09.094Z"
+  },
+  {
+    "label": "typescript-complete-state-draft-repeat-read-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "complete-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite"
+    },
+    "log": "complete-typescript-complete-state-draft-repeat-read-native-1793104089094.log",
+    "startedAt": "2026-10-27T12:28:09.094Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:10.371Z"
+  },
+  {
+    "label": "typescript-complete-state-draft-repeat-readback-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-draft-repeat-readback-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-draft-repeat-readback-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-draft-repeat-readback-database-1793104090371.log",
+    "startedAt": "2026-10-27T12:28:10.372Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:10.434Z"
+  },
+  {
+    "label": "typescript-complete-state-confirm-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "transition"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NEXT_STATUS": "1002"
+    },
+    "log": "complete-typescript-complete-state-confirm-native-1793104090435.log",
+    "startedAt": "2026-10-27T12:28:10.435Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:11.706Z"
+  },
+  {
+    "label": "typescript-complete-state-confirm-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-confirm-after-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-confirm-after-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-confirm-after-database-1793104091707.log",
+    "startedAt": "2026-10-27T12:28:11.707Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:11.766Z"
+  },
+  {
+    "label": "typescript-complete-state-confirm-read-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "complete-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite"
+    },
+    "log": "complete-typescript-complete-state-confirm-read-native-1793104091767.log",
+    "startedAt": "2026-10-27T12:28:11.767Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:13.005Z"
+  },
+  {
+    "label": "typescript-complete-state-confirm-readback-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-confirm-readback-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-confirm-readback-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-confirm-readback-database-1793104093005.log",
+    "startedAt": "2026-10-27T12:28:13.005Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:13.061Z"
+  },
+  {
+    "label": "typescript-complete-state-confirmed-repeat-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "transition"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NEXT_STATUS": "1002"
+    },
+    "log": "complete-typescript-complete-state-confirmed-repeat-native-1793104093062.log",
+    "startedAt": "2026-10-27T12:28:13.062Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:14.357Z"
+  },
+  {
+    "label": "typescript-complete-state-confirmed-repeat-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-confirmed-repeat-after-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-confirmed-repeat-after-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-confirmed-repeat-after-database-1793104094357.log",
+    "startedAt": "2026-10-27T12:28:14.357Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:14.415Z"
+  },
+  {
+    "label": "typescript-complete-state-confirmed-repeat-read-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "complete-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite"
+    },
+    "log": "complete-typescript-complete-state-confirmed-repeat-read-native-1793104094416.log",
+    "startedAt": "2026-10-27T12:28:14.416Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:15.670Z"
+  },
+  {
+    "label": "typescript-complete-state-confirmed-repeat-readback-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-confirmed-repeat-readback-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-confirmed-repeat-readback-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-confirmed-repeat-readback-database-1793104095671.log",
+    "startedAt": "2026-10-27T12:28:15.671Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:15.731Z"
+  },
+  {
+    "label": "typescript-complete-state-revert-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "transition"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NEXT_STATUS": "1001"
+    },
+    "log": "complete-typescript-complete-state-revert-native-1793104095731.log",
+    "startedAt": "2026-10-27T12:28:15.731Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:16.979Z"
+  },
+  {
+    "label": "typescript-complete-state-revert-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-revert-after-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-revert-after-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-revert-after-database-1793104096980.log",
+    "startedAt": "2026-10-27T12:28:16.980Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:17.043Z"
+  },
+  {
+    "label": "typescript-complete-state-revert-read-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "complete-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite"
+    },
+    "log": "complete-typescript-complete-state-revert-read-native-1793104097043.log",
+    "startedAt": "2026-10-27T12:28:17.043Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:18.301Z"
+  },
+  {
+    "label": "typescript-complete-state-revert-readback-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-revert-readback-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-revert-readback-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-revert-readback-database-1793104098302.log",
+    "startedAt": "2026-10-27T12:28:18.302Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:18.365Z"
+  },
+  {
+    "label": "typescript-complete-state-confirmed-edit-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "guard-edit"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite"
+    },
+    "log": "complete-typescript-complete-state-confirmed-edit-native-1793104098366.log",
+    "startedAt": "2026-10-27T12:28:18.366Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:19.662Z"
+  },
+  {
+    "label": "typescript-complete-state-confirmed-edit-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-confirmed-edit-after-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-confirmed-edit-after-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-confirmed-edit-after-database-1793104099668.log",
+    "startedAt": "2026-10-27T12:28:19.668Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:19.730Z"
+  },
+  {
+    "label": "typescript-complete-state-confirmed-edit-read-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "complete-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite"
+    },
+    "log": "complete-typescript-complete-state-confirmed-edit-read-native-1793104099732.log",
+    "startedAt": "2026-10-27T12:28:19.732Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:21.017Z"
+  },
+  {
+    "label": "typescript-complete-state-confirmed-edit-readback-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-confirmed-edit-readback-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-confirmed-edit-readback-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-confirmed-edit-readback-database-1793104101018.log",
+    "startedAt": "2026-10-27T12:28:21.018Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:21.078Z"
+  },
+  {
+    "label": "typescript-complete-state-cancel-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "transition"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NEXT_STATUS": "1003"
+    },
+    "log": "complete-typescript-complete-state-cancel-native-1793104101078.log",
+    "startedAt": "2026-10-27T12:28:21.078Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:22.347Z"
+  },
+  {
+    "label": "typescript-complete-state-cancel-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancel-after-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancel-after-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-cancel-after-database-1793104102348.log",
+    "startedAt": "2026-10-27T12:28:22.348Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:22.409Z"
+  },
+  {
+    "label": "typescript-complete-state-cancel-read-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "complete-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite"
+    },
+    "log": "complete-typescript-complete-state-cancel-read-native-1793104102409.log",
+    "startedAt": "2026-10-27T12:28:22.409Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:23.706Z"
+  },
+  {
+    "label": "typescript-complete-state-cancel-readback-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancel-readback-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancel-readback-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-cancel-readback-database-1793104103707.log",
+    "startedAt": "2026-10-27T12:28:23.707Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:23.768Z"
+  },
+  {
+    "label": "typescript-complete-state-cancelled-edit-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "guard-edit"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite"
+    },
+    "log": "complete-typescript-complete-state-cancelled-edit-native-1793104103768.log",
+    "startedAt": "2026-10-27T12:28:23.768Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:25.049Z"
+  },
+  {
+    "label": "typescript-complete-state-cancelled-edit-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancelled-edit-after-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancelled-edit-after-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-cancelled-edit-after-database-1793104105049.log",
+    "startedAt": "2026-10-27T12:28:25.049Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:25.120Z"
+  },
+  {
+    "label": "typescript-complete-state-cancelled-edit-read-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "complete-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite"
+    },
+    "log": "complete-typescript-complete-state-cancelled-edit-read-native-1793104105121.log",
+    "startedAt": "2026-10-27T12:28:25.121Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:26.419Z"
+  },
+  {
+    "label": "typescript-complete-state-cancelled-edit-readback-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancelled-edit-readback-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancelled-edit-readback-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-cancelled-edit-readback-database-1793104106420.log",
+    "startedAt": "2026-10-27T12:28:26.420Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:26.482Z"
+  },
+  {
+    "label": "typescript-complete-state-cancelled-confirm-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "transition"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NEXT_STATUS": "1002"
+    },
+    "log": "complete-typescript-complete-state-cancelled-confirm-native-1793104106482.log",
+    "startedAt": "2026-10-27T12:28:26.482Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:27.742Z"
+  },
+  {
+    "label": "typescript-complete-state-cancelled-confirm-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancelled-confirm-after-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancelled-confirm-after-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-cancelled-confirm-after-database-1793104107742.log",
+    "startedAt": "2026-10-27T12:28:27.742Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:27.802Z"
+  },
+  {
+    "label": "typescript-complete-state-cancelled-confirm-read-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "complete-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite"
+    },
+    "log": "complete-typescript-complete-state-cancelled-confirm-read-native-1793104107802.log",
+    "startedAt": "2026-10-27T12:28:27.802Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:29.062Z"
+  },
+  {
+    "label": "typescript-complete-state-cancelled-confirm-readback-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancelled-confirm-readback-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancelled-confirm-readback-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-cancelled-confirm-readback-database-1793104109062.log",
+    "startedAt": "2026-10-27T12:28:29.062Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:29.121Z"
+  },
+  {
+    "label": "typescript-complete-state-cancelled-draft-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "transition"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NEXT_STATUS": "1001"
+    },
+    "log": "complete-typescript-complete-state-cancelled-draft-native-1793104109122.log",
+    "startedAt": "2026-10-27T12:28:29.122Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:30.374Z"
+  },
+  {
+    "label": "typescript-complete-state-cancelled-draft-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancelled-draft-after-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancelled-draft-after-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-cancelled-draft-after-database-1793104110375.log",
+    "startedAt": "2026-10-27T12:28:30.375Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:30.434Z"
+  },
+  {
+    "label": "typescript-complete-state-cancelled-draft-read-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "complete-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite"
+    },
+    "log": "complete-typescript-complete-state-cancelled-draft-read-native-1793104110434.log",
+    "startedAt": "2026-10-27T12:28:30.434Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:31.681Z"
+  },
+  {
+    "label": "typescript-complete-state-cancelled-draft-readback-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancelled-draft-readback-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancelled-draft-readback-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-cancelled-draft-readback-database-1793104111681.log",
+    "startedAt": "2026-10-27T12:28:31.681Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:31.742Z"
+  },
+  {
+    "label": "typescript-complete-state-cancelled-repeat-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "transition"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NEXT_STATUS": "1003"
+    },
+    "log": "complete-typescript-complete-state-cancelled-repeat-native-1793104111743.log",
+    "startedAt": "2026-10-27T12:28:31.743Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:32.983Z"
+  },
+  {
+    "label": "typescript-complete-state-cancelled-repeat-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancelled-repeat-after-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancelled-repeat-after-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-cancelled-repeat-after-database-1793104112983.log",
+    "startedAt": "2026-10-27T12:28:32.983Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:33.046Z"
+  },
+  {
+    "label": "typescript-complete-state-cancelled-repeat-read-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "complete-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite"
+    },
+    "log": "complete-typescript-complete-state-cancelled-repeat-read-native-1793104113046.log",
+    "startedAt": "2026-10-27T12:28:33.046Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:34.277Z"
+  },
+  {
+    "label": "typescript-complete-state-cancelled-repeat-readback-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancelled-repeat-readback-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-cancelled-repeat-readback-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-cancelled-repeat-readback-database-1793104114277.log",
+    "startedAt": "2026-10-27T12:28:34.277Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:34.341Z"
+  },
+  {
+    "label": "typescript-complete-state-direct-cancel-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "transition"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_TARGET": "ORD-2026-1002",
+      "ORDER_NEXT_STATUS": "1003"
+    },
+    "log": "complete-typescript-complete-state-direct-cancel-native-1793104114341.log",
+    "startedAt": "2026-10-27T12:28:34.341Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:35.571Z"
+  },
+  {
+    "label": "typescript-complete-state-direct-cancel-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-direct-cancel-after-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-direct-cancel-after-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-direct-cancel-after-database-1793104115574.log",
+    "startedAt": "2026-10-27T12:28:35.574Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:35.634Z"
+  },
+  {
+    "label": "typescript-complete-state-direct-cancel-read-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "complete-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite"
+    },
+    "log": "complete-typescript-complete-state-direct-cancel-read-native-1793104115634.log",
+    "startedAt": "2026-10-27T12:28:35.634Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:36.850Z"
+  },
+  {
+    "label": "typescript-complete-state-direct-cancel-readback-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-direct-cancel-readback-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-direct-cancel-readback-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-direct-cancel-readback-database-1793104116850.log",
+    "startedAt": "2026-10-27T12:28:36.851Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:36.915Z"
+  },
+  {
+    "label": "typescript-complete-state-unknown-target-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "transition"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_TARGET": "ORD-2026-1003",
+      "ORDER_NEXT_STATUS": "9999"
+    },
+    "log": "complete-typescript-complete-state-unknown-target-native-1793104116916.log",
+    "startedAt": "2026-10-27T12:28:36.916Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:38.131Z"
+  },
+  {
+    "label": "typescript-complete-state-unknown-target-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-unknown-target-after-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-unknown-target-after-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-unknown-target-after-database-1793104118132.log",
+    "startedAt": "2026-10-27T12:28:38.133Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:38.192Z"
+  },
+  {
+    "label": "typescript-complete-state-unknown-target-read-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "complete-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite"
+    },
+    "log": "complete-typescript-complete-state-unknown-target-read-native-1793104118193.log",
+    "startedAt": "2026-10-27T12:28:38.193Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:39.426Z"
+  },
+  {
+    "label": "typescript-complete-state-unknown-target-readback-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1-complete/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/states.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-unknown-target-readback-before.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/complete-rounds-iX9vsO/state-unknown-target-readback-plan.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-complete-state-unknown-target-readback-database-1793104119427.log",
+    "startedAt": "2026-10-27T12:28:39.427Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:39.484Z"
+  },
+  {
+    "label": "typescript-p1-stale-order-1-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys; from pathlib import Path; source=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True); target=sqlite3.connect(sys.argv[2]); source.backup(target); target.close(); source.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/order.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-stale-order-1-clone-1793104119486.log",
+    "startedAt": "2026-10-27T12:28:39.486Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:39.551Z"
+  },
+  {
+    "label": "typescript-p1-stale-order-1-database-before",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/before-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-stale-order-1-database-before-1793104119551.log",
+    "startedAt": "2026-10-27T12:28:39.551Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:39.610Z"
+  },
+  {
+    "label": "typescript-p1-stale-order-1-worker-a",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "worker"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/order.sqlite",
+      "ORDER_WORKER": "a",
+      "ORDER_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1",
+      "ORDER_RELEASE": "a.release",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NOTE": "Delivery note from writer A"
+    },
+    "log": "complete-typescript-p1-stale-order-1-worker-a-1793104119610.log",
+    "startedAt": "2026-10-27T12:28:39.611Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:41.087Z"
+  },
+  {
+    "label": "typescript-p1-stale-order-1-worker-b",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "worker"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/order.sqlite",
+      "ORDER_WORKER": "b",
+      "ORDER_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1",
+      "ORDER_RELEASE": "b.release",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NOTE": "Delivery note from writer B"
+    },
+    "log": "complete-typescript-p1-stale-order-1-worker-b-1793104119611.log",
+    "startedAt": "2026-10-27T12:28:39.611Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:40.973Z"
+  },
+  {
+    "label": "typescript-p1-stale-order-1-database-barrier",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/barrier-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-stale-order-1-database-barrier-1793104120891.log",
+    "startedAt": "2026-10-27T12:28:40.891Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:40.953Z"
+  },
+  {
+    "label": "typescript-p1-stale-order-1-database-winner",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/winner-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-stale-order-1-database-winner-1793104120973.log",
+    "startedAt": "2026-10-27T12:28:40.973Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:41.036Z"
+  },
+  {
+    "label": "typescript-p1-stale-order-1-database-after",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/after-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-stale-order-1-database-after-1793104121104.log",
+    "startedAt": "2026-10-27T12:28:41.104Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:41.280Z"
+  },
+  {
+    "label": "typescript-p1-read",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "p1-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/order.sqlite"
+    },
+    "log": "complete-typescript-p1-read-1793104121282.log",
+    "startedAt": "2026-10-27T12:28:41.282Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:42.524Z"
+  },
+  {
+    "label": "typescript-p1-stale-order-1-database-readback",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/stale-order-1/readback-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-stale-order-1-database-readback-1793104122525.log",
+    "startedAt": "2026-10-27T12:28:42.525Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:42.582Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-1-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys; from pathlib import Path; source=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True); target=sqlite3.connect(sys.argv[2]); source.backup(target); target.close(); source.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1/order.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-same-1-clone-1793104122583.log",
+    "startedAt": "2026-10-27T12:28:42.583Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:42.642Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-1-database-before",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1/before-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-same-1-database-before-1793104122643.log",
+    "startedAt": "2026-10-27T12:28:42.643Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:42.698Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-1-worker-a",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "worker"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1/order.sqlite",
+      "ORDER_WORKER": "a",
+      "ORDER_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1",
+      "ORDER_RELEASE": "release",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NOTE": "Delivery note from writer A"
+    },
+    "log": "complete-typescript-p1-concurrent-same-1-worker-a-1793104122699.log",
+    "startedAt": "2026-10-27T12:28:42.699Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:44.089Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-1-worker-b",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "worker"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1/order.sqlite",
+      "ORDER_WORKER": "b",
+      "ORDER_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1",
+      "ORDER_RELEASE": "release",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NOTE": "Delivery note from writer B"
+    },
+    "log": "complete-typescript-p1-concurrent-same-1-worker-b-1793104122700.log",
+    "startedAt": "2026-10-27T12:28:42.700Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:44.083Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-1-database-barrier",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1/barrier-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-same-1-database-barrier-1793104123990.log",
+    "startedAt": "2026-10-27T12:28:43.990Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:44.055Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-1-database-after",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1/after-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-same-1-database-after-1793104124089.log",
+    "startedAt": "2026-10-27T12:28:44.090Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:44.152Z"
+  },
+  {
+    "label": "typescript-p1-read",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "p1-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1/order.sqlite"
+    },
+    "log": "complete-typescript-p1-read-1793104124152.log",
+    "startedAt": "2026-10-27T12:28:44.152Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:45.398Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-1-database-readback",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-1/readback-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-same-1-database-readback-1793104125399.log",
+    "startedAt": "2026-10-27T12:28:45.399Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:45.457Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-2-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys; from pathlib import Path; source=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True); target=sqlite3.connect(sys.argv[2]); source.backup(target); target.close(); source.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2/order.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-same-2-clone-1793104125458.log",
+    "startedAt": "2026-10-27T12:28:45.458Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:45.519Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-2-database-before",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2/before-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-same-2-database-before-1793104125519.log",
+    "startedAt": "2026-10-27T12:28:45.520Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:45.580Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-2-worker-a",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "worker"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2/order.sqlite",
+      "ORDER_WORKER": "a",
+      "ORDER_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2",
+      "ORDER_RELEASE": "release",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NOTE": "Delivery note from writer A"
+    },
+    "log": "complete-typescript-p1-concurrent-same-2-worker-a-1793104125580.log",
+    "startedAt": "2026-10-27T12:28:45.580Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:47.000Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-2-worker-b",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "worker"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2/order.sqlite",
+      "ORDER_WORKER": "b",
+      "ORDER_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2",
+      "ORDER_RELEASE": "release",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NOTE": "Delivery note from writer B"
+    },
+    "log": "complete-typescript-p1-concurrent-same-2-worker-b-1793104125581.log",
+    "startedAt": "2026-10-27T12:28:45.581Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:46.992Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-2-database-barrier",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2/barrier-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-same-2-database-barrier-1793104126891.log",
+    "startedAt": "2026-10-27T12:28:46.891Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:46.960Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-2-database-after",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2/after-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-same-2-database-after-1793104127001.log",
+    "startedAt": "2026-10-27T12:28:47.001Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:47.062Z"
+  },
+  {
+    "label": "typescript-p1-read",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "p1-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2/order.sqlite"
+    },
+    "log": "complete-typescript-p1-read-1793104127063.log",
+    "startedAt": "2026-10-27T12:28:47.063Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:48.312Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-2-database-readback",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-2/readback-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-same-2-database-readback-1793104128312.log",
+    "startedAt": "2026-10-27T12:28:48.312Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:48.379Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-3-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys; from pathlib import Path; source=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True); target=sqlite3.connect(sys.argv[2]); source.backup(target); target.close(); source.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3/order.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-same-3-clone-1793104128380.log",
+    "startedAt": "2026-10-27T12:28:48.380Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:48.442Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-3-database-before",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3/before-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-same-3-database-before-1793104128442.log",
+    "startedAt": "2026-10-27T12:28:48.442Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:48.501Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-3-worker-a",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "worker"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3/order.sqlite",
+      "ORDER_WORKER": "a",
+      "ORDER_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3",
+      "ORDER_RELEASE": "release",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NOTE": "Delivery note from writer A"
+    },
+    "log": "complete-typescript-p1-concurrent-same-3-worker-a-1793104128502.log",
+    "startedAt": "2026-10-27T12:28:48.502Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:49.880Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-3-worker-b",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "worker"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3/order.sqlite",
+      "ORDER_WORKER": "b",
+      "ORDER_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3",
+      "ORDER_RELEASE": "release",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NOTE": "Delivery note from writer B"
+    },
+    "log": "complete-typescript-p1-concurrent-same-3-worker-b-1793104128503.log",
+    "startedAt": "2026-10-27T12:28:48.503Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:49.886Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-3-database-barrier",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3/barrier-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-same-3-database-barrier-1793104129785.log",
+    "startedAt": "2026-10-27T12:28:49.786Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:49.849Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-3-database-after",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3/after-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-same-3-database-after-1793104129887.log",
+    "startedAt": "2026-10-27T12:28:49.887Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:49.951Z"
+  },
+  {
+    "label": "typescript-p1-read",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "p1-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3/order.sqlite"
+    },
+    "log": "complete-typescript-p1-read-1793104129951.log",
+    "startedAt": "2026-10-27T12:28:49.952Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:51.202Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-same-3-database-readback",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-same-3/readback-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-same-3-database-readback-1793104131203.log",
+    "startedAt": "2026-10-27T12:28:51.203Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:51.269Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-1-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys; from pathlib import Path; source=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True); target=sqlite3.connect(sys.argv[2]); source.backup(target); target.close(); source.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1/order.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-distinct-1-clone-1793104131270.log",
+    "startedAt": "2026-10-27T12:28:51.270Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:51.335Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-1-database-before",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1/before-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-distinct-1-database-before-1793104131336.log",
+    "startedAt": "2026-10-27T12:28:51.336Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:51.395Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-1-worker-a",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "worker"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1/order.sqlite",
+      "ORDER_WORKER": "a",
+      "ORDER_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1",
+      "ORDER_RELEASE": "release",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NOTE": "Delivery note from writer A"
+    },
+    "log": "complete-typescript-p1-concurrent-distinct-1-worker-a-1793104131396.log",
+    "startedAt": "2026-10-27T12:28:51.396Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:52.780Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-1-worker-b",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "worker"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1/order.sqlite",
+      "ORDER_WORKER": "b",
+      "ORDER_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1",
+      "ORDER_RELEASE": "release",
+      "ORDER_TARGET": "ORD-2026-1002",
+      "ORDER_NOTE": "Delivery note from writer B"
+    },
+    "log": "complete-typescript-p1-concurrent-distinct-1-worker-b-1793104131397.log",
+    "startedAt": "2026-10-27T12:28:51.397Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:52.787Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-1-database-barrier",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1/barrier-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-distinct-1-database-barrier-1793104132694.log",
+    "startedAt": "2026-10-27T12:28:52.694Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:52.753Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-1-database-after",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1/after-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-distinct-1-database-after-1793104132788.log",
+    "startedAt": "2026-10-27T12:28:52.788Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:52.850Z"
+  },
+  {
+    "label": "typescript-p1-read",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "p1-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1/order.sqlite"
+    },
+    "log": "complete-typescript-p1-read-1793104132850.log",
+    "startedAt": "2026-10-27T12:28:52.851Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:54.090Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-1-database-readback",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-1/readback-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-distinct-1-database-readback-1793104134091.log",
+    "startedAt": "2026-10-27T12:28:54.091Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:54.152Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-2-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys; from pathlib import Path; source=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True); target=sqlite3.connect(sys.argv[2]); source.backup(target); target.close(); source.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2/order.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-distinct-2-clone-1793104134153.log",
+    "startedAt": "2026-10-27T12:28:54.153Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:54.213Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-2-database-before",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2/before-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-distinct-2-database-before-1793104134214.log",
+    "startedAt": "2026-10-27T12:28:54.214Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:54.274Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-2-worker-a",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "worker"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2/order.sqlite",
+      "ORDER_WORKER": "a",
+      "ORDER_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2",
+      "ORDER_RELEASE": "release",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NOTE": "Delivery note from writer A"
+    },
+    "log": "complete-typescript-p1-concurrent-distinct-2-worker-a-1793104134275.log",
+    "startedAt": "2026-10-27T12:28:54.275Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:55.661Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-2-worker-b",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "worker"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2/order.sqlite",
+      "ORDER_WORKER": "b",
+      "ORDER_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2",
+      "ORDER_RELEASE": "release",
+      "ORDER_TARGET": "ORD-2026-1002",
+      "ORDER_NOTE": "Delivery note from writer B"
+    },
+    "log": "complete-typescript-p1-concurrent-distinct-2-worker-b-1793104134275.log",
+    "startedAt": "2026-10-27T12:28:54.275Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:55.667Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-2-database-barrier",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2/barrier-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-distinct-2-database-barrier-1793104135575.log",
+    "startedAt": "2026-10-27T12:28:55.575Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:55.637Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-2-database-after",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2/after-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-distinct-2-database-after-1793104135667.log",
+    "startedAt": "2026-10-27T12:28:55.668Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:55.729Z"
+  },
+  {
+    "label": "typescript-p1-read",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "p1-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2/order.sqlite"
+    },
+    "log": "complete-typescript-p1-read-1793104135729.log",
+    "startedAt": "2026-10-27T12:28:55.729Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:56.976Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-2-database-readback",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-2/readback-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-distinct-2-database-readback-1793104136977.log",
+    "startedAt": "2026-10-27T12:28:56.977Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:57.036Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-3-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys; from pathlib import Path; source=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True); target=sqlite3.connect(sys.argv[2]); source.backup(target); target.close(); source.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3/order.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-distinct-3-clone-1793104137037.log",
+    "startedAt": "2026-10-27T12:28:57.037Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:57.101Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-3-database-before",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3/before-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-distinct-3-database-before-1793104137102.log",
+    "startedAt": "2026-10-27T12:28:57.102Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:57.160Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-3-worker-a",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "worker"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3/order.sqlite",
+      "ORDER_WORKER": "a",
+      "ORDER_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3",
+      "ORDER_RELEASE": "release",
+      "ORDER_TARGET": "ORD-2026-1001",
+      "ORDER_NOTE": "Delivery note from writer A"
+    },
+    "log": "complete-typescript-p1-concurrent-distinct-3-worker-a-1793104137161.log",
+    "startedAt": "2026-10-27T12:28:57.161Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:58.563Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-3-worker-b",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "worker"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3/order.sqlite",
+      "ORDER_WORKER": "b",
+      "ORDER_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3",
+      "ORDER_RELEASE": "release",
+      "ORDER_TARGET": "ORD-2026-1002",
+      "ORDER_NOTE": "Delivery note from writer B"
+    },
+    "log": "complete-typescript-p1-concurrent-distinct-3-worker-b-1793104137161.log",
+    "startedAt": "2026-10-27T12:28:57.161Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:58.572Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-3-database-barrier",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3/barrier-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-distinct-3-database-barrier-1793104138469.log",
+    "startedAt": "2026-10-27T12:28:58.469Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:58.534Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-3-database-after",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3/after-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-distinct-3-database-after-1793104138573.log",
+    "startedAt": "2026-10-27T12:28:58.573Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:58.633Z"
+  },
+  {
+    "label": "typescript-p1-read",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "p1-read"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3/order.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3/order.sqlite"
+    },
+    "log": "complete-typescript-p1-read-1793104138634.log",
+    "startedAt": "2026-10-27T12:28:58.634Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:59.867Z"
+  },
+  {
+    "label": "typescript-p1-concurrent-distinct-3-database-readback",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p1/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3/order.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/seed.json",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/p1-rounds-QLn6EI/concurrent-distinct-3/readback-changes.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-p1-concurrent-distinct-3-database-readback-1793104139868.log",
+    "startedAt": "2026-10-27T12:28:59.869Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:28:59.928Z"
+  },
+  {
+    "label": "typescript-draft-graph",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "draft-graph"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite"
+    },
+    "log": "complete-typescript-draft-graph-1793104139929.log",
+    "startedAt": "2026-10-27T12:28:59.929Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:01.163Z"
+  },
+  {
+    "label": "typescript-database-seed",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "seed",
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-database-seed-1793104141164.log",
+    "startedAt": "2026-10-27T12:29:01.164Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:01.224Z"
+  },
+  {
+    "label": "typescript-note-value",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "note-value"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite"
+    },
+    "log": "complete-typescript-note-value-1793104141225.log",
+    "startedAt": "2026-10-27T12:29:01.225Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:02.466Z"
+  },
+  {
+    "label": "typescript-database-seed",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "seed",
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-database-seed-1793104142467.log",
+    "startedAt": "2026-10-27T12:29:02.467Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:02.526Z"
+  },
+  {
+    "label": "typescript-note-null",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "note-null"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite"
+    },
+    "log": "complete-typescript-note-null-1793104142526.log",
+    "startedAt": "2026-10-27T12:29:02.526Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:03.759Z"
+  },
+  {
+    "label": "typescript-database-seed",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "seed",
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-database-seed-1793104143760.log",
+    "startedAt": "2026-10-27T12:29:03.760Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:03.817Z"
+  },
+  {
+    "label": "typescript-note-not-loaded",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "note-not-loaded"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite"
+    },
+    "log": "complete-typescript-note-not-loaded-1793104143817.log",
+    "startedAt": "2026-10-27T12:29:03.817Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:05.045Z"
+  },
+  {
+    "label": "typescript-database-seed",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "seed",
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-database-seed-1793104145046.log",
+    "startedAt": "2026-10-27T12:29:05.046Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:05.105Z"
+  },
+  {
+    "label": "typescript-note-empty",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "note-empty"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite"
+    },
+    "log": "complete-typescript-note-empty-1793104145106.log",
+    "startedAt": "2026-10-27T12:29:05.106Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:06.347Z"
+  },
+  {
+    "label": "typescript-database-seed",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "seed",
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-database-seed-1793104146348.log",
+    "startedAt": "2026-10-27T12:29:06.348Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:06.407Z"
+  },
+  {
+    "label": "typescript-invalid-quantity",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "invalid-quantity"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite"
+    },
+    "log": "complete-typescript-invalid-quantity-1793104146407.log",
+    "startedAt": "2026-10-27T12:29:06.407Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:07.635Z"
+  },
+  {
+    "label": "typescript-database-seed",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "seed",
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-database-seed-1793104147636.log",
+    "startedAt": "2026-10-27T12:29:07.636Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:07.699Z"
+  },
+  {
+    "label": "typescript-draft-edit",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "draft-edit"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite"
+    },
+    "log": "complete-typescript-draft-edit-1793104147699.log",
+    "startedAt": "2026-10-27T12:29:07.700Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:08.937Z"
+  },
+  {
+    "label": "typescript-database-edited",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "edited",
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-database-edited-1793104148938.log",
+    "startedAt": "2026-10-27T12:29:08.938Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:08.996Z"
+  },
+  {
+    "label": "typescript-restart-readback",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "restart-readback"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite"
+    },
+    "log": "complete-typescript-restart-readback-1793104148998.log",
+    "startedAt": "2026-10-27T12:29:08.998Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:10.234Z"
+  },
+  {
+    "label": "typescript-database-edited",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/order-1793104073966.sqlite",
+      "edited",
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-database-edited-1793104150234.log",
+    "startedAt": "2026-10-27T12:29:10.234Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:10.298Z"
+  },
+  {
+    "label": "typescript-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-runtime-rev-parse-1793104150299.log",
+    "startedAt": "2026-10-27T12:29:10.299Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:10.326Z"
+  },
+  {
+    "label": "typescript-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-runtime-rev-parse-1793104150327.log",
+    "startedAt": "2026-10-27T12:29:10.327Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:10.344Z"
+  },
+  {
+    "label": "typescript-runtime-status",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "status",
+      "--porcelain",
+      "--",
+      ".",
+      ":(exclude)dist/**"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-runtime-status-1793104150344.log",
+    "startedAt": "2026-10-27T12:29:10.344Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:10.376Z"
+  },
+  {
+    "label": "typescript-runtime-ls-files",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "complete-typescript-runtime-ls-files-1793104150377.log",
+    "startedAt": "2026-10-27T12:29:10.377Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:10.397Z"
+  },
+  {
+    "label": "typescript-resolved-dependencies",
+    "executable": "node",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/scripts/school-typescript-resolution.mjs",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {},
+    "log": "complete-typescript-resolved-dependencies-1793104150449.log",
+    "startedAt": "2026-10-27T12:29:10.450Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T12:29:10.526Z"
+  }
+]

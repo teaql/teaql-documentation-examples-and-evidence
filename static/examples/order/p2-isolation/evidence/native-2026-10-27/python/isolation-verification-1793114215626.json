@@ -1,0 +1,387 @@
+{
+  "status": "FAIL",
+  "passed": 0,
+  "total": 1,
+  "steps": [],
+  "checkpoints": [
+    {
+      "phase": "bootstrap",
+      "database": "isolation-rounds-Pjmlpf/seed.sqlite",
+      "snapshot": {
+        "items": [],
+        "orders": [],
+        "roots": [
+          {
+            "create_time": "1793114215215",
+            "id": 1,
+            "name": "Example Order Platform",
+            "tenant_key": "TENANT-A",
+            "update_time": "1793114215215",
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    "python-isolation-seed-native failed: 1; see /Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/isolation-python-isolation-seed-native-1793114215326.log"
+  ],
+  "suite": "order-isolation",
+  "provider": "SQLite",
+  "runtimeSource": {
+    "kind": "workspace",
+    "path": "/private/tmp/teaql-school-tools/teaql-python-pagination",
+    "commit": "f216497a51aa5fb4eea0c2894c680ca8acad7904",
+    "dirty": true,
+    "sourceSha256": "4c8e28fb39afdc70d83d697344f79f25a882da788c5c7c14bd357cc36c9292d4"
+  },
+  "qualification": "workspace-pending-release",
+  "generatedFiles": {
+    "status": "PASS",
+    "applicationGuideSha256": "f82254af1d5e0a285c639b0486fb391a13d2d7ef2af9050b8bf1562d9b9e4c15",
+    "mode": "local-generator",
+    "files": {
+      "python-app-console/AGENTS.md": "f82254af1d5e0a285c639b0486fb391a13d2d7ef2af9050b8bf1562d9b9e4c15",
+      "python-app-console/E.py": "b4b0c76c810bb6ead252bc7deb30e246ec00ef25e7e44109d6fb592316ac84a7",
+      "python-app-console/Q.py": "e38a89f62097f9a0dc630a31aa755c29362ff4a8293510108bd31ba6bbf90214",
+      "python-app-console/README.md": "deb52d283c859b7ce1cc761330f04c0a327772fb38b337fdb981f1faa37e790b",
+      "python-app-console/app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "python-app-console/app/main.py": "4a6577aee1a8a7d38ad57c871bf5a5967ddc8d10364b6d74d9bb366b036f512f",
+      "python-app-console/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "python-app-console/models/commerce_platform.py": "6b1f1137d1b4b14cd22afeeb3a2c7593b8fe6272e40ed857a31260a52e131259",
+      "python-app-console/models/customer_order.py": "9286f44b7ece25a81d0b8443205d8dbca1887bc26c9d1b10086e799722e906e5",
+      "python-app-console/models/order_item.py": "49aa0282ece62fd933f11f7ba1e65fb92d46d55f8707c8f3b186400b91d46dd5",
+      "python-app-console/models/order_status.py": "d80e2d7d6c2589bea1e0720f90c5046ec429ee7597f829e163a31db5302e0c8f",
+      "python-app-console/pyproject.toml": "c679fc2091580906ba2ffcd83fee00e5ee5e12fa34264816f734bc86e347f32f",
+      "python-app-console/requests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "python-app-console/requests/commerce_platform_request.py": "f7b077f88c730a3d033248040bc1a30de52742dd1b545f549534258e25d1cde1",
+      "python-app-console/requests/customer_order_request.py": "f3558a46ea55360ad8cb2893d927ef272b6939a289b5785f439a12d138871809",
+      "python-app-console/requests/order_item_request.py": "9944fe3c47d05f1a750301e7abbe38c93859bc2da777e5f7f4ff225ee52a4d30",
+      "python-app-console/requests/order_status_request.py": "29c615a58f876581601cd8f26c26e4d1b6bd1c547620c81f467534ed6f0571e8",
+      "python-app-console/runtime_module.py": "97d90ae3fb80a1dd9cc7e67d4f8d2f7e8b7aa650dada676c5cfeaac9d4567016",
+      "python-app-console/teaql-i18n.json": "323d8cecdce493eff834ad86d428614c975c5d63ad826247a4af8c753d283b11",
+      "python-lib-core/E.py": "b4b0c76c810bb6ead252bc7deb30e246ec00ef25e7e44109d6fb592316ac84a7",
+      "python-lib-core/Q.py": "e38a89f62097f9a0dc630a31aa755c29362ff4a8293510108bd31ba6bbf90214",
+      "python-lib-core/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "python-lib-core/models/commerce_platform.py": "6b1f1137d1b4b14cd22afeeb3a2c7593b8fe6272e40ed857a31260a52e131259",
+      "python-lib-core/models/customer_order.py": "9286f44b7ece25a81d0b8443205d8dbca1887bc26c9d1b10086e799722e906e5",
+      "python-lib-core/models/order_item.py": "49aa0282ece62fd933f11f7ba1e65fb92d46d55f8707c8f3b186400b91d46dd5",
+      "python-lib-core/models/order_status.py": "d80e2d7d6c2589bea1e0720f90c5046ec429ee7597f829e163a31db5302e0c8f",
+      "python-lib-core/pyproject.toml": "c679fc2091580906ba2ffcd83fee00e5ee5e12fa34264816f734bc86e347f32f",
+      "python-lib-core/requests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "python-lib-core/requests/commerce_platform_request.py": "f7b077f88c730a3d033248040bc1a30de52742dd1b545f549534258e25d1cde1",
+      "python-lib-core/requests/customer_order_request.py": "f3558a46ea55360ad8cb2893d927ef272b6939a289b5785f439a12d138871809",
+      "python-lib-core/requests/order_item_request.py": "9944fe3c47d05f1a750301e7abbe38c93859bc2da777e5f7f4ff225ee52a4d30",
+      "python-lib-core/requests/order_status_request.py": "29c615a58f876581601cd8f26c26e4d1b6bd1c547620c81f467534ed6f0571e8",
+      "python-lib-core/runtime_module.py": "97d90ae3fb80a1dd9cc7e67d4f8d2f7e8b7aa650dada676c5cfeaac9d4567016",
+      "python-lib-core/teaql-i18n.json": "323d8cecdce493eff834ad86d428614c975c5d63ad826247a4af8c753d283b11"
+    }
+  },
+  "inputs": {
+    "static/examples/order/p2-isolation/model.xml": "0b58f5ba0c8d2a9afbb8977659bd8ac5d3425d9a8609bc1a102fd49ac17e1009",
+    "static/examples/order/p2-isolation/fixture.json": "17fc796b5039927f1fd88d85a5d53ae699408639be05c5e2873534105b60f6ba",
+    "static/examples/order/p2-isolation/scenario-catalog.json": "9252e2c444b468105f04a1dad5703bde6fd232622021bbc6d7e50264b852c097",
+    "static/examples/order/p2-isolation/check_database.py": "b665550c05d586012c0e4e77ad919cf48c1e3b481b341a8b82fc67abe3c87cc5",
+    "static/examples/order/p2-isolation/AGENTS.md": "b29fb3b4db874bac411a0805172ae43bbe4d634988d7c947449173c794a2ec2e",
+    "scripts/order-isolation-examples.mjs": "db28481849aa92fc16da442f923ea30cf1c495cd65d3f91615aa1886563e1ccd",
+    "scripts/order-isolation.mjs": "a9205377926e264584989545633b9646345ddad7346047076e38104d9db8ca95",
+    "scripts/school-extra-runtimes.mjs": "17604c33c20537b22a9bef1a3f83d3f2ad7ec29b29a554fc878098e1fa0dc5e8",
+    "scripts/school-runtime-source.mjs": "a88268b9a9e38be26ef8e0365cd60259cb46c8944a7e5aabb5766cec4101faac",
+    "scripts/school-typescript-resolution.mjs": "f596910428cd9288316ddeca1e72af8a5d932091482b329caf704c1b651faf61",
+    "scripts/school-runtime-archive.py": "50c62ffdb7c8f6790245bd18be2f0cda6e38ccfc313c471e554004a0cc432469"
+  },
+  "executionFiles": {
+    "python-app-console/app/main.py": "4827a19c44b02b44fb8cea8afadfc1aa7ada2b78057d5149908487026317487d"
+  },
+  "logs": [
+    {
+      "label": "python-runtime-rev-parse",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/private/tmp/teaql-school-tools/teaql-python-pagination",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-python-runtime-rev-parse-1793114214708.log",
+      "startedAt": "2026-10-27T15:16:54.708Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:54.725Z",
+      "sha256": "4c82a23cfe37a6a3f6cd7847730d36cb8f93caee52840b03fc4123de17ba6f93"
+    },
+    {
+      "label": "python-runtime-rev-parse",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/private/tmp/teaql-school-tools/teaql-python-pagination",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-python-runtime-rev-parse-1793114214726.log",
+      "startedAt": "2026-10-27T15:16:54.726Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:54.743Z",
+      "sha256": "a5bcc5eecf0fc1b2945381561166d413c02f65c250bcdf87895c472ab7ec8c93"
+    },
+    {
+      "label": "python-runtime-status",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/private/tmp/teaql-school-tools/teaql-python-pagination",
+        "status",
+        "--porcelain",
+        "--",
+        ".",
+        ":(exclude)src/teaql.egg-info/**"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-python-runtime-status-1793114214743.log",
+      "startedAt": "2026-10-27T15:16:54.743Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:54.768Z",
+      "sha256": "254ab00023672f409ba81a57ccbd48788e8739374873f8850898bea699063b2b"
+    },
+    {
+      "label": "python-runtime-ls-files",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/private/tmp/teaql-school-tools/teaql-python-pagination",
+        "ls-files",
+        "-z",
+        "--cached",
+        "--others",
+        "--exclude-standard"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-python-runtime-ls-files-1793114214769.log",
+      "startedAt": "2026-10-27T15:16:54.769Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:54.788Z",
+      "sha256": "196be259a4bf4c918eec3e31f22fd912ea25ca3b1bdef21eaf043e18e49e70c6"
+    },
+    {
+      "label": "python-runtime-artifact-check",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/bin/python",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/scripts/school-runtime-archive.py",
+        "python",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/python/runtime-workspace-vgcWRW/teaql-0.3.1-py3-none-any.whl"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-python-runtime-artifact-check-1793114214848.log",
+      "startedAt": "2026-10-27T15:16:54.848Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:54.935Z",
+      "sha256": "39ae7b7e01e654f2f87d9e6f3384531d6e659b2c56ef18480510e88bb424156a"
+    },
+    {
+      "label": "python-isolation-bootstrap-native",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/bin/python",
+      "args": [
+        "-m",
+        "app.main",
+        "bootstrap"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/target",
+        "GOWORK": "off",
+        "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "CARGO_NET_OFFLINE": "true",
+        "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+        "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+        "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+        "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/isolation-rounds-Pjmlpf/seed.sqlite",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/isolation-rounds-Pjmlpf/seed.sqlite"
+      },
+      "log": "isolation-python-isolation-bootstrap-native-1793114214941.log",
+      "startedAt": "2026-10-27T15:16:54.941Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:55.258Z",
+      "sha256": "360ca018457fb1a23136c1aca35848a9c748ca148020319dc82e04399c62b90b"
+    },
+    {
+      "label": "python-isolation-bootstrap-database",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/isolation-rounds-Pjmlpf/seed.sqlite",
+        "bootstrap"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-python-isolation-bootstrap-database-1793114215259.log",
+      "startedAt": "2026-10-27T15:16:55.259Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:55.326Z",
+      "sha256": "e8521bfd8ba28e925f48c1a64fa40cffd39fadd1c25eba287793160bc969aade"
+    },
+    {
+      "label": "python-isolation-seed-native",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/bin/python",
+      "args": [
+        "-m",
+        "app.main",
+        "seed"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/target",
+        "GOWORK": "off",
+        "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "CARGO_NET_OFFLINE": "true",
+        "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+        "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+        "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+        "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/isolation-rounds-Pjmlpf/seed.sqlite",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/isolation-rounds-Pjmlpf/seed.sqlite"
+      },
+      "log": "isolation-python-isolation-seed-native-1793114215326.log",
+      "startedAt": "2026-10-27T15:16:55.326Z",
+      "exitCode": 1,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:55.532Z",
+      "sha256": "340e5da32a71ba1c9fbfe98d613f18037971726ff6c25d519ca3e6afad71c245"
+    },
+    {
+      "label": "python-runtime-rev-parse",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/private/tmp/teaql-school-tools/teaql-python-pagination",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-python-runtime-rev-parse-1793114215533.log",
+      "startedAt": "2026-10-27T15:16:55.533Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:55.550Z",
+      "sha256": "4c82a23cfe37a6a3f6cd7847730d36cb8f93caee52840b03fc4123de17ba6f93"
+    },
+    {
+      "label": "python-runtime-rev-parse",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/private/tmp/teaql-school-tools/teaql-python-pagination",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-python-runtime-rev-parse-1793114215551.log",
+      "startedAt": "2026-10-27T15:16:55.551Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:55.568Z",
+      "sha256": "a5bcc5eecf0fc1b2945381561166d413c02f65c250bcdf87895c472ab7ec8c93"
+    },
+    {
+      "label": "python-runtime-status",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/private/tmp/teaql-school-tools/teaql-python-pagination",
+        "status",
+        "--porcelain",
+        "--",
+        ".",
+        ":(exclude)src/teaql.egg-info/**"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-python-runtime-status-1793114215568.log",
+      "startedAt": "2026-10-27T15:16:55.568Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:55.590Z",
+      "sha256": "254ab00023672f409ba81a57ccbd48788e8739374873f8850898bea699063b2b"
+    },
+    {
+      "label": "python-runtime-ls-files",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/private/tmp/teaql-school-tools/teaql-python-pagination",
+        "ls-files",
+        "-z",
+        "--cached",
+        "--others",
+        "--exclude-standard"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-python-runtime-ls-files-1793114215591.log",
+      "startedAt": "2026-10-27T15:16:55.591Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:55.610Z",
+      "sha256": "196be259a4bf4c918eec3e31f22fd912ea25ca3b1bdef21eaf043e18e49e70c6"
+    }
+  ]
+}

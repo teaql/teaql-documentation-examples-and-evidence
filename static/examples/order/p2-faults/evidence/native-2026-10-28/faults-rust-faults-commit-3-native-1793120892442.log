@@ -1,0 +1,167 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+ORDER_FAULT_BEGIN
+================================================================================
+🚀 TEAQL Holographic Trace Log
+
+[Architecture Manifesto]
+In the era of AI-assisted programming and microservices, the cost of locating data issues far exceeds the I/O cost of writing logs.
+This ordinary log is enabled by default for SQL execution traces and Audit data mutations. SQL parameters are expanded after privacy projection: known ordinary values remain visible, protected values are marked masked, and unknown values remain hidden. MASKED SQL is diagnostic only, NOT REPLAYABLE; unsafe statements show an explicit omission reason.
+
+[Prevent Token Exhaustion: Zero-Code Focused Debugging]
+When debugging with AI, massive amounts of irrelevant logs can consume expensive tokens and cause context truncation.
+Please use the following zero-code environment variables to filter the noise and feed your AI only the core traces:
+👉 Focus on specific tables:  Set TEAQL_SQL_LOG_TABLES=orders,users (Only emits related SQL)
+👉 Focus on specific modules: Set TEAQL_TOOL_LOG_FOCUS=http,file (Only emits specific tool traces)
+👉 Adjust output levels:      Set TEAQL_AUDIT_LOG=_summary or TEAQL_SQL_LOG=_silent to reduce noise
+
+[Production Best Practices (Observability)]
+When deploying to production, do NOT turn off tracing. Instead, "route" your logs to a professional collector:
+👉 Route to stdout (for K8s):   Set TEAQL_LOG_ENDPOINT=stdout
+👉 Sensitive SQL debugging in a protected sink: Set TEAQL_SQL_DEBUG_ENDPOINT=/protected/path/sql-debug.log and TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS=I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK. Each record is labeled DEBUG PLAINTEXT / EXPLICIT OPT-IN; credentials and unknown bindings remain hidden.
+👉 Raw audit values only with dual opt-in: Set TEAQL_AUDIT_LOG=_full_with_payload and TEAQL_AUDIT_DEBUG_ENDPOINT=/protected/path/audit-debug.log
+👉 Output as structured JSON:   Set TEAQL_LOG_FORMAT=json (for ELK/Datadog)
+
+[Extreme Performance Testing: Disable Logs]
+If you are strictly conducting extreme performance testing, you must explicitly sign the following declaration in your environment variables to bypass tracing:
+👉 Set TEAQL_TRACE_MODE=off
+👉 Set TEAQL_TRACE_OFF_ACK=__i_agree_to_disable_runtime_trace_only_for_extreme_performance_testing
+================================================================================
+
+[2026-10-27 17:08:12.449]-[  344µs]-[DEBUG]-SqlLogEntry - [0:Operation:CommercePlatform=query -> 1:Request:CommercePlatform= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Load trusted tenant reservation aggregate") purpose=Some("Bind Order inventory and receipt to server session") auditReason=None traceChain=[0:Purpose:CommercePlatform=Bind Order inventory and receipt to server session -> 1:Comment:CommercePlatform=Load trusted tenant reservation aggregate]
+          SQL: -- TeaQL SAFE
+SELECT id, version, name, create_time, update_time, tenant_key, reservation_sequence FROM commerce_platform_data WHERE ((version > 0) AND (tenant_key = 'TENANT-A')) LIMIT 2
+[2026-10-27 17:08:12.450]-[   81µs]-[DEBUG]-SqlLogEntry - [0:Operation:StockReservation=query -> 1:Request:StockReservation= -> 2:Provider:sqlite= -> 3:Sql:select=] - [0 rows returned] outcome=success comment=Some("Read scoped reservation receipt") purpose=Some("Bind request key to trusted tenant and buyer") auditReason=None traceChain=[0:Purpose:StockReservation=Bind request key to trusted tenant and buyer -> 1:Comment:StockReservation=Read scoped reservation receipt]
+          SQL: -- TeaQL SAFE
+SELECT id, version, request_key, buyer_reference, quantity, create_time, update_time, order_number, sku_code, commerce_platform AS commerce_platform_id, inventory AS inventory_id, customer_order AS customer_order_id FROM stock_reservation_data WHERE ((version > 0) AND (commerce_platform IN (SELECT id FROM commerce_platform_data WHERE ((version > 0) AND (id = 1)))) AND (buyer_reference = 'BUYER-A') AND (request_key = 'REQ-FAULT')) LIMIT 2
+[2026-10-27 17:08:12.450]-[   94µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Load authorized complete Order") purpose=Some("Reserve only the trusted buyer Order") auditReason=None traceChain=[0:Purpose:CustomerOrder=Reserve only the trusted buyer Order -> 1:Comment:CustomerOrder=Load authorized complete Order]
+          SQL: -- TeaQL SAFE
+SELECT id, version, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE ((version > 0) AND (commerce_platform IN (SELECT id FROM commerce_platform_data WHERE ((version > 0) AND (id = 1)))) AND (buyer_reference = 'BUYER-A') AND (order_number = 'ORD-STOCK-001')) LIMIT 2
+[2026-10-27 17:08:12.450]-[   76µs]-[DEBUG]-SqlLogEntry - [0:Operation:Inventory=query -> 1:Request:Inventory= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Load tenant SKU inventory") purpose=Some("Reserve tenant-owned inventory") auditReason=None traceChain=[0:Purpose:Inventory=Reserve tenant-owned inventory -> 1:Comment:Inventory=Load tenant SKU inventory]
+          SQL: -- TeaQL SAFE
+SELECT id, version, sku_code, available_quantity, reserved_quantity, warehouse_note, create_time, update_time, commerce_platform AS commerce_platform_id FROM inventory_data WHERE ((version > 0) AND (commerce_platform IN (SELECT id FROM commerce_platform_data WHERE ((version > 0) AND (id = 1)))) AND (sku_code = 'SKU-WIDGET')) LIMIT 2
+[2026-10-27 17:08:12.451]-[   71µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=query -> 1:Request:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Validate complete bounded Order items") purpose=Some("Reject mismatched reservation quantity or SKU") auditReason=None traceChain=[0:Purpose:OrderItem=Reject mismatched reservation quantity or SKU -> 1:Comment:OrderItem=Validate complete bounded Order items]
+          SQL: -- TeaQL SAFE
+SELECT id, version, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, customer_order AS customer_order_id FROM order_item_data WHERE ((version > 0) AND (customer_order IN (SELECT id FROM customer_order_data WHERE ((version > 0) AND (id = 1))))) LIMIT 2
+ORDER_FAULT_EVENT {"event":"BEGIN_OK"}
+[TeaQL][MUTATION-POLICY-001] request=CommercePlatform.saveGraph source=GeneratedDefault approval=NotApplicable
+[2026-10-27 17:08:12.452]-[   79µs]-[DEBUG]-SqlLogEntry - [0:Operation:CommercePlatform=query -> 1:Request:CommercePlatform= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Reserve Order inventory atomically") traceChain=[0:Purpose:CommercePlatform=runtime: load state for an audited graph mutation -> 1:Comment:CommercePlatform=Reserve Order inventory atomically]
+          SQL: -- TeaQL SAFE
+SELECT id, name, create_time, update_time, tenant_key, reservation_sequence, version FROM commerce_platform_data WHERE (id = 1) LIMIT 10000
+[2026-10-27 17:08:12.453]-[  189µs]-[DEBUG]-SqlLogEntry - [0:Operation:CommercePlatform=mutation -> 1:Entity:CommercePlatform= -> 2:Provider:sqlite= -> 3:Sql:update=] - [1 rows affected] outcome=success comment=Some("Reserve Order inventory atomically") purpose=None auditReason=Some("Reserve Order inventory atomically") traceChain=[]
+          SQL: -- TeaQL SAFE
+UPDATE commerce_platform_data SET update_time = 1793120892452, reservation_sequence = 1, version = 3 WHERE id = 1 AND version = 2
+[2026-10-27 17:08:12.453]-[   36µs]-[DEBUG]-SqlLogEntry - [0:Operation:CommercePlatform=query -> 1:Request:CommercePlatform= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("verify the persisted mutation result") auditReason=Some("Reserve Order inventory atomically") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, name, create_time, update_time, tenant_key, reservation_sequence, version FROM commerce_platform_data WHERE (id = 1)
+[2026-10-27 17:08:12.453]-[   13µs]-[DEBUG]-SqlLogEntry - [0:Operation:CommercePlatform=query -> 1:Request:CommercePlatform= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Reserve Order inventory atomically") traceChain=[0:Purpose:CommercePlatform=runtime: load state for an audited graph mutation -> 1:Comment:CommercePlatform=Reserve Order inventory atomically]
+          SQL: -- TeaQL SAFE
+SELECT id, name, create_time, update_time, tenant_key, reservation_sequence, version FROM commerce_platform_data WHERE (id = 1) LIMIT 10000
+[TeaQL][MUTATION-POLICY-001] request=CustomerOrder.saveGraph source=GeneratedDefault approval=NotApplicable
+[2026-10-27 17:08:12.454]-[   64µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Reserve Order inventory atomically") traceChain=[0:Purpose:CustomerOrder=runtime: load state for an audited graph mutation -> 1:Comment:CustomerOrder=Reserve Order inventory atomically]
+          SQL: -- TeaQL SAFE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 1) LIMIT 10000
+[2026-10-27 17:08:12.454]-[   87µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=mutation -> 1:Entity:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:update=] - [1 rows affected] outcome=success comment=Some("Reserve Order inventory atomically") purpose=None auditReason=Some("Reserve Order inventory atomically") traceChain=[]
+          SQL: -- TeaQL SAFE
+UPDATE customer_order_data SET update_time = 1793120892453, order_status = 1002, version = 2 WHERE id = 1 AND version = 1
+[2026-10-27 17:08:12.454]-[   43µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("verify the persisted mutation result") auditReason=Some("Reserve Order inventory atomically") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 1)
+[2026-10-27 17:08:12.454]-[   12µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Reserve Order inventory atomically") traceChain=[0:Purpose:CustomerOrder=runtime: load state for an audited graph mutation -> 1:Comment:CustomerOrder=Reserve Order inventory atomically]
+          SQL: -- TeaQL SAFE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 1) LIMIT 10000
+[TeaQL][MUTATION-POLICY-001] request=Inventory.saveGraph source=GeneratedDefault approval=NotApplicable
+[2026-10-27 17:08:12.455]-[   48µs]-[DEBUG]-SqlLogEntry - [0:Operation:Inventory=query -> 1:Request:Inventory= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Reserve Order inventory atomically") traceChain=[0:Purpose:Inventory=runtime: load state for an audited graph mutation -> 1:Comment:Inventory=Reserve Order inventory atomically]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, available_quantity, reserved_quantity, warehouse_note, create_time, update_time, version, commerce_platform AS commerce_platform_id FROM inventory_data WHERE (id = 1) LIMIT 10000
+[2026-10-27 17:08:12.455]-[   65µs]-[DEBUG]-SqlLogEntry - [0:Operation:Inventory=mutation -> 1:Entity:Inventory= -> 2:Provider:sqlite= -> 3:Sql:update=] - [1 rows affected] outcome=success comment=Some("Reserve Order inventory atomically") purpose=None auditReason=Some("Reserve Order inventory atomically") traceChain=[]
+          SQL: -- TeaQL SAFE
+UPDATE inventory_data SET available_quantity = 1, reserved_quantity = 4, update_time = 1793120892454, version = 2 WHERE id = 1 AND version = 1
+[2026-10-27 17:08:12.455]-[   36µs]-[DEBUG]-SqlLogEntry - [0:Operation:Inventory=query -> 1:Request:Inventory= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("verify the persisted mutation result") auditReason=Some("Reserve Order inventory atomically") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, available_quantity, reserved_quantity, warehouse_note, create_time, update_time, version, commerce_platform AS commerce_platform_id FROM inventory_data WHERE (id = 1)
+[2026-10-27 17:08:12.456]-[   14µs]-[DEBUG]-SqlLogEntry - [0:Operation:Inventory=query -> 1:Request:Inventory= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Reserve Order inventory atomically") traceChain=[0:Purpose:Inventory=runtime: load state for an audited graph mutation -> 1:Comment:Inventory=Reserve Order inventory atomically]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, available_quantity, reserved_quantity, warehouse_note, create_time, update_time, version, commerce_platform AS commerce_platform_id FROM inventory_data WHERE (id = 1) LIMIT 10000
+[TeaQL][MUTATION-POLICY-001] request=StockReservation.saveGraph source=GeneratedDefault approval=NotApplicable
+[2026-10-27 17:08:12.456]-[  106µs]-[DEBUG]-SqlLogEntry - [0:Operation:StockReservation=mutation -> 1:Entity:StockReservation= -> 2:Provider:sqlite= -> 3:Sql:insert=] - [1 rows affected] outcome=success comment=Some("Reserve Order inventory atomically") purpose=None auditReason=Some("Reserve Order inventory atomically") traceChain=[]
+          SQL: -- TeaQL SAFE
+INSERT INTO stock_reservation_data (id, request_key, buyer_reference, quantity, create_time, update_time, order_number, sku_code, version, commerce_platform, inventory, customer_order) VALUES (1, 'REQ-FAULT', 'BUYER-A', 4, 1793120892456, 1793120892456, 'ORD-STOCK-001', 'SKU-WIDGET', 1, 1, 1, 1)
+[2026-10-27 17:08:12.457]-[   57µs]-[DEBUG]-SqlLogEntry - [0:Operation:StockReservation=query -> 1:Request:StockReservation= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("verify the persisted mutation result") auditReason=Some("Reserve Order inventory atomically") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, request_key, buyer_reference, quantity, create_time, update_time, order_number, sku_code, version, commerce_platform AS commerce_platform_id, inventory AS inventory_id, customer_order AS customer_order_id FROM stock_reservation_data WHERE (id = 1)
+[2026-10-27 17:08:12.457]-[   59µs]-[DEBUG]-SqlLogEntry - [0:Operation:StockReservation=query -> 1:Request:StockReservation= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Reserve Order inventory atomically") traceChain=[0:Purpose:StockReservation=runtime: load state for an audited graph mutation -> 1:Comment:StockReservation=Reserve Order inventory atomically]
+          SQL: -- TeaQL SAFE
+SELECT id, request_key, buyer_reference, quantity, create_time, update_time, order_number, sku_code, version, commerce_platform AS commerce_platform_id, inventory AS inventory_id, customer_order AS customer_order_id FROM stock_reservation_data WHERE (id = 1) LIMIT 10000
+ORDER_FAULT_EVENT {"event":"WAIT"}
+ORDER_FAULT_EVENT {"event":"COMMIT_START"}
+ORDER_FAULT_EVENT {"event":"COMMIT_ERROR"}
+ORDER_FAULT_RECOVERY
+[2026-10-27 17:08:18.001]-[  123µs]-[DEBUG]-SqlLogEntry - [0:Operation:CommercePlatform=query -> 1:Request:CommercePlatform= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Load trusted tenant reservation aggregate") purpose=Some("Bind Order inventory and receipt to server session") auditReason=None traceChain=[0:Purpose:CommercePlatform=Bind Order inventory and receipt to server session -> 1:Comment:CommercePlatform=Load trusted tenant reservation aggregate]
+          SQL: -- TeaQL SAFE
+SELECT id, version, name, create_time, update_time, tenant_key, reservation_sequence FROM commerce_platform_data WHERE ((version > 0) AND (tenant_key = 'TENANT-A')) LIMIT 2
+[2026-10-27 17:08:18.001]-[   53µs]-[DEBUG]-SqlLogEntry - [0:Operation:StockReservation=query -> 1:Request:StockReservation= -> 2:Provider:sqlite= -> 3:Sql:select=] - [0 rows returned] outcome=success comment=Some("Read scoped reservation receipt") purpose=Some("Bind request key to trusted tenant and buyer") auditReason=None traceChain=[0:Purpose:StockReservation=Bind request key to trusted tenant and buyer -> 1:Comment:StockReservation=Read scoped reservation receipt]
+          SQL: -- TeaQL SAFE
+SELECT id, version, request_key, buyer_reference, quantity, create_time, update_time, order_number, sku_code, commerce_platform AS commerce_platform_id, inventory AS inventory_id, customer_order AS customer_order_id FROM stock_reservation_data WHERE ((version > 0) AND (commerce_platform IN (SELECT id FROM commerce_platform_data WHERE ((version > 0) AND (id = 1)))) AND (buyer_reference = 'BUYER-A') AND (request_key = 'REQ-FAULT')) LIMIT 2
+[2026-10-27 17:08:18.002]-[   53µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Load authorized complete Order") purpose=Some("Reserve only the trusted buyer Order") auditReason=None traceChain=[0:Purpose:CustomerOrder=Reserve only the trusted buyer Order -> 1:Comment:CustomerOrder=Load authorized complete Order]
+          SQL: -- TeaQL SAFE
+SELECT id, version, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE ((version > 0) AND (commerce_platform IN (SELECT id FROM commerce_platform_data WHERE ((version > 0) AND (id = 1)))) AND (buyer_reference = 'BUYER-A') AND (order_number = 'ORD-STOCK-001')) LIMIT 2
+[2026-10-27 17:08:18.002]-[   29µs]-[DEBUG]-SqlLogEntry - [0:Operation:Inventory=query -> 1:Request:Inventory= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Load tenant SKU inventory") purpose=Some("Reserve tenant-owned inventory") auditReason=None traceChain=[0:Purpose:Inventory=Reserve tenant-owned inventory -> 1:Comment:Inventory=Load tenant SKU inventory]
+          SQL: -- TeaQL SAFE
+SELECT id, version, sku_code, available_quantity, reserved_quantity, warehouse_note, create_time, update_time, commerce_platform AS commerce_platform_id FROM inventory_data WHERE ((version > 0) AND (commerce_platform IN (SELECT id FROM commerce_platform_data WHERE ((version > 0) AND (id = 1)))) AND (sku_code = 'SKU-WIDGET')) LIMIT 2
+[2026-10-27 17:08:18.002]-[   30µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=query -> 1:Request:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Validate complete bounded Order items") purpose=Some("Reject mismatched reservation quantity or SKU") auditReason=None traceChain=[0:Purpose:OrderItem=Reject mismatched reservation quantity or SKU -> 1:Comment:OrderItem=Validate complete bounded Order items]
+          SQL: -- TeaQL SAFE
+SELECT id, version, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, customer_order AS customer_order_id FROM order_item_data WHERE ((version > 0) AND (customer_order IN (SELECT id FROM customer_order_data WHERE ((version > 0) AND (id = 1))))) LIMIT 2
+[2026-10-27 17:08:18.004]-[   13µs]-[DEBUG]-SqlLogEntry - [0:Operation:CommercePlatform=query -> 1:Request:CommercePlatform= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Reserve Order inventory atomically") traceChain=[0:Purpose:CommercePlatform=runtime: load state for an audited graph mutation -> 1:Comment:CommercePlatform=Reserve Order inventory atomically]
+          SQL: -- TeaQL SAFE
+SELECT id, name, create_time, update_time, tenant_key, reservation_sequence, version FROM commerce_platform_data WHERE (id = 1) LIMIT 10000
+[2026-10-27 17:08:18.004]-[  133µs]-[DEBUG]-SqlLogEntry - [0:Operation:CommercePlatform=mutation -> 1:Entity:CommercePlatform= -> 2:Provider:sqlite= -> 3:Sql:update=] - [1 rows affected] outcome=success comment=Some("Reserve Order inventory atomically") purpose=None auditReason=Some("Reserve Order inventory atomically") traceChain=[]
+          SQL: -- TeaQL SAFE
+UPDATE commerce_platform_data SET update_time = 1793120898003, reservation_sequence = 1, version = 3 WHERE id = 1 AND version = 2
+[2026-10-27 17:08:18.004]-[   12µs]-[DEBUG]-SqlLogEntry - [0:Operation:CommercePlatform=query -> 1:Request:CommercePlatform= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("verify the persisted mutation result") auditReason=Some("Reserve Order inventory atomically") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, name, create_time, update_time, tenant_key, reservation_sequence, version FROM commerce_platform_data WHERE (id = 1)
+[2026-10-27 17:08:18.004]-[   10µs]-[DEBUG]-SqlLogEntry - [0:Operation:CommercePlatform=query -> 1:Request:CommercePlatform= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Reserve Order inventory atomically") traceChain=[0:Purpose:CommercePlatform=runtime: load state for an audited graph mutation -> 1:Comment:CommercePlatform=Reserve Order inventory atomically]
+          SQL: -- TeaQL SAFE
+SELECT id, name, create_time, update_time, tenant_key, reservation_sequence, version FROM commerce_platform_data WHERE (id = 1) LIMIT 10000
+[2026-10-27 17:08:18.005]-[   12µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Reserve Order inventory atomically") traceChain=[0:Purpose:CustomerOrder=runtime: load state for an audited graph mutation -> 1:Comment:CustomerOrder=Reserve Order inventory atomically]
+          SQL: -- TeaQL SAFE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 1) LIMIT 10000
+[2026-10-27 17:08:18.005]-[   61µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=mutation -> 1:Entity:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:update=] - [1 rows affected] outcome=success comment=Some("Reserve Order inventory atomically") purpose=None auditReason=Some("Reserve Order inventory atomically") traceChain=[]
+          SQL: -- TeaQL SAFE
+UPDATE customer_order_data SET update_time = 1793120898004, order_status = 1002, version = 2 WHERE id = 1 AND version = 1
+[2026-10-27 17:08:18.005]-[   11µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("verify the persisted mutation result") auditReason=Some("Reserve Order inventory atomically") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 1)
+[2026-10-27 17:08:18.005]-[   11µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Reserve Order inventory atomically") traceChain=[0:Purpose:CustomerOrder=runtime: load state for an audited graph mutation -> 1:Comment:CustomerOrder=Reserve Order inventory atomically]
+          SQL: -- TeaQL SAFE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 1) LIMIT 10000
+[2026-10-27 17:08:18.006]-[   10µs]-[DEBUG]-SqlLogEntry - [0:Operation:Inventory=query -> 1:Request:Inventory= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Reserve Order inventory atomically") traceChain=[0:Purpose:Inventory=runtime: load state for an audited graph mutation -> 1:Comment:Inventory=Reserve Order inventory atomically]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, available_quantity, reserved_quantity, warehouse_note, create_time, update_time, version, commerce_platform AS commerce_platform_id FROM inventory_data WHERE (id = 1) LIMIT 10000
+[2026-10-27 17:08:18.006]-[   48µs]-[DEBUG]-SqlLogEntry - [0:Operation:Inventory=mutation -> 1:Entity:Inventory= -> 2:Provider:sqlite= -> 3:Sql:update=] - [1 rows affected] outcome=success comment=Some("Reserve Order inventory atomically") purpose=None auditReason=Some("Reserve Order inventory atomically") traceChain=[]
+          SQL: -- TeaQL SAFE
+UPDATE inventory_data SET available_quantity = 1, reserved_quantity = 4, update_time = 1793120898005, version = 2 WHERE id = 1 AND version = 1
+[2026-10-27 17:08:18.006]-[   10µs]-[DEBUG]-SqlLogEntry - [0:Operation:Inventory=query -> 1:Request:Inventory= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("verify the persisted mutation result") auditReason=Some("Reserve Order inventory atomically") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, available_quantity, reserved_quantity, warehouse_note, create_time, update_time, version, commerce_platform AS commerce_platform_id FROM inventory_data WHERE (id = 1)
+[2026-10-27 17:08:18.006]-[   10µs]-[DEBUG]-SqlLogEntry - [0:Operation:Inventory=query -> 1:Request:Inventory= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Reserve Order inventory atomically") traceChain=[0:Purpose:Inventory=runtime: load state for an audited graph mutation -> 1:Comment:Inventory=Reserve Order inventory atomically]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, available_quantity, reserved_quantity, warehouse_note, create_time, update_time, version, commerce_platform AS commerce_platform_id FROM inventory_data WHERE (id = 1) LIMIT 10000
+[2026-10-27 17:08:18.007]-[   64µs]-[DEBUG]-SqlLogEntry - [0:Operation:StockReservation=mutation -> 1:Entity:StockReservation= -> 2:Provider:sqlite= -> 3:Sql:insert=] - [1 rows affected] outcome=success comment=Some("Reserve Order inventory atomically") purpose=None auditReason=Some("Reserve Order inventory atomically") traceChain=[]
+          SQL: -- TeaQL SAFE
+INSERT INTO stock_reservation_data (id, request_key, buyer_reference, quantity, create_time, update_time, order_number, sku_code, version, commerce_platform, inventory, customer_order) VALUES (2, 'REQ-FAULT', 'BUYER-A', 4, 1793120898006, 1793120898006, 'ORD-STOCK-001', 'SKU-WIDGET', 1, 1, 1, 1)
+[2026-10-27 17:08:18.007]-[   11µs]-[DEBUG]-SqlLogEntry - [0:Operation:StockReservation=query -> 1:Request:StockReservation= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("verify the persisted mutation result") auditReason=Some("Reserve Order inventory atomically") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, request_key, buyer_reference, quantity, create_time, update_time, order_number, sku_code, version, commerce_platform AS commerce_platform_id, inventory AS inventory_id, customer_order AS customer_order_id FROM stock_reservation_data WHERE (id = 2)
+[2026-10-27 17:08:18.007]-[   11µs]-[DEBUG]-SqlLogEntry - [0:Operation:StockReservation=query -> 1:Request:StockReservation= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Reserve Order inventory atomically") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Reserve Order inventory atomically") traceChain=[0:Purpose:StockReservation=runtime: load state for an audited graph mutation -> 1:Comment:StockReservation=Reserve Order inventory atomically]
+          SQL: -- TeaQL SAFE
+SELECT id, request_key, buyer_reference, quantity, create_time, update_time, order_number, sku_code, version, commerce_platform AS commerce_platform_id, inventory AS inventory_id, customer_order AS customer_order_id FROM stock_reservation_data WHERE (id = 2) LIMIT 10000
+[2026-10-27 17:08:18.008]-[AUDIT]-Entity [CommercePlatform:U64(1)] Updated (Trace: 0:AuditReason:CommercePlatform=Reserve Order inventory atomically) fields=[id, reservation_sequence, update_time, version]
+[2026-10-27 17:08:18.008]-[AUDIT]-Entity [CustomerOrder:U64(1)] Updated (Trace: 0:AuditReason:CustomerOrder=Reserve Order inventory atomically) fields=[id, order_status, update_time, version]
+[2026-10-27 17:08:18.008]-[AUDIT]-Entity [Inventory:U64(1)] Updated (Trace: 0:AuditReason:Inventory=Reserve Order inventory atomically) fields=[available_quantity, id, reserved_quantity, update_time, version]
+[2026-10-27 17:08:18.008]-[AUDIT]-Entity [StockReservation:U64(2)] Created (Trace: 0:AuditReason:StockReservation=Reserve Order inventory atomically) fields=[buyer_reference, commerce_platform, create_time, customer_order, id, inventory, order_number, quantity, request_key, sku_code, update_time, version]
+[2026-10-27 17:08:18.008]-[  172µs]-[DEBUG]-SqlLogEntry - [0:Operation:StockReservation=query -> 1:Request:StockReservation= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Read committed reservation receipt") purpose=Some("Return durable idempotency identity") auditReason=None traceChain=[0:Purpose:StockReservation=Return durable idempotency identity -> 1:Comment:StockReservation=Read committed reservation receipt]
+          SQL: -- TeaQL SAFE
+SELECT id, version, request_key, buyer_reference, quantity, create_time, update_time, order_number, sku_code, commerce_platform AS commerce_platform_id, inventory AS inventory_id, customer_order AS customer_order_id FROM stock_reservation_data WHERE ((version > 0) AND (commerce_platform IN (SELECT id FROM commerce_platform_data WHERE ((version > 0) AND (id = 1)))) AND (buyer_reference = 'BUYER-A') AND (request_key = 'REQ-FAULT')) LIMIT 2
+ORDER_FAULT_RESULT {"first":{"code":"COMMIT_FAILED","contextIdentity":"0xaec818018","error":"transaction error: Transport error: database is locked","events":[{"event":"BEGIN_OK"},{"event":"WAIT"},{"event":"COMMIT_START"},{"event":"COMMIT_ERROR"}],"pid":14579,"providerIdentity":"0xaec814390","type":"NativeDataServiceError"},"mode":"commit","recovery":{"attempts":1,"code":"RESERVED","conflictReasons":[],"conflicts":0,"receiptId":2},"sameContext":true,"sameProvider":true,"tasksJoined":true}
+ORDER_OK phase=fault

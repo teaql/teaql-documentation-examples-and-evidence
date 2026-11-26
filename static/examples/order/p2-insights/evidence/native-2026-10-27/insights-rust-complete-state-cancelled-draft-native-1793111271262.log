@@ -1,0 +1,49 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+================================================================================
+🚀 TEAQL Holographic Trace Log
+
+[Architecture Manifesto]
+In the era of AI-assisted programming and microservices, the cost of locating data issues far exceeds the I/O cost of writing logs.
+This ordinary log is enabled by default for SQL execution traces and Audit data mutations. SQL parameters are expanded after privacy projection: known ordinary values remain visible, protected values are marked masked, and unknown values remain hidden. MASKED SQL is diagnostic only, NOT REPLAYABLE; unsafe statements show an explicit omission reason.
+
+[Prevent Token Exhaustion: Zero-Code Focused Debugging]
+When debugging with AI, massive amounts of irrelevant logs can consume expensive tokens and cause context truncation.
+Please use the following zero-code environment variables to filter the noise and feed your AI only the core traces:
+👉 Focus on specific tables:  Set TEAQL_SQL_LOG_TABLES=orders,users (Only emits related SQL)
+👉 Focus on specific modules: Set TEAQL_TOOL_LOG_FOCUS=http,file (Only emits specific tool traces)
+👉 Adjust output levels:      Set TEAQL_AUDIT_LOG=_summary or TEAQL_SQL_LOG=_silent to reduce noise
+
+[Production Best Practices (Observability)]
+When deploying to production, do NOT turn off tracing. Instead, "route" your logs to a professional collector:
+👉 Route to stdout (for K8s):   Set TEAQL_LOG_ENDPOINT=stdout
+👉 Sensitive SQL debugging in a protected sink: Set TEAQL_SQL_DEBUG_ENDPOINT=/protected/path/sql-debug.log and TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS=I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK. Each record is labeled DEBUG PLAINTEXT / EXPLICIT OPT-IN; credentials and unknown bindings remain hidden.
+👉 Raw audit values only with dual opt-in: Set TEAQL_AUDIT_LOG=_full_with_payload and TEAQL_AUDIT_DEBUG_ENDPOINT=/protected/path/audit-debug.log
+👉 Output as structured JSON:   Set TEAQL_LOG_FORMAT=json (for ELK/Datadog)
+
+[Extreme Performance Testing: Disable Logs]
+If you are strictly conducting extreme performance testing, you must explicitly sign the following declaration in your environment variables to bypass tracing:
+👉 Set TEAQL_TRACE_MODE=off
+👉 Set TEAQL_TRACE_OFF_ACK=__i_agree_to_disable_runtime_trace_only_for_extreme_performance_testing
+================================================================================
+
+[2026-10-27 14:27:51.270]-[AUDIT]-Entity [CommercePlatform:Unknown] SchemaVerified fields=[field_count, table_name]
+[2026-10-27 14:27:51.271]-[AUDIT]-Entity [CustomerOrder:Unknown] SchemaVerified fields=[field_count, table_name]
+[2026-10-27 14:27:51.271]-[AUDIT]-Entity [OrderItem:Unknown] SchemaVerified fields=[field_count, table_name]
+[2026-10-27 14:27:51.271]-[AUDIT]-Entity [OrderStatus:Unknown] SchemaVerified fields=[field_count, table_name]
+[2026-10-27 14:27:51.271]-[   69µs]-[DEBUG]-SqlLogEntry - [0:Operation:CommercePlatform=query -> 1:Request:CommercePlatform= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("what: locate generated Domain Root") purpose=Some("why: idempotent runtime bootstrap") auditReason=None traceChain=[0:Purpose:CommercePlatform=why: idempotent runtime bootstrap -> 1:Comment:CommercePlatform=what: locate generated Domain Root]
+          SQL: -- TeaQL SAFE
+SELECT id, version, name, create_time, update_time FROM commerce_platform_data WHERE ((version > 0) AND (id = 1)) LIMIT 10000
+[2026-10-27 14:27:51.272]-[   48µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderStatus=query -> 1:Request:OrderStatus= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("what: locate generated constant") purpose=Some("why: idempotent runtime bootstrap") auditReason=None traceChain=[0:Purpose:OrderStatus=why: idempotent runtime bootstrap -> 1:Comment:OrderStatus=what: locate generated constant]
+          SQL: -- TeaQL SAFE
+SELECT id, version, name, code, display_order, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version > 0) AND (id = 1001)) LIMIT 10000
+[2026-10-27 14:27:51.272]-[   21µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderStatus=query -> 1:Request:OrderStatus= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("what: locate generated constant") purpose=Some("why: idempotent runtime bootstrap") auditReason=None traceChain=[0:Purpose:OrderStatus=why: idempotent runtime bootstrap -> 1:Comment:OrderStatus=what: locate generated constant]
+          SQL: -- TeaQL SAFE
+SELECT id, version, name, code, display_order, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version > 0) AND (id = 1002)) LIMIT 10000
+[2026-10-27 14:27:51.272]-[   18µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderStatus=query -> 1:Request:OrderStatus= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("what: locate generated constant") purpose=Some("why: idempotent runtime bootstrap") auditReason=None traceChain=[0:Purpose:OrderStatus=why: idempotent runtime bootstrap -> 1:Comment:OrderStatus=what: locate generated constant]
+          SQL: -- TeaQL SAFE
+SELECT id, version, name, code, display_order, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version > 0) AND (id = 1003)) LIMIT 10000
+[2026-10-27 14:27:51.272]-[   61µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Load full Order before state transition") purpose=Some("Apply the Order lifecycle policy with original version") auditReason=None traceChain=[0:Purpose:CustomerOrder=Apply the Order lifecycle policy with original version -> 1:Comment:CustomerOrder=Load full Order before state transition]
+          SQL: -- TeaQL SAFE
+SELECT id, version, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE ((version > 0) AND (order_number = 'ORD-2026-1001')) LIMIT 2
+ORDER_CASE {"case":"transition","value":{"from":1003,"observedVersion":3,"outcome":"rejected","reason":"Transition not allowed","target":"ORD-2026-1001","to":1001}}
+ORDER_OK phase=transition

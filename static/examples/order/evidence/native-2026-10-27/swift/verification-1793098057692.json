@@ -1,0 +1,2552 @@
+{
+  "status": "PASS",
+  "provider": "SQLite",
+  "suite": "order",
+  "passed": 8,
+  "total": 8,
+  "database": "order-1793098056608.sqlite",
+  "cases": {
+    "draft-graph": {
+      "status": "PASS",
+      "result": [
+        {
+          "items": [
+            {
+              "lineTotalMinor": 2500,
+              "productName": "Notebook",
+              "quantity": 2,
+              "sku": "SKU-NOTEBOOK",
+              "unitPriceMinor": 1250,
+              "version": 1
+            },
+            {
+              "lineTotalMinor": 1350,
+              "productName": "Pen",
+              "quantity": 3,
+              "sku": "SKU-PEN",
+              "unitPriceMinor": 450,
+              "version": 1
+            }
+          ],
+          "note": "Leave at reception",
+          "orderNumber": "ORD-2026-1001",
+          "totalMinor": 3850,
+          "version": 1
+        },
+        {
+          "items": [
+            {
+              "lineTotalMinor": 2500,
+              "productName": "Notebook",
+              "quantity": 2,
+              "sku": "SKU-NOTEBOOK",
+              "unitPriceMinor": 1250,
+              "version": 1
+            },
+            {
+              "lineTotalMinor": 1350,
+              "productName": "Pen",
+              "quantity": 3,
+              "sku": "SKU-PEN",
+              "unitPriceMinor": 450,
+              "version": 1
+            }
+          ],
+          "note": null,
+          "orderNumber": "ORD-2026-1002",
+          "totalMinor": 3850,
+          "version": 1
+        },
+        {
+          "items": [
+            {
+              "lineTotalMinor": 2500,
+              "productName": "Notebook",
+              "quantity": 2,
+              "sku": "SKU-NOTEBOOK",
+              "unitPriceMinor": 1250,
+              "version": 1
+            },
+            {
+              "lineTotalMinor": 1350,
+              "productName": "Pen",
+              "quantity": 3,
+              "sku": "SKU-PEN",
+              "unitPriceMinor": 450,
+              "version": 1
+            }
+          ],
+          "note": "",
+          "orderNumber": "ORD-2026-1003",
+          "totalMinor": 3850,
+          "version": 1
+        }
+      ]
+    },
+    "note-value": {
+      "status": "PASS",
+      "result": {
+        "fallback": "Leave at reception",
+        "value": "Leave at reception"
+      }
+    },
+    "note-null": {
+      "status": "PASS",
+      "result": {
+        "fallback": "No note",
+        "value": null
+      }
+    },
+    "note-not-loaded": {
+      "status": "PASS",
+      "result": {
+        "eval": {
+          "message": "TeaQLNotLoadedError(root: \"CustomerOrder(id=1)\", accessPath: \"orderNote\", breakPoint: \"orderNote\")",
+          "type": "GeneratedTeaQL.TeaQLNotLoadedError"
+        },
+        "fallback": {
+          "message": "TeaQLNotLoadedError(root: \"CustomerOrder(id=1)\", accessPath: \"orderNote\", breakPoint: \"orderNote\")",
+          "type": "GeneratedTeaQL.TeaQLNotLoadedError"
+        }
+      }
+    },
+    "note-empty": {
+      "status": "PASS",
+      "result": {
+        "fallback": "",
+        "value": ""
+      }
+    },
+    "draft-edit": {
+      "status": "PASS",
+      "result": [
+        {
+          "items": [
+            {
+              "lineTotalMinor": 3750,
+              "productName": "Notebook",
+              "quantity": 3,
+              "sku": "SKU-NOTEBOOK",
+              "unitPriceMinor": 1250,
+              "version": 2
+            },
+            {
+              "lineTotalMinor": 1350,
+              "productName": "Pen",
+              "quantity": 3,
+              "sku": "SKU-PEN",
+              "unitPriceMinor": 450,
+              "version": 1
+            }
+          ],
+          "note": "Leave at reception",
+          "orderNumber": "ORD-2026-1001",
+          "totalMinor": 5100,
+          "version": 2
+        },
+        {
+          "items": [
+            {
+              "lineTotalMinor": 2500,
+              "productName": "Notebook",
+              "quantity": 2,
+              "sku": "SKU-NOTEBOOK",
+              "unitPriceMinor": 1250,
+              "version": 1
+            },
+            {
+              "lineTotalMinor": 1350,
+              "productName": "Pen",
+              "quantity": 3,
+              "sku": "SKU-PEN",
+              "unitPriceMinor": 450,
+              "version": 1
+            }
+          ],
+          "note": null,
+          "orderNumber": "ORD-2026-1002",
+          "totalMinor": 3850,
+          "version": 1
+        },
+        {
+          "items": [
+            {
+              "lineTotalMinor": 2500,
+              "productName": "Notebook",
+              "quantity": 2,
+              "sku": "SKU-NOTEBOOK",
+              "unitPriceMinor": 1250,
+              "version": 1
+            },
+            {
+              "lineTotalMinor": 1350,
+              "productName": "Pen",
+              "quantity": 3,
+              "sku": "SKU-PEN",
+              "unitPriceMinor": 450,
+              "version": 1
+            }
+          ],
+          "note": "",
+          "orderNumber": "ORD-2026-1003",
+          "totalMinor": 3850,
+          "version": 1
+        }
+      ]
+    },
+    "invalid-quantity": {
+      "status": "PASS",
+      "result": [
+        {
+          "quantity": 0,
+          "reason": "Quantity must be an integer in [1, 100]",
+          "rejected": true
+        },
+        {
+          "quantity": -1,
+          "reason": "Quantity must be an integer in [1, 100]",
+          "rejected": true
+        },
+        {
+          "quantity": 1.5,
+          "reason": "Quantity must be an integer in [1, 100]",
+          "rejected": true
+        },
+        {
+          "quantity": 101,
+          "reason": "Quantity must be an integer in [1, 100]",
+          "rejected": true
+        }
+      ]
+    },
+    "restart-readback": {
+      "status": "PASS",
+      "result": [
+        {
+          "items": [
+            {
+              "lineTotalMinor": 3750,
+              "productName": "Notebook",
+              "quantity": 3,
+              "sku": "SKU-NOTEBOOK",
+              "unitPriceMinor": 1250,
+              "version": 2
+            },
+            {
+              "lineTotalMinor": 1350,
+              "productName": "Pen",
+              "quantity": 3,
+              "sku": "SKU-PEN",
+              "unitPriceMinor": 450,
+              "version": 1
+            }
+          ],
+          "note": "Leave at reception",
+          "orderNumber": "ORD-2026-1001",
+          "totalMinor": 5100,
+          "version": 2
+        },
+        {
+          "items": [
+            {
+              "lineTotalMinor": 2500,
+              "productName": "Notebook",
+              "quantity": 2,
+              "sku": "SKU-NOTEBOOK",
+              "unitPriceMinor": 1250,
+              "version": 1
+            },
+            {
+              "lineTotalMinor": 1350,
+              "productName": "Pen",
+              "quantity": 3,
+              "sku": "SKU-PEN",
+              "unitPriceMinor": 450,
+              "version": 1
+            }
+          ],
+          "note": null,
+          "orderNumber": "ORD-2026-1002",
+          "totalMinor": 3850,
+          "version": 1
+        },
+        {
+          "items": [
+            {
+              "lineTotalMinor": 2500,
+              "productName": "Notebook",
+              "quantity": 2,
+              "sku": "SKU-NOTEBOOK",
+              "unitPriceMinor": 1250,
+              "version": 1
+            },
+            {
+              "lineTotalMinor": 1350,
+              "productName": "Pen",
+              "quantity": 3,
+              "sku": "SKU-PEN",
+              "unitPriceMinor": 450,
+              "version": 1
+            }
+          ],
+          "note": "",
+          "orderNumber": "ORD-2026-1003",
+          "totalMinor": 3850,
+          "version": 1
+        }
+      ]
+    }
+  },
+  "rollbackControl": {
+    "status": "PASS",
+    "result": {
+      "reason": "optimisticLock(entity: \"OrderItem\", id: TeaQLCore.TeaQLValue.int(1), expectedVersion: 1)",
+      "rejected": true
+    },
+    "database": "rollback-1793098056903.sqlite"
+  },
+  "checkpoints": [
+    {
+      "phase": "bootstrap",
+      "database": "order-1793098056608.sqlite",
+      "snapshot": {
+        "items": [],
+        "orders": [],
+        "roots": [
+          {
+            "create_time": 1793098056627,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793098056627,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "bootstrap",
+      "database": "order-1793098056608.sqlite",
+      "snapshot": {
+        "items": [],
+        "orders": [],
+        "roots": [
+          {
+            "create_time": 1793098056627,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793098056627,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "seed",
+      "database": "order-1793098056608.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793098056812,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056812,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056816,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056816,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056825,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056825,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056828,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056828,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056837,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056837,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056840,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056840,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056805,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056805,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056820,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056820,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056832,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056832,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793098056627,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793098056627,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "rollback-probe",
+      "database": "rollback-1793098056903.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793098056812,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 2500,
+            "product_name": "Notebook (concurrent winner)",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056978,
+            "version": 2
+          },
+          {
+            "create_time": 1793098056816,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056816,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056825,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056825,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056828,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056828,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056837,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056837,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056840,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056840,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056805,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056805,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056820,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056820,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056832,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056832,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793098056627,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793098056627,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "seed",
+      "database": "order-1793098056608.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793098056812,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056812,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056816,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056816,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056825,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056825,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056828,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056828,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056837,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056837,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056840,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056840,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056805,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056805,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056820,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056820,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056832,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056832,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793098056627,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793098056627,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "seed",
+      "database": "order-1793098056608.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793098056812,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056812,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056816,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056816,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056825,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056825,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056828,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056828,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056837,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056837,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056840,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056840,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056805,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056805,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056820,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056820,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056832,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056832,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793098056627,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793098056627,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "seed",
+      "database": "order-1793098056608.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793098056812,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056812,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056816,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056816,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056825,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056825,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056828,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056828,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056837,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056837,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056840,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056840,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056805,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056805,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056820,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056820,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056832,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056832,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793098056627,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793098056627,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "seed",
+      "database": "order-1793098056608.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793098056812,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056812,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056816,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056816,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056825,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056825,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056828,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056828,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056837,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056837,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056840,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056840,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056805,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056805,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056820,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056820,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056832,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056832,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793098056627,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793098056627,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "seed",
+      "database": "order-1793098056608.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793098056812,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056812,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056816,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056816,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056825,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056825,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056828,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056828,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056837,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056837,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056840,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056840,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056805,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056805,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056820,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056820,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056832,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056832,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793098056627,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793098056627,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "seed",
+      "database": "order-1793098056608.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793098056812,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056812,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056816,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056816,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056825,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056825,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056828,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056828,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056837,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056837,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056840,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056840,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056805,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056805,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056820,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056820,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056832,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056832,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793098056627,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793098056627,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "edited",
+      "database": "order-1793098056608.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793098056812,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 3750,
+            "product_name": "Notebook",
+            "quantity": 3,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098057539,
+            "version": 2
+          },
+          {
+            "create_time": 1793098056816,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056816,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056825,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056825,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056828,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056828,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056837,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056837,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056840,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056840,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056805,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 5100,
+            "update_time": 1793098057539,
+            "version": 2
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056820,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056820,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056832,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056832,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793098056627,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793098056627,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "edited",
+      "database": "order-1793098056608.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793098056812,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 3750,
+            "product_name": "Notebook",
+            "quantity": 3,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098057539,
+            "version": 2
+          },
+          {
+            "create_time": 1793098056816,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056816,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056825,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056825,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056828,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056828,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056837,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793098056837,
+            "version": 1
+          },
+          {
+            "create_time": 1793098056840,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793098056840,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056805,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 5100,
+            "update_time": 1793098057539,
+            "version": 2
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056820,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056820,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793098056832,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793098056832,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793098056627,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793098056627,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "generatedFiles": {
+    "status": "PASS",
+    "applicationGuideSha256": "4e65cd185890c7c54fe1f1c73e3826646b5babfde7b9bb4ca296bdd7414bc1f6",
+    "guideRepairs": [],
+    "supplement": {
+      "qualification": "generator-workspace-pending-deployment",
+      "generatorCommit": "54f1f9c6f4cf9c651f7fa6419413baadc4f6bc17",
+      "files": {
+        "swift/swift-app-console/AGENTS.md": {
+          "publishedSha256": null,
+          "sha256": "4e65cd185890c7c54fe1f1c73e3826646b5babfde7b9bb4ca296bdd7414bc1f6"
+        }
+      }
+    }
+  },
+  "runtimeSource": {
+    "kind": "release"
+  },
+  "qualification": "published-runtime",
+  "inputs": {
+    "static/examples/order/model.xml": "889a3da34df2edaf359ff169ec5dc8c146acbdd79297ed08cdeda3205e0397b4",
+    "static/examples/order/fixture.json": "b0180ff77b66ad175309c4b02e18f4b84227ed624dd952b5edd0058eaf7ecf32",
+    "static/examples/order/expectations.json": "178cbb90fe28f013c976dab49a4d180e13e9adea72693c25f5dd77ccf638e461",
+    "static/examples/order/check_database.py": "5e2f5f4565f84e72e59388cd0b86ac247a4135d0fd8b765e269e28dc3dc6be39",
+    "scripts/order-examples.mjs": "c0741e0aad17a7c33fd1f82fac31e54937bfea6b57e601047070d04a3b255c99",
+    "scripts/order-evidence.mjs": "0ba7994ccd7742bb428eb562e4c1962cc9e03d5cff6eea3d737be24df1c0fb4c",
+    "scripts/school-extra-runtimes.mjs": "17604c33c20537b22a9bef1a3f83d3f2ad7ec29b29a554fc878098e1fa0dc5e8",
+    "scripts/school-runtime-source.mjs": "a88268b9a9e38be26ef8e0365cd60259cb46c8944a7e5aabb5766cec4101faac",
+    "scripts/school-typescript-resolution.mjs": "f596910428cd9288316ddeca1e72af8a5d932091482b329caf704c1b651faf61",
+    "scripts/school-runtime-archive.py": "50c62ffdb7c8f6790245bd18be2f0cda6e38ccfc313c471e554004a0cc432469"
+  },
+  "executionFiles": {
+    "swift-app-console/Sources/TeaQLConsole/main.swift": "88eafcffb991a2e5d5d52b52dbb1365843eba0dbcfe9ad6f1695b19bfe3c09cb",
+    "swift-app-console/.build/debug/TeaQLConsole": "f8549bc28bb7a139fa9cca1a7adba503233c2a56e5f9ec2658edfa73bc6cfc38"
+  },
+  "logs": [
+    {
+      "label": "swift-bootstrap",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/.build/debug/TeaQLConsole",
+      "args": [
+        "bootstrap"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/target",
+        "GOWORK": "off",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite"
+      },
+      "log": "swift-bootstrap-1793098056608.log",
+      "startedAt": "2026-10-27T10:47:36.608Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:36.648Z",
+      "sha256": "e80c9471d0d5bf07c110cac556e683faa53e9b649845bff3168d9073861fb8d4"
+    },
+    {
+      "label": "swift-database-bootstrap",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "bootstrap",
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+      "environment": {},
+      "log": "swift-database-bootstrap-1793098056648.log",
+      "startedAt": "2026-10-27T10:47:36.648Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:36.707Z",
+      "sha256": "06a4419be645f71c029960258edec7a0c41a872c40f0cbf6af12351c082be6df"
+    },
+    {
+      "label": "swift-bootstrap",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/.build/debug/TeaQLConsole",
+      "args": [
+        "bootstrap"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/target",
+        "GOWORK": "off",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite"
+      },
+      "log": "swift-bootstrap-1793098056708.log",
+      "startedAt": "2026-10-27T10:47:36.708Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:36.727Z",
+      "sha256": "88793df21df4c63de879faeef42f45d3416ab066e1c41de14c44e804274196cd"
+    },
+    {
+      "label": "swift-database-bootstrap",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "bootstrap",
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+      "environment": {},
+      "log": "swift-database-bootstrap-1793098056728.log",
+      "startedAt": "2026-10-27T10:47:36.728Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:36.787Z",
+      "sha256": "06a4419be645f71c029960258edec7a0c41a872c40f0cbf6af12351c082be6df"
+    },
+    {
+      "label": "swift-seed",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/.build/debug/TeaQLConsole",
+      "args": [
+        "seed"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/target",
+        "GOWORK": "off",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite"
+      },
+      "log": "swift-seed-1793098056787.log",
+      "startedAt": "2026-10-27T10:47:36.787Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:36.845Z",
+      "sha256": "8aedb30535f95a112687cc9017fc8d7427e8e9f57c2f03b1940c420e684c5f3d"
+    },
+    {
+      "label": "swift-database-seed",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "seed",
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+      "environment": {},
+      "log": "swift-database-seed-1793098056846.log",
+      "startedAt": "2026-10-27T10:47:36.846Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:36.902Z",
+      "sha256": "9becbfc3c1fa123c1793fa92fb8239d6c8b607fc491e4082303557a8a861c35b"
+    },
+    {
+      "label": "swift-clone-rollback",
+      "executable": "python3",
+      "args": [
+        "-c",
+        "import sqlite3,sys; from pathlib import Path; source=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True); target=sqlite3.connect(sys.argv[2]); source.backup(target); target.close(); source.close()",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/rollback-1793098056903.sqlite"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+      "environment": {},
+      "log": "swift-clone-rollback-1793098056903.log",
+      "startedAt": "2026-10-27T10:47:36.903Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:36.961Z",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "swift-rollback-probe",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/.build/debug/TeaQLConsole",
+      "args": [
+        "rollback-probe"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/target",
+        "GOWORK": "off",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/rollback-1793098056903.sqlite",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/rollback-1793098056903.sqlite"
+      },
+      "log": "swift-rollback-probe-1793098056961.log",
+      "startedAt": "2026-10-27T10:47:36.961Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:36.987Z",
+      "sha256": "35f6ca3476a9386e0a5bbeec5341051bfc3385764b74b5d55973a080f63839c4"
+    },
+    {
+      "label": "swift-database-rollback-probe",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/rollback-1793098056903.sqlite",
+        "rollback-probe",
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+      "environment": {},
+      "log": "swift-database-rollback-probe-1793098056988.log",
+      "startedAt": "2026-10-27T10:47:36.988Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.048Z",
+      "sha256": "fbd076022cbf9fb46c1b180b28d3812f15f97064815879bde0596e661e220418"
+    },
+    {
+      "label": "swift-draft-graph",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/.build/debug/TeaQLConsole",
+      "args": [
+        "draft-graph"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/target",
+        "GOWORK": "off",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite"
+      },
+      "log": "swift-draft-graph-1793098057049.log",
+      "startedAt": "2026-10-27T10:47:37.049Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.069Z",
+      "sha256": "21510bb86e98ad53095c928df90a7beb55df44b4493b95b547777d78986168bb"
+    },
+    {
+      "label": "swift-database-seed",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "seed",
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+      "environment": {},
+      "log": "swift-database-seed-1793098057069.log",
+      "startedAt": "2026-10-27T10:47:37.070Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.127Z",
+      "sha256": "9becbfc3c1fa123c1793fa92fb8239d6c8b607fc491e4082303557a8a861c35b"
+    },
+    {
+      "label": "swift-note-value",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/.build/debug/TeaQLConsole",
+      "args": [
+        "note-value"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/target",
+        "GOWORK": "off",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite"
+      },
+      "log": "swift-note-value-1793098057128.log",
+      "startedAt": "2026-10-27T10:47:37.128Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.148Z",
+      "sha256": "d07dabc5b46f3c223bbf4e2428baa8d4ab770a4c910f6b5a627beb723b556e62"
+    },
+    {
+      "label": "swift-database-seed",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "seed",
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+      "environment": {},
+      "log": "swift-database-seed-1793098057148.log",
+      "startedAt": "2026-10-27T10:47:37.148Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.206Z",
+      "sha256": "9becbfc3c1fa123c1793fa92fb8239d6c8b607fc491e4082303557a8a861c35b"
+    },
+    {
+      "label": "swift-note-null",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/.build/debug/TeaQLConsole",
+      "args": [
+        "note-null"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/target",
+        "GOWORK": "off",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite"
+      },
+      "log": "swift-note-null-1793098057206.log",
+      "startedAt": "2026-10-27T10:47:37.206Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.223Z",
+      "sha256": "5e7cbf9c575f2cbcfa3bf3c6b6fc21ec0cc5b4dc5e2bbcaa406436f97c957546"
+    },
+    {
+      "label": "swift-database-seed",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "seed",
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+      "environment": {},
+      "log": "swift-database-seed-1793098057224.log",
+      "startedAt": "2026-10-27T10:47:37.224Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.283Z",
+      "sha256": "9becbfc3c1fa123c1793fa92fb8239d6c8b607fc491e4082303557a8a861c35b"
+    },
+    {
+      "label": "swift-note-not-loaded",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/.build/debug/TeaQLConsole",
+      "args": [
+        "note-not-loaded"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/target",
+        "GOWORK": "off",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite"
+      },
+      "log": "swift-note-not-loaded-1793098057283.log",
+      "startedAt": "2026-10-27T10:47:37.283Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.300Z",
+      "sha256": "e0fb523da4e1036658e5da2c1a612733d92e0762374090186acb8c4f6be0f5fa"
+    },
+    {
+      "label": "swift-database-seed",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "seed",
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+      "environment": {},
+      "log": "swift-database-seed-1793098057301.log",
+      "startedAt": "2026-10-27T10:47:37.301Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.361Z",
+      "sha256": "9becbfc3c1fa123c1793fa92fb8239d6c8b607fc491e4082303557a8a861c35b"
+    },
+    {
+      "label": "swift-note-empty",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/.build/debug/TeaQLConsole",
+      "args": [
+        "note-empty"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/target",
+        "GOWORK": "off",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite"
+      },
+      "log": "swift-note-empty-1793098057362.log",
+      "startedAt": "2026-10-27T10:47:37.362Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.379Z",
+      "sha256": "228d4fdeeb4d290ba1fdb4e1081704c49ab04ee922277ee930271c51b5b483af"
+    },
+    {
+      "label": "swift-database-seed",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "seed",
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+      "environment": {},
+      "log": "swift-database-seed-1793098057380.log",
+      "startedAt": "2026-10-27T10:47:37.380Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.439Z",
+      "sha256": "9becbfc3c1fa123c1793fa92fb8239d6c8b607fc491e4082303557a8a861c35b"
+    },
+    {
+      "label": "swift-invalid-quantity",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/.build/debug/TeaQLConsole",
+      "args": [
+        "invalid-quantity"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/target",
+        "GOWORK": "off",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite"
+      },
+      "log": "swift-invalid-quantity-1793098057440.log",
+      "startedAt": "2026-10-27T10:47:37.440Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.461Z",
+      "sha256": "0c803e7da89bd18fbb5d277aa081f5c3e934d8e52ae80fb1209e963cf23b946a"
+    },
+    {
+      "label": "swift-database-seed",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "seed",
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+      "environment": {},
+      "log": "swift-database-seed-1793098057461.log",
+      "startedAt": "2026-10-27T10:47:37.461Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.519Z",
+      "sha256": "9becbfc3c1fa123c1793fa92fb8239d6c8b607fc491e4082303557a8a861c35b"
+    },
+    {
+      "label": "swift-draft-edit",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/.build/debug/TeaQLConsole",
+      "args": [
+        "draft-edit"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/target",
+        "GOWORK": "off",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite"
+      },
+      "log": "swift-draft-edit-1793098057519.log",
+      "startedAt": "2026-10-27T10:47:37.519Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.551Z",
+      "sha256": "74deae74433be0ef35d545e9ff66bcfc5a57b7f72726f3f7f4bd53e793bd75da"
+    },
+    {
+      "label": "swift-database-edited",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "edited",
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+      "environment": {},
+      "log": "swift-database-edited-1793098057552.log",
+      "startedAt": "2026-10-27T10:47:37.552Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.609Z",
+      "sha256": "a2413d482271b46dcc04b0929b29e6c0e6d1aa459b04129c42e2788cdafbc789"
+    },
+    {
+      "label": "swift-restart-readback",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/.build/debug/TeaQLConsole",
+      "args": [
+        "restart-readback"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/target",
+        "GOWORK": "off",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite"
+      },
+      "log": "swift-restart-readback-1793098057610.log",
+      "startedAt": "2026-10-27T10:47:37.610Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.634Z",
+      "sha256": "dcd7714aaace629f2f88a033b145557e075b056b2edd317f47e197dbb6a6f622"
+    },
+    {
+      "label": "swift-database-edited",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/order-1793098056608.sqlite",
+        "edited",
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/fixture.json"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+      "environment": {},
+      "log": "swift-database-edited-1793098057635.log",
+      "startedAt": "2026-10-27T10:47:37.635Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T10:47:37.690Z",
+      "sha256": "a2413d482271b46dcc04b0929b29e6c0e6d1aa459b04129c42e2788cdafbc789"
+    }
+  ]
+}

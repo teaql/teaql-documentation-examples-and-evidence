@@ -1,0 +1,23 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+[TeaQL SQL][select][0us] 1 rows returned outcome=success
+comment=what: locate generated Domain Root purpose=why: idempotent runtime bootstrap auditReason= tracePath=[{"kind":"operation","name":"Platform","detail":"query","level":0},{"kind":"request","name":"Platform","detail":"","level":1},{"kind":"provider","name":"sqlite","detail":"","level":2},{"kind":"sql","name":"select","detail":"","level":3}] traceChain=[{"kind":"purpose","name":"Platform","detail":"why: idempotent runtime bootstrap"},{"kind":"comment","name":"Platform","detail":"what: locate generated Domain Root"}] mutationLineage=[]
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT "id" AS "id", "version" AS "version", "name" AS "name", "base_url" AS "baseUrl", "create_time" AS "createTime", "update_time" AS "updateTime" FROM "platform_data" WHERE (("version" >= 1) AND ("id" = '1')) AND "version" > 0 LIMIT 10000
+[TeaQL SQL][select][0us] 1 rows returned outcome=success
+comment=what: locate generated constant SchoolType(1001) purpose=why: idempotent runtime bootstrap auditReason= tracePath=[{"kind":"operation","name":"SchoolType","detail":"query","level":0},{"kind":"request","name":"SchoolType","detail":"","level":1},{"kind":"provider","name":"sqlite","detail":"","level":2},{"kind":"sql","name":"select","detail":"","level":3}] traceChain=[{"kind":"purpose","name":"SchoolType","detail":"why: idempotent runtime bootstrap"},{"kind":"comment","name":"SchoolType","detail":"what: locate generated constant SchoolType(1001)"}] mutationLineage=[]
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT "id" AS "id", "version" AS "version", "platform" AS "platform", "name" AS "name", "code" AS "code", "display_order" AS "displayOrder" FROM "school_type_data" WHERE (("version" >= 1) AND ("id" = '1001')) AND "version" > 0 LIMIT 10000
+[TeaQL SQL][select][0us] 1 rows returned outcome=success
+comment=what: locate generated constant SchoolType(1002) purpose=why: idempotent runtime bootstrap auditReason= tracePath=[{"kind":"operation","name":"SchoolType","detail":"query","level":0},{"kind":"request","name":"SchoolType","detail":"","level":1},{"kind":"provider","name":"sqlite","detail":"","level":2},{"kind":"sql","name":"select","detail":"","level":3}] traceChain=[{"kind":"purpose","name":"SchoolType","detail":"why: idempotent runtime bootstrap"},{"kind":"comment","name":"SchoolType","detail":"what: locate generated constant SchoolType(1002)"}] mutationLineage=[]
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT "id" AS "id", "version" AS "version", "platform" AS "platform", "name" AS "name", "code" AS "code", "display_order" AS "displayOrder" FROM "school_type_data" WHERE (("version" >= 1) AND ("id" = '1002')) AND "version" > 0 LIMIT 10000
+[TeaQL SQL][select][0us] 0 rows returned outcome=success
+comment=Check the retired School is hidden purpose=Verify soft deletion visibility auditReason= tracePath=[{"kind":"operation","name":"School","detail":"query","level":0},{"kind":"request","name":"School","detail":"","level":1},{"kind":"provider","name":"sqlite","detail":"","level":2},{"kind":"sql","name":"select","detail":"","level":3}] traceChain=[{"kind":"purpose","name":"School","detail":"Verify soft deletion visibility"},{"kind":"comment","name":"School","detail":"Check the retired School is hidden"}] mutationLineage=[]
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT "id" AS "id", "version" AS "version" FROM "school_data" WHERE (("version" >= 1) AND ("name" = 'Hill Secondary School')) AND "version" > 0 LIMIT 2
+[TeaQL SQL][select][0us] 0 rows returned outcome=success
+comment=Read the School tombstone purpose=Verify persisted deletion intent auditReason= tracePath=[{"kind":"operation","name":"School","detail":"query","level":0},{"kind":"request","name":"School","detail":"","level":1},{"kind":"provider","name":"sqlite","detail":"","level":2},{"kind":"sql","name":"select","detail":"","level":3}] traceChain=[{"kind":"purpose","name":"School","detail":"Verify persisted deletion intent"},{"kind":"comment","name":"School","detail":"Read the School tombstone"}] mutationLineage=[]
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT "id" AS "id", "version" AS "version" FROM "school_data" WHERE (("version" <= -1) AND ("name" = 'Hill Secondary School')) AND "version" > 0 LIMIT 2
+SCHOOL_CASE {"case":"read-delete","value":{"visible":0,"deleted":0}}
+SCHOOL_OK phase=read-delete

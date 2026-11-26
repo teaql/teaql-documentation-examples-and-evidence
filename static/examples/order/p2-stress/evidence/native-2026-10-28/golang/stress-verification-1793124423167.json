@@ -1,0 +1,1658 @@
+{
+  "status": "FAIL",
+  "passed": 0,
+  "total": 1,
+  "profile": "soak",
+  "workload": {
+    "workers": 4,
+    "warmup": 10,
+    "operations": 480,
+    "intervalMs": 250,
+    "minimumDurationMs": 120000,
+    "cooldownMs": 4000,
+    "recovery": 5
+  },
+  "folder": "stress-rounds-ucGAWU",
+  "workers": [
+    {
+      "id": 0,
+      "ready": {
+        "pid": 67420,
+        "providerIdentity": "0x3c628b093310"
+      }
+    },
+    {
+      "id": 1,
+      "ready": {
+        "pid": 67421,
+        "providerIdentity": "0x66c0ad713310"
+      }
+    },
+    {
+      "id": 2,
+      "ready": {
+        "pid": 67422,
+        "providerIdentity": "0x241286993310"
+      }
+    },
+    {
+      "id": 3,
+      "ready": {
+        "pid": 67423,
+        "providerIdentity": "0xbd20f893310"
+      }
+    }
+  ],
+  "calibration": {
+    "activeTasks": 1,
+    "activeTransactions": 1,
+    "fd": 8,
+    "finishedTasks": 0,
+    "goroutines": 4,
+    "idleConnections": 0,
+    "leasedConnections": 1,
+    "openConnections": 1,
+    "poolWaitCount": 0,
+    "quiescenceDelayMs": 5,
+    "startedTasks": 1
+  },
+  "checkpoints": [
+    {
+      "phase": "bootstrap",
+      "database": "stress-rounds-ucGAWU/stress.sqlite",
+      "snapshot": {
+        "inventory": [],
+        "items": [],
+        "orders": [],
+        "reservations": [],
+        "roots": [
+          {
+            "create_time": 1793124422578,
+            "id": 1,
+            "name": "Example Order Platform",
+            "reservation_sequence": 0,
+            "tenant_key": "TENANT-A",
+            "update_time": 1793124422578,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "seed",
+      "database": "stress-rounds-ucGAWU/stress.sqlite",
+      "snapshot": {
+        "inventory": [
+          {
+            "available_quantity": 5,
+            "commerce_platform": 1,
+            "create_time": 1793124422744,
+            "id": 1,
+            "reserved_quantity": 0,
+            "sku_code": "SKU-WIDGET",
+            "update_time": 1793124422744,
+            "version": 1,
+            "warehouse_note": "Initial warehouse stock"
+          },
+          {
+            "available_quantity": 9,
+            "commerce_platform": 1,
+            "create_time": 1793124422744,
+            "id": 2,
+            "reserved_quantity": 0,
+            "sku_code": "SKU-CONTROL",
+            "update_time": 1793124422744,
+            "version": 1,
+            "warehouse_note": "Initial warehouse stock"
+          },
+          {
+            "available_quantity": 11,
+            "commerce_platform": 2,
+            "create_time": 1793124422759,
+            "id": 3,
+            "reserved_quantity": 0,
+            "sku_code": "SKU-WIDGET",
+            "update_time": 1793124422759,
+            "version": 1,
+            "warehouse_note": "Initial warehouse stock"
+          },
+          {
+            "available_quantity": 9,
+            "commerce_platform": 2,
+            "create_time": 1793124422759,
+            "id": 4,
+            "reserved_quantity": 0,
+            "sku_code": "SKU-CONTROL",
+            "update_time": 1793124422759,
+            "version": 1,
+            "warehouse_note": "Initial warehouse stock"
+          }
+        ],
+        "items": [
+          {
+            "create_time": 1793124422746,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 5000,
+            "product_name": "SKU-WIDGET",
+            "quantity": 4,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422746,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422747,
+            "customer_order": 2,
+            "id": 2,
+            "line_total_minor": 5000,
+            "product_name": "SKU-WIDGET",
+            "quantity": 4,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422747,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422749,
+            "customer_order": 3,
+            "id": 3,
+            "line_total_minor": 7500,
+            "product_name": "SKU-WIDGET",
+            "quantity": 6,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422749,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422750,
+            "customer_order": 4,
+            "id": 4,
+            "line_total_minor": 6250,
+            "product_name": "SKU-WIDGET",
+            "quantity": 5,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422750,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422752,
+            "customer_order": 5,
+            "id": 5,
+            "line_total_minor": 5000,
+            "product_name": "SKU-WIDGET",
+            "quantity": 4,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422752,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422753,
+            "customer_order": 6,
+            "id": 6,
+            "line_total_minor": 5000,
+            "product_name": "SKU-WIDGET",
+            "quantity": 4,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422753,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422755,
+            "customer_order": 7,
+            "id": 7,
+            "line_total_minor": 7500,
+            "product_name": "SKU-WIDGET",
+            "quantity": 6,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422755,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422756,
+            "customer_order": 8,
+            "id": 8,
+            "line_total_minor": 6250,
+            "product_name": "SKU-WIDGET",
+            "quantity": 5,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422756,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422761,
+            "customer_order": 9,
+            "id": 9,
+            "line_total_minor": 5000,
+            "product_name": "SKU-WIDGET",
+            "quantity": 4,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422761,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422762,
+            "customer_order": 10,
+            "id": 10,
+            "line_total_minor": 5000,
+            "product_name": "SKU-WIDGET",
+            "quantity": 4,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422762,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422764,
+            "customer_order": 11,
+            "id": 11,
+            "line_total_minor": 7500,
+            "product_name": "SKU-WIDGET",
+            "quantity": 6,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422764,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422765,
+            "customer_order": 12,
+            "id": 12,
+            "line_total_minor": 6250,
+            "product_name": "SKU-WIDGET",
+            "quantity": 5,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422765,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422766,
+            "customer_order": 13,
+            "id": 13,
+            "line_total_minor": 5000,
+            "product_name": "SKU-WIDGET",
+            "quantity": 4,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422766,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422768,
+            "customer_order": 14,
+            "id": 14,
+            "line_total_minor": 5000,
+            "product_name": "SKU-WIDGET",
+            "quantity": 4,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422768,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422770,
+            "customer_order": 15,
+            "id": 15,
+            "line_total_minor": 7500,
+            "product_name": "SKU-WIDGET",
+            "quantity": 6,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422770,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422771,
+            "customer_order": 16,
+            "id": 16,
+            "line_total_minor": 6250,
+            "product_name": "SKU-WIDGET",
+            "quantity": 5,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422771,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793124422745,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-001",
+            "order_status": 1001,
+            "total_minor": 5000,
+            "update_time": 1793124422745,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793124422747,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-002",
+            "order_status": 1001,
+            "total_minor": 5000,
+            "update_time": 1793124422747,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793124422748,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-003",
+            "order_status": 1001,
+            "total_minor": 7500,
+            "update_time": 1793124422748,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793124422749,
+            "currency_code": "USD",
+            "id": 4,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-004",
+            "order_status": 1001,
+            "total_minor": 6250,
+            "update_time": 1793124422749,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-B",
+            "commerce_platform": 1,
+            "create_time": 1793124422751,
+            "currency_code": "USD",
+            "id": 5,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-001",
+            "order_status": 1001,
+            "total_minor": 5000,
+            "update_time": 1793124422751,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-B",
+            "commerce_platform": 1,
+            "create_time": 1793124422752,
+            "currency_code": "USD",
+            "id": 6,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-002",
+            "order_status": 1001,
+            "total_minor": 5000,
+            "update_time": 1793124422752,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-B",
+            "commerce_platform": 1,
+            "create_time": 1793124422754,
+            "currency_code": "USD",
+            "id": 7,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-003",
+            "order_status": 1001,
+            "total_minor": 7500,
+            "update_time": 1793124422754,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-B",
+            "commerce_platform": 1,
+            "create_time": 1793124422755,
+            "currency_code": "USD",
+            "id": 8,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-004",
+            "order_status": 1001,
+            "total_minor": 6250,
+            "update_time": 1793124422755,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 2,
+            "create_time": 1793124422760,
+            "currency_code": "USD",
+            "id": 9,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-001",
+            "order_status": 1001,
+            "total_minor": 5000,
+            "update_time": 1793124422760,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 2,
+            "create_time": 1793124422761,
+            "currency_code": "USD",
+            "id": 10,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-002",
+            "order_status": 1001,
+            "total_minor": 5000,
+            "update_time": 1793124422761,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 2,
+            "create_time": 1793124422763,
+            "currency_code": "USD",
+            "id": 11,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-003",
+            "order_status": 1001,
+            "total_minor": 7500,
+            "update_time": 1793124422763,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 2,
+            "create_time": 1793124422764,
+            "currency_code": "USD",
+            "id": 12,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-004",
+            "order_status": 1001,
+            "total_minor": 6250,
+            "update_time": 1793124422764,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-B",
+            "commerce_platform": 2,
+            "create_time": 1793124422766,
+            "currency_code": "USD",
+            "id": 13,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-001",
+            "order_status": 1001,
+            "total_minor": 5000,
+            "update_time": 1793124422766,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-B",
+            "commerce_platform": 2,
+            "create_time": 1793124422767,
+            "currency_code": "USD",
+            "id": 14,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-002",
+            "order_status": 1001,
+            "total_minor": 5000,
+            "update_time": 1793124422767,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-B",
+            "commerce_platform": 2,
+            "create_time": 1793124422769,
+            "currency_code": "USD",
+            "id": 15,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-003",
+            "order_status": 1001,
+            "total_minor": 7500,
+            "update_time": 1793124422769,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-B",
+            "commerce_platform": 2,
+            "create_time": 1793124422770,
+            "currency_code": "USD",
+            "id": 16,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-004",
+            "order_status": 1001,
+            "total_minor": 6250,
+            "update_time": 1793124422770,
+            "version": 1
+          }
+        ],
+        "reservations": [],
+        "roots": [
+          {
+            "create_time": 1793124422578,
+            "id": 1,
+            "name": "Tenant A",
+            "reservation_sequence": 0,
+            "tenant_key": "TENANT-A",
+            "update_time": 1793124422743,
+            "version": 2
+          },
+          {
+            "create_time": 1793124422758,
+            "id": 2,
+            "name": "Tenant B",
+            "reservation_sequence": 0,
+            "tenant_key": "TENANT-B",
+            "update_time": 1793124422758,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "calibration-held",
+      "database": "stress-rounds-ucGAWU/stress.sqlite",
+      "snapshot": {
+        "inventory": [
+          {
+            "available_quantity": 5,
+            "commerce_platform": 1,
+            "create_time": 1793124422744,
+            "id": 1,
+            "reserved_quantity": 0,
+            "sku_code": "SKU-WIDGET",
+            "update_time": 1793124422744,
+            "version": 1,
+            "warehouse_note": "Initial warehouse stock"
+          },
+          {
+            "available_quantity": 9,
+            "commerce_platform": 1,
+            "create_time": 1793124422744,
+            "id": 2,
+            "reserved_quantity": 0,
+            "sku_code": "SKU-CONTROL",
+            "update_time": 1793124422744,
+            "version": 1,
+            "warehouse_note": "Initial warehouse stock"
+          },
+          {
+            "available_quantity": 11,
+            "commerce_platform": 2,
+            "create_time": 1793124422759,
+            "id": 3,
+            "reserved_quantity": 0,
+            "sku_code": "SKU-WIDGET",
+            "update_time": 1793124422759,
+            "version": 1,
+            "warehouse_note": "Initial warehouse stock"
+          },
+          {
+            "available_quantity": 9,
+            "commerce_platform": 2,
+            "create_time": 1793124422759,
+            "id": 4,
+            "reserved_quantity": 0,
+            "sku_code": "SKU-CONTROL",
+            "update_time": 1793124422759,
+            "version": 1,
+            "warehouse_note": "Initial warehouse stock"
+          }
+        ],
+        "items": [
+          {
+            "create_time": 1793124422746,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 5000,
+            "product_name": "SKU-WIDGET",
+            "quantity": 4,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422746,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422747,
+            "customer_order": 2,
+            "id": 2,
+            "line_total_minor": 5000,
+            "product_name": "SKU-WIDGET",
+            "quantity": 4,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422747,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422749,
+            "customer_order": 3,
+            "id": 3,
+            "line_total_minor": 7500,
+            "product_name": "SKU-WIDGET",
+            "quantity": 6,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422749,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422750,
+            "customer_order": 4,
+            "id": 4,
+            "line_total_minor": 6250,
+            "product_name": "SKU-WIDGET",
+            "quantity": 5,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422750,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422752,
+            "customer_order": 5,
+            "id": 5,
+            "line_total_minor": 5000,
+            "product_name": "SKU-WIDGET",
+            "quantity": 4,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422752,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422753,
+            "customer_order": 6,
+            "id": 6,
+            "line_total_minor": 5000,
+            "product_name": "SKU-WIDGET",
+            "quantity": 4,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422753,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422755,
+            "customer_order": 7,
+            "id": 7,
+            "line_total_minor": 7500,
+            "product_name": "SKU-WIDGET",
+            "quantity": 6,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422755,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422756,
+            "customer_order": 8,
+            "id": 8,
+            "line_total_minor": 6250,
+            "product_name": "SKU-WIDGET",
+            "quantity": 5,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422756,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422761,
+            "customer_order": 9,
+            "id": 9,
+            "line_total_minor": 5000,
+            "product_name": "SKU-WIDGET",
+            "quantity": 4,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422761,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422762,
+            "customer_order": 10,
+            "id": 10,
+            "line_total_minor": 5000,
+            "product_name": "SKU-WIDGET",
+            "quantity": 4,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422762,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422764,
+            "customer_order": 11,
+            "id": 11,
+            "line_total_minor": 7500,
+            "product_name": "SKU-WIDGET",
+            "quantity": 6,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422764,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422765,
+            "customer_order": 12,
+            "id": 12,
+            "line_total_minor": 6250,
+            "product_name": "SKU-WIDGET",
+            "quantity": 5,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422765,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422766,
+            "customer_order": 13,
+            "id": 13,
+            "line_total_minor": 5000,
+            "product_name": "SKU-WIDGET",
+            "quantity": 4,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422766,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422768,
+            "customer_order": 14,
+            "id": 14,
+            "line_total_minor": 5000,
+            "product_name": "SKU-WIDGET",
+            "quantity": 4,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422768,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422770,
+            "customer_order": 15,
+            "id": 15,
+            "line_total_minor": 7500,
+            "product_name": "SKU-WIDGET",
+            "quantity": 6,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422770,
+            "version": 1
+          },
+          {
+            "create_time": 1793124422771,
+            "customer_order": 16,
+            "id": 16,
+            "line_total_minor": 6250,
+            "product_name": "SKU-WIDGET",
+            "quantity": 5,
+            "sku_code": "SKU-WIDGET",
+            "unit_price_minor": 1250,
+            "update_time": 1793124422771,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793124422745,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-001",
+            "order_status": 1001,
+            "total_minor": 5000,
+            "update_time": 1793124422745,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793124422747,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-002",
+            "order_status": 1001,
+            "total_minor": 5000,
+            "update_time": 1793124422747,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793124422748,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-003",
+            "order_status": 1001,
+            "total_minor": 7500,
+            "update_time": 1793124422748,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793124422749,
+            "currency_code": "USD",
+            "id": 4,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-004",
+            "order_status": 1001,
+            "total_minor": 6250,
+            "update_time": 1793124422749,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-B",
+            "commerce_platform": 1,
+            "create_time": 1793124422751,
+            "currency_code": "USD",
+            "id": 5,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-001",
+            "order_status": 1001,
+            "total_minor": 5000,
+            "update_time": 1793124422751,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-B",
+            "commerce_platform": 1,
+            "create_time": 1793124422752,
+            "currency_code": "USD",
+            "id": 6,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-002",
+            "order_status": 1001,
+            "total_minor": 5000,
+            "update_time": 1793124422752,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-B",
+            "commerce_platform": 1,
+            "create_time": 1793124422754,
+            "currency_code": "USD",
+            "id": 7,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-003",
+            "order_status": 1001,
+            "total_minor": 7500,
+            "update_time": 1793124422754,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-B",
+            "commerce_platform": 1,
+            "create_time": 1793124422755,
+            "currency_code": "USD",
+            "id": 8,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-004",
+            "order_status": 1001,
+            "total_minor": 6250,
+            "update_time": 1793124422755,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 2,
+            "create_time": 1793124422760,
+            "currency_code": "USD",
+            "id": 9,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-001",
+            "order_status": 1001,
+            "total_minor": 5000,
+            "update_time": 1793124422760,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 2,
+            "create_time": 1793124422761,
+            "currency_code": "USD",
+            "id": 10,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-002",
+            "order_status": 1001,
+            "total_minor": 5000,
+            "update_time": 1793124422761,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 2,
+            "create_time": 1793124422763,
+            "currency_code": "USD",
+            "id": 11,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-003",
+            "order_status": 1001,
+            "total_minor": 7500,
+            "update_time": 1793124422763,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 2,
+            "create_time": 1793124422764,
+            "currency_code": "USD",
+            "id": 12,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-004",
+            "order_status": 1001,
+            "total_minor": 6250,
+            "update_time": 1793124422764,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-B",
+            "commerce_platform": 2,
+            "create_time": 1793124422766,
+            "currency_code": "USD",
+            "id": 13,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-001",
+            "order_status": 1001,
+            "total_minor": 5000,
+            "update_time": 1793124422766,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-B",
+            "commerce_platform": 2,
+            "create_time": 1793124422767,
+            "currency_code": "USD",
+            "id": 14,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-002",
+            "order_status": 1001,
+            "total_minor": 5000,
+            "update_time": 1793124422767,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-B",
+            "commerce_platform": 2,
+            "create_time": 1793124422769,
+            "currency_code": "USD",
+            "id": 15,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-003",
+            "order_status": 1001,
+            "total_minor": 7500,
+            "update_time": 1793124422769,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-B",
+            "commerce_platform": 2,
+            "create_time": 1793124422770,
+            "currency_code": "USD",
+            "id": 16,
+            "order_note": "Stock reservation fixture order",
+            "order_number": "ORD-STOCK-004",
+            "order_status": 1001,
+            "total_minor": 6250,
+            "update_time": 1793124422770,
+            "version": 1
+          }
+        ],
+        "reservations": [],
+        "roots": [
+          {
+            "create_time": 1793124422578,
+            "id": 1,
+            "name": "Tenant A",
+            "reservation_sequence": 0,
+            "tenant_key": "TENANT-A",
+            "update_time": 1793124422743,
+            "version": 2
+          },
+          {
+            "create_time": 1793124422758,
+            "id": 2,
+            "name": "Tenant B",
+            "reservation_sequence": 0,
+            "tenant_key": "TENANT-B",
+            "update_time": 1793124422758,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    }
+  ],
+  "probes": [
+    {
+      "phase": "calibration-held",
+      "writeLock": "held",
+      "error": "database is locked"
+    }
+  ],
+  "ledger": [],
+  "samples": [],
+  "errors": [
+    "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at checkStressMetrics (file:///Users/Philip/githome/teaql-io-site/scripts/order-stress.mjs:24:9)\n    at file:///Users/Philip/githome/teaql-io-site/scripts/order-stress.mjs:41:348"
+  ],
+  "suite": "order-stress",
+  "provider": "SQLite",
+  "runtimeSource": {
+    "kind": "workspace",
+    "path": "/Users/Philip/githome/teaql-golang",
+    "commit": "aed59b7babb30008e22a95f1234785d57f1797d2",
+    "dirty": true,
+    "sourceSha256": "c0660b20349e1ac349d7636c0a8928a5876b8b303257bab50d24be0e7c59b41b"
+  },
+  "qualification": "workspace-pending-release",
+  "generatedFiles": {
+    "status": "PASS",
+    "applicationGuideSha256": "3c0a1a3b93979991ec15f4c24a9d4cf64b9a4effba4b92118816388a8125859c",
+    "mode": "local-generator",
+    "files": {
+      "golang-app-console/.gitignore": "48fc3a4590eaf6568ce898f8b1925998d7076eea091d05787063e266e0253e5f",
+      "golang-app-console/AGENTS.md": "3c0a1a3b93979991ec15f4c24a9d4cf64b9a4effba4b92118816388a8125859c",
+      "golang-app-console/Makefile": "cfce38caa8a3c79e8f3f13a409b9504fd8e46b7868eaf4a71c212d62f4045456",
+      "golang-app-console/README.md": "a1523507ed751bf96ea9057f368ebab2143c9366a36234dc97f908af6f093f87",
+      "golang-app-console/RUNTIME_CUSTOM_GUIDE.md": "68c7ea245b673efcf4fc7bb560a645c2592bf712403eaec8e651a0dc8f98740c",
+      "golang-app-console/TOOL_API_GUIDE.md": "cf2d189d7d9c460d9fce5c6cbffb47c5232e5a34aa8aa3649fac9d52caf4a3e6",
+      "golang-app-console/go.mod": "c17543905384d6cd246102eb4e3a17b55d455dd15ab329869694de12d47ac2de",
+      "golang-app-console/src/main.go": "3fc47d134af35d7a58474a6518bfe90e1deda818ecdef511ebbd5d4ae9e28bd7",
+      "golang-app-console/teaql-i18n.json": "61f24d6f59ac4d8708ea3ac8d2ac7b0282509a9a6a6a3e355bbf7812f7e1c0f2",
+      "golang-lib-core/commerce_platform/behavior.go": "3b900c94d801b10720936cf327a6d6df64e0dc7cab7316d1bf55b92ad80be78b",
+      "golang-lib-core/commerce_platform/checker.go": "ad2db2adb1fa49dc3363f64f67c58cdd084fbb6b8acfc5ad21ba21c6c98bfdf5",
+      "golang-lib-core/commerce_platform/entity.go": "832272ffbb89aa649efbd37823e5cb6698487baf08e5ca6cc218c37f09412d86",
+      "golang-lib-core/commerce_platform/expression.go": "57b5e7bff6387f6d57e92548f15fb0227f9700723615179357c8977de5e607bf",
+      "golang-lib-core/commerce_platform/request.go": "34b32b0acfa59794e5d95d9bdac7f0dedf86b0b2b3e22dd43a31e450edc1f8c3",
+      "golang-lib-core/customer_order/behavior.go": "fc0f1cee247d602428a1dab95836106976e137375b5ba1fa4d295dfbd562612c",
+      "golang-lib-core/customer_order/checker.go": "6c93030644a04f0f89a2f01b12207189110623051812a081270efe5c9f583dd6",
+      "golang-lib-core/customer_order/entity.go": "f46cf817327534d14b6eca76e8b6a791f0b81050b600acf7dab541fb7438a8ad",
+      "golang-lib-core/customer_order/expression.go": "04e4b6fd4ff923aa3ab6e4096f201250c876db0f3aced8fc3d2402ed938bb59c",
+      "golang-lib-core/customer_order/request.go": "13cd7c32ec1f9f1b12134b61f1e0fdfd278ce8c4fc2ca8094fcfc7538b8b3639",
+      "golang-lib-core/e.go": "9c9909837f2acb1b149647d9a2978ebf33f95e33a1b143987e6572af4de4144a",
+      "golang-lib-core/go.mod": "533305c3bd8c27d0b10d1c0f67be47b89b518e93e14857b603f82ef829fd8429",
+      "golang-lib-core/inventory/behavior.go": "11463a41c724de881e7353783b87434e0dfbd920aa1bede483ea1b99baaf34df",
+      "golang-lib-core/inventory/checker.go": "aeae17935503ad81705da08f589a188840fe8c7c9610327f626db9ec3382d150",
+      "golang-lib-core/inventory/entity.go": "30e479384badac79deff926f337f1976c124fc2473f9852ae174760b05780f3c",
+      "golang-lib-core/inventory/expression.go": "7c4ca31e253158cff13bc7920a0a6866c4d400b607779065a952eb2e418ed9e2",
+      "golang-lib-core/inventory/request.go": "bd794a98092c33616cddbb318c582ed62dbe0489ab1441174a36f993e1c48c97",
+      "golang-lib-core/lib.go": "6476dc5385953a88f80ba6c56244a9c8fac8ad549bacaed0cf68bf6065f89330",
+      "golang-lib-core/order_item/behavior.go": "0d1c08bf44cc8f2268b5b5c998fae61e24b6a6c07589bb0b49337e5882d9dc6a",
+      "golang-lib-core/order_item/checker.go": "02e151227137a4eb1df8824d4ba83bcd08057bc88c57beb33f63096a0b0434af",
+      "golang-lib-core/order_item/entity.go": "918146dce1886acd7effadcb8489eaf26f1c9140c0f849986d03b647981be71e",
+      "golang-lib-core/order_item/expression.go": "3a3c637596df6ff32f002823d4e82ef8270686d06a56d0404c7b91853921fc7c",
+      "golang-lib-core/order_item/request.go": "91375755daffd1afbb7c8edbe28cb92633b3cbd2ca5984f0b9ddef18d930730a",
+      "golang-lib-core/order_status/behavior.go": "5b06d271ff1d4717142d9dcb3b7c798943c87884f4e2dd7c19c5fa5cd5506ad3",
+      "golang-lib-core/order_status/checker.go": "079c517ae72dc93bad8875c8596086f3f7cc56bdc6e3d047ec21810b4210f6f7",
+      "golang-lib-core/order_status/entity.go": "49f8af732402d2bdf74d8c7cda261b35e9e86d34103cb691493bb0cd78b3dce6",
+      "golang-lib-core/order_status/expression.go": "2a3c9edf0ee5e09f48dc0d286ffa755ec956329bd35fb53ea028a85bf7e83da8",
+      "golang-lib-core/order_status/request.go": "0826702547bbf533f8cae7a6746ce3b17a896b3add5c5607fcff53c24ed2cf7c",
+      "golang-lib-core/q.go": "b75dfc37fce4c3584f22dfd1f2f566f9afe54f9414daac13d6264327e097a7f4",
+      "golang-lib-core/runtime.go": "785a3274bc510612bf3eaca89dd6d645783f7d2a29c50826d492282bf2ed30a2",
+      "golang-lib-core/stock_reservation/behavior.go": "0501b53dd37c1ce4028051be11074a75137132216c392a3dfa3a3c97cbf475f9",
+      "golang-lib-core/stock_reservation/checker.go": "f63f5a0ef18c70c869cca1dcbe85e60ea0f01629a956cdd7097ea28da6af715c",
+      "golang-lib-core/stock_reservation/entity.go": "f9ea3e3ddc763fd7b9cdfc4e4d1e183ca5d7e4501d9746897fd68c17b42631ec",
+      "golang-lib-core/stock_reservation/expression.go": "977f01a0e490d955c80c775c90433f2c6cc6a5de7a44e5bd7963163941e43c11",
+      "golang-lib-core/stock_reservation/request.go": "9cf73fd7c922c7c94a3bebca5a02bc3a802a67f92e8367b02f223ba9525a5bbc"
+    }
+  },
+  "inputs": {
+    "static/examples/order/p2-stress/model.xml": "435870bf335d1e90b909d5284dfc8d453ecd3c2297f8d659661d98a2fa7d260e",
+    "static/examples/order/p2-stress/fixture.json": "d8014f4c20aeb3a8140cac01042fdc258e2858f1f2b1ce1f240b2a613b7c5590",
+    "static/examples/order/p2-stress/scenario-catalog.json": "141b10e9eb948950f9ebbd02a5e6f136fbfbf81db8fa281562e7d0ffd2e58b1e",
+    "static/examples/order/p2-stress/check_database.py": "ce41577c5ac64167308aab7b102179e5c26da61a7e5055239a0affe19ffe7939",
+    "static/examples/order/p2-stress/install_fault.py": "7caeafc48c6e7f5e5a81d9e9350c7646aaa0baa47080a62a8da21feca5a6bb5f",
+    "static/examples/order/p2-stress/AGENTS.md": "d84bc2c420334170586bc6f8e3008143d4c6135737657ab9316cf60fe3263f51",
+    "scripts/order-stress-examples.mjs": "9d05a5cda656aa8a1c3011e03fc188f731f6c55becc8ed98e2593045f523ca34",
+    "scripts/order-stress.mjs": "bf8e57018346f4e834172f0ccd02c6a9fbb5a9a19a0a5683c14d1a59318c0422",
+    "scripts/order-faults-java-runtime.py": "57a79f9a3444b1aac427e43354a4763205b8a864dd026ab7b629abc4636a707d",
+    "scripts/order-stock.mjs": "2a317d4734b1fee0eb8718c14ec45458386c6fc3762cc8c7459387f8bbf0c70d",
+    "scripts/school-extra-runtimes.mjs": "17604c33c20537b22a9bef1a3f83d3f2ad7ec29b29a554fc878098e1fa0dc5e8",
+    "scripts/school-runtime-source.mjs": "a88268b9a9e38be26ef8e0365cd60259cb46c8944a7e5aabb5766cec4101faac",
+    "scripts/school-typescript-resolution.mjs": "f596910428cd9288316ddeca1e72af8a5d932091482b329caf704c1b651faf61",
+    "scripts/school-runtime-archive.py": "50c62ffdb7c8f6790245bd18be2f0cda6e38ccfc313c471e554004a0cc432469"
+  },
+  "executionFiles": {
+    "golang-app-console/src/main.go": "85e9671d3407c58424a5eb86eae23f7288517b3b440e98e672d466d0935309f6",
+    "order": "16a864a194b0090218aca5f3a66132b6e8e301a52dfe4b2182c08ffd58a79c1a"
+  },
+  "logs": [
+    {
+      "label": "go-runtime-rev-parse",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/Users/Philip/githome/teaql-golang",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28",
+      "environment": {},
+      "log": "stress-go-runtime-rev-parse-1793124422376.log",
+      "startedAt": "2026-10-27T18:07:02.377Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T18:07:02.417Z",
+      "sha256": "37ec5016e8afa4b89c99a01d50cd7c77b0ce86cca95da87903bdfc56724ff5b2"
+    },
+    {
+      "label": "go-runtime-rev-parse",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/Users/Philip/githome/teaql-golang",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28",
+      "environment": {},
+      "log": "stress-go-runtime-rev-parse-1793124422418.log",
+      "startedAt": "2026-10-27T18:07:02.418Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T18:07:02.437Z",
+      "sha256": "d574c801090fb799df071534c30153ed260619efb1af1b41650a891620cc75d7"
+    },
+    {
+      "label": "go-runtime-status",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/Users/Philip/githome/teaql-golang",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28",
+      "environment": {},
+      "log": "stress-go-runtime-status-1793124422437.log",
+      "startedAt": "2026-10-27T18:07:02.437Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T18:07:02.466Z",
+      "sha256": "ca01cf0659aad05a043178d2883b71d273698c5830574b74688d62b22e369f10"
+    },
+    {
+      "label": "go-runtime-ls-files",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/Users/Philip/githome/teaql-golang",
+        "ls-files",
+        "-z",
+        "--cached",
+        "--others",
+        "--exclude-standard"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28",
+      "environment": {},
+      "log": "stress-go-runtime-ls-files-1793124422466.log",
+      "startedAt": "2026-10-27T18:07:02.467Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T18:07:02.525Z",
+      "sha256": "70d3e09e0beca5d4e8a596beb6686c5dfb19f5445104c8221fe4ee517462d304"
+    },
+    {
+      "label": "go-stress-bootstrap-native",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/order",
+      "args": [
+        "bootstrap"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/golang-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/target",
+        "GOWORK": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/runtime-workspace-tsk4O8/go.work",
+        "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "CARGO_NET_OFFLINE": "true",
+        "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+        "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+        "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+        "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-stress/fixture.json",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite"
+      },
+      "log": "stress-go-stress-bootstrap-native-1793124422558.log",
+      "startedAt": "2026-10-27T18:07:02.558Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T18:07:02.671Z",
+      "sha256": "49a912221d740924adf184da377f78edae10df90432e424164910aaf2a50517c"
+    },
+    {
+      "label": "go-stress-bootstrap-database",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-stress/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite",
+        "bootstrap"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28",
+      "environment": {},
+      "log": "stress-go-stress-bootstrap-database-1793124422671.log",
+      "startedAt": "2026-10-27T18:07:02.671Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T18:07:02.735Z",
+      "sha256": "14ca6c1edfd277c34a1ba4cb3598fd98d826737a51d4530d9818416ffa4fc72e"
+    },
+    {
+      "label": "go-stress-seed-native",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/order",
+      "args": [
+        "seed"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/golang-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/target",
+        "GOWORK": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/runtime-workspace-tsk4O8/go.work",
+        "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "CARGO_NET_OFFLINE": "true",
+        "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+        "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+        "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+        "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-stress/fixture.json",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite"
+      },
+      "log": "stress-go-stress-seed-native-1793124422735.log",
+      "startedAt": "2026-10-27T18:07:02.735Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T18:07:02.773Z",
+      "sha256": "f58796389461f4dea3fe500b539e3cb1dc3e15c1010a8f6c4db5664e8293661d"
+    },
+    {
+      "label": "go-stress-seed-database",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-stress/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite",
+        "seed"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28",
+      "environment": {},
+      "log": "stress-go-stress-seed-database-1793124422773.log",
+      "startedAt": "2026-10-27T18:07:02.773Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T18:07:02.838Z",
+      "sha256": "ababa8500e486020c199f9d698575218f2a25b2b93de59d6f1e594e0751d8bfd"
+    },
+    {
+      "label": "go-stress-setup",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-stress/install_fault.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite",
+        "install"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28",
+      "environment": {},
+      "log": "stress-go-stress-setup-1793124422838.log",
+      "startedAt": "2026-10-27T18:07:02.839Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T18:07:02.878Z",
+      "sha256": "5842d8fff61c96ce23443e7109db6b4637cab51a8d720ea3907ea8eabb6b801a"
+    },
+    {
+      "label": "go-stress-worker-0-native",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/order",
+      "args": [
+        "stress"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/golang-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/target",
+        "GOWORK": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/runtime-workspace-tsk4O8/go.work",
+        "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "CARGO_NET_OFFLINE": "true",
+        "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+        "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+        "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+        "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-stress/fixture.json",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite",
+        "ORDER_STRESS_FOLDER": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/worker-0"
+      },
+      "log": "stress-go-stress-worker-0-native-1793124422879.log",
+      "startedAt": "2026-10-27T18:07:02.879Z",
+      "exitCode": null,
+      "signal": "SIGTERM",
+      "finishedAt": "2026-10-27T18:07:03.042Z",
+      "sha256": "bff0674615212fc218cd9e7e2674793b84c2dcbd9cd8367553513a65ccfa18d5"
+    },
+    {
+      "label": "go-stress-worker-1-native",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/order",
+      "args": [
+        "stress"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/golang-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/target",
+        "GOWORK": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/runtime-workspace-tsk4O8/go.work",
+        "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "CARGO_NET_OFFLINE": "true",
+        "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+        "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+        "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+        "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-stress/fixture.json",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite",
+        "ORDER_STRESS_FOLDER": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/worker-1"
+      },
+      "log": "stress-go-stress-worker-1-native-1793124422888.log",
+      "startedAt": "2026-10-27T18:07:02.888Z",
+      "exitCode": null,
+      "signal": "SIGTERM",
+      "finishedAt": "2026-10-27T18:07:03.043Z",
+      "sha256": "2c55ccceccc65df4816caf938e436a4ea9e5c5062443bccb51c98ec8236e4ed0"
+    },
+    {
+      "label": "go-stress-worker-2-native",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/order",
+      "args": [
+        "stress"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/golang-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/target",
+        "GOWORK": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/runtime-workspace-tsk4O8/go.work",
+        "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "CARGO_NET_OFFLINE": "true",
+        "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+        "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+        "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+        "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-stress/fixture.json",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite",
+        "ORDER_STRESS_FOLDER": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/worker-2"
+      },
+      "log": "stress-go-stress-worker-2-native-1793124422899.log",
+      "startedAt": "2026-10-27T18:07:02.899Z",
+      "exitCode": null,
+      "signal": "SIGTERM",
+      "finishedAt": "2026-10-27T18:07:03.043Z",
+      "sha256": "2c55ccceccc65df4816caf938e436a4ea9e5c5062443bccb51c98ec8236e4ed0"
+    },
+    {
+      "label": "go-stress-worker-3-native",
+      "executable": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/order",
+      "args": [
+        "stress"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/golang-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/target",
+        "GOWORK": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/runtime-workspace-tsk4O8/go.work",
+        "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "CARGO_NET_OFFLINE": "true",
+        "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+        "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+        "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+        "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-stress/fixture.json",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite",
+        "ORDER_STRESS_FOLDER": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/worker-3"
+      },
+      "log": "stress-go-stress-worker-3-native-1793124422907.log",
+      "startedAt": "2026-10-27T18:07:02.907Z",
+      "exitCode": null,
+      "signal": "SIGTERM",
+      "finishedAt": "2026-10-27T18:07:03.044Z",
+      "sha256": "2c55ccceccc65df4816caf938e436a4ea9e5c5062443bccb51c98ec8236e4ed0"
+    },
+    {
+      "label": "go-stress-calibration-held-database",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-stress/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite",
+        "check"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28",
+      "environment": {},
+      "log": "stress-go-stress-calibration-held-database-1793124422926.log",
+      "startedAt": "2026-10-27T18:07:02.926Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T18:07:02.997Z",
+      "sha256": "ababa8500e486020c199f9d698575218f2a25b2b93de59d6f1e594e0751d8bfd"
+    },
+    {
+      "label": "go-stress-calibration-held-probe",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-stress/install_fault.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28/golang/stress-rounds-ucGAWU/stress.sqlite",
+        "probe"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28",
+      "environment": {},
+      "log": "stress-go-stress-calibration-held-probe-1793124422997.log",
+      "startedAt": "2026-10-27T18:07:02.998Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T18:07:03.029Z",
+      "sha256": "f2c524f9a337729319b87764aef4fada522cb87e6042794c207c6ac142a455a6"
+    },
+    {
+      "label": "go-runtime-rev-parse",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/Users/Philip/githome/teaql-golang",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28",
+      "environment": {},
+      "log": "stress-go-runtime-rev-parse-1793124423044.log",
+      "startedAt": "2026-10-27T18:07:03.045Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T18:07:03.062Z",
+      "sha256": "37ec5016e8afa4b89c99a01d50cd7c77b0ce86cca95da87903bdfc56724ff5b2"
+    },
+    {
+      "label": "go-runtime-rev-parse",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/Users/Philip/githome/teaql-golang",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28",
+      "environment": {},
+      "log": "stress-go-runtime-rev-parse-1793124423063.log",
+      "startedAt": "2026-10-27T18:07:03.063Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T18:07:03.081Z",
+      "sha256": "d574c801090fb799df071534c30153ed260619efb1af1b41650a891620cc75d7"
+    },
+    {
+      "label": "go-runtime-status",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/Users/Philip/githome/teaql-golang",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28",
+      "environment": {},
+      "log": "stress-go-runtime-status-1793124423081.log",
+      "startedAt": "2026-10-27T18:07:03.081Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T18:07:03.109Z",
+      "sha256": "ca01cf0659aad05a043178d2883b71d273698c5830574b74688d62b22e369f10"
+    },
+    {
+      "label": "go-runtime-ls-files",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/Users/Philip/githome/teaql-golang",
+        "ls-files",
+        "-z",
+        "--cached",
+        "--others",
+        "--exclude-standard"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stress/2026-10-28",
+      "environment": {},
+      "log": "stress-go-runtime-ls-files-1793124423110.log",
+      "startedAt": "2026-10-27T18:07:03.110Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T18:07:03.138Z",
+      "sha256": "70d3e09e0beca5d4e8a596beb6686c5dfb19f5445104c8221fe4ee517462d304"
+    }
+  ]
+}

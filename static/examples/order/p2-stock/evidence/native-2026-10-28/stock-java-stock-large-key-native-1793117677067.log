@@ -1,0 +1,22 @@
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Oct 28, 2026 12:14:37 AM io.teaql.runtime.TelemetryStartup notice
+INFO: TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+[TeaQL SQL][query][3810us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated Domain Root purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:CommercePlatform=why: idempotent runtime bootstrap -> 1:COMMENT:CommercePlatform=what: locate generated Domain Root] tracePath=[0:OPERATION:CommercePlatform=query -> 1:REQUEST:CommercePlatform= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, name, create_time AS createTime, update_time AS updateTime, tenant_key AS tenantKey, reservation_sequence AS reservationSequence, version FROM commerce_platform_data WHERE (version > 0) AND (id = 1) LIMIT 1000 OFFSET 0
+[TeaQL SQL][query][746us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated constant purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:OrderStatus=why: idempotent runtime bootstrap -> 1:COMMENT:OrderStatus=what: locate generated constant] tracePath=[0:OPERATION:OrderStatus=query -> 1:REQUEST:OrderStatus= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT commerce_platform AS commercePlatform, id, name, code, display_order AS displayOrder, version FROM order_status_data WHERE (version > 0) AND (id = 1001) LIMIT 1000 OFFSET 0
+[TeaQL SQL][query][309us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated constant purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:OrderStatus=why: idempotent runtime bootstrap -> 1:COMMENT:OrderStatus=what: locate generated constant] tracePath=[0:OPERATION:OrderStatus=query -> 1:REQUEST:OrderStatus= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT commerce_platform AS commercePlatform, id, name, code, display_order AS displayOrder, version FROM order_status_data WHERE (version > 0) AND (id = 1002) LIMIT 1000 OFFSET 0
+[TeaQL SQL][query][175us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated constant purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:OrderStatus=why: idempotent runtime bootstrap -> 1:COMMENT:OrderStatus=what: locate generated constant] tracePath=[0:OPERATION:OrderStatus=query -> 1:REQUEST:OrderStatus= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT commerce_platform AS commercePlatform, id, name, code, display_order AS displayOrder, version FROM order_status_data WHERE (version > 0) AND (id = 1003) LIMIT 1000 OFFSET 0
+TeaQL schema ensured explicitly.
+TeaQL Console Application Started!
+ORDER_STOCK_BEGIN
+ORDER_STOCK_RESULT {"code":"INVALID_REQUEST","receiptId":null,"attempts":0,"conflicts":0,"conflictReasons":[]}
+ORDER_OK phase=request

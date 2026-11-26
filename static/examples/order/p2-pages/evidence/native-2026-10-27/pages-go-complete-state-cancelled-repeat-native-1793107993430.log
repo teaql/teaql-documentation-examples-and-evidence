@@ -1,0 +1,23 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+[TeaQL SQL][query][47us] 1 rows returned outcome=success comment="what: locate generated bootstrap entity" purpose="why: idempotent runtime bootstrap" auditReason="" traceChain=[purpose:Commerce Platform=why: idempotent runtime bootstrap comment:Commerce Platform=what: locate generated bootstrap entity] tracePath=[operation:Commerce Platform=query request:Commerce Platform= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, create_time, update_time, version FROM commerce_platform_data WHERE ((version >= 1) AND (id = 1)) LIMIT 1
+[TeaQL SQL][query][25us] 1 rows returned outcome=success comment="what: locate generated bootstrap entity" purpose="why: idempotent runtime bootstrap" auditReason="" traceChain=[purpose:Order Status=why: idempotent runtime bootstrap comment:Order Status=what: locate generated bootstrap entity] tracePath=[operation:Order Status=query request:Order Status= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, code, display_order, version, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version >= 1) AND (id = 1001)) LIMIT 1
+[TeaQL SQL][query][19us] 1 rows returned outcome=success comment="what: locate generated bootstrap entity" purpose="why: idempotent runtime bootstrap" auditReason="" traceChain=[purpose:Order Status=why: idempotent runtime bootstrap comment:Order Status=what: locate generated bootstrap entity] tracePath=[operation:Order Status=query request:Order Status= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, code, display_order, version, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version >= 1) AND (id = 1002)) LIMIT 1
+[TeaQL SQL][query][18us] 1 rows returned outcome=success comment="what: locate generated bootstrap entity" purpose="why: idempotent runtime bootstrap" auditReason="" traceChain=[purpose:Order Status=why: idempotent runtime bootstrap comment:Order Status=what: locate generated bootstrap entity] tracePath=[operation:Order Status=query request:Order Status= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, code, display_order, version, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version >= 1) AND (id = 1003)) LIMIT 1
+[TeaQL SQL][query][32us] 1 rows returned outcome=success comment="Load full Order before state transition" purpose="Apply the Order lifecycle policy with original version" auditReason="" traceChain=[purpose:Customer Order=Apply the Order lifecycle policy with original version comment:Customer Order=Load full Order before state transition] tracePath=[operation:Customer Order=query request:Customer Order= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE ((version >= 1) AND (order_number = 'ORD-2026-1001')) LIMIT 2
+ORDER_CASE {"case":"transition","value":{"from":1003,"observedVersion":3,"outcome":"rejected","reason":"Transition not allowed","target":"ORD-2026-1001","to":1003}}
+ORDER_OK phase=transition

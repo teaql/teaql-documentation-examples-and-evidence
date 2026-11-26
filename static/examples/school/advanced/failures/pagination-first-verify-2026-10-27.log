@@ -1,0 +1,18 @@
+PASS java verify
+FAIL rust: Advanced verification failed: query.continuous-cache-miss.plans[0]
++ actual - expected
+
++ 'OFFSET_FALLBACK:FIRST_PAGE'
+- 'OFFSET_FALLBACK:CACHE_MISS'
+                   ^
+
+PASS typescript verify [WORKSPACE PASS — RELEASE PENDING]
+FAIL go: Advanced verification failed: query.id-set-overflow.plans[0]
++ actual - expected
+
++ 'ID_SET_FALLBACK_UNSUPPORTED_SHAPE'
+- 'ID_SET_FALLBACK_LIMIT_EXCEEDED'
+                   ^
+
+PASS swift verify
+Evidence: ${SITE}/artifacts/school-advanced/2026-10-27

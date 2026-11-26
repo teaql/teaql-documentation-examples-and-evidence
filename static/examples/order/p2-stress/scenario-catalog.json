@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "sustained-concurrency",
+  "roadmapId": "transaction-lifecycle",
+  "providerFault": "ORDER_STRESS_PROVIDER_ABORT",
+  "auditReason": "Stress Order and item atomically",
+  "profiles": {
+    "soak": {
+      "workers": 4,
+      "warmup": 10,
+      "operations": 480,
+      "intervalMs": 250,
+      "minimumDurationMs": 120000,
+      "cooldownMs": 4000,
+      "recovery": 5
+    },
+    "smoke": {
+      "workers": 4,
+      "warmup": 2,
+      "operations": 24,
+      "intervalMs": 10,
+      "minimumDurationMs": 240,
+      "cooldownMs": 100,
+      "recovery": 2
+    }
+  },
+  "fdGrowthTolerance": 8,
+  "scope": "Independent native processes; one request at a time per retained provider; no capacity or unbounded leak claim",
+  "primingOperationsPerWorker": 3
+}

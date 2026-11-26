@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
+import {faultsReceiptPath,validateFaultsReceipt} from './order-faults-contract.mjs';import {nativeRuntimeIds} from './order-native-contract.mjs';
+import {stressCatalog,checkStressSnapshot,checkStressMetrics} from './order-stress.mjs';
+export const stressReceiptPath='static/examples/order/p2-stress/evidence/native-sqlite-2026-10-28.json';
+const hash=b=>createHash('sha256').update(b).digest('hex'),read=f=>JSON.parse(fs.readFileSync(f));
+export function validateStressRun(build,run,{readLog,readFile},language){
+ assert.equal(build.status,'PASS');assert.equal(run.status,'PASS');assert.equal(run.suite,'order-stress');assert.equal(build.suite,'order-stress');assert.equal(run.profile,'soak','Smoke is not formal evidence');assert.equal(run.passed,1);assert.equal(run.total,1);assert.deepEqual(run.errors,[]);assert.deepEqual(run.inputs,build.inputs);assert.deepEqual(run.executionFiles,build.executionFiles);assert.equal(run.generatedFiles.status,'PASS');
+ const p=stressCatalog.profiles.soak;assert.deepEqual(run.workload,p);assert(run.durationMs>=p.minimumDurationMs);assert.equal(run.workers.length,4);assert.equal(new Set(run.workers.map(w=>w.ready.pid)).size,4);assert.equal(run.checkpoints.length,11);assert.equal(run.probes.length,7);
+ const logs=new Map();for(const l of run.logs){assert.equal(l.exitCode,0);const bytes=readLog(l.log);assert.equal(hash(bytes),l.sha256);logs.set(l.label,bytes.toString());}
+ const exact=(name,kind)=>{const label=`${language}-stress-${name}-${kind}`;assert(logs.has(label),'Missing native evidence '+label);return logs.get(label);};
+ assert(exact('bootstrap','native').includes('ORDER_OK phase=bootstrap'));assert(exact('seed','native').includes('ORDER_OK phase=seed'));
+ const phases=['bootstrap','seed','calibration-held','calibration-released','prime-cohort-preloaded','warmed','cohort-preloaded','drained','cooled','recovered','closed'];assert.deepEqual(run.checkpoints.map(c=>c.phase),phases);
+ const seed=run.checkpoints[1].snapshot;assert.equal(seed.orders.length,16);assert.equal(seed.items.length,16);assert.equal(seed.reservations.length,0);
+ const ledger=run.ledger;assert.equal(ledger.length,1+4*(p.warmup+stressCatalog.primingOperationsPerWorker+p.operations+p.recovery));assert.equal(new Set(ledger.map(r=>r.token)).size,ledger.length);
+ for(const entry of ledger){assert.equal(entry.action,'edit');assert(Number.isInteger(entry.worker)&&entry.worker>=0&&entry.worker<4);assert(['calibration','warmup','prime','load','recovery'].includes(entry.phase));assert.equal(entry.originalOrderVersion>=1,true);assert.equal(entry.originalItemVersion>=1,true);assert(['COMMITTED','CONFLICT','CANCELLED','PROVIDER_FAILED'].includes(entry.outcome));assert.equal(entry.pid,run.workers[entry.worker].ready.pid);
+  const wanted=entry.phase==='calibration'?'cancel':entry.phase==='prime'?(entry.index===0?'cancel':entry.index===1?'provider':'normal'):entry.phase==='load'?(entry.index%12===0?'cancel':entry.index%12===1?'provider':'normal'):'normal';assert.equal(entry.mode,wanted);
+  assert.equal(entry.buyer,entry.phase==='recovery'||wanted!=='normal'?'BUYER-B':'BUYER-A');assert.equal(entry.orderNumber,(entry.phase==='load'&&wanted==='normal'&&entry.index%2===0)||(entry.phase==='prime'&&entry.index===2)?'ORD-STOCK-001':`ORD-STOCK-00${entry.worker+1}`);
+  assert.equal(entry.token,`STRESS-${wanted==='provider'?'PROVIDER-':''}${entry.phase.toUpperCase()}-${entry.worker}-${entry.index}`);
+  if(wanted==='normal'){assert(['COMMITTED','CONFLICT'].includes(entry.outcome));if(['warmup','recovery'].includes(entry.phase))assert.equal(entry.outcome,'COMMITTED');}
+  else{assert.equal(entry.outcome,wanted==='cancel'?'CANCELLED':'PROVIDER_FAILED');assert(wanted==='cancel'?/cancel|interrupt|abort/i.test(entry.error):entry.error.includes(stressCatalog.providerFault));}
+  if(entry.outcome==='CONFLICT'){assert(language==='java'?entry.type==='io.teaql.core.ConcurrentModifyException':/version|optimistic|conflict|stale|authoritative persisted state/i.test(entry.error));assert(!/busy|locked|timeout/i.test(entry.error));}
+ }
+ assert.equal(ledger.filter(e=>e.phase==='calibration').length,1);assert.equal(ledger.filter(e=>e.phase==='load'&&e.outcome==='CANCELLED').length,160);assert.equal(ledger.filter(e=>e.phase==='load'&&e.outcome==='PROVIDER_FAILED').length,160);assert(ledger.filter(e=>e.phase==='load'&&e.outcome==='CONFLICT').length>=3);
+ for(const c of run.checkpoints){assert.deepEqual(JSON.parse(exact(c.phase,'database')),c.snapshot);if(c.phase==='bootstrap')continue;let applicable=ledger;
+  if(['seed','calibration-held','calibration-released'].includes(c.phase))applicable=[];
+  if(c.phase==='prime-cohort-preloaded')applicable=ledger.filter(e=>e.phase==='warmup');
+  if(['warmed','cohort-preloaded'].includes(c.phase))applicable=ledger.filter(e=>['warmup','prime'].includes(e.phase));
+  if(['drained','cooled'].includes(c.phase))applicable=ledger.filter(e=>e.phase!=='recovery');
+  checkStressSnapshot(seed,c.snapshot,applicable);
+ }
+ checkStressMetrics(run.calibration,{held:true,language});assert.deepEqual(JSON.parse(readFile(path.join(run.folder,'worker-0/held.json'))),run.calibration);
+ assert.equal(run.cohort.length,4);assert.equal(new Set(run.cohort.map(r=>r.originalOrderVersion)).size,1);assert.equal(new Set(run.cohort.map(r=>r.originalItemVersion)).size,1);
+ for(const probe of run.probes){assert.equal(probe.writeLock,probe.phase==='calibration-held'?'held':'available');const actual=JSON.parse(exact(probe.phase,'probe'));assert.deepEqual(actual,Object.fromEntries(Object.entries(probe).filter(([k])=>k!=='phase')));}
+ for(const w of run.workers){assert.equal(w.id,run.workers.indexOf(w));assert.deepEqual(JSON.parse(readFile(path.join(run.folder,`worker-${w.id}/ready.json`))),w.ready);assert.deepEqual(JSON.parse(readFile(path.join(run.folder,`worker-${w.id}/preloaded.json`))),run.cohort[w.id]);
+  const cells=run.samples.filter(s=>s.worker===w.id);assert.equal(cells.length,p.warmup+3+p.operations+p.recovery+6+(w.id===0?1:0));assert.equal(cells.filter(s=>s.phase==='load').length,p.operations);assert.equal(cells.filter(s=>s.phase==='cooldown').length,4);assert.equal(cells.at(-1).phase,'closed');
+  const baseline=cells.find(s=>s.phase==='warmup-baseline');assert.deepEqual(baseline.metrics,w.warm);let seenBaseline=false;
+  for(const [seq,sample]of cells.entries()){assert.equal(sample.seq,seq);assert.equal(sample.pid,w.ready.pid);const request=JSON.parse(readFile(path.join(run.folder,`worker-${w.id}/${seq}.command.json`))),result=JSON.parse(readFile(path.join(run.folder,`worker-${w.id}/${seq}.result.json`)));assert.equal(request.phase,sample.phase);assert.deepEqual(result,Object.fromEntries(Object.entries(sample).filter(([k])=>!['worker','seq','phase','startedAt','finishedAt'].includes(k))));assert(sample.startedAt<=sample.finishedAt);checkStressMetrics(sample.metrics,{language,closed:sample.phase==='closed',warm:seenBaseline?w.warm:null});
+   if(request.action==='edit'){const entry=ledger.find(r=>r.worker===w.id&&r.seq===seq);assert(entry);const combined={...request,worker:w.id,seq,...result};delete combined.metrics;assert.deepEqual(entry,combined);}
+   if(sample.phase==='warmup-baseline')seenBaseline=true;
+  }
+  const native=exact('worker-'+w.id,'native');assert(native.includes('ORDER_OK phase=stress'));assert(native.includes(stressCatalog.auditReason));for(const table of ['customer_order','order_item'])assert(new RegExp('UPDATE\\s+["`]?'+table+'_data','i').test(native));
+  const command=run.logs.find(l=>l.label===`${language}-stress-worker-${w.id}-native`),drained=run.logs.find(l=>l.label===`${language}-stress-drained-probe`);assert(command.startedAt<baseline.startedAt&&command.finishedAt>drained.finishedAt,'Drain and resource checks require live retained workers');
+ }
+ const timing=JSON.parse(readFile(path.join(run.folder,'timing.json')));assert.equal(timing.durationMs,run.durationMs);assert.equal(timing.loadOperations,1920);assert(Date.parse(timing.finishedAt)-Date.parse(timing.startedAt)>=119999);
+ assert.deepEqual(JSON.parse(readFile(path.join(run.folder,'run.json'))),Object.fromEntries(Object.entries(run).filter(([k])=>!['suite','provider','runtimeSource','qualification','generatedFiles','inputs','executionFiles','logs'].includes(k))));
+}
+export function validateStressReceipt(r,root){
+ assert.equal(r.stage,'order-p2-stress-native-sqlite-verified');assert.equal(r.passedAssertions,7);assert.equal(r.totalAssertions,7);assert.equal(r.passedDatabases,7);assert.equal(r.businessOperations,13951);assert.equal(r.databaseCheckpoints,77);assert.equal(r.lockProbes,49);assert.equal(r.freshOnlineEvaluation,false);assert.equal(r.freshGeneration,false);assert.equal(r.onlineModelTransmission,false);assert.deepEqual(Object.keys(r.runtimes),nativeRuntimeIds);
+ for(const [file,digest]of Object.entries({...r.inputs,...r.evidence})){const absolute=path.resolve(root,file);assert(absolute.startsWith(path.resolve(root)+path.sep));assert.equal(hash(fs.readFileSync(absolute)),digest,'Changed stress evidence '+file);}
+ assert.equal(r.previousBaseline.path,faultsReceiptPath);assert.equal(r.previousBaseline.sha256,hash(fs.readFileSync(path.join(root,faultsReceiptPath))));const previous=read(path.join(root,faultsReceiptPath));validateFaultsReceipt(previous,root);assert.deepEqual(r.schoolBaseline,previous.schoolBaseline);assert.deepEqual(r.coreBaseline,previous.coreBaseline);
+ const base='static/examples/order/p2-stress/';assert.equal(r.inputs[base+'model.xml'],previous.inputs['static/examples/order/p2-faults/model.xml']);assert.equal(r.inputs[base+'fixture.json'],previous.inputs['static/examples/order/p2-faults/fixture.json']);
+ const manifest=read(path.join(root,base+'discovery/manifest.json'));assert.equal(manifest.generatedDomainSourceEditedManually,false);assert.equal(manifest.generatedDomainSourceUsedForApiDiscovery,false);assert.equal(manifest.onlineModelTransmission,false);assert.equal(manifest.mode,'retained-exact-model-local-generation-and-local-runtime-spi');assert.equal(manifest.freshOnlineEvaluation,false);assert.equal(manifest.freshGeneration,false);assert.equal(manifest.modelSha256,r.inputs[base+'model.xml']);assert.equal(manifest.fixtureSha256,r.inputs[base+'fixture.json']);assert.equal(manifest.retainedAssist.scopesPerLanguage,49);assert.equal(manifest.retainedFaultsReceipt.sha256,r.previousBaseline.sha256);assert.equal(manifest.retainedEvaluation.errors,0);for(const item of manifest.resourceApiSources)assert.equal(item.sha256,r.inputs[base+'discovery/'+item.copy]);for(const item of [manifest.retainedEvaluation,manifest.retainedAssist])assert.equal(item.sha256,hash(fs.readFileSync(path.join(root,item.path))));
+ for(const language of nativeRuntimeIds){const item=r.runtimes[language],key=language==='go'?'golang':language;assert(r.evidence[r.databaseFiles[language]],'Final SQLite archive is required');assert.deepEqual(item.build.runtimeSource,previous.runtimes[language].build.runtimeSource);assert.deepEqual(item.build.runtimePackage,previous.runtimes[language].build.runtimePackage);assert.deepEqual(item.verification.runtimeSource,item.build.runtimeSource);assert.equal(item.verification.qualification,previous.runtimes[language].verification.qualification);assert.deepEqual(item.verification.generatedFiles.files,previous.runtimes[language].verification.generatedFiles.files);assert.equal(item.generation.modelSha256,r.inputs[base+'model.xml']);assert.equal(item.generation.mode,'local-generator');
+  validateStressRun(item.build,item.verification,stressEvidenceReaders(root,r,language),language);
+  for(const [file,digest]of Object.entries(item.build.inputs))assert.equal(digest,r.inputs[file]);for(const [file,digest]of Object.entries(item.build.applicationSources))assert.equal(digest,r.inputs[base+`native/${language}/${file}`]);
+ }
+}
+
+export function stressEvidenceReaders(root,receipt,language){
+ const base=path.join(root,receipt.logDirectory),key=language==='go'?'golang':language;const bundles=new Map();
+ return {readLog:file=>gunzipSync(fs.readFileSync(path.join(base,file+'.gz'))),readFile:file=>{const absolute=path.join(base,key,file);if(fs.existsSync(absolute))return fs.readFileSync(absolute);const [folder,...rest]=file.split(path.sep),bundle=path.join(base,key,folder,'protocol.json.gz');if(!bundles.has(bundle))bundles.set(bundle,JSON.parse(gunzipSync(fs.readFileSync(bundle))));const content=bundles.get(bundle)[rest.join('/')];assert.equal(typeof content,'string','Missing bound protocol '+file);return Buffer.from(content);}};
+}

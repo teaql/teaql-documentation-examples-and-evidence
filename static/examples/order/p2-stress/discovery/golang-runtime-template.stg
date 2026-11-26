@@ -1,0 +1,316 @@
+index(domain, bootstrapMutation) ::= <<
+package lib
+
+import (
+	<if(domain.businessIdFields)>stdcontext "context"
+	<endif>
+	<if(domain.businessIdFields)>"encoding/hex"
+	<endif>
+	"database/sql"
+	"fmt"
+	"os"
+	"reflect"
+	<if(domain.businessIdFields)>"strconv"
+	<endif>
+	"strings"
+	"time"
+
+	_ "<domain.dataService.golangSqlDriverImport>"
+	"github.com/shopspring/decimal"
+
+	"github.com/teaql/teaql-golang/core"
+	"github.com/teaql/teaql-golang/runtime"
+	teaql_sql "github.com/teaql/teaql-golang/sql"
+	provider "<domain.dataService.golangSqlProviderImport>"
+
+<domain.objectDescriptors:qImport();separator="\n">
+)
+
+var _ = time.Time{}
+var _ = decimal.Decimal{}
+var _ = reflect.DeepEqual
+var _ = strings.Join
+
+func generatedPtr[T any](value T) *T { return &value }
+
+<bootstrapMutation>
+
+func Module() *runtime.RuntimeModule {
+	module := runtime.NewRuntimeModule().Checkers(&generatedCheckerRegistry{})
+<domain.objectDescriptors:registerEntity();separator="\n">
+<domain.objectDescriptors:registerWireEntity();separator="\n">
+	return module
+}
+
+type generatedCheckerRegistry struct{}
+
+func (r *generatedCheckerRegistry) CheckAndFix(context *runtime.UserContext, input *runtime.CheckAndFixInput) []runtime.CheckResult {
+	switch input.Entity {
+<domain.objectDescriptors:checkerCase();separator="\n">
+	default:
+		return nil
+	}
+}
+
+func generatedNumber(value any) (float64, bool) {
+	switch number := value.(type) {
+	case int: return float64(number), true
+	case int32: return float64(number), true
+	case int64: return float64(number), true
+	case uint: return float64(number), true
+	case uint32: return float64(number), true
+	case uint64: return float64(number), true
+	case float32: return float64(number), true
+	case float64: return number, true
+	default: return 0, false
+	}
+}
+
+<domain.objectDescriptors:entityCheck();separator="\n\n">
+
+func ModuleWithBehaviors() *runtime.RuntimeModule {
+	module := runtime.NewRuntimeModule().Checkers(&generatedCheckerRegistry{})
+<domain.objectDescriptors:registerEntityWithBehavior();separator="\n">
+	return module
+}
+
+type schemaProviderAdapter struct {
+	metadata runtime.MetadataStore
+}
+
+func (a *schemaProviderAdapter) GetEntity(name string) *core.EntityDescriptor {
+	return a.metadata.Entity(name)
+}
+
+func ServiceRuntimeFromEnv() (*runtime.UserContext, error) {
+	dbUrl := os.Getenv("<domain.rustEnvPrefix>_DATABASE_URL")
+	if dbUrl == "" {
+		return nil, fmt.Errorf("missing environment variable <domain.rustEnvPrefix>_DATABASE_URL")
+	}
+
+	db, err := sql.Open("<domain.dataService.golangSqlDriverName>", dbUrl)
+	if err != nil {
+		return nil, err
+	}
+	if err := db.Ping(); err != nil {
+		db.Close()
+		return nil, err
+	}
+
+	module := ModuleWithBehaviors()
+	context := module.IntoContext()
+
+	dialect := &provider.<domain.dataService.golangSqlDialectType>{}
+	transport := provider.<domain.dataService.golangSqlMutationExecutorConstructor>(db)
+	executor := teaql_sql.NewSqlDataServiceExecutor(dialect, transport, &schemaProviderAdapter{module.Metadata})
+
+	context.InsertResource("dataService", executor)
+	context.InsertResource("db", db)
+	context.InsertResource("idGenerator", transport)
+<if(domain.businessIdFields)>    keyProvider, err := businessIDKeyProviderFromEnv()
+	if err != nil { db.Close(); return nil, err }
+	context.
+		WithBusinessIDProfileFactory(&runtime.DefaultBusinessIDProfileFactory{}).
+		WithBusinessIDKeyProvider(keyProvider).
+		WithBusinessIDService(runtime.NewDefaultBusinessIDService(
+			teaql_sql.NewOptimisticBusinessIDAllocator(transport, dialect)))
+	context.InsertResource("businessIdTransport", transport)
+<endif>
+
+	return context, nil
+}
+
+// EnsureSchema explicitly reconciles the generated module with the configured database.
+// Installing Module() or starting ServiceRuntimeFromEnv never changes database schema.
+func EnsureSchema(context *runtime.UserContext) error {
+	db, ok := context.GetResource("db").(*sql.DB)
+	if !ok || db == nil { return fmt.Errorf("db not found in UserContext") }
+	<if(domain.dataService.golangIsSqlite)>if err := provider.EnsureSoundex(db); err != nil { return fmt.Errorf("register SQLite soundex: %w", err) }
+	<endif>dialect := teaql_sql.SqlDialect(&provider.<domain.dataService.golangSqlDialectType>{})
+	metadata := context.Metadata
+	for _, statement := range dialect.SchemaSetupSqls() {
+		if _, err := db.Exec(statement); err != nil {
+			return fmt.Errorf("initialize SQL dialect: %w", err)
+		}
+	}
+	defaultDialect := &teaql_sql.DefaultSqlDialect{Dialect: dialect}
+	for _, entity := range metadata.AllEntities() {
+		statement, err := defaultDialect.CompileCreateTable(entity)
+		if err != nil {
+			return fmt.Errorf("compile schema for %s: %w", entity.Name, err)
+		}
+		if _, err := db.Exec(statement); err != nil {
+			return fmt.Errorf("create table for %s: %w", entity.Name, err)
+		}
+		indexes, err := defaultDialect.SchemaIndexesSqls(entity)
+		if err != nil {
+			return fmt.Errorf("compile indexes for %s: %w", entity.Name, err)
+		}
+		for _, indexStatement := range indexes {
+		<if(domain.dataService.golangIsMysql)>indexStatement = strings.Replace(indexStatement, "IF NOT EXISTS ", "", 1)
+		<endif>		if _, err := db.Exec(indexStatement); err != nil {
+			<if(domain.dataService.golangIsMysql)>if strings.Contains(err.Error(), "Duplicate key name") {
+				continue
+			}
+			<endif>			return fmt.Errorf("create index for %s: %w", entity.Name, err)
+		}
+		}
+	}
+<if(domain.businessIdFields)>    transport, ok := context.GetResource("businessIdTransport").(teaql_sql.SqlTransport)
+	if !ok || transport == nil { return fmt.Errorf("Business ID SQL transport not found in UserContext") }
+	if err := teaql_sql.EnsureBusinessIDSchema(stdcontext.Background(), transport); err != nil {
+		return fmt.Errorf("ensure Business ID schema: %w", err)
+	}
+<endif>
+	if err := ensureGeneratedBootstrap(context); err != nil { return err }
+	return nil
+}
+
+<if(domain.businessIdFields)>func businessIDKeyProviderFromEnv() (*runtime.StaticBusinessIDKeyProvider, error) {
+	encoded := os.Getenv("TEAQL_BUSINESS_ID_KEY_V1_HEX")
+	keyBytes, err := hex.DecodeString(encoded)
+	if err != nil || len(keyBytes) != 32 {
+		return nil, fmt.Errorf("TEAQL_BUSINESS_ID_KEY_V1_HEX must contain exactly 64 hexadecimal characters")
+	}
+	versionText := os.Getenv("TEAQL_BUSINESS_ID_KEY_VERSION")
+	if versionText == "" { versionText = "1" }
+	version, err := strconv.ParseUint(versionText, 10, 32)
+	if err != nil || version == 0 {
+		return nil, fmt.Errorf("TEAQL_BUSINESS_ID_KEY_VERSION must be a positive u32")
+	}
+	key, err := core.NewBusinessIDEncodingKey(uint32(version), keyBytes)
+	if err != nil { return nil, err }
+	return runtime.NewStaticBusinessIDKeyProvider(key), nil
+}
+<endif>
+
+>>
+
+registerWireEntity(entity) ::= <<
+	module.WireEntity(runtime.MustCreateWireEntityMetadataWithCanonicalAliases("<entity.EntityName>", []string{<entity.fields:{field |"<field.canonicalPropertyName>"};separator=", ">}, runtime.JsonFieldCamelCase))
+>>
+
+qImport(objectDescriptor) ::= <<
+	"<objectDescriptor.domain.golangWorkspaceCrateName>/lib/<objectDescriptor.golangModuleName>"
+>>
+
+registerEntity(objectDescriptor) ::= <<
+	{
+		descriptor := core.NewEntityDescriptor("<objectDescriptor.name>").
+			TableName("<objectDescriptor.tableName>")
+<objectDescriptor.golangScalarFields:registerProperty();separator="\n">
+<objectDescriptor.golangObjectFields:registerObjectProperty();separator="\n">
+<objectDescriptor.golangObjectFields:registerForwardRelation();separator="\n">
+<objectDescriptor.reverseRelations:registerReverseRelation();separator="\n">
+		descriptor.AuditMaskFields([]string{<objectDescriptor.auditMaskFields:{field |"<field.golangStorageFieldName>"};separator=", ">})
+		for _, property := range descriptor.Properties { property.LogPolicy = "plain" }
+		module.Entity(descriptor)
+	}
+>>
+
+registerEntityWithBehavior(objectDescriptor) ::= <<
+	{
+		descriptor := core.NewEntityDescriptor("<objectDescriptor.name>").
+			TableName("<objectDescriptor.tableName>")
+<objectDescriptor.golangScalarFields:registerProperty();separator="\n">
+<objectDescriptor.golangObjectFields:registerObjectProperty();separator="\n">
+<objectDescriptor.golangObjectFields:registerForwardRelation();separator="\n">
+<objectDescriptor.reverseRelations:registerReverseRelation();separator="\n">
+		descriptor.AuditMaskFields([]string{<objectDescriptor.auditMaskFields:{field |"<field.golangStorageFieldName>"};separator=", ">})
+		for _, property := range descriptor.Properties { property.LogPolicy = "plain" }
+		module.EntityWithBehavior(
+			descriptor,
+			&<objectDescriptor.golangModuleName>.<objectDescriptor.golangBehaviorName>{},
+		)
+	}
+>>
+
+registerProperty(field) ::= <<
+		descriptor.Property(core.NewPropertyDescriptor("<field.golangStorageFieldName>", <field.golangCorePropertyType>).ColumnName("<field.golangColumnName>")<if(!field.optional)>.NotNull()<endif><if(field.id)>.Id()<endif><if(field.version)>.Version()<endif>)
+>>
+
+registerObjectProperty(field) ::= <<
+		descriptor.Property(core.NewPropertyDescriptor("<field.golangStorageFieldName>", <field.golangCorePropertyType>).ColumnName("<field.golangColumnName>")<if(!field.optional)>.NotNull()<endif>)
+>>
+
+registerForwardRelation(field) ::= <<
+		descriptor.Relation(core.NewRelationDescriptor("<field.memberName>Entity", "<field.referenceObject.name>").LocalKey("<field.golangStorageFieldName>").ForeignKey("id"))
+>>
+
+registerReverseRelation(relation) ::= <<
+		descriptor.Relation(core.NewRelationDescriptor("<relation.memberName>", "<relation.child.name>").LocalKey("id").ForeignKey("<relation.property.golangStorageFieldName>")<if(!relation.oneToOne)>.Many()<endif>)
+>>
+
+checkerCase(objectDescriptor) ::= <<
+	case "<objectDescriptor.name>":
+		return check<objectDescriptor.EntityName>(context, input)
+>>
+
+entityCheck(objectDescriptor) ::= <<
+func check<objectDescriptor.EntityName>(context *runtime.UserContext, input *runtime.CheckAndFixInput) []runtime.CheckResult {
+	results := make([]runtime.CheckResult, 0)
+<objectDescriptor.fields:fixField();separator="\n">
+<objectDescriptor.fields:checkField();separator="\n">
+	return results
+}
+>>
+
+fixField(field) ::= <<
+<if(field.contextRoot)>	if input.Operation == core.MutationInsert {
+		root, err := context.RequireActiveRoot("<field.fieldType.refer.EntityName>")
+		if err != nil {
+			results = append(results, runtime.CheckResult{RuleID: "context_root", CanonicalLocation: runtime.Location().Property("<field.canonicalPropertyName>"), SystemValue: "<field.fieldType.refer.EntityName>"})
+		} else if value, exists := input.Values["<field.golangStorageFieldName>"]; exists && value.V != nil {
+			if supplied, ok := value.TryU64(); !ok || supplied != root.ID { results = append(results, runtime.CheckResult{RuleID: "context_root_mismatch", CanonicalLocation: runtime.Location().Property("<field.canonicalPropertyName>"), InputValue: value.V, SystemValue: root.ID}) }
+		} else {
+			input.Values["<field.golangStorageFieldName>"] = core.ValU64(root.ID)
+			if err := context.RecordFixEvidence(runtime.FixEvidence{EntityType: "<objectDescriptor.EntityName>", ModelPath: "<field.canonicalPropertyName>", Source: runtime.FixEvidenceContext, SourceLabel: "activeRoot:<field.fieldType.refer.EntityName>"}); err != nil { panic(err) }
+		}
+	} else if input.Operation == core.MutationUpdate {
+		if value, exists := input.Values["<field.golangStorageFieldName>"]; exists && value.V != nil {
+			root, err := context.RequireActiveRoot("<field.fieldType.refer.EntityName>")
+			if err != nil {
+				results = append(results, runtime.CheckResult{RuleID: "context_root", CanonicalLocation: runtime.Location().Property("<field.canonicalPropertyName>"), SystemValue: "<field.fieldType.refer.EntityName>"})
+			} else if supplied, ok := value.TryU64(); !ok || supplied != root.ID {
+				results = append(results, runtime.CheckResult{RuleID: "context_root_mismatch", CanonicalLocation: runtime.Location().Property("<field.canonicalPropertyName>"), InputValue: value.V, SystemValue: root.ID})
+			}
+		}
+	}
+<endif><if(field.createFunction)>	if input.Operation == core.MutationInsert {
+		if value, exists := input.Values["<field.golangStorageFieldName>"]; !exists || value.V == nil {
+			input.Values["<field.golangStorageFieldName>"] = core.ValTimestamp(input.Now.UnixMilli())
+			if err := context.RecordFixEvidence(runtime.FixEvidence{EntityType: "<objectDescriptor.EntityName>", ModelPath: "<field.canonicalPropertyName>", Source: runtime.FixEvidenceClock, SourceLabel: "graphClock"}); err != nil { panic(err) }
+		}
+	}
+<endif><if(field.updateFunction)>	if input.Operation == core.MutationUpdate {
+		input.Values["<field.golangStorageFieldName>"] = core.ValTimestamp(input.Now.UnixMilli())
+		if err := context.RecordFixEvidence(runtime.FixEvidence{EntityType: "<objectDescriptor.EntityName>", ModelPath: "<field.canonicalPropertyName>", Source: runtime.FixEvidenceClock, SourceLabel: "graphClock"}); err != nil { panic(err) }
+	}
+<endif>
+>>
+
+checkField(field) ::= <<
+<if(field.isBusinessId)>    if input.Operation == core.MutationUpdate {
+        if _, changed := input.Values["<field.golangStorageFieldName>"]; changed {
+            results = append(results, runtime.CheckResult{RuleID: core.BusinessIDImmutable, CanonicalLocation: runtime.Location().Property("<field.canonicalPropertyName>"), Message: "Business ID is immutable after create"})
+        }
+    }
+<endif>
+<if(!field.id)><if(!field.version)><if(!field.optional)>	if value, exists := input.Values["<field.golangStorageFieldName>"]; (input.Operation == core.MutationInsert && !exists) || (exists && value.V == nil) {
+		results = append(results, runtime.CheckResult{RuleID: "required", CanonicalLocation: runtime.Location().Property("<field.canonicalPropertyName>")})
+	}
+<endif><endif><endif>
+<if(field.isNumber)><if(field.hasMin)>	if value, exists := input.Values["<field.golangStorageFieldName>"]; exists {
+		if number, ok := generatedNumber(value.V); ok && !(number >= <field.min>) { results = append(results, runtime.CheckResult{RuleID: "min", CanonicalLocation: runtime.Location().Property("<field.canonicalPropertyName>"), InputValue: value.V, SystemValue: <field.min>}) }
+	}
+<endif><if(field.hasMax)>	if value, exists := input.Values["<field.golangStorageFieldName>"]; exists {
+		if number, ok := generatedNumber(value.V); ok && number > <field.max> { results = append(results, runtime.CheckResult{RuleID: "max", CanonicalLocation: runtime.Location().Property("<field.canonicalPropertyName>"), InputValue: value.V, SystemValue: <field.max>}) }
+	}
+<endif><endif><if(field.isString)><if(field.hasMin)>	if value, exists := input.Values["<field.golangStorageFieldName>"]; exists {
+		if text, ok := value.V.(string); ok && !(len([]rune(text)) >= <field.min>) { results = append(results, runtime.CheckResult{RuleID: "min_length", CanonicalLocation: runtime.Location().Property("<field.canonicalPropertyName>"), InputValue: text, SystemValue: <field.min>}) }
+	}
+<endif><if(field.hasMax)>	if value, exists := input.Values["<field.golangStorageFieldName>"]; exists {
+		if text, ok := value.V.(string); ok && len([]rune(text)) > <field.max> { results = append(results, runtime.CheckResult{RuleID: "max_length", CanonicalLocation: runtime.Location().Property("<field.canonicalPropertyName>"), InputValue: text, SystemValue: <field.max>}) }
+	}
+<endif><endif>
+>>

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "provider": "SQLite",
+  "modelRevision": "order-isolation-v1.1.0",
+  "tenants": [
+    {
+      "key": "TENANT-A",
+      "name": "Tenant A"
+    },
+    {
+      "key": "TENANT-B",
+      "name": "Tenant B"
+    }
+  ],
+  "buyers": [
+    "BUYER-A",
+    "BUYER-B"
+  ],
+  "ordersPerBuyer": 2,
+  "orderNumbers": [
+    "ORD-SHARED-001",
+    "ORD-SHARED-002"
+  ],
+  "currency": "USD",
+  "totalMinor": 3850,
+  "items": [
+    {
+      "sku": "SKU-NOTEBOOK",
+      "quantity": 2,
+      "unitPriceMinor": 1250,
+      "lineTotalMinor": 2500
+    },
+    {
+      "sku": "SKU-PEN",
+      "quantity": 3,
+      "unitPriceMinor": 450,
+      "lineTotalMinor": 1350
+    }
+  ],
+  "limits": {
+    "maxOrders": 2,
+    "maxItems": 2
+  },
+  "sessions": {
+    "a": {
+      "actor": "ACTOR-A",
+      "tenant": "TENANT-A",
+      "buyer": "BUYER-A"
+    },
+    "b": {
+      "actor": "ACTOR-B",
+      "tenant": "TENANT-A",
+      "buyer": "BUYER-B"
+    },
+    "c": {
+      "actor": "ACTOR-C",
+      "tenant": "TENANT-B",
+      "buyer": "BUYER-A"
+    },
+    "d": {
+      "actor": "ACTOR-D",
+      "tenant": "TENANT-B",
+      "buyer": "BUYER-B"
+    },
+    "readonly": {
+      "actor": "ACTOR-READ",
+      "tenant": "TENANT-A",
+      "buyer": "BUYER-A"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+diff --git a/generator/src/main/resources/generator/rust-assist-update/prompt.md.stg b/generator/src/main/resources/generator/rust-assist-update/prompt.md.stg
+index 1f15905b..69d4de67 100644
+--- a/generator/src/main/resources/generator/rust-assist-update/prompt.md.stg
++++ b/generator/src/main/resources/generator/rust-assist-update/prompt.md.stg
+@@ -32,7 +32,7 @@ pub async fn update_example(
+         .await?
+     else { return Ok(None); };
+ 
+-<entity.fields:{f | <if(f.id)><elseif(f.version)><elseif(f.objectProperty)><elseif(f.candidateForConst)><else>    existing_entity.update_<f.rustStorageMemberName>(new_<f.rustStorageMemberName>);
++<entity.fields:{f | <if(f.id)><elseif(f.version)><elseif(f.objectProperty)><elseif(f.candidateForConst)><else>    existing_entity.update_<f.rustStorageMemberName>(new_<f.rustStorageMemberName><if(!f.required)><if(!f.rustTimestamp)>.map(<entity.domain.rustModuleName>::teaql_core::Value::from).unwrap_or(<entity.domain.rustModuleName>::teaql_core::Value::Null)<endif><endif>);
+ <endif>}>
+ 
+     let persisted = existing_entity
+@@ -65,6 +65,63 @@ or save automatically. Never join independent operations through
+ the child Assist and report `MISSING_ASSIST` if the exact operation is absent.
+ <endif>
+ 
++### Object-reference contract (ASSIST-RELATION-002)
++
++A relation is an object reference, not an arbitrary numeric property. A positive
++ID alone does not prove the target exists. Never use 0, a random ID, a guessed
++constant ID, or an unrelated object's ID as a placeholder. Do not replace a
++modeled relation with a scalar *_id field or disable database constraints to
++make a save succeed.
++
++<entity.predefinedFields:{f | <if(f.objectProperty)>
++#### Relation `<f.rustMemberName>` → `<f.fieldType.refer.rustStructName>`
++
++- Storage field: `<f.rustStorageMemberName>`.
++- Model nullability: **<if(f.required)>required<else>optional<endif>**.
++<if(f.contextRoot)>- This reference is framework-managed from the trusted context; do not set it manually.
++<elseif(f.constantObjectField)>- This reference is a model constant. Use the generated named constant setters listed in this Assist; do not invent numeric IDs or create a replacement constant.
++<else>- Existing target: load an authorized target with the exact query Assist, then call
++  `new_entity.update_<f.rustStorageMemberName>(related.id());` (use `existing_entity` for an update).
++- New target: construct and populate the target using
++  `rust-assist-create/<f.fieldType.refer.od_name>`; it need not be saved separately.
++<if(entity.domain.rustGraphCompositionAvailable)>  Include its pending mutations in the same root graph before saving:
++
++```rust
++use <entity.domain.rustModuleName>::LedgerEntity as _;
++
++// related is a real new target entity, with all required fields populated.
++// Its identity comes from new_entity(context), never from a literal placeholder.
++new_entity.update_<f.rustStorageMemberName>(related.id());
++new_entity.include_pending_mutations_from(&related)?;
++// After filling all other required fields, save the root once with audit_as(...).
++```
++
++  The mutation ledger merges the new target's writes, orders inserts by modeled
++  dependencies, and binds allocated identities. Merely setting an ID does not
++  include or create the referenced object. Keep the related entity in the graph;
++  do not clone it or rely on an implicit context-wide ledger.
++<else>  This runtime version does not advertise explicit graph composition here.
++  Request the exact supported graph API; report MISSING_ASSIST if absent, rather
++  than inventing a setter or a placeholder identity.
++<endif>
++<if(f.required)>- This relation must be supplied when creating the entity. If the business
++  workflow needs an initially unassigned state, change this relation to optional
++  in KSML, evaluate to zero errors, then regenerate the actual dependency before
++  compiling. Do not satisfy a required relation with a dummy object or ID.
++<else>- For an intentionally absent reference, leave it unset on creation or set
++  `new_entity.update_<f.rustStorageMemberName>(<entity.domain.rustModuleName>::teaql_core::Value::Null);`.
++  For updates use `existing_entity`; do not use numeric 0 for absence.
++<endif><endif>
++<endif>}>
++
++After any model correction, use the documented generator output root, not the
++nested library crate directory: from the project root, generate with
++`cargo teaql --input models/ rust-lib-core --output rust-lib-core --cwd .`.
++Confirm the application's Cargo.toml dependency resolves to that generated
++crate. A generated directory can contain its own lib/ child: do not generate
++into an existing lib/ child and accidentally produce lib/lib/. Preserve all
++app-owned source and tests while regenerating the domain library.
++
+ ### Your Task
+ Please completely imitate the framework, imports, and syntax features of the above code to implement the real update logic for `<entity.name>` based on my specific business needs. Please output the Rust source code directly.
+ 

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "retained-id-pages",
+      "priority": "P2",
+      "title": "Jump within an order result set",
+      "modelRequirement": "v1",
+      "acceptance": "Retain the eight matching USD order IDs in total/ID order; verify random jumps, empty sets, capacity overflow lower bounds, buyer isolation, real TTL expiry and explicit key invalidation with native plans and store events."
+    },
+    {
+      "id": "order-analytics",
+      "priority": "P2",
+      "title": "Order summaries and empty buckets",
+      "modelRequirement": "v1",
+      "acceptance": "Provider status counts and USD totals, matching/nonmatching status buckets and bounded item previews share buyer, currency and minimum-total filters; compare all output and unchanged storage against independent SQLite."
+    }
+  ],
+  "pageSize": 3,
+  "maxIds": 20,
+  "overflowMaxIds": 4,
+  "ttlSeconds": 1,
+  "retained": [
+    {
+      "id": "jumps",
+      "offsets": [
+        6,
+        0,
+        3,
+        9,
+        0
+      ],
+      "plans": [
+        "ID_SET_BUILD",
+        "ID_SET_HIT",
+        "ID_SET_HIT",
+        "ID_SET_HIT",
+        "ID_SET_HIT"
+      ]
+    },
+    {
+      "id": "empty",
+      "offsets": [
+        0,
+        3
+      ],
+      "plans": [
+        "ID_SET_BUILD",
+        "ID_SET_HIT"
+      ]
+    },
+    {
+      "id": "overflow",
+      "offsets": [
+        3,
+        0
+      ],
+      "plans": [
+        "ID_SET_FALLBACK_LIMIT_EXCEEDED",
+        "ID_SET_FALLBACK_LIMIT_EXCEEDED"
+      ]
+    },
+    {
+      "id": "isolation",
+      "offsets": [
+        0,
+        0,
+        3
+      ],
+      "plans": [
+        "ID_SET_BUILD",
+        "ID_SET_BUILD",
+        "ID_SET_HIT"
+      ]
+    },
+    {
+      "id": "expiry",
+      "offsets": [
+        0,
+        3
+      ],
+      "plans": [
+        "ID_SET_BUILD",
+        "ID_SET_BUILD"
+      ]
+    },
+    {
+      "id": "invalidate",
+      "offsets": [
+        0,
+        3,
+        6
+      ],
+      "plans": [
+        "ID_SET_BUILD",
+        "ID_SET_HIT",
+        "ID_SET_BUILD"
+      ]
+    }
+  ],
+  "summaries": [
+    {
+      "id": "all-usd",
+      "buyer": "BUYER-EXPORT",
+      "currency": "USD",
+      "minimum": 0
+    },
+    {
+      "id": "large-usd",
+      "buyer": "BUYER-EXPORT",
+      "currency": "USD",
+      "minimum": 5000
+    },
+    {
+      "id": "other-buyer",
+      "buyer": "BUYER-CONTROL",
+      "currency": "USD",
+      "minimum": 0
+    },
+    {
+      "id": "other-currency",
+      "buyer": "BUYER-EXPORT",
+      "currency": "EUR",
+      "minimum": 0
+    },
+    {
+      "id": "empty",
+      "buyer": "BUYER-MISSING",
+      "currency": "USD",
+      "minimum": 0
+    }
+  ]
+}

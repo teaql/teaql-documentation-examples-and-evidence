@@ -1,0 +1,49 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+[TeaQL SQL][select][566us] 1 rows returned outcome=success comment='what: locate generated bootstrap entity' purpose='why: idempotent runtime bootstrap' auditReason=None tracePath=[TraceNode(entity_type='', entity_id=None, comment='query', kind='operation', name='CommercePlatform'), TraceNode(entity_type='', entity_id=None, comment='', kind='request', name='CommercePlatform'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='select')] traceChain=(TraceNode(entity_type='', entity_id=None, comment='why: idempotent runtime bootstrap', kind='purpose', name='CommercePlatform'), TraceNode(entity_type='', entity_id=None, comment='what: locate generated bootstrap entity', kind='comment', name='CommercePlatform'))
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, create_time, update_time, version FROM commerce_platform_data WHERE ((version >= 1) AND (id = 1)) LIMIT 1
+[TeaQL SQL][select][592us] 1 rows returned outcome=success comment='what: locate generated bootstrap entity' purpose='why: idempotent runtime bootstrap' auditReason=None tracePath=[TraceNode(entity_type='', entity_id=None, comment='query', kind='operation', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='', kind='request', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='select')] traceChain=(TraceNode(entity_type='', entity_id=None, comment='why: idempotent runtime bootstrap', kind='purpose', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='what: locate generated bootstrap entity', kind='comment', name='OrderStatus'))
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT commerce_platform, id, name, code, display_order, version FROM order_status_data WHERE ((version >= 1) AND (id = 1001)) LIMIT 1
+[TeaQL SQL][select][709us] 1 rows returned outcome=success comment='what: locate generated bootstrap entity' purpose='why: idempotent runtime bootstrap' auditReason=None tracePath=[TraceNode(entity_type='', entity_id=None, comment='query', kind='operation', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='', kind='request', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='select')] traceChain=(TraceNode(entity_type='', entity_id=None, comment='why: idempotent runtime bootstrap', kind='purpose', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='what: locate generated bootstrap entity', kind='comment', name='OrderStatus'))
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT commerce_platform, id, name, code, display_order, version FROM order_status_data WHERE ((version >= 1) AND (id = 1002)) LIMIT 1
+[TeaQL SQL][select][786us] 1 rows returned outcome=success comment='what: locate generated bootstrap entity' purpose='why: idempotent runtime bootstrap' auditReason=None tracePath=[TraceNode(entity_type='', entity_id=None, comment='query', kind='operation', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='', kind='request', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='select')] traceChain=(TraceNode(entity_type='', entity_id=None, comment='why: idempotent runtime bootstrap', kind='purpose', name='OrderStatus'), TraceNode(entity_type='', entity_id=None, comment='what: locate generated bootstrap entity', kind='comment', name='OrderStatus'))
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT commerce_platform, id, name, code, display_order, version FROM order_status_data WHERE ((version >= 1) AND (id = 1003)) LIMIT 1
+ORDER_PAGES_BEGIN
+ORDER_EXPORT_PAGE 0
+Traceback (most recent call last):
+  File "<frozen runpy>", line 201, in _run_module_as_main
+  File "<frozen runpy>", line 87, in _run_code
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/python/python-app-console/app/main.py", line 315, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/lib/python3.15/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/lib/python3.15/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/lib/python3.15/asyncio/base_events.py", line 724, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/python/python-app-console/app/main.py", line 221, in main
+    report(phase, await export_pages(context))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/python/python-app-console/app/main.py", line 176, in export_pages
+    plan = context.continuous_page_plan(); assert plan and page.total_count is not None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'UserContext' object has no attribute 'continuous_page_plan'
+[TeaQL SQL][select][740us] 1 rows returned outcome=success comment='Export Order pages' purpose='Export complete bounded Order identities through one trusted context' auditReason=None tracePath=[TraceNode(entity_type='', entity_id=None, comment='query', kind='operation', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='', kind='request', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='select')] traceChain=(TraceNode(entity_type='', entity_id=None, comment='Export complete bounded Order identities through one trusted context', kind='purpose', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='Export Order pages', kind='comment', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='count()', kind='comment', name='CustomerOrder'))
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT COUNT(id) AS count FROM customer_order_data WHERE ((version >= 1) AND (buyer_reference = 'BUYER-EXPORT')) LIMIT 10000
+[TeaQL SQL][select][716us] 3 rows returned outcome=success comment='Export Order pages' purpose='Export complete bounded Order identities through one trusted context' auditReason=None tracePath=[TraceNode(entity_type='', entity_id=None, comment='query', kind='operation', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='', kind='request', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='select')] traceChain=(TraceNode(entity_type='', entity_id=None, comment='Export complete bounded Order identities through one trusted context', kind='purpose', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='Export Order pages', kind='comment', name='CustomerOrder'))
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, commerce_platform, order_status, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version FROM customer_order_data WHERE ((version >= 1) AND (buyer_reference = 'BUYER-EXPORT')) ORDER BY id ASC LIMIT 3

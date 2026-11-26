@@ -1,0 +1,26 @@
+\<!-- ephemeral -->
+
+# TypeScript Query Field Assist — `<objectLocation>`
+
+KSML entity: `<entity.name>`  
+KSML field: `<field.name>`  
+Type: `<field.fieldType.name>`
+
+| Capability | Generated API |
+| --- | --- |
+| Select | `<if(field.objectProperty)>select<field.MemberName>With(request)`<else>select<field.MemberName>()<endif>` |
+<if(field.isBool)>| Filter true | `<field.boolAttributePredicateSuffixExpr>()` |
+| Filter false | `<field.boolNegativeAttributePredicateExpr>()` |
+<elseif(field.objectProperty)>| Filter identity | `filterBy<field.MemberName>(id)`, `filterBy<field.MemberName>In(...ids)` |
+| Filter nested request | `with<field.MemberName>Matching(request)`, `without<field.MemberName>Matching(request)` |
+<field.candidateForConst:{c | | Constant | `<field.attributePredicatePrefixExpr>Is<c.methodName>()` |
+}><else>| Equality/set | `<field.attributePredicatePrefixExpr>Is(value)`, `<field.attributePredicatePrefixExpr>IsNot(value)`, `<field.attributePredicatePrefixExpr>In(values)`, `<field.attributePredicatePrefixExpr>NotIn(values)` |
+| Comparison | `<field.attributePredicatePrefixExpr>GreaterThan(value)`, `<field.attributePredicatePrefixExpr>GreaterThanOrEqualTo(value)`, `<field.attributePredicatePrefixExpr>LessThan(value)`, `<field.attributePredicatePrefixExpr>LessThanOrEqualTo(value)`, `<field.attributePredicatePrefixExpr>Between(lower, upper)` |
+| Null state | `<field.attributePredicatePrefixExpr>IsKnown()`, `<field.attributePredicatePrefixExpr>IsUnknown()` |
+<if(field.isString)>| String | `<field.stringContainsPredicateExpr>(value)`, `<field.attributePredicatePrefixExpr>NotContaining(value)`, `<field.attributePredicatePrefixExpr>StartingWith(value)`, `<field.attributePredicatePrefixExpr>EndingWith(value)`, `<field.attributePredicatePrefixExpr>SoundingLike(value)` |
+<endif><endif><if(field.simpleProperty)>| Order | `orderBy<field.MemberName>Ascending()`, `orderBy<field.MemberName>Descending()` |
+<endif>| Group | `groupBy<field.MemberName>()`, `groupBy<field.MemberName>As(alias)` |
+<field.aggregationFunctions:{a | | Aggregate | `<a.verb><field.MemberName>()`, `<a.verb><field.MemberName>As(alias)` |
+}><if(field.objectProperty)>| Facet | `facetBy<field.MemberName>As(name, request, includeAllFacets)` |
+<endif>
+Execution requires `comment(...)`, `purpose(...)`, and exactly one `context`.

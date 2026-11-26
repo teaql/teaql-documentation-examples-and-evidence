@@ -1,0 +1,103 @@
+[
+  {
+    "label": "java-toolchain",
+    "executable": "java",
+    "args": [
+      "-version"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stock/2026-10-27/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-stock/2026-10-27/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "stock-java-toolchain-1793117610121.log",
+    "startedAt": "2026-10-27T16:13:30.121Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:13:30.224Z"
+  },
+  {
+    "label": "java-library",
+    "executable": "mvn",
+    "args": [
+      "-o",
+      "-B",
+      "-Dmaven.repo.local=/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/maven-repository",
+      "install",
+      "-DskipTests"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stock/2026-10-27/java/java-lib-core/lib",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-stock/2026-10-27/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "stock-java-library-1793117610225.log",
+    "startedAt": "2026-10-27T16:13:30.225Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:13:36.402Z"
+  },
+  {
+    "label": "java-build",
+    "executable": "mvn",
+    "args": [
+      "-o",
+      "-B",
+      "-Dmaven.repo.local=/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/maven-repository",
+      "package",
+      "-DskipTests"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-stock/2026-10-27/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-stock/2026-10-27/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "stock-java-build-1793117616402.log",
+    "startedAt": "2026-10-27T16:13:36.402Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:13:43.739Z"
+  }
+]

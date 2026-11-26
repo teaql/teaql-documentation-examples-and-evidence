@@ -1,0 +1,71 @@
+{
+  "runtime_revision": "af59bf4ee6f003f509ce8cc42a5d96bb5dcdb8c3",
+  "commands": [
+    {
+      "stage": "source-dependency-install",
+      "command": [
+        "/home/philip/.sdkman/candidates/maven/3.9.16/bin/mvn",
+        "-o",
+        "-q",
+        "-Dmaven.repo.local=/home/philip/workspace-ext/teaql-blob-ref-and-secure-doc-ref/.build/m2",
+        "-pl",
+        "examples/round-trip-reference-runtime",
+        "-am",
+        "install",
+        "-DskipTests"
+      ],
+      "exit_code": 0,
+      "seconds": 4.892,
+      "output": ""
+    },
+    {
+      "stage": "compile-and-run",
+      "command": [
+        "bash",
+        "run.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 5.573,
+      "output": "Nov 01, 2026 3:17:56 PM io.teaql.runtime.TelemetryStartup notice\nINFO: TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>\nPASS open: business ID, editable body and protected token; no raw row IDs\nPASS projection: read-only field changes and implicit row removal rejected\nPASS actor: another user cannot submit Alice's document\nPASS rollback: failed child write leaves order, quantity and receipt unchanged\nPASS accept: quantity 2 to 5; revision 1 to 2; one durable receipt\nPASS retry: identical command returns first result; changed payload conflicts\nPASS stale: a new command against the old document cannot overwrite the saved edit\nPASS remove: refreshed document and explicit removedRefs delete only the selected row\nPASS revocation: current permission denies both new open and committed-command replay\n"
+    }
+  ],
+  "status": "PASS",
+  "inputs": {
+    "OrderEditExample.java": "2c2dc3fee9323a3875fadff279caeb07a1c8b22b23162b6edfa55947a8ae864a",
+    "SqliteOrderDocumentService.java": "766b2a8cd8389527cc4b9ae09bacf1cdfb0765a14e6c23cef157854ce5b1e20c",
+    "run.sh": "358adf72f06e974603126d28eed8cf449bc524f18110e94e5a80c468edeaefb2"
+  },
+  "domain_service_matches_upstream": true,
+  "source_built_jars": [
+    {
+      "artifact": "teaql-core-1.555-RELEASE.jar",
+      "sha256": "5825eb467e4b3d727789c491c05bbb99b6b7eeb8a159526b40a4123882db4d72",
+      "classes_match_source_build": true
+    },
+    {
+      "artifact": "teaql-runtime-1.555-RELEASE.jar",
+      "sha256": "e8bc52a59b172c8ff603177878f8cdfdf39dbd158df67d16693a0addadb18a65",
+      "classes_match_source_build": true
+    },
+    {
+      "artifact": "teaql-secure-document-reference-1.555-RELEASE.jar",
+      "sha256": "2cb716aa3d5e093ab243df4c455db84c716d524b9adc5ef53a89ac5835fc4e7d",
+      "classes_match_source_build": true
+    }
+  ],
+  "owned_root_removed": true,
+  "verified_on": "2026-11-01",
+  "toolchain": {
+    "java": "21.0.6-amzn",
+    "maven": "3.9.16",
+    "sqlite_jdbc": "3.53.2.1"
+  },
+  "scope": "Application-owned JDBC SQLite order service; protected tqd1 open/accept; no generated Q/E, HTTP, Blob, expiry/rotation or production-deployment claim",
+  "earlier_attempts": [
+    {
+      "outcome": "SSH closed before remote runner output",
+      "count": 1,
+      "qualified": false
+    }
+  ]
+}

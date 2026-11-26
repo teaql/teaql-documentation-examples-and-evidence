@@ -1,0 +1,64 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+================================================================================
+🚀 TEAQL Holographic Trace Log
+
+[Architecture Manifesto]
+In the era of AI-assisted programming and microservices, the cost of locating data issues far exceeds the I/O cost of writing logs.
+This ordinary log is enabled by default for SQL execution traces and Audit data mutations. SQL parameters are expanded after privacy projection: known ordinary values remain visible, protected values are marked masked, and unknown values remain hidden. MASKED SQL is diagnostic only, NOT REPLAYABLE; unsafe statements show an explicit omission reason.
+
+[Prevent Token Exhaustion: Zero-Code Focused Debugging]
+When debugging with AI, massive amounts of irrelevant logs can consume expensive tokens and cause context truncation.
+Please use the following zero-code environment variables to filter the noise and feed your AI only the core traces:
+👉 Focus on specific tables:  Set TEAQL_SQL_LOG_TABLES=orders,users (Only emits related SQL)
+👉 Focus on specific modules: Set TEAQL_TOOL_LOG_FOCUS=http,file (Only emits specific tool traces)
+👉 Adjust output levels:      Set TEAQL_AUDIT_LOG=_summary or TEAQL_SQL_LOG=_silent to reduce noise
+
+[Production Best Practices (Observability)]
+When deploying to production, do NOT turn off tracing. Instead, "route" your logs to a professional collector:
+👉 Route to stdout (for K8s):   Set TEAQL_LOG_ENDPOINT=stdout
+👉 Sensitive SQL debugging in a protected sink: Set TEAQL_SQL_DEBUG_ENDPOINT=/protected/path/sql-debug.log and TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS=I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK. Each record is labeled DEBUG PLAINTEXT / EXPLICIT OPT-IN; credentials and unknown bindings remain hidden.
+👉 Raw audit values only with dual opt-in: Set TEAQL_AUDIT_LOG=_full_with_payload and TEAQL_AUDIT_DEBUG_ENDPOINT=/protected/path/audit-debug.log
+👉 Output as structured JSON:   Set TEAQL_LOG_FORMAT=json (for ELK/Datadog)
+
+[Extreme Performance Testing: Disable Logs]
+If you are strictly conducting extreme performance testing, you must explicitly sign the following declaration in your environment variables to bypass tracing:
+👉 Set TEAQL_TRACE_MODE=off
+👉 Set TEAQL_TRACE_OFF_ACK=__i_agree_to_disable_runtime_trace_only_for_extreme_performance_testing
+================================================================================
+
+[2026-10-27 14:36:17.109]-[AUDIT]-Entity [CommercePlatform:Unknown] SchemaVerified fields=[field_count, table_name]
+[2026-10-27 14:36:17.109]-[AUDIT]-Entity [CustomerOrder:Unknown] SchemaVerified fields=[field_count, table_name]
+[2026-10-27 14:36:17.109]-[AUDIT]-Entity [OrderItem:Unknown] SchemaVerified fields=[field_count, table_name]
+[2026-10-27 14:36:17.109]-[AUDIT]-Entity [OrderStatus:Unknown] SchemaVerified fields=[field_count, table_name]
+[2026-10-27 14:36:17.110]-[   91µs]-[DEBUG]-SqlLogEntry - [0:Operation:CommercePlatform=query -> 1:Request:CommercePlatform= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("what: locate generated Domain Root") purpose=Some("why: idempotent runtime bootstrap") auditReason=None traceChain=[0:Purpose:CommercePlatform=why: idempotent runtime bootstrap -> 1:Comment:CommercePlatform=what: locate generated Domain Root]
+          SQL: -- TeaQL SAFE
+SELECT id, version, name, create_time, update_time FROM commerce_platform_data WHERE ((version > 0) AND (id = 1)) LIMIT 10000
+[2026-10-27 14:36:17.110]-[   54µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderStatus=query -> 1:Request:OrderStatus= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("what: locate generated constant") purpose=Some("why: idempotent runtime bootstrap") auditReason=None traceChain=[0:Purpose:OrderStatus=why: idempotent runtime bootstrap -> 1:Comment:OrderStatus=what: locate generated constant]
+          SQL: -- TeaQL SAFE
+SELECT id, version, name, code, display_order, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version > 0) AND (id = 1001)) LIMIT 10000
+[2026-10-27 14:36:17.110]-[   22µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderStatus=query -> 1:Request:OrderStatus= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("what: locate generated constant") purpose=Some("why: idempotent runtime bootstrap") auditReason=None traceChain=[0:Purpose:OrderStatus=why: idempotent runtime bootstrap -> 1:Comment:OrderStatus=what: locate generated constant]
+          SQL: -- TeaQL SAFE
+SELECT id, version, name, code, display_order, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version > 0) AND (id = 1002)) LIMIT 10000
+[2026-10-27 14:36:17.110]-[   19µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderStatus=query -> 1:Request:OrderStatus= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("what: locate generated constant") purpose=Some("why: idempotent runtime bootstrap") auditReason=None traceChain=[0:Purpose:OrderStatus=why: idempotent runtime bootstrap -> 1:Comment:OrderStatus=what: locate generated constant]
+          SQL: -- TeaQL SAFE
+SELECT id, version, name, code, display_order, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version > 0) AND (id = 1003)) LIMIT 10000
+[2026-10-27 14:36:17.111]-[   93µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [3 rows returned] outcome=success comment=Some("Read authoritative Order states") purpose=Some("Verify transition persistence after restart") auditReason=None traceChain=[0:Purpose:CustomerOrder=Verify transition persistence after restart -> 1:Comment:CustomerOrder=Read authoritative Order states]
+          SQL: -- TeaQL SAFE
+SELECT id, version, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (version > 0) ORDER BY order_number ASC, id ASC LIMIT 10
+[2026-10-27 14:36:17.111]-[   60µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=query -> 1:Request:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:select=] - [0 rows returned] outcome=success comment=Some("Read retained deleted Order lines") purpose=Some("Verify explicit soft deletion after restart") auditReason=None traceChain=[0:Purpose:OrderItem=Verify explicit soft deletion after restart -> 1:Comment:OrderItem=Read retained deleted Order lines]
+          SQL: -- TeaQL SAFE
+SELECT id, version, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, customer_order AS customer_order_id FROM order_item_data WHERE ((version <= 0) AND (sku_code = 'SKU-PEN')) LIMIT 10
+[2026-10-27 14:36:17.111]-[   64µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [3 rows returned] outcome=success comment=Some("Read bounded orders with full item graphs") purpose=Some("Verify persisted Order workflow results") auditReason=None traceChain=[0:Purpose:CustomerOrder=Verify persisted Order workflow results -> 1:Comment:CustomerOrder=Read bounded orders with full item graphs]
+          SQL: -- TeaQL SAFE
+SELECT id, version, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (version > 0) ORDER BY order_number ASC, id ASC LIMIT 10
+[2026-10-27 14:36:17.112]-[   69µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Relation:order_item_list=CustomerOrder.order_item_list -> 3:Provider:sqlite= -> 4:Sql:select=] - [2 rows returned] outcome=success comment=Some("Read bounded orders with full item graphs") purpose=Some("Verify persisted Order workflow results") auditReason=None traceChain=[0:Purpose:CustomerOrder=Verify persisted Order workflow results -> 1:Comment:CustomerOrder=Read bounded orders with full item graphs -> 2:Comment:CustomerOrder=select_order_item_list_with(...) -> 3:Comment:OrderItem=load OrderItem]
+          SQL: -- TeaQL SAFE
+SELECT id, version, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, customer_order AS customer_order_id FROM order_item_data WHERE ((version > 0) AND (customer_order = 1)) ORDER BY sku_code ASC, id ASC LIMIT 101
+[2026-10-27 14:36:17.112]-[   29µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Relation:order_item_list=CustomerOrder.order_item_list -> 3:Provider:sqlite= -> 4:Sql:select=] - [2 rows returned] outcome=success comment=Some("Read bounded orders with full item graphs") purpose=Some("Verify persisted Order workflow results") auditReason=None traceChain=[0:Purpose:CustomerOrder=Verify persisted Order workflow results -> 1:Comment:CustomerOrder=Read bounded orders with full item graphs -> 2:Comment:CustomerOrder=select_order_item_list_with(...) -> 3:Comment:OrderItem=load OrderItem]
+          SQL: -- TeaQL SAFE
+SELECT id, version, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, customer_order AS customer_order_id FROM order_item_data WHERE ((version > 0) AND (customer_order = 2)) ORDER BY sku_code ASC, id ASC LIMIT 101
+[2026-10-27 14:36:17.112]-[   29µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Relation:order_item_list=CustomerOrder.order_item_list -> 3:Provider:sqlite= -> 4:Sql:select=] - [2 rows returned] outcome=success comment=Some("Read bounded orders with full item graphs") purpose=Some("Verify persisted Order workflow results") auditReason=None traceChain=[0:Purpose:CustomerOrder=Verify persisted Order workflow results -> 1:Comment:CustomerOrder=Read bounded orders with full item graphs -> 2:Comment:CustomerOrder=select_order_item_list_with(...) -> 3:Comment:OrderItem=load OrderItem]
+          SQL: -- TeaQL SAFE
+SELECT id, version, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, customer_order AS customer_order_id FROM order_item_data WHERE ((version > 0) AND (customer_order = 3)) ORDER BY sku_code ASC, id ASC LIMIT 101
+ORDER_CASE {"case":"complete-read","value":{"deleted":[],"graph":[{"items":[{"lineTotalMinor":2500,"productName":"Notebook","quantity":2,"sku":"SKU-NOTEBOOK","unitPriceMinor":1250,"version":1},{"lineTotalMinor":1350,"productName":"Pen","quantity":3,"sku":"SKU-PEN","unitPriceMinor":450,"version":1}],"note":"Leave at reception","orderNumber":"ORD-2026-1001","totalMinor":3850,"version":3},{"items":[{"lineTotalMinor":2500,"productName":"Notebook","quantity":2,"sku":"SKU-NOTEBOOK","unitPriceMinor":1250,"version":1},{"lineTotalMinor":1350,"productName":"Pen","quantity":3,"sku":"SKU-PEN","unitPriceMinor":450,"version":1}],"note":null,"orderNumber":"ORD-2026-1002","totalMinor":3850,"version":2},{"items":[{"lineTotalMinor":2500,"productName":"Notebook","quantity":2,"sku":"SKU-NOTEBOOK","unitPriceMinor":1250,"version":1},{"lineTotalMinor":1350,"productName":"Pen","quantity":3,"sku":"SKU-PEN","unitPriceMinor":450,"version":1}],"note":"","orderNumber":"ORD-2026-1003","totalMinor":3850,"version":1}],"states":[{"orderNumber":"ORD-2026-1001","statusId":1003,"version":3},{"orderNumber":"ORD-2026-1002","statusId":1003,"version":2},{"orderNumber":"ORD-2026-1003","statusId":1001,"version":1}]}}
+ORDER_OK phase=complete-read

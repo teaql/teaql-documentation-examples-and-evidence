@@ -1,0 +1,265 @@
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Oct 27, 2026 10:36:14 PM io.teaql.runtime.TelemetryStartup notice
+INFO: TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+[TeaQL SQL][query][3797us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated Domain Root purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:CommercePlatform=why: idempotent runtime bootstrap -> 1:COMMENT:CommercePlatform=what: locate generated Domain Root] tracePath=[0:OPERATION:CommercePlatform=query -> 1:REQUEST:CommercePlatform= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, name, create_time, update_time, version FROM commerce_platform_data WHERE (version > 0) AND (id = 1) LIMIT 1000 OFFSET 0
+[TeaQL SQL][query][807us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated constant purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:OrderStatus=why: idempotent runtime bootstrap -> 1:COMMENT:OrderStatus=what: locate generated constant] tracePath=[0:OPERATION:OrderStatus=query -> 1:REQUEST:OrderStatus= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT commerce_platform, id, name, code, display_order, version FROM order_status_data WHERE (version > 0) AND (id = 1001) LIMIT 1000 OFFSET 0
+[TeaQL SQL][query][223us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated constant purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:OrderStatus=why: idempotent runtime bootstrap -> 1:COMMENT:OrderStatus=what: locate generated constant] tracePath=[0:OPERATION:OrderStatus=query -> 1:REQUEST:OrderStatus= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT commerce_platform, id, name, code, display_order, version FROM order_status_data WHERE (version > 0) AND (id = 1002) LIMIT 1000 OFFSET 0
+[TeaQL SQL][query][234us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated constant purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:OrderStatus=why: idempotent runtime bootstrap -> 1:COMMENT:OrderStatus=what: locate generated constant] tracePath=[0:OPERATION:OrderStatus=query -> 1:REQUEST:OrderStatus= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT commerce_platform, id, name, code, display_order, version FROM order_status_data WHERE (version > 0) AND (id = 1003) LIMIT 1000 OFFSET 0
+TeaQL schema ensured explicitly.
+TeaQL Console Application Started!
+[TeaQL SQL][query][201us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Read initialized commerce root purpose=Seed Order fixture auditReason= traceChain=[0:PURPOSE:CommercePlatform=Seed Order fixture -> 1:COMMENT:CommercePlatform=Read initialized commerce root] tracePath=[0:OPERATION:CommercePlatform=query -> 1:REQUEST:CommercePlatform= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, version FROM commerce_platform_data WHERE version > 0 LIMIT 2 OFFSET 0
+[TeaQL MUTATION GOVERNANCE][MUTATION-POLICY-001] request=CustomerOrder.saveGraph execution=6394ce14-38de-4fcb-a77c-59918a9b3118 policy=none approval=NOT_APPLICABLE
+[TeaQL SQL][mutation][4508us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#1=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (1,1,1001,'ORD-EXPORT-0001','BUYER-EXPORT','USD',3950,'Leave at reception','2026-10-27 22:36:14.832098','2026-10-27 22:36:14.832098',1)
+[TeaQL SQL][query][197us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#1=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 1
+[TeaQL MUTATION GOVERNANCE][MUTATION-POLICY-001] request=OrderItem.saveGraph execution=af131f21-8ad2-47f8-8dac-bb43cdfe1972 policy=none approval=NOT_APPLICABLE
+[TeaQL SQL][mutation][667us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#1=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (1,1,'SKU-NOTEBOOK','Notebook',2,1250,2500,'2026-10-27 22:36:14.866316','2026-10-27 22:36:14.866316',1)
+[TeaQL SQL][query][165us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#1=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 1
+[TeaQL SQL][mutation][321us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#2=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (2,1,'SKU-PEN','Pen',3,450,1350,'2026-10-27 22:36:14.875652','2026-10-27 22:36:14.875652',1)
+[TeaQL SQL][query][120us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#2=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 2
+[TeaQL SQL][mutation][415us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#3=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (3,1,'SKU-STICKER','Sticker',1,100,100,'2026-10-27 22:36:14.882216','2026-10-27 22:36:14.882216',1)
+[TeaQL SQL][query][194us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#3=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 3
+[TeaQL SQL][mutation][478us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#2=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (2,1,1001,'ORD-EXPORT-0002','BUYER-EXPORT','USD',3950,NULL,'2026-10-27 22:36:14.889813','2026-10-27 22:36:14.889813',1)
+[TeaQL SQL][query][158us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#2=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 2
+[TeaQL SQL][mutation][414us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#4=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (4,2,'SKU-NOTEBOOK','Notebook',2,1250,2500,'2026-10-27 22:36:14.896071','2026-10-27 22:36:14.896071',1)
+[TeaQL SQL][query][197us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#4=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 4
+[TeaQL SQL][mutation][361us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#5=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (5,2,'SKU-PEN','Pen',3,450,1350,'2026-10-27 22:36:14.90194','2026-10-27 22:36:14.90194',1)
+[TeaQL SQL][query][115us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#5=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 5
+[TeaQL SQL][mutation][361us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#6=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (6,2,'SKU-STICKER','Sticker',1,100,100,'2026-10-27 22:36:14.906952','2026-10-27 22:36:14.906952',1)
+[TeaQL SQL][query][107us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#6=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 6
+[TeaQL SQL][mutation][447us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#3=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (3,1,1002,'ORD-EXPORT-0003','BUYER-EXPORT','USD',5200,'','2026-10-27 22:36:14.913227','2026-10-27 22:36:14.913227',1)
+[TeaQL SQL][query][188us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#3=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 3
+[TeaQL SQL][mutation][380us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#7=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (7,3,'SKU-NOTEBOOK','Notebook',3,1250,3750,'2026-10-27 22:36:14.91802','2026-10-27 22:36:14.91802',1)
+[TeaQL SQL][query][114us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#7=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 7
+[TeaQL SQL][mutation][390us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#8=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (8,3,'SKU-PEN','Pen',3,450,1350,'2026-10-27 22:36:14.923334','2026-10-27 22:36:14.923334',1)
+[TeaQL SQL][query][184us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#8=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 8
+[TeaQL SQL][mutation][316us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#9=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (9,3,'SKU-STICKER','Sticker',1,100,100,'2026-10-27 22:36:14.930419','2026-10-27 22:36:14.930419',1)
+[TeaQL SQL][query][114us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#9=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 9
+[TeaQL SQL][mutation][415us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#4=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (4,1,1002,'ORD-EXPORT-0004','BUYER-CONTROL','USD',3950,'Leave at reception','2026-10-27 22:36:14.935115','2026-10-27 22:36:14.935115',1)
+[TeaQL SQL][query][107us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#4=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 4
+[TeaQL SQL][mutation][288us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#10=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (10,4,'SKU-NOTEBOOK','Notebook',2,1250,2500,'2026-10-27 22:36:14.939193','2026-10-27 22:36:14.939193',1)
+[TeaQL SQL][query][103us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#10=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 10
+[TeaQL SQL][mutation][393us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#11=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (11,4,'SKU-PEN','Pen',3,450,1350,'2026-10-27 22:36:14.94326','2026-10-27 22:36:14.94326',1)
+[TeaQL SQL][query][122us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#11=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 11
+[TeaQL SQL][mutation][331us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#12=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (12,4,'SKU-STICKER','Sticker',1,100,100,'2026-10-27 22:36:14.947412','2026-10-27 22:36:14.947412',1)
+[TeaQL SQL][query][112us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#12=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 12
+[TeaQL SQL][mutation][385us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#5=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (5,1,1001,'ORD-EXPORT-0005','BUYER-EXPORT','USD',3950,NULL,'2026-10-27 22:36:14.95181','2026-10-27 22:36:14.95181',1)
+[TeaQL SQL][query][148us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#5=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 5
+[TeaQL SQL][mutation][379us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#13=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (13,5,'SKU-NOTEBOOK','Notebook',2,1250,2500,'2026-10-27 22:36:14.956812','2026-10-27 22:36:14.956812',1)
+[TeaQL SQL][query][117us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#13=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 13
+[TeaQL SQL][mutation][365us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#14=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (14,5,'SKU-PEN','Pen',3,450,1350,'2026-10-27 22:36:14.961615','2026-10-27 22:36:14.961615',1)
+[TeaQL SQL][query][108us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#14=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 14
+[TeaQL SQL][mutation][270us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#15=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (15,5,'SKU-STICKER','Sticker',1,100,100,'2026-10-27 22:36:14.965883','2026-10-27 22:36:14.965883',1)
+[TeaQL SQL][query][96us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#15=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 15
+[TeaQL SQL][mutation][339us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#6=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (6,1,1002,'ORD-EXPORT-0006','BUYER-EXPORT','USD',5200,'','2026-10-27 22:36:14.969575','2026-10-27 22:36:14.969575',1)
+[TeaQL SQL][query][96us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#6=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 6
+[TeaQL SQL][mutation][371us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#16=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (16,6,'SKU-NOTEBOOK','Notebook',3,1250,3750,'2026-10-27 22:36:14.972678','2026-10-27 22:36:14.972678',1)
+[TeaQL SQL][query][114us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#16=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 16
+[TeaQL SQL][mutation][274us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#17=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (17,6,'SKU-PEN','Pen',3,450,1350,'2026-10-27 22:36:14.976607','2026-10-27 22:36:14.976607',1)
+[TeaQL SQL][query][84us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#17=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 17
+[TeaQL SQL][mutation][270us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#18=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (18,6,'SKU-STICKER','Sticker',1,100,100,'2026-10-27 22:36:14.98052','2026-10-27 22:36:14.98052',1)
+[TeaQL SQL][query][84us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#18=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 18
+[TeaQL SQL][mutation][311us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#7=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (7,1,1003,'ORD-EXPORT-0007','BUYER-EXPORT','USD',3950,'Leave at reception','2026-10-27 22:36:14.984031','2026-10-27 22:36:14.984031',1)
+[TeaQL SQL][query][88us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#7=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 7
+[TeaQL SQL][mutation][1196us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#19=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (19,7,'SKU-NOTEBOOK','Notebook',2,1250,2500,'2026-10-27 22:36:14.987144','2026-10-27 22:36:14.987144',1)
+[TeaQL SQL][query][149us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#19=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 19
+[TeaQL SQL][mutation][340us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#20=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (20,7,'SKU-PEN','Pen',3,450,1350,'2026-10-27 22:36:14.991914','2026-10-27 22:36:14.991914',1)
+[TeaQL SQL][query][98us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#20=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 20
+[TeaQL SQL][mutation][350us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#21=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (21,7,'SKU-STICKER','Sticker',1,100,100,'2026-10-27 22:36:14.995574','2026-10-27 22:36:14.995574',1)
+[TeaQL SQL][query][85us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#21=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 21
+[TeaQL SQL][mutation][929us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#8=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (8,1,1003,'ORD-EXPORT-0008','BUYER-EXPORT','USD',3950,NULL,'2026-10-27 22:36:14.999508','2026-10-27 22:36:14.999508',1)
+[TeaQL SQL][query][131us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#8=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 8
+[TeaQL SQL][mutation][283us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#22=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (22,8,'SKU-NOTEBOOK','Notebook',2,1250,2500,'2026-10-27 22:36:15.003785','2026-10-27 22:36:15.003785',1)
+[TeaQL SQL][query][92us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#22=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 22
+[TeaQL SQL][mutation][339us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#23=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (23,8,'SKU-PEN','Pen',3,450,1350,'2026-10-27 22:36:15.007319','2026-10-27 22:36:15.007319',1)
+[TeaQL SQL][query][111us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#23=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 23
+[TeaQL SQL][mutation][338us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#24=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (24,8,'SKU-STICKER','Sticker',1,100,100,'2026-10-27 22:36:15.011059','2026-10-27 22:36:15.011059',1)
+[TeaQL SQL][query][89us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#24=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 24
+[TeaQL SQL][mutation][356us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#9=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (9,1,1003,'ORD-EXPORT-0009','BUYER-EXPORT','USD',5200,'','2026-10-27 22:36:15.014956','2026-10-27 22:36:15.014956',1)
+[TeaQL SQL][query][102us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#9=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 9
+[TeaQL SQL][mutation][235us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#25=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (25,9,'SKU-NOTEBOOK','Notebook',3,1250,3750,'2026-10-27 22:36:15.01811','2026-10-27 22:36:15.01811',1)
+[TeaQL SQL][query][186us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#25=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 25
+[TeaQL SQL][mutation][244us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#26=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (26,9,'SKU-PEN','Pen',3,450,1350,'2026-10-27 22:36:15.021364','2026-10-27 22:36:15.021364',1)
+[TeaQL SQL][query][77us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#26=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 26
+[TeaQL SQL][mutation][306us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#27=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (27,9,'SKU-STICKER','Sticker',1,100,100,'2026-10-27 22:36:15.024653','2026-10-27 22:36:15.024653',1)
+[TeaQL SQL][query][97us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#27=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 27
+[TeaQL SQL][mutation][345us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#10=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (10,1,1001,'ORD-EXPORT-0010','BUYER-EXPORT','EUR',3950,'Leave at reception','2026-10-27 22:36:15.027986','2026-10-27 22:36:15.027986',1)
+[TeaQL SQL][query][112us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#10=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 10
+[TeaQL SQL][mutation][353us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#28=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (28,10,'SKU-NOTEBOOK','Notebook',2,1250,2500,'2026-10-27 22:36:15.033085','2026-10-27 22:36:15.033085',1)
+[TeaQL SQL][query][121us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#28=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 28
+[TeaQL SQL][mutation][322us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#29=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (29,10,'SKU-PEN','Pen',3,450,1350,'2026-10-27 22:36:15.037341','2026-10-27 22:36:15.037341',1)
+[TeaQL SQL][query][100us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#29=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 29
+[TeaQL SQL][mutation][383us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#30=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (30,10,'SKU-STICKER','Sticker',1,100,100,'2026-10-27 22:36:15.040907','2026-10-27 22:36:15.040907',1)
+[TeaQL SQL][query][90us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed the Order workflow fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed the Order workflow fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#30=Seed the Order workflow fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 30
+ORDER_OK phase=seed

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys,zipfile,hashlib;z=zipfile.ZipFile(sys.argv[1]);m=json.load(open(sys.argv[2]));print(json.dumps({"classes":{name:hashlib.sha256(z.read(name)).hexdigest() for name in m["classes"]}}))
+                                                                               ~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'artifacts/order-faults/2026-10-28/java-runtime/package.json'

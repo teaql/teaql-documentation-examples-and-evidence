@@ -1,0 +1,21 @@
+[INFO] Scanning for projects...
+[ERROR] [ERROR] Some problems were encountered while processing the POMs:
+[ERROR] Non-resolvable import POM: The following artifacts could not be resolved: org.springframework.boot:spring-boot-dependencies:pom:4.1.1 (absent): Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:4.1.1 from/to teaql (https://maven.teaql.io/repository/maven-releases/): maven.teaql.io: nodename nor servname provided, or not known @ line 29, column 19
+[ERROR] 'dependencies.dependency.version' for org.springframework.boot:spring-boot-autoconfigure:jar is missing. @ line 55, column 17
+[ERROR] 'dependencies.dependency.version' for org.springframework.boot:spring-boot-starter-web:jar is missing. @ line 59, column 17
+[ERROR] 'dependencies.dependency.version' for org.springframework:spring-tx:jar is missing. @ line 63, column 17
+ @ 
+[ERROR] The build could not read 1 project -> [Help 1]
+[ERROR]   
+[ERROR]   The project com.example:order-workflow-service-core:1.0.0 (/private/tmp/teaql-order-first-run-20261114/order-java/library/pom.xml) has 4 errors
+[ERROR]     Non-resolvable import POM: The following artifacts could not be resolved: org.springframework.boot:spring-boot-dependencies:pom:4.1.1 (absent): Could not transfer artifact org.springframework.boot:spring-boot-dependencies:pom:4.1.1 from/to teaql (https://maven.teaql.io/repository/maven-releases/): maven.teaql.io: nodename nor servname provided, or not known @ line 29, column 19: Unknown host maven.teaql.io: nodename nor servname provided, or not known -> [Help 2]
+[ERROR]     'dependencies.dependency.version' for org.springframework.boot:spring-boot-autoconfigure:jar is missing. @ line 55, column 17
+[ERROR]     'dependencies.dependency.version' for org.springframework.boot:spring-boot-starter-web:jar is missing. @ line 59, column 17
+[ERROR]     'dependencies.dependency.version' for org.springframework:spring-tx:jar is missing. @ line 63, column 17
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+[ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException

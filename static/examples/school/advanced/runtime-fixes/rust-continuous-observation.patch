@@ -1,0 +1,90 @@
+diff --git a/teaql-runtime/src/data_service/resolved.rs b/teaql-runtime/src/data_service/resolved.rs
+index e449264..a59441e 100644
+--- a/teaql-runtime/src/data_service/resolved.rs
++++ b/teaql-runtime/src/data_service/resolved.rs
+@@ -738,7 +738,7 @@ where
+                 .metadata
+                 .context
+                 .observe_continuous_page("CURSOR_SEEK", execution.seek_cursor_id.clone());
+-        } else {
++        } else if execution.original_offset == 0 {
+             self.data_service
+                 .metadata
+                 .context
+diff --git a/teaql-runtime/src/lib.rs b/teaql-runtime/src/lib.rs
+index 1ea4e67..8a5473e 100644
+--- a/teaql-runtime/src/lib.rs
++++ b/teaql-runtime/src/lib.rs
+@@ -3352,6 +3352,72 @@ mod tests {
+         assert!(format!("{:?}", captured[1].filter).contains("U64(91)"));
+     }
+ 
++    #[tokio::test]
++    async fn continuous_page_cache_miss_keeps_its_observation() {
++        let rows = (91_u64..=100)
++            .rev()
++            .map(|id| {
++                Record::from([
++                    (String::from("id"), Value::U64(id)),
++                    (String::from("version"), Value::I64(1)),
++                    (String::from("name"), Value::Text(format!("order-{id}"))),
++                ])
++            })
++            .collect();
++        let mut context = UserContext::new()
++            .with_user_identifier("tenant-1:user-1")
++            .with_metadata(InMemoryMetadataStore::new().with_entity(entity()))
++            .with_entity_registry(InMemoryEntityRegistry::new().with_entity("Order"));
++        context.insert_resource(PostgresDialect);
++        context.insert_resource(CapturingQueryExecutor {
++            rows,
++            queries: Mutex::new(Vec::new()),
++        });
++        let repo = context
++            .entity_data_service::<CapturingQueryExecutor>("Order")
++            .unwrap();
++
++        let first = fixture_select(
++            "Order",
++            "continuous_page_cache_miss_keeps_its_observation",
++        )
++        .order_desc("id")
++        .page(10, 10)
++        .optimize_for_continuous_page_fetch_with("recent-orders", 60);
++        repo.fetch_all_internal(&first).await.unwrap();
++        assert_eq!(
++            context.continuous_page_plan().as_deref(),
++            Some("OFFSET_FALLBACK:CACHE_MISS")
++        );
++
++        let second = fixture_select(
++            "Order",
++            "continuous_page_cache_miss_keeps_its_observation",
++        )
++        .order_desc("id")
++        .page(20, 10)
++        .optimize_for_continuous_page_fetch_with("recent-orders", 60);
++        repo.fetch_all_internal(&second).await.unwrap();
++        assert_eq!(
++            context.continuous_page_plan().as_deref(),
++            Some("CURSOR_SEEK")
++        );
++        assert!(context.continuous_page_cursor_id().is_some());
++
++        let captured = context
++            .get_resource::<CapturingQueryExecutor>()
++            .unwrap()
++            .queries
++            .lock()
++            .unwrap();
++        assert_eq!(
++            captured[1].slice.as_ref().map(|slice| slice.offset),
++            Some(0)
++        );
++        assert!(format!("{:?}", captured[1].filter).contains("Lt"));
++        assert!(format!("{:?}", captured[1].filter).contains("U64(91)"));
++    }
++
+     #[tokio::test]
+     async fn id_set_pagination_reuses_ordered_ids_and_returns_exact_count() {
+         let id_rows = (1_u64..=100)

@@ -1,0 +1,63 @@
+{
+  "recordedOn": "2026-10-27",
+  "qualification": "workspace-pending-release",
+  "runtimeSource": {
+    "kind": "workspace",
+    "commit": "aed59b7babb30008e22a95f1234785d57f1797d2",
+    "dirty": true,
+    "sourceSha256": "0bc0702c10602b1e032ae5d0a8687a817baafad1774167676f6d024653ad3f33"
+  },
+  "toolchain": "go version go1.26.1 darwin/arm64",
+  "patch": "/examples/school/advanced/runtime-fixes/go-relation-query-isolation.patch",
+  "beforeFix": {
+    "status": "FAIL",
+    "failedSubtests": 6,
+    "log": "/examples/school/advanced/failures/go-relation-query-isolation-before-fix.log",
+    "sha256": "dfcd1713b645c255a79afaf4eafcc51f8b968dd29493fa8da0a8a0749639e56a"
+  },
+  "afterFix": {
+    "targeted": {
+      "sha256": "bca1ab7d56b355e8e588a5a981534f289019ce98f27e88e93b4ba7ebf12d9e30",
+      "passedTestEvents": 17,
+      "passedTopLevelTests": 1,
+      "passedSubtests": 16,
+      "failedTestEvents": 0,
+      "skippedTestEvents": 0,
+      "packages": [
+        {
+          "name": "github.com/teaql/teaql-golang/provider/sqlite",
+          "status": "pass"
+        }
+      ],
+      "command": "GOWORK=off go test -race ./provider/sqlite -run ^TestSchoolFilteredRelationParentIsolation$ -count=1 -json"
+    },
+    "regression": {
+      "sha256": "5065a3659d233e1b771280e94baf3216d5d3b20cd1afdba46031fd95494db64f",
+      "passedTestEvents": 913,
+      "passedTopLevelTests": 407,
+      "passedSubtests": 506,
+      "failedTestEvents": 0,
+      "skippedTestEvents": 0,
+      "packages": [
+        {
+          "name": "github.com/teaql/teaql-golang/core",
+          "status": "pass"
+        },
+        {
+          "name": "github.com/teaql/teaql-golang/provider/sqlite",
+          "status": "pass"
+        },
+        {
+          "name": "github.com/teaql/teaql-golang/runtime",
+          "status": "pass"
+        }
+      ],
+      "command": "GOWORK=off go test -race ./core ./runtime ./provider/sqlite -count=1 -json"
+    }
+  },
+  "limits": [
+    "Test event counts include named subtests; top-level counts are separate.",
+    "The regression run covers core, runtime and SQLite; no external database is claimed.",
+    "Workspace success does not certify a published Go release."
+  ]
+}

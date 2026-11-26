@@ -1,0 +1,27 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+[TeaQL SQL][query][40us] 1 rows returned outcome=success comment="what: locate generated bootstrap entity" purpose="why: idempotent runtime bootstrap" auditReason="" traceChain=[purpose:Platform=why: idempotent runtime bootstrap comment:Platform=what: locate generated bootstrap entity] tracePath=[operation:Platform=query request:Platform= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, base_url, create_time, update_time, version FROM platform_data WHERE ((version >= 1) AND (id = 1)) LIMIT 1
+[TeaQL SQL][query][24us] 1 rows returned outcome=success comment="what: locate generated bootstrap entity" purpose="why: idempotent runtime bootstrap" auditReason="" traceChain=[purpose:School Type=why: idempotent runtime bootstrap comment:School Type=what: locate generated bootstrap entity] tracePath=[operation:School Type=query request:School Type= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, code, display_order, version, platform AS platform_id FROM school_type_data WHERE ((version >= 1) AND (id = 1001)) LIMIT 1
+[TeaQL SQL][query][20us] 1 rows returned outcome=success comment="what: locate generated bootstrap entity" purpose="why: idempotent runtime bootstrap" auditReason="" traceChain=[purpose:School Type=why: idempotent runtime bootstrap comment:School Type=what: locate generated bootstrap entity] tracePath=[operation:School Type=query request:School Type= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, code, display_order, version, platform AS platform_id FROM school_type_data WHERE ((version >= 1) AND (id = 1002)) LIMIT 1
+[TeaQL SQL][query][49us] 2 rows returned outcome=success comment="Load the two largest schools for each type" purpose="Verify Top-N across two parents" auditReason="" traceChain=[purpose:School Type=Verify Top-N across two parents comment:School Type=Load the two largest schools for each type] tracePath=[operation:School Type=query request:School Type= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, version, code FROM school_type_data WHERE (version >= 1) ORDER BY code ASC LIMIT 10
+[TeaQL SQL][query][42us] 0 rows returned outcome=success comment="load School" purpose="Verify Top-N across two parents" auditReason="" traceChain=[purpose:School Type=Verify Top-N across two parents comment:School Type=Load the two largest schools for each type comment:SelectSchoolListWith=SelectSchoolListWith(...) comment:School=load School] tracePath=[operation:School Type=query request:School Type= relation:schoolList=School Type.schoolList provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, version, name, school_type AS school_type_id FROM school_data WHERE ((version >= 1) AND (active = FALSE) AND (school_type = 1001)) ORDER BY student_capacity DESC, id ASC LIMIT 2
+[TeaQL SQL][query][26us] 0 rows returned outcome=success comment="load School" purpose="Verify Top-N across two parents" auditReason="" traceChain=[purpose:School Type=Verify Top-N across two parents comment:School Type=Load the two largest schools for each type comment:SelectSchoolListWith=SelectSchoolListWith(...) comment:School=load School] tracePath=[operation:School Type=query request:School Type= relation:schoolList=School Type.schoolList provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, version, name, school_type AS school_type_id FROM school_data WHERE ((version >= 1) AND (active = FALSE) AND (school_type = 1001) AND (school_type = 1002)) ORDER BY student_capacity DESC, id ASC LIMIT 2
+SCHOOL_CASE {"case":"filtered-children","value":{"PRIMARY":[],"SECONDARY":[]}}
+SCHOOL_OK phase=query

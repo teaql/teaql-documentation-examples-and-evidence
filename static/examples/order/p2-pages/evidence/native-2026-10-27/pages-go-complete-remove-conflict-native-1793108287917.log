@@ -1,0 +1,54 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+[TeaQL SQL][query][34us] 1 rows returned outcome=success comment="what: locate generated bootstrap entity" purpose="why: idempotent runtime bootstrap" auditReason="" traceChain=[purpose:Commerce Platform=why: idempotent runtime bootstrap comment:Commerce Platform=what: locate generated bootstrap entity] tracePath=[operation:Commerce Platform=query request:Commerce Platform= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, create_time, update_time, version FROM commerce_platform_data WHERE ((version >= 1) AND (id = 1)) LIMIT 1
+[TeaQL SQL][query][23us] 1 rows returned outcome=success comment="what: locate generated bootstrap entity" purpose="why: idempotent runtime bootstrap" auditReason="" traceChain=[purpose:Order Status=why: idempotent runtime bootstrap comment:Order Status=what: locate generated bootstrap entity] tracePath=[operation:Order Status=query request:Order Status= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, code, display_order, version, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version >= 1) AND (id = 1001)) LIMIT 1
+[TeaQL SQL][query][18us] 1 rows returned outcome=success comment="what: locate generated bootstrap entity" purpose="why: idempotent runtime bootstrap" auditReason="" traceChain=[purpose:Order Status=why: idempotent runtime bootstrap comment:Order Status=what: locate generated bootstrap entity] tracePath=[operation:Order Status=query request:Order Status= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, code, display_order, version, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version >= 1) AND (id = 1002)) LIMIT 1
+[TeaQL SQL][query][17us] 1 rows returned outcome=success comment="what: locate generated bootstrap entity" purpose="why: idempotent runtime bootstrap" auditReason="" traceChain=[purpose:Order Status=why: idempotent runtime bootstrap comment:Order Status=what: locate generated bootstrap entity] tracePath=[operation:Order Status=query request:Order Status= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, code, display_order, version, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version >= 1) AND (id = 1003)) LIMIT 1
+[TeaQL SQL][query][29us] 1 rows returned outcome=success comment="Load complete Order for explicit line removal" purpose="Recompute total from all retained items" auditReason="" traceChain=[purpose:Customer Order=Recompute total from all retained items comment:Customer Order=Load complete Order for explicit line removal] tracePath=[operation:Customer Order=query request:Customer Order= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE ((version >= 1) AND (order_number = 'ORD-2026-1001')) LIMIT 2
+[TeaQL SQL][query][55us] 2 rows returned outcome=success comment="load Order Item" purpose="Recompute total from all retained items" auditReason="" traceChain=[purpose:Customer Order=Recompute total from all retained items comment:Customer Order=Load complete Order for explicit line removal comment:SelectOrderItemListWith=SelectOrderItemListWith(...) comment:Order Item=load Order Item] tracePath=[operation:Customer Order=query request:Customer Order= relation:orderItemList=Customer Order.orderItemList provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE ((version >= 1) AND (customer_order = 1)) ORDER BY sku_code ASC, id ASC LIMIT 101
+[TeaQL SQL][query][20us] 1 rows returned outcome=success comment="Load independent deletion competitor" purpose="Test rollback when explicit deletion is stale" auditReason="" traceChain=[purpose:Order Item=Test rollback when explicit deletion is stale comment:Order Item=Load independent deletion competitor] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE ((version >= 1) AND (id = 2)) LIMIT 1
+[TeaQL Mutation Policy][WARN] code=MUTATION-POLICY-001 requestKey=Order Item.saveGraph source=generated_default approval=not_applicable
+[TeaQL SQL][update][197us] 1 rows affected outcome=success comment="Advance Order item before stale deletion probe" purpose="" auditReason="Advance Order item before stale deletion probe" traceChain=[] tracePath=[operation:Order Item=mutation entity:Order Item= provider:sqlite= sql:update=] mutationLineage=[auditReason:Order Item#2=Advance Order item before stale deletion probe]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+UPDATE order_item_data SET product_name = 'Pen (concurrent winner)', update_time = 1793108287925, version = 2 WHERE id = 2 AND version = 1
+[TeaQL SQL][query][23us] 1 rows returned outcome=success comment="Advance Order item before stale deletion probe" purpose="verify the persisted mutation result" auditReason="Advance Order item before stale deletion probe" traceChain=[] tracePath=[operation:Order Item=query request:Order Item= provider:sqlite= sql:select=] mutationLineage=[auditReason:Order Item#2=Advance Order item before stale deletion probe]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 2)
+ORDER_REMOVAL_ATTEMPT
+[TeaQL Mutation Policy][WARN] code=MUTATION-POLICY-001 requestKey=Customer Order.saveGraph source=generated_default approval=not_applicable
+[TeaQL SQL][update][189us] 1 rows affected outcome=success comment="Remove Order line and recompute total atomically" purpose="" auditReason="Remove Order line and recompute total atomically" traceChain=[] tracePath=[operation:Customer Order=mutation entity:Customer Order= provider:sqlite= sql:update=] mutationLineage=[auditReason:Customer Order#1=Remove Order line and recompute total atomically]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+UPDATE customer_order_data SET total_minor = 2500, update_time = 1793108287925, version = 2 WHERE id = 1 AND version = 1
+[TeaQL SQL][query][41us] 1 rows returned outcome=success comment="Remove Order line and recompute total atomically" purpose="verify the persisted mutation result" auditReason="Remove Order line and recompute total atomically" traceChain=[] tracePath=[operation:Customer Order=query request:Customer Order= provider:sqlite= sql:select=] mutationLineage=[auditReason:Customer Order#1=Remove Order line and recompute total atomically]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 1)
+[TeaQL SQL][delete][9us] 0 rows affected outcome=success comment="Remove Order line and recompute total atomically" purpose="" auditReason="Remove Order line and recompute total atomically" traceChain=[] tracePath=[operation:Customer Order=mutation entity:Order Item= provider:sqlite= sql:delete=] mutationLineage=[auditReason:Customer Order#1=Remove Order line and recompute total atomically]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+UPDATE order_item_data SET version = -2 WHERE id = 2 AND version = 1
+ORDER_CASE {"case":"remove-conflict","value":{"reason":"save child from orderItemList: optimistic lock failed for Order Item(2) at version 1","rejected":true}}
+ORDER_OK phase=remove-conflict

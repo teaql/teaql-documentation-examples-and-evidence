@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "toolchain": "rustc 1.99.0-nightly (84b36a78a 2026-08-06)",
+  "manifests": {
+    "rust-lib-core/lib/Cargo.toml": "a35696e02744b0640b7e4ec37091e4257233b6b487fc7c9dd617b891a04b1e34",
+    "rust-app-console/Cargo.toml": "0627fea52377ef6e50e3b0ffc42cd6f03972e8ef5b415a4fde4195cbb633f4e9",
+    "rust-app-console/Cargo.lock": "b1b80475ef147e5d0c3f52d6f581224829e0397048c68bad3f2723a2ec6b507f"
+  },
+  "inputs": {
+    "static/examples/order/p2-stress/model.xml": "435870bf335d1e90b909d5284dfc8d453ecd3c2297f8d659661d98a2fa7d260e",
+    "static/examples/order/p2-stress/fixture.json": "d8014f4c20aeb3a8140cac01042fdc258e2858f1f2b1ce1f240b2a613b7c5590",
+    "static/examples/order/p2-stress/scenario-catalog.json": "141b10e9eb948950f9ebbd02a5e6f136fbfbf81db8fa281562e7d0ffd2e58b1e",
+    "static/examples/order/p2-stress/check_database.py": "ce41577c5ac64167308aab7b102179e5c26da61a7e5055239a0affe19ffe7939",
+    "static/examples/order/p2-stress/install_fault.py": "7caeafc48c6e7f5e5a81d9e9350c7646aaa0baa47080a62a8da21feca5a6bb5f",
+    "static/examples/order/p2-stress/AGENTS.md": "d84bc2c420334170586bc6f8e3008143d4c6135737657ab9316cf60fe3263f51",
+    "scripts/order-stress-examples.mjs": "9d05a5cda656aa8a1c3011e03fc188f731f6c55becc8ed98e2593045f523ca34",
+    "scripts/order-stress.mjs": "bf8e57018346f4e834172f0ccd02c6a9fbb5a9a19a0a5683c14d1a59318c0422",
+    "scripts/order-faults-java-runtime.py": "57a79f9a3444b1aac427e43354a4763205b8a864dd026ab7b629abc4636a707d",
+    "scripts/order-stock.mjs": "2a317d4734b1fee0eb8718c14ec45458386c6fc3762cc8c7459387f8bbf0c70d",
+    "scripts/school-extra-runtimes.mjs": "17604c33c20537b22a9bef1a3f83d3f2ad7ec29b29a554fc878098e1fa0dc5e8",
+    "scripts/school-runtime-source.mjs": "a88268b9a9e38be26ef8e0365cd60259cb46c8944a7e5aabb5766cec4101faac",
+    "scripts/school-typescript-resolution.mjs": "f596910428cd9288316ddeca1e72af8a5d932091482b329caf704c1b651faf61",
+    "scripts/school-runtime-archive.py": "50c62ffdb7c8f6790245bd18be2f0cda6e38ccfc313c471e554004a0cc432469"
+  },
+  "executionFiles": {
+    "rust-app-console/src/main.rs": "643235af653f23203605952c544833e4f0d1ff7843fa25ea20782198a389c387",
+    "target/debug/order-workflow-service-core-workspace": "27c62f252980197b41088fc35c5884534bce68469b3b818cfed3034d740ec98f"
+  },
+  "suite": "order-stress",
+  "applicationSources": {
+    "main.rs": "643235af653f23203605952c544833e4f0d1ff7843fa25ea20782198a389c387"
+  },
+  "runtimeSource": {
+    "kind": "workspace",
+    "path": "/private/tmp/teaql-school-tools/teaql-rs-pagination",
+    "commit": "12e3de7d99b6de16646bd353df7d52299743f176",
+    "dirty": true,
+    "sourceSha256": "d5c45392acab236d7299c5a2c4b1c9b2831e33d9f22d2100da1ca47b367fb10b"
+  },
+  "runtimeResolution": {
+    "resolved": [
+      {
+        "name": "teaql-core",
+        "version": "5.0.7",
+        "source": null,
+        "manifest": "/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-core/Cargo.toml"
+      },
+      {
+        "name": "teaql-data-service",
+        "version": "5.0.7",
+        "source": null,
+        "manifest": "/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-data-service/Cargo.toml"
+      },
+      {
+        "name": "teaql-macros",
+        "version": "5.0.7",
+        "source": null,
+        "manifest": "/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-macros/Cargo.toml"
+      },
+      {
+        "name": "teaql-provider-sqlite",
+        "version": "5.0.7",
+        "source": null,
+        "manifest": "/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-provider-sqlite/Cargo.toml"
+      },
+      {
+        "name": "teaql-runtime",
+        "version": "5.0.7",
+        "source": null,
+        "manifest": "/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-runtime/Cargo.toml"
+      },
+      {
+        "name": "teaql-sql",
+        "version": "5.0.7",
+        "source": null,
+        "manifest": "/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-sql/Cargo.toml"
+      }
+    ],
+    "binaries": {
+      "order-workflow-service-core-workspace": "27c62f252980197b41088fc35c5884534bce68469b3b818cfed3034d740ec98f"
+    }
+  },
+  "runtimePackage": {
+    "kind": "cargo-workspace",
+    "config": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/rust/runtime-workspace-j1nPas/cargo.toml",
+    "resolved": [
+      {
+        "name": "teaql-core",
+        "version": "5.0.7",
+        "source": null,
+        "manifest": "/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-core/Cargo.toml"
+      },
+      {
+        "name": "teaql-data-service",
+        "version": "5.0.7",
+        "source": null,
+        "manifest": "/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-data-service/Cargo.toml"
+      },
+      {
+        "name": "teaql-macros",
+        "version": "5.0.7",
+        "source": null,
+        "manifest": "/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-macros/Cargo.toml"
+      },
+      {
+        "name": "teaql-provider-sqlite",
+        "version": "5.0.7",
+        "source": null,
+        "manifest": "/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-provider-sqlite/Cargo.toml"
+      },
+      {
+        "name": "teaql-runtime",
+        "version": "5.0.7",
+        "source": null,
+        "manifest": "/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-runtime/Cargo.toml"
+      },
+      {
+        "name": "teaql-sql",
+        "version": "5.0.7",
+        "source": null,
+        "manifest": "/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-sql/Cargo.toml"
+      }
+    ]
+  },
+  "qualification": "workspace-pending-release",
+  "goWork": "off"
+}

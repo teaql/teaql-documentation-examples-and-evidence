@@ -1,0 +1,116 @@
+{
+  "runtime_revision": "af59bf4ee6f003f509ce8cc42a5d96bb5dcdb8c3",
+  "commands": [
+    {
+      "stage": "postgres-init",
+      "exit_code": 0,
+      "seconds": 1.444,
+      "output": "The files belonging to this database system will be owned by user \"philip\".\nThis user must also own the server process.\n\nThe database cluster will be initialized with locale \"C.UTF-8\".\nThe default database encoding has accordingly been set to \"UTF8\".\nThe default text search configuration will be set to \"english\".\n\nData page checksums are disabled.\n\ncreating directory /tmp/teaql-site-blob-wyaba3ko/pg ... ok\ncreating subdirectories ... ok\nselecting dynamic shared memory implementation ... posix\nselecting default max_connections ... 100\nselecting default shared_buffers ... 128MB\nselecting default time zone ... Asia/Shanghai\ncreating configuration files ... ok\nrunning bootstrap script ... ok\nperforming post-bootstrap initialization ... ok\nsyncing data to disk ... ok\n"
+    },
+    {
+      "stage": "postgres-start",
+      "exit_code": 0,
+      "seconds": 0.11,
+      "output": "waiting for server to start.... done\nserver started\n"
+    },
+    {
+      "stage": "postgres-create-db",
+      "exit_code": 0,
+      "seconds": 0.206,
+      "output": "CREATE DATABASE\n"
+    },
+    {
+      "stage": "compile-and-run",
+      "exit_code": 0,
+      "seconds": 10.464,
+      "output": "SLF4J(W): No SLF4J providers were found.\nSLF4J(W): Defaulting to no-operation (NOP) logger implementation\nSLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.\n2026-11-01T07:07:32.205607764Z main ERROR Log4j API could not find a logging provider.\nPASS upload: PDF contract and PNG cover confirmed\n[TeaQL MUTATION GOVERNANCE][MUTATION-POLICY-001] request=Asset.saveGraph execution=cc64313f-575c-4a65-b224-4d6c1d77b52a policy=none approval=NOT_APPLICABLE\nPASS save: two independent fields persist stable Keys\nPASS read: two complete URLs retrieve original bytes; entity Keys unchanged\nPASS replace: new contract Key; cover preserved\nPASS clear and reread: null cover; contract still downloadable\nPASS committed presentation failure: saved state remains; retry is a read\n"
+    }
+  ],
+  "inputs": {
+    "AttachmentExample.java": "b4553987ebb5f1b95a53620bbf04a0f39ef82555a46752addac92998b0c09af3",
+    "run.sh": "b27353e5dbbcfe87ff27ca9c522d74163568e99431ea4c85d65754600d3d1deb"
+  },
+  "status": "PASS",
+  "source_built_jars": [
+    {
+      "artifact": "teaql-dynamic-fields-api-1.555-RELEASE.jar",
+      "sha256": "b3eceecdcca85fcc803d999c8a7cbf7755233deffb43f59b2aae6d58b358ee62",
+      "classes_match_source_build": true
+    },
+    {
+      "artifact": "teaql-blob-content-tika-1.555-RELEASE.jar",
+      "sha256": "e102dc3923b8082706c83aa395ad6626e69acb7afe13357f3813f9b640049361",
+      "classes_match_source_build": true
+    },
+    {
+      "artifact": "teaql-sql-portable-1.555-RELEASE.jar",
+      "sha256": "aef51bcc85d52be5f200de1837d4eeba116fd8afa2c72a2c6becebfc7b8164fc",
+      "classes_match_source_build": true
+    },
+    {
+      "artifact": "teaql-utils-1.555-RELEASE.jar",
+      "sha256": "e0a8f0ae8092ba42476e26c82d660c91c668e02bba9452e7e06c15fbc4a731be",
+      "classes_match_source_build": true
+    },
+    {
+      "artifact": "teaql-blob-reference-1.555-RELEASE.jar",
+      "sha256": "c32975ec5f562e6b39832a58404c0160846bca38fdca453bebb3f7590d009e96",
+      "classes_match_source_build": true
+    },
+    {
+      "artifact": "teaql-blob-store-file-1.555-RELEASE.jar",
+      "sha256": "f5bb1c77604848e5c978cfcb5f88d9fb685d3890d25ee30fa7befaba41bd57e8",
+      "classes_match_source_build": true
+    },
+    {
+      "artifact": "teaql-blob-staging-file-1.555-RELEASE.jar",
+      "sha256": "c9c1e77cfe3481a2a624618a9e5d30eaa4c2d846c1d61f39d4cccfd81acf2b82",
+      "classes_match_source_build": true
+    },
+    {
+      "artifact": "teaql-core-1.555-RELEASE.jar",
+      "sha256": "5825eb467e4b3d727789c491c05bbb99b6b7eeb8a159526b40a4123882db4d72",
+      "classes_match_source_build": true
+    },
+    {
+      "artifact": "teaql-provider-jdbc-1.555-RELEASE.jar",
+      "sha256": "80cafe4a62a810c2ea269116c7d68f9d260265aa4876d90c40fb3228a271ec16",
+      "classes_match_source_build": true
+    },
+    {
+      "artifact": "teaql-runtime-1.555-RELEASE.jar",
+      "sha256": "e8bc52a59b172c8ff603177878f8cdfdf39dbd158df67d16693a0addadb18a65",
+      "classes_match_source_build": true
+    },
+    {
+      "artifact": "teaql-data-service-sql-1.555-RELEASE.jar",
+      "sha256": "11ae81bc5e2c2ebc32d389b4da423307170afb9d07544572d6ade7d4e696a9d9",
+      "classes_match_source_build": true
+    }
+  ],
+  "owned_root_removed": true,
+  "verified_on": "2026-11-01",
+  "scope": "Java source-preview runtime consumer; explicit metadata; PostgreSQL/File/HTTP; no generation, remote download, S3, GC or production-policy claim",
+  "toolchain": {
+    "java": "21.0.6-amzn",
+    "maven": "3.9.16",
+    "postgresql": "14"
+  },
+  "source_dependency_install": {
+    "command": "mvn -o -q -Dmaven.repo.local=<task-cache> -pl examples/blob-view-preparation -am install -DskipTests",
+    "cwd": "teaql-java checkout at runtime_revision",
+    "exit_code": 0,
+    "output": "",
+    "before_final_example_run": true
+  },
+  "earlier_attempts": [
+    {
+      "outcome": "dependency resolution failed",
+      "reason": "Standalone POM omitted source dependency management, then inherited project.version incorrectly; replaced by original example classpath export."
+    },
+    {
+      "outcome": "example passed; provenance collector failed",
+      "reason": "JAR archive bytes differed; final receipt compares class bytes against source-build outputs."
+    }
+  ]
+}

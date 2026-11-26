@@ -1,0 +1,315 @@
+index(naming, domain, objectDescriptor) ::= <<
+
+package <objectDescriptor.fullpackage>;
+
+<naming.imports>
+
+/**
+ * [TEAQL AI WARNING]
+ * TeaQL was explicitly designed to PREVENT AI hallucinations and random guessing.
+ * DO NOT GUESS METHOD NAMES!
+ * The methods listed below are the ONLY valid ways to interact with this entity.
+ * If you encounter compilation errors (e.g., method not found), DO NOT guess another method name.
+ * Read the method signatures in this file before proceeding.
+ */
+public class <objectDescriptor.EntityName> extends <naming.(objectDescriptor.pojoParent)> implements <naming.("io.teaql.core.RemoteInput")> {
+    public static String INTERNAL_TYPE = "<objectDescriptor.EntityName>";
+
+    // Framework metadata: complete fixed layout, independent of SQL/projection order.
+    public static final String __TEAQL_FIELD_LAYOUT_REVISION = "<objectDescriptor.predefinedFieldLayoutRevision>";
+    public static final java.util.Map\<String, Integer\> __TEAQL_FIXED_FIELD_INDEXES =
+        java.util.Map.ofEntries(<objectDescriptor.predefinedFieldIndexes:fixedFieldIndex();separator=", ">);
+    public static final java.util.Map\<String, java.util.List\<String\>\> __TEAQL_FIXED_FIELD_MAPPINGS =
+        java.util.Map.ofEntries(<objectDescriptor.predefinedFieldIndexes:fixedFieldMapping();separator=", ">);
+    public static final java.util.Set\<String\> __TEAQL_FIXED_RELATION_NAMES = java.util.Set.of(
+        <objectDescriptor.reverseRelations:{relation |"<relation.memberName>"};separator=", "><if(objectDescriptor.parentOneToManyRelations)><if(objectDescriptor.reverseRelations)>, <endif><objectDescriptor.parentOneToManyRelations:{relation |"<relation.memberName>"};separator=", "><endif><if(objectDescriptor.parentOneToOneRelations)><if(objectDescriptor.reverseRelations)>, <elseif(objectDescriptor.parentOneToManyRelations)>, <endif><objectDescriptor.parentOneToOneRelations:{relation |"<relation.memberName>"};separator=", "><endif>);
+    public static final <naming.("io.teaql.core.FieldLayout")> __TEAQL_FIELD_LAYOUT =
+        <naming.("io.teaql.core.FieldLayout")>.installGenerated(<naming.("io.teaql.core.FieldLayout")>.generated(
+            <objectDescriptor.EntityName>.class, __TEAQL_FIELD_LAYOUT_REVISION,
+            __TEAQL_FIXED_FIELD_INDEXES, __TEAQL_FIXED_FIELD_MAPPINGS, __TEAQL_FIXED_RELATION_NAMES));
+
+    <objectDescriptor.businessIdFields:businessIdValueType();separator="\n">
+
+    <objectDescriptor.properties:memberConstant();separator="\n">
+    <objectDescriptor.reverseRelations:relationConstant();separator="\n">
+    <objectDescriptor.properties:member();separator="\n">
+    <objectDescriptor.oneToManyRelations:oneToManyRelationMember();separator="\n">
+    <objectDescriptor.oneToOneRelations:oneToOneRelationMember();separator="\n">
+
+    <objectDescriptor.properties:getter();separator="\n">
+    <objectDescriptor.oneToManyRelations:oneToManyRelationGetter();separator="\n">
+    <objectDescriptor.oneToOneRelations:oneToOneRelationGetter();separator="\n">
+    <objectDescriptor.properties:updater();separator="\n">
+    <objectDescriptor.parentPojoProperties:updateParent();separator="\n">
+    <objectDescriptor.oneToOneRelations:oneToOneRelationUpdater();separator="\n">
+    <objectDescriptor.oneToManyRelations:appender();separator="\n">
+    <objectDescriptor.parentOneToManyRelations:appendParent();separator="\n">
+    <objectDescriptor.parentOneToOneRelations:oneToOneRelationUpdateParent();separator="\n">
+    <objectDescriptor.constantObjectFields:constantFieldMatch();separator="\n">
+
+    <newRefer(objectDescriptor)>
+    @Override
+    public String typeName(){
+        return INTERNAL_TYPE;
+    }
+
+    public <objectDescriptor.EntityName> comment(String comment){
+        this.setComment(comment);
+        return this;
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <naming.("io.teaql.core.Audited")>\<<if(objectDescriptor.childrenOds)>? extends <endif><objectDescriptor.EntityName>\> auditAs(String action) {
+        return new <naming.("io.teaql.core.Audited")>\<>(this, action);
+    }
+
+    // ===== Framework Internal: generated switch dispatch =====
+    @Override
+    @<naming.("io.teaql.core.FrameworkInternal")>
+    public void __internalSet(String property, Object value) {
+        markPropertyLoaded(property);
+        switch (property) {
+            <objectDescriptor.properties:internalSetCase();separator="\n">
+            <objectDescriptor.oneToManyRelations:internalSetOneToManyCase();separator="\n">
+            <objectDescriptor.oneToOneRelations:internalSetOneToOneCase();separator="\n">
+            default: super.__internalSet(property, value);
+        }
+    }
+
+    @Override
+    @<naming.("io.teaql.core.FrameworkInternal")>
+    public Object __internalGet(String property) {
+        switch (property) {
+            <objectDescriptor.properties:internalGetCase();separator="\n">
+            <objectDescriptor.oneToManyRelations:internalGetOneToManyCase();separator="\n">
+            <objectDescriptor.oneToOneRelations:internalGetOneToOneCase();separator="\n">
+            default: return super.__internalGet(property);
+        }
+    }
+
+}
+>>
+
+fixedFieldIndex(entry) ::= <<
+java.util.Map.entry("<entry.canonicalName>", <entry.index>)
+>>
+
+fixedFieldMapping(entry) ::= <<
+java.util.Map.entry("<entry.canonicalName>", java.util.List.of("<entry.javaMemberName>", "<entry.escapedColumnName>"))
+>>
+
+constantFieldMatch(field) ::= <<
+<field.fieldType.refer.identityConstants:matchCandidate();separator="\n">
+>>
+
+matchCandidate(candidate) ::= <<
+public boolean is<field.MemberName><candidate.candidateValue>(){
+    return <naming.("java.util.Objects")>.equals(<field.getter>(), <naming.(domain.fullConstants)>.<candidate.key>);
+}
+
+public <objectDescriptor.EntityName> <field.updater>To<candidate.candidateValue>(){
+    return <field.updater>(<naming.(domain.fullConstants)>.<candidate.key>);
+}
+>>
+
+newRefer(objectDescriptor) ::= <<
+public static <objectDescriptor.EntityName> refer(Long id){
+    <objectDescriptor.EntityName> refer = new <objectDescriptor.EntityName>();
+    refer.__internalSet("id", id);
+    refer.set$status(<naming.("io.teaql.core.EntityStatus")>.REFER);
+    return refer;
+}
+>>
+
+updateParent(field) ::= <<
+<if(field.constantObjectField)>
+<field.candidateForConst:updateConstantParentCandidate();separator="\n">
+<else>
+<if(field.contextRoot)><else>public <endif><objectDescriptor.EntityName> <field.updater>(<naming.(field.fieldType.fullName)> <field.memberName>){
+    super.<field.updater>(<field.memberName>);
+    return this;
+}
+<endif>
+>>
+
+updateConstantParentCandidate(candidate) ::= <<
+public <objectDescriptor.EntityName> <field.updater>To<candidate.candidateValue>(){
+    super.<field.updater>To<candidate.candidateValue>();
+    return this;
+}
+>>
+
+relationConstant(relation) ::= <<
+public static final String <relation.memberConstantName> = "<relation.memberName>";
+>>
+
+member(field) ::= <<
+<if(field.isBusinessId)>private String <field.memberName>;<else>
+private <naming.(field.fieldType.fullName)> <field.memberName>;
+<endif>
+>>
+
+businessIdValueType(field) ::= <<
+public record <field.businessIdTypeName>(String value) {
+    public <field.businessIdTypeName> {
+        value = value == null ? null : value.trim();
+        if (value == null || value.isEmpty()) {
+            throw new IllegalArgumentException("<field.canonicalPropertyName> must not be blank");
+        }
+    }
+
+    public static <field.businessIdTypeName> of(String value) {
+        return new <field.businessIdTypeName>(value);
+    }
+
+    public static <naming.("io.teaql.core.businessid.BusinessIdDefinition")> definition() {
+        return new <naming.("io.teaql.core.businessid.BusinessIdDefinition")>(
+                "<field.canonicalPropertyName>", "<field.businessIdProfile>", "<field.businessIdPrefix>",
+                "<field.businessIdDateFormat>", "<field.businessIdReset>", <field.businessIdDigits>,
+                "<field.businessIdSeparator>", "<field.businessIdNamespace>", <field.businessIdPolicyVersion>);
+    }
+
+    @Override
+    public String toString() { return value; }
+}
+>>
+
+memberConstant(field) ::= <<
+public static final String <field.memberConstantName> = "<field.memberName>";
+>>
+
+oneToOneRelationMember(relation) ::= <<
+private <naming.(relation.child.fullName)> <relation.memberName>;
+>>
+
+oneToManyRelationMember(relation) ::= <<
+private <naming.("io.teaql.core.SmartList")>\<<naming.(relation.child.fullName)>\> <relation.memberName>;
+>>
+
+getter(field) ::= <<
+<if(field.isBusinessId)>public <field.businessIdTypeName> <field.getter>(){
+    return this.<field.memberName> == null ? null : new <field.businessIdTypeName>(this.<field.memberName>);
+}<else>
+public <naming.(field.fieldType.fullName)> <field.getter>(){
+    return this.<field.memberName>;
+}
+<endif>
+>>
+
+oneToManyRelationGetter(relation) ::= <<
+public <naming.("io.teaql.core.SmartList")>\<<naming.(relation.child.fullName)>\> <relation.getter>(){
+    return this.<relation.memberName>;
+}
+>>
+
+oneToOneRelationGetter(relation) ::= <<
+public <naming.(relation.child.fullName)> <relation.getter>(){
+    return this.<relation.memberName>;
+}
+>>
+
+updater(field) ::= <<
+<if(field.isBusinessId)>
+public <objectDescriptor.EntityName> <field.updater>(<field.businessIdTypeName> <field.memberName>){
+    String canonical = <field.memberName> == null ? null : <field.memberName>.value();
+    if(<naming.("java.util.Objects")>.equals(this.<field.memberName>, canonical)){
+        return this;
+    }
+    handleUpdate(<field.memberConstantName>, this.<field.memberName>, canonical);
+    this.<field.memberName> = canonical;
+    return this;
+}
+<else>
+<if(field.contextRoot)><elseif(field.constantObjectField)>protected<else>public<endif> <objectDescriptor.EntityName> <field.updater>(<naming.(field.fieldType.fullName)> <field.memberName>){
+    <if(field.isPassword)>
+    <field.memberName> = <naming.("cn.hutool.crypto.digest.DigestUtil")>.bcrypt(<field.memberName>);
+    <elseif(field.isString && !field.isText)>
+    <field.memberName> = (<field.memberName> == null ? null : <field.memberName>.trim());
+    <endif>
+    if(<naming.("java.util.Objects")>.equals(this.<field.memberName>, <field.memberName>)){
+        return this;
+    }
+    handleUpdate(<field.memberConstantName>, <field.getter>(), <field.memberName>);
+    this.<field.memberName> = <field.memberName>;
+    return this;
+}
+<endif>
+>>
+
+appender(relation) ::= <<
+public <objectDescriptor.EntityName> <relation.appender>(<naming.(relation.child.fullName)> <relation.child.beanName>){
+    if (<relation.child.beanName> == null){
+        return this;
+    }
+
+    // Loaded-empty relations may use the runtime shared immutable SmartList.
+    if(null == this.<relation.memberName> || this.<relation.memberName>.isEmpty()){
+        this.<relation.memberName> = new <naming.("io.teaql.core.SmartList")>\<\>();
+    }
+
+    this.<relation.memberName>.add(<relation.child.beanName>);
+    <if(relation.property.contextRoot)><relation.child.beanName>.cacheRelation(<naming.(relation.child.fullName)>.<relation.property.memberConstantName>, this);<elseif(relation.property.constantObjectField)><relation.child.beanName>.updateProperty(<naming.(relation.child.fullName)>.<relation.property.memberConstantName>, this);<else><relation.child.beanName>.update<relation.property.MemberName>(this);<endif>
+    return this;
+}
+>>
+
+
+appendParent(relation) ::= <<
+public <objectDescriptor.EntityName> <relation.appender>(<naming.(relation.child.fullName)> <relation.child.beanName>){
+    super.<relation.appender>(<relation.child.beanName>);
+    return this;
+}
+>>
+
+oneToOneRelationUpdater(relation) ::= <<
+public <objectDescriptor.EntityName> <relation.updater>(<naming.(relation.child.fullName)> <relation.child.beanName>){
+    if(<naming.("java.util.Objects")>.equals(this.<relation.memberName>, <relation.child.beanName>)){
+        return this;
+    }
+    handleUpdate(<relation.memberConstantName>, <relation.getter>(), <relation.child.beanName>);
+    this.<relation.memberName> = <relation.child.beanName>;
+    if(<relation.child.beanName> != null){
+        <if(relation.property.contextRoot)><relation.child.beanName>.cacheRelation(<naming.(relation.child.fullName)>.<relation.property.memberConstantName>, this);<elseif(relation.property.constantObjectField)><relation.child.beanName>.updateProperty(<naming.(relation.child.fullName)>.<relation.property.memberConstantName>, this);<else><relation.child.beanName>.update<relation.property.MemberName>(this);<endif>
+    }
+    return this;
+}
+>>
+
+
+oneToOneRelationUpdateParent(relation) ::= <<
+public <objectDescriptor.EntityName> <relation.updater>(<naming.(relation.child.fullName)> <relation.child.beanName>){
+    super.<relation.updater>(<relation.child.beanName>);
+    return this;
+}
+>>
+
+internalSetCase(field) ::= <<
+<if(field.isBusinessId)>
+case "<field.memberName>": this.<field.memberName> = (value == null ? null : ((String)value).trim()); break;
+<elseif(field.isString && !field.isText)>
+case "<field.memberName>": this.<field.memberName> = (value == null ? null : ((String)value).trim()); break;
+<else>
+case "<field.memberName>": this.<field.memberName> = (<naming.(field.fieldType.fullName)>) value; break;
+<endif>
+>>
+
+internalSetOneToManyCase(relation) ::= <<
+case "<relation.memberName>": this.<relation.memberName> = (<naming.("io.teaql.core.SmartList")>\<<naming.(relation.child.fullName)>\>) value; break;
+>>
+
+internalSetOneToOneCase(relation) ::= <<
+case "<relation.memberName>": this.<relation.memberName> = (<naming.(relation.child.fullName)>) value; break;
+>>
+
+internalGetCase(field) ::= <<
+case "<field.memberName>": return this.<field.memberName>;
+>>
+
+internalGetOneToManyCase(relation) ::= <<
+case "<relation.memberName>": return this.<relation.memberName>;
+>>
+
+internalGetOneToOneCase(relation) ::= <<
+case "<relation.memberName>": return this.<relation.memberName>;
+>>

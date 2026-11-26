@@ -1,0 +1,79 @@
+{
+  "recordedOn": "2026-10-27",
+  "runtimes": {
+    "go": {
+      "runtimeSource": {
+        "kind": "workspace",
+        "commit": "aed59b7babb30008e22a95f1234785d57f1797d2",
+        "dirty": true,
+        "sourceSha256": "c0660b20349e1ac349d7636c0a8928a5876b8b303257bab50d24be0e7c59b41b"
+      },
+      "qualification": "workspace-pending-release",
+      "status": "PASS",
+      "command": "GOWORK=off go test -race ./core ./runtime ./provider/sqlite -count=1 -json",
+      "results": {
+        "passedTestEvents": 914,
+        "passedTopLevelTests": 408,
+        "passedSubtests": 506,
+        "failed": 0,
+        "skipped": 0
+      },
+      "log": "/examples/school/advanced/pagination-runtime-test-logs/go.jsonl",
+      "sha256": "6705dd89aed1e20326ac6a0919b477a9bef4eabcf30f59c18971033bed7bbb0a"
+    },
+    "rust": {
+      "runtimeSource": {
+        "kind": "workspace",
+        "commit": "12e3de7d99b6de16646bd353df7d52299743f176",
+        "dirty": true,
+        "sourceSha256": "d5c45392acab236d7299c5a2c4b1c9b2831e33d9f22d2100da1ca47b367fb10b"
+      },
+      "qualification": "workspace-pending-release",
+      "status": "PASS",
+      "command": "cargo test -p teaql-runtime continuous_page --lib -- --nocapture",
+      "results": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "log": "/examples/school/advanced/pagination-runtime-test-logs/rust.log",
+      "sha256": "ad84dd850473f32ccd90c3e5b0592cd4d96cc6f36c969262c1b57de2e1b99fe0"
+    },
+    "python": {
+      "runtimeSource": {
+        "kind": "workspace",
+        "commit": "f216497a51aa5fb4eea0c2894c680ca8acad7904",
+        "dirty": true,
+        "sourceSha256": "4c8e28fb39afdc70d83d697344f79f25a882da788c5c7c14bd357cc36c9292d4"
+      },
+      "qualification": "workspace-pending-release",
+      "status": "PASS",
+      "command": "PYTHONPATH=src python -m pytest tests/provider/sqlite tests/sql -q",
+      "results": {
+        "passed": 356,
+        "failed": 0,
+        "skipped": 0
+      },
+      "log": "/examples/school/advanced/pagination-runtime-test-logs/python.log",
+      "sha256": "92b9c3643f0fc8af6e0001aa452f2dca3e95184a713e90ec7d7e8855e89d051f"
+    },
+    "dotnet": {
+      "runtimeSource": {
+        "kind": "workspace",
+        "commit": "f3658d320215f5655aacdb7f028da42499649c8d",
+        "dirty": true,
+        "sourceSha256": "3a7375b76d6949fe25a0ac88ebe1986eb548b0ac13ee8a38d16c5666d68e7ad5"
+      },
+      "qualification": "workspace-pending-release",
+      "status": "PASS",
+      "command": "dotnet test src/TeaQL.Runtime.Tests/TeaQL.Runtime.Tests.csproj --filter FullyQualifiedName~ContinuousPaginationTests|FullyQualifiedName~IdSetPaginationTests -p:UseSharedCompilation=false",
+      "results": {
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "log": "/examples/school/advanced/pagination-runtime-test-logs/dotnet.log",
+      "sha256": "237be1f26df42e75dfc08d16337626fc0d5af84f85d703640a18c6feaf15566f"
+    }
+  }
+}

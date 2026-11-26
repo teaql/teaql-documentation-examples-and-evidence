@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {"id":"order-list","priority":"P2","title":"Bounded order search","modelRequirement":"v1","acceptance":"Nine orders with repeated totals; filter eight, sort by total then ID, cap parents at three and child previews at one, verify exact totals, repeatability, empty tails and invalid bounds without writes."},
+    {"id":"continuous-pages","priority":"P2","title":"Sequential order export","modelRequirement":"v1","acceptance":"Export all eight filtered orders in both ID directions using one context per sequence. Verify native cursor seeks, counted cache-miss/composite-sort/predicate fallbacks and fresh-process restart; no duplicate, missing or mutated rows."}
+  ],
+  "maxPageSize": 3,
+  "childPreviewLimit": 1,
+  "maxExportPages": 10,
+  "bounded": [
+    {"id":"first","offset":0,"limit":3,"buyer":"BUYER-EXPORT"},
+    {"id":"middle","offset":3,"limit":3,"buyer":"BUYER-EXPORT"},
+    {"id":"partial","offset":6,"limit":3,"buyer":"BUYER-EXPORT"},
+    {"id":"tail","offset":9,"limit":3,"buyer":"BUYER-EXPORT"},
+    {"id":"beyond","offset":99,"limit":3,"buyer":"BUYER-EXPORT"},
+    {"id":"empty","offset":0,"limit":3,"buyer":"BUYER-MISSING"},
+    {"id":"repeat","offset":0,"limit":3,"buyer":"BUYER-EXPORT"},
+    {"id":"negative","offset":-1,"limit":3,"buyer":"BUYER-EXPORT","invalid":true},
+    {"id":"zero","offset":0,"limit":0,"buyer":"BUYER-EXPORT","invalid":true},
+    {"id":"over-limit","offset":0,"limit":4,"buyer":"BUYER-EXPORT","invalid":true}
+  ],
+  "exports": [
+    {"id":"ascending","mode":"asc","offsets":[0,3,6,9]},
+    {"id":"descending","mode":"desc","offsets":[0,3,6,9]},
+    {"id":"missing-cursor","mode":"miss","offsets":[3,6]},
+    {"id":"composite-sort","mode":"composite","offsets":[0,3]},
+    {"id":"predicate-change","mode":"predicate","offsets":[0,3]},
+    {"id":"restart","mode":"asc","offsets":[0,3,6,9]}
+  ]
+}

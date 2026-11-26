@@ -1,0 +1,50 @@
+diff --git a/runtime/query_page.go b/runtime/query_page.go
+index 317bcd4..6ce875f 100644
+--- a/runtime/query_page.go
++++ b/runtime/query_page.go
+@@ -203,10 +203,12 @@ func (s *RuntimeDataService) FetchPageWithFacetPlan(context stdcontext.Context,
+ 		userContext, ok := UserContextFrom(context)
+ 		if ok {
+ 			retained, accuracy := userContext.IDSetCount()
++			plan := userContext.IDSetPlan()
+ 			if accuracy == "EXACT" {
+ 				total = retained
+ 			} else {
+ 				err = count()
++				userContext.ObserveIDSet(plan, accuracy, retained)
+ 			}
+ 		} else {
+ 			err = count()
+diff --git a/runtime/query_page_test.go b/runtime/query_page_test.go
+index d364963..6745c17 100644
+--- a/runtime/query_page_test.go
++++ b/runtime/query_page_test.go
+@@ -97,3 +97,28 @@ func TestPageDefaultHelperAndInvalidIntent(t *testing.T) {
+ 		}
+ 	}
+ }
++
++type overflowingPageExecutor struct{ requestPageExecutor }
++
++func (e *overflowingPageExecutor) Query(ctx stdcontext.Context, input *data_service.QueryRequest) (*data_service.QueryResult, error) {
++	if len(input.Query.Aggregates) == 0 && len(input.Query.Projection) == 1 && input.Query.Projection[0] == "id" {
++		return &data_service.QueryResult{Rows: []core.Record{{"id": core.ValU64(1)}, {"id": core.ValU64(2)}}}, nil
++	}
++	return e.requestPageExecutor.Query(ctx, input)
++}
++func TestCountedPagePreservesIDSetOverflowObservation(t *testing.T) {
++	ctx := NewUserContext().WithDiagnosticSQLLogSink(nil)
++	query := core.NewSelectQuery("School").Projects("id", "version").WithOrderBy(core.OrderAsc("id")).Page(0, 1).
++		OptimizePaginationWithIDSetConfig("counted-overflow", 60, 1).Comment("load schools").Purpose("check fallback observation")
++	result, err := NewRuntimeDataService(nil, &overflowingPageExecutor{}).FetchPageWithFacetPlan(ctx, query, nil)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if result.TotalCount == nil || *result.TotalCount != 3 {
++		t.Fatal("fallback must return the independent exact total")
++	}
++	count, accuracy := ctx.IDSetCount()
++	if ctx.IDSetPlan() != "ID_SET_FALLBACK_LIMIT_EXCEEDED" || count != 2 || accuracy != "LOWER_BOUND" {
++		t.Fatalf("lost row plan: %s %d %s", ctx.IDSetPlan(), count, accuracy)
++	}
++}

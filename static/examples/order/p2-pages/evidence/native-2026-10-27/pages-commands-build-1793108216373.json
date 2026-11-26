@@ -1,0 +1,488 @@
+[
+  {
+    "label": "java-toolchain",
+    "executable": "java",
+    "args": [
+      "-version"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/java/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "pages-java-toolchain-1793108216376.log",
+    "startedAt": "2026-10-27T13:36:56.376Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:36:56.491Z"
+  },
+  {
+    "label": "java-library",
+    "executable": "mvn",
+    "args": [
+      "-B",
+      "-Dmaven.repo.local=/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/maven-repository",
+      "install",
+      "-DskipTests"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/java/java-lib-core/lib",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/java/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "pages-java-library-1793108216492.log",
+    "startedAt": "2026-10-27T13:36:56.492Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:01.796Z"
+  },
+  {
+    "label": "java-build",
+    "executable": "mvn",
+    "args": [
+      "-B",
+      "-Dmaven.repo.local=/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/maven-repository",
+      "package",
+      "-DskipTests"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/java/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "pages-java-build-1793108221796.log",
+    "startedAt": "2026-10-27T13:37:01.796Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:09.410Z"
+  },
+  {
+    "label": "typescript-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "pages-typescript-runtime-rev-parse-1793108229445.log",
+    "startedAt": "2026-10-27T13:37:09.445Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:09.469Z"
+  },
+  {
+    "label": "typescript-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "pages-typescript-runtime-rev-parse-1793108229469.log",
+    "startedAt": "2026-10-27T13:37:09.470Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:09.490Z"
+  },
+  {
+    "label": "typescript-runtime-status",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "status",
+      "--porcelain",
+      "--",
+      ".",
+      ":(exclude)dist/**"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "pages-typescript-runtime-status-1793108229490.log",
+    "startedAt": "2026-10-27T13:37:09.490Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:09.520Z"
+  },
+  {
+    "label": "typescript-runtime-ls-files",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "pages-typescript-runtime-ls-files-1793108229520.log",
+    "startedAt": "2026-10-27T13:37:09.520Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:09.542Z"
+  },
+  {
+    "label": "typescript-toolchain",
+    "executable": "node",
+    "args": [
+      "--version"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "pages-typescript-toolchain-1793108229594.log",
+    "startedAt": "2026-10-27T13:37:09.594Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:09.612Z"
+  },
+  {
+    "label": "typescript-install",
+    "executable": "npm",
+    "args": [
+      "ci",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "pages-typescript-install-1793108229612.log",
+    "startedAt": "2026-10-27T13:37:09.612Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:11.636Z"
+  },
+  {
+    "label": "typescript-runtime-install",
+    "executable": "npm",
+    "args": [
+      "ci",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-ts",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "pages-typescript-runtime-install-1793108231636.log",
+    "startedAt": "2026-10-27T13:37:11.636Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:18.846Z"
+  },
+  {
+    "label": "typescript-runtime-build",
+    "executable": "npm",
+    "args": [
+      "run",
+      "build"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-ts",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "pages-typescript-runtime-build-1793108238846.log",
+    "startedAt": "2026-10-27T13:37:18.846Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:21.565Z"
+  },
+  {
+    "label": "typescript-runtime-pack",
+    "executable": "npm",
+    "args": [
+      "pack",
+      "--json",
+      "--ignore-scripts",
+      "--pack-destination",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/runtime-workspace-KuW91i"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-ts",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "pages-typescript-runtime-pack-1793108241565.log",
+    "startedAt": "2026-10-27T13:37:21.565Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:22.114Z"
+  },
+  {
+    "label": "typescript-runtime-unpack",
+    "executable": "tar",
+    "args": [
+      "-xzf",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/runtime-workspace-KuW91i/teaql-teaql-0.3.1.tgz",
+      "-C",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/runtime-workspace-KuW91i"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "pages-typescript-runtime-unpack-1793108242115.log",
+    "startedAt": "2026-10-27T13:37:22.115Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:22.158Z"
+  },
+  {
+    "label": "typescript-runtime-install-package",
+    "executable": "npm",
+    "args": [
+      "install",
+      "--no-save",
+      "--package-lock=false",
+      "--no-audit",
+      "--no-fund",
+      "teaql-ts@file:/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/runtime-workspace-KuW91i/teaql-teaql-0.3.1.tgz"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "pages-typescript-runtime-install-package-1793108242169.log",
+    "startedAt": "2026-10-27T13:37:22.169Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:39.303Z"
+  },
+  {
+    "label": "typescript-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "pages-typescript-runtime-rev-parse-1793108259304.log",
+    "startedAt": "2026-10-27T13:37:39.304Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:39.322Z"
+  },
+  {
+    "label": "typescript-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "pages-typescript-runtime-rev-parse-1793108259322.log",
+    "startedAt": "2026-10-27T13:37:39.322Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:39.338Z"
+  },
+  {
+    "label": "typescript-runtime-status",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "status",
+      "--porcelain",
+      "--",
+      ".",
+      ":(exclude)dist/**"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "pages-typescript-runtime-status-1793108259339.log",
+    "startedAt": "2026-10-27T13:37:39.339Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:39.362Z"
+  },
+  {
+    "label": "typescript-runtime-ls-files",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27",
+    "environment": {},
+    "log": "pages-typescript-runtime-ls-files-1793108259363.log",
+    "startedAt": "2026-10-27T13:37:39.363Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:39.384Z"
+  },
+  {
+    "label": "typescript-build",
+    "executable": "npm",
+    "args": [
+      "run",
+      "build"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "pages-typescript-build-1793108259435.log",
+    "startedAt": "2026-10-27T13:37:39.435Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:40.985Z"
+  },
+  {
+    "label": "typescript-resolved-dependencies",
+    "executable": "node",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/scripts/school-typescript-resolution.mjs",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console",
+    "environment": {},
+    "log": "pages-typescript-resolved-dependencies-1793108260986.log",
+    "startedAt": "2026-10-27T13:37:40.986Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:41.046Z"
+  },
+  {
+    "label": "swift-toolchain",
+    "executable": "swift",
+    "args": [
+      "--version"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "pages-swift-toolchain-1793108261050.log",
+    "startedAt": "2026-10-27T13:37:41.051Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:37:41.470Z"
+  },
+  {
+    "label": "swift-build",
+    "executable": "swift",
+    "args": [
+      "build"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/target",
+      "GOWORK": "off",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "pages-swift-build-1793108261471.log",
+    "startedAt": "2026-10-27T13:37:41.471Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T13:38:05.518Z"
+  }
+]

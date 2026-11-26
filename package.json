@@ -1,0 +1,69 @@
+{
+  "name": "teaql-documentation-examples-and-evidence",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "check:docs-contracts": "node scripts/check-doc-contracts.mjs && node scripts/check-language-docs.mjs",
+    "sync:conformance": "node scripts/sync-conformance.mjs",
+    "check:conformance-snapshot": "node scripts/sync-conformance.mjs --check",
+    "test:docs-contracts": "node --test scripts/check-doc-contracts.test.mjs",
+    "check:latest-versions": "node scripts/check-latest-versions.mjs",
+    "test:latest-versions": "node --test scripts/latest-versions-lib.test.mjs",
+    "test:doc-evidence": "node --test scripts/write-doc-evidence.test.mjs",
+    "verify:school": "node scripts/school-examples.mjs",
+    "test:school-evidence": "node --test scripts/school-evidence.test.mjs scripts/school-runtime-source.test.mjs scripts/school-advanced.test.mjs scripts/school-runtime-archive.test.mjs scripts/school-transactions.test.mjs",
+    "sync:school-docs": "node scripts/sync-school-advanced-docs.mjs",
+    "sync:order-docs": "node scripts/order-contract.mjs --sync",
+    "check:order-contract": "node scripts/order-contract.mjs",
+    "test:order-contract": "node --test scripts/order-contract.test.mjs scripts/order-evidence.test.mjs scripts/order-native-contract.test.mjs scripts/order-p1.test.mjs scripts/order-completion.test.mjs scripts/order-pages.test.mjs scripts/order-insights.test.mjs scripts/order-isolation.test.mjs scripts/order-stock.test.mjs scripts/order-faults.test.mjs scripts/order-stress.test.mjs",
+    "check:school-docs": "node scripts/sync-school-advanced-docs.mjs --check && node scripts/write-school-advanced-evidence.mjs --check",
+    "verify:order": "node scripts/order-examples.mjs",
+    "evidence:order": "node scripts/write-order-evidence.mjs",
+    "verify:order:p1": "node scripts/order-p1-examples.mjs",
+    "evidence:order:p1": "node scripts/write-order-p1-evidence.mjs",
+    "verify:order:complete": "node scripts/order-complete-examples.mjs",
+    "evidence:order:complete": "node scripts/write-order-completion-evidence.mjs",
+    "verify:order:pages": "node scripts/order-pages-examples.mjs",
+    "evidence:order:pages": "node scripts/write-order-pages-evidence.mjs",
+    "verify:order:insights": "node scripts/order-insights-examples.mjs",
+    "evidence:order:insights": "node scripts/write-order-insights-evidence.mjs",
+    "verify:order:isolation": "node scripts/order-isolation-examples.mjs",
+    "evidence:order:isolation": "node scripts/write-order-isolation-evidence.mjs",
+    "verify:order:stock": "node scripts/order-stock-examples.mjs",
+    "evidence:order:stock": "node scripts/write-order-stock-evidence.mjs",
+    "verify:order:faults": "node scripts/order-faults-examples.mjs",
+    "evidence:order:faults": "node scripts/write-order-faults-evidence.mjs",
+    "verify:order:stress": "node scripts/order-stress-examples.mjs",
+    "evidence:order:stress": "node scripts/write-order-stress-evidence.mjs",
+    "check:language-docs": "node scripts/check-language-docs.mjs",
+    "check:manifest": "node scripts/verify-extraction.mjs"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@docusaurus/theme-mermaid": "3.10.2",
+    "@easyops-cn/docusaurus-search-local": "^0.51.1",
+    "@mdx-js/react": "^3.0.0",
+    "@svgr/webpack": "^8.0.0",
+    "clsx": "^2.0.0",
+    "katex": "^0.16.47",
+    "prism-react-renderer": "^2.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "description": "Runnable TeaQL documentation examples and retained verification evidence"
+}

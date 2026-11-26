@@ -1,0 +1,347 @@
+[
+  {
+    "label": "java-toolchain",
+    "executable": "java",
+    "args": [
+      "-version"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "faults-java-toolchain-1793119845295.log",
+    "startedAt": "2026-10-27T16:50:45.295Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:50:45.428Z"
+  },
+  {
+    "label": "java-library",
+    "executable": "mvn",
+    "args": [
+      "-o",
+      "-B",
+      "-Dmaven.repo.local=/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/maven-repository",
+      "install",
+      "-DskipTests"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-lib-core/lib",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "faults-java-library-1793119845428.log",
+    "startedAt": "2026-10-27T16:50:45.428Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:50:50.712Z"
+  },
+  {
+    "label": "java-build",
+    "executable": "mvn",
+    "args": [
+      "-o",
+      "-B",
+      "-Dmaven.repo.local=/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/maven-repository",
+      "package",
+      "-DskipTests"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "faults-java-build-1793119850712.log",
+    "startedAt": "2026-10-27T16:50:50.712Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:50:56.831Z"
+  },
+  {
+    "label": "rust-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-rs-pagination",
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-rust-runtime-rev-parse-1793119856865.log",
+    "startedAt": "2026-10-27T16:50:56.865Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:50:56.884Z"
+  },
+  {
+    "label": "rust-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-rs-pagination",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-rust-runtime-rev-parse-1793119856885.log",
+    "startedAt": "2026-10-27T16:50:56.885Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:50:56.902Z"
+  },
+  {
+    "label": "rust-runtime-status",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-rs-pagination",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-rust-runtime-status-1793119856902.log",
+    "startedAt": "2026-10-27T16:50:56.902Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:50:56.946Z"
+  },
+  {
+    "label": "rust-runtime-ls-files",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-rs-pagination",
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-rust-runtime-ls-files-1793119856946.log",
+    "startedAt": "2026-10-27T16:50:56.946Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:50:56.966Z"
+  },
+  {
+    "label": "rust-toolchain",
+    "executable": "rustc",
+    "args": [
+      "--version"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/rust/rust-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/rust/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "faults-rust-toolchain-1793119857094.log",
+    "startedAt": "2026-10-27T16:50:57.094Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:50:57.226Z"
+  },
+  {
+    "label": "rust-build",
+    "executable": "cargo",
+    "args": [
+      "--offline",
+      "--config",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/rust/runtime-workspace-j1nPas/cargo.toml",
+      "build"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/rust/rust-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/rust/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "faults-rust-build-1793119857226.log",
+    "startedAt": "2026-10-27T16:50:57.226Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:51:10.745Z"
+  },
+  {
+    "label": "rust-runtime-resolution",
+    "executable": "cargo",
+    "args": [
+      "--offline",
+      "--config",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/rust/runtime-workspace-j1nPas/cargo.toml",
+      "metadata",
+      "--format-version",
+      "1",
+      "--quiet"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/rust/rust-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/rust/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages"
+    },
+    "log": "faults-rust-runtime-resolution-1793119870745.log",
+    "startedAt": "2026-10-27T16:51:10.745Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:51:10.877Z"
+  },
+  {
+    "label": "rust-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-rs-pagination",
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-rust-runtime-rev-parse-1793119870901.log",
+    "startedAt": "2026-10-27T16:51:10.902Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:51:10.918Z"
+  },
+  {
+    "label": "rust-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-rs-pagination",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-rust-runtime-rev-parse-1793119870918.log",
+    "startedAt": "2026-10-27T16:51:10.918Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:51:10.933Z"
+  },
+  {
+    "label": "rust-runtime-status",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-rs-pagination",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-rust-runtime-status-1793119870934.log",
+    "startedAt": "2026-10-27T16:51:10.934Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:51:10.958Z"
+  },
+  {
+    "label": "rust-runtime-ls-files",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/private/tmp/teaql-school-tools/teaql-rs-pagination",
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-rust-runtime-ls-files-1793119870958.log",
+    "startedAt": "2026-10-27T16:51:10.958Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T16:51:10.979Z"
+  }
+]

@@ -1,0 +1,979 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "verifiedAt": "2026-11-14T16:11:40.726222+00:00",
+  "scope": "TypeScript Order v1.0 source-package build and first read/edit/readback on native SQLite only",
+  "runtime": "0.3.1",
+  "qualification": "published-runtime",
+  "preservedQualification": "TypeScript later deletion readback/pagination/advanced Order: WORKSPACE PASS \u2014 RELEASE PENDING; nullable generator repair: pending generator deployment",
+  "historicalReceipt": "/examples/order/evidence/native-sqlite-2026-10-27.json",
+  "noOnlineGenerationOrAssist": true,
+  "verificationRunnerSha256": "c7906101998f8c97a50edb9aa7b011afb0f86aa2de79b19d27662fc092ef0bce",
+  "packagerSha256": "812292dbba6bc28a4973f8deac7f2f09da4160548d0131c122930cce4e5a7fbc",
+  "archiveSha256": "5070de0f0f9af995b4b883b266ebc09a5fef0878908b452c372774fd74dc18f2",
+  "sourceFiles": {
+    ".gitignore": "c7ee01bf8608c42ff2313596ed3b07d61d9e8b39bc25110c2dd54af3f64e8d03",
+    ".nvmrc": "0c4bf84f9bedd485b2c4eac05f59e35addc86ce7dbf0d90435528e04384c6314",
+    "README.md": "5817e6938c95798e30547d58acf636b5f86966229874c57c8202d488a2c037a6",
+    "check_database.py": "5e2f5f4565f84e72e59388cd0b86ac247a4135d0fd8b765e269e28dc3dc6be39",
+    "expectations.json": "178cbb90fe28f013c976dab49a4d180e13e9adea72693c25f5dd77ccf638e461",
+    "fixture.json": "b0180ff77b66ad175309c4b02e18f4b84227ed624dd952b5edd0058eaf7ecf32",
+    "model.xml": "889a3da34df2edaf359ff169ec5dc8c146acbdd79297ed08cdeda3205e0397b4",
+    "npmrc-global": "442285585661d608c426605139ac2ba5acd93d6ed2f251536d15556969bdde7e",
+    "npmrc-user": "0d68ca04773f8fbbc706ff0b43166c6a90fcc8bc037a668f2b9fa26cf959b0bd",
+    "order.sh": "ff6fdfd814e36d0483bf395d011258923a66bd921313b7f1b43fa5273e46186b",
+    "package-lock.json": "b91c5339f8962c98912962f27783531b496e9d10832819e12c64e126bd5a97cb",
+    "package.json": "dba73038946028483a91eff6cc46bb29e586fb6f9ed82202f9c6f85e339f5942",
+    "provenance.json": "f32f18349d9805951a740e36da0a0a6e98ba71f31793a95077086722c2053296",
+    "src/generated-bootstrap.ts": "2b1c0dcb3768897ade5084049afa3dd4ad0b2767dffdf69f4e80eb82952423fc",
+    "src/generated-search-models.ts": "3db76f36abb236a218f04deaf6bb4eeb533a27a9974b948641cc0011aaf3f787",
+    "src/generated/E.ts": "1d6ba68a0fe06e43c836332fd4c2be7dd6a4c5e39deaea06c86098dafebd97b7",
+    "src/generated/Q.ts": "37fe7e8b60699d07642fe4399b7943e018b8c6d93310b82e1f1d11919bb55bbc",
+    "src/generated/models/CommercePlatform.ts": "d35dd444842cab05c33c4287aa53ad191de83651dab3bdcf55d10c5c7e6417ed",
+    "src/generated/models/CustomerOrder.ts": "299677b6b20384f08632a83a468f432f664f54485b9659e186dd95dd28a17c78",
+    "src/generated/models/OrderItem.ts": "944b73f5a4a377c9e8b2944aaea2bbcd207f7f7351375e9e961f8615c3de9253",
+    "src/generated/models/OrderStatus.ts": "2a39be0167d23dbee56fea1e3bf09aaa4df90aa64311168521301487bf46eb0d",
+    "src/generated/requests/CommercePlatformRequest.ts": "100525a71902ee0c7a96da52e2580bdf7e1269b9c5bc165bf0fbf6a31605fa22",
+    "src/generated/requests/CustomerOrderRequest.ts": "0d212b36485bb97cefe0f4db7d9933abcb89014f81f5ff4ac85a5d221f0bf3b5",
+    "src/generated/requests/OrderItemRequest.ts": "5433537366b27a5b0c70aed8c4fe127e5a7655c67ba9bec628046694d43949bd",
+    "src/generated/requests/OrderStatusRequest.ts": "e227b0fd1013bb21d13a6bdef0705063410b73676ae00408e2e9f226eea018f7",
+    "src/main.ts": "32ccc4d49b8299872f397dcdb84563f1b9d5495cfdeb2b5265707d0bb4e4d2ed",
+    "src/runtime-module.ts": "d21c0fda5737f7137cc64c66efd5aa84aea4ce0177e3fe82831e6007332af25f",
+    "src/teaql-node-sql.ts": "a8f61748ee5290ead10fa88b62aee6c09d492688e187a9ff0179e2b6e6e2d2c8",
+    "src/teaql-node-sqlite.ts": "7a984388cc13bfdc4230a85cd4b360b4e0cc63ed8f122c516a2361a5e483a91c",
+    "src/teaql-ts.ts": "cc705f9f7873450eae541311317db3402dc40b7cf068c440169bd7ba06dcb1ed",
+    "teaql-i18n.json": "191dfd4cb5d3b482aab322e8431916ea4d432c8c0e1f030081ea03137b2581c5",
+    "tsconfig.json": "cf9a9767019ac7f4035a6d16952a5ae75b964b1c10c4584822b90799e6ce2037"
+  },
+  "build": {
+    "command": "bash order.sh build (PATH selects Node 22.23.4 and bundled npm)",
+    "initiallyEmptyCache": "confirmed by operator at build launch; extracted package had no node_modules or .npm-cache",
+    "settings": "package npmrc-user/npmrc-global; explicit public registry and package-local npm cache",
+    "registry": "https://registry.npmjs.org/",
+    "lockfileSha256": "b91c5339f8962c98912962f27783531b496e9d10832819e12c64e126bd5a97cb",
+    "logSha256": "8267d15364b547af362f25b4915a3440f3b5ac1b6d50eb9756ba032a9c2dc51f",
+    "lockedInstall": true,
+    "toolchain": {
+      "node-version": "v22.23.4",
+      "npm-version": "10.9.9"
+    }
+  },
+  "runtimeResolution": {
+    "name": "@teaql/teaql",
+    "version": "0.3.1",
+    "entries": {
+      "teaql-ts": {
+        "path": "node_modules/teaql-ts/dist/index.js",
+        "sha256": "fba503f0130178afdcbd19d351e66577fff09ff09383a45308d0fd6a019d01c9"
+      },
+      "teaql-ts/sql/core": {
+        "path": "node_modules/teaql-ts/dist/sql/core.js",
+        "sha256": "b3958d45ba957475f238cdba9db9b8a311599dcba920760956b697c5f119a8f7"
+      },
+      "teaql-ts/sql/sqlite": {
+        "path": "node_modules/teaql-ts/dist/sql/sqlite.js",
+        "sha256": "804d248a971f417855867dc4a97aec820f5a9e61926dfaeca92c59e43f95712a"
+      }
+    },
+    "nodeAbi": "127",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "runtimePackages": {
+    "node_modules/teaql-ts": {
+      "version": "0.3.1",
+      "resolved": "https://registry.npmjs.org/@teaql/teaql/-/teaql-0.3.1.tgz",
+      "integrity": "sha512-rOUDLLWm/SQbjpLb0y6iUnpwfIgwapMeMWd4jB0mvyWTGCnq0qjWEyc+Hpe9uU7WpsMhGnVHx/nmXtBFt/q5PA==",
+      "archiveSha256": "cf3587e5c02ba5ad84be48134f141d73889054d00eae730d3fe7951bdcba73be"
+    }
+  },
+  "resolvedPackages": {
+    "node_modules/@cspotcode/source-map-support": {
+      "version": "0.8.1",
+      "resolved": "https://registry.npmjs.org/@cspotcode/source-map-support/-/source-map-support-0.8.1.tgz",
+      "integrity": "sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==",
+      "archiveSha256": "9d143b2941a86f3ca20fbb1d6613c39fb743b7e45ce1008f22f75749ca18a4f0"
+    },
+    "node_modules/@jridgewell/resolve-uri": {
+      "version": "3.1.2",
+      "resolved": "https://registry.npmjs.org/@jridgewell/resolve-uri/-/resolve-uri-3.1.2.tgz",
+      "integrity": "sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw==",
+      "archiveSha256": "db52f9f62558baab13353dd39e3200750fc33e6a129a575b46226f493776e230"
+    },
+    "node_modules/@jridgewell/sourcemap-codec": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.6.0.tgz",
+      "integrity": "sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==",
+      "archiveSha256": "f30a35f6af8c347d01b8ff2f8662272f7d986cf21b916704d86c249a90b97e25"
+    },
+    "node_modules/@jridgewell/trace-mapping": {
+      "version": "0.3.9",
+      "resolved": "https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.9.tgz",
+      "integrity": "sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ==",
+      "archiveSha256": "1fe8547469c55cca28bfd1aed79b69a673cf53233321f9145d51d6e96237f500"
+    },
+    "node_modules/@tsconfig/node10": {
+      "version": "1.0.13",
+      "resolved": "https://registry.npmjs.org/@tsconfig/node10/-/node10-1.0.13.tgz",
+      "integrity": "sha512-gcLdvR9HO1ZJBypsOGqaP6TFEzb6vIta0KSTLt9NAQ6pXQO3cRgSVyCN6pzYqI9DlJgY71XKO0dpDhCf08b3pg==",
+      "archiveSha256": "1fc784c7776589f7fa7d9ddc96cd5d4ebb1baaf4a7f94d17b3612558af8d7566"
+    },
+    "node_modules/@tsconfig/node12": {
+      "version": "1.0.11",
+      "resolved": "https://registry.npmjs.org/@tsconfig/node12/-/node12-1.0.11.tgz",
+      "integrity": "sha512-cqefuRsh12pWyGsIoBKJA9luFu3mRxCA+ORZvA4ktLSzIuCUtWVxGIuXigEwO5/ywWFMZ2QEGKWvkZG1zDMTag==",
+      "archiveSha256": "a7bfb13727b88b5c3f90c35c74633f2d5afe5f1671c20b66b6f1be0e505a9892"
+    },
+    "node_modules/@tsconfig/node14": {
+      "version": "1.0.3",
+      "resolved": "https://registry.npmjs.org/@tsconfig/node14/-/node14-1.0.3.tgz",
+      "integrity": "sha512-ysT8mhdixWK6Hw3i1V2AeRqZ5WfXg1G43mqoYlM2nc6388Fq5jcXyr5mRsqViLx/GJYdoL0bfXD8nmF+Zn/Iow==",
+      "archiveSha256": "237d8d80d0f7e8caa6a73d4c3ad09b7316d4611d958ee48a51e1cb36ad5ab79d"
+    },
+    "node_modules/@tsconfig/node16": {
+      "version": "1.0.4",
+      "resolved": "https://registry.npmjs.org/@tsconfig/node16/-/node16-1.0.4.tgz",
+      "integrity": "sha512-vxhUy4J8lyeyinH7Azl1pdd43GJhZH/tP2weN8TntQblOY+A0XbT8DJk1/oCPuOOyg/Ja757rG0CgHcWC8OfMA==",
+      "archiveSha256": "ed672c6224758cea3eeb722528bb6285236de64609d9287b0228139c643d1006"
+    },
+    "node_modules/@types/better-sqlite3": {
+      "version": "7.6.13",
+      "resolved": "https://registry.npmjs.org/@types/better-sqlite3/-/better-sqlite3-7.6.13.tgz",
+      "integrity": "sha512-NMv9ASNARoKksWtsq/SHakpYAYnhBrQgGD8zkLYk/jaK8jUGn08CfEdTRgYhMypUQAfzSP8W6gNLe0q19/t4VA==",
+      "archiveSha256": "276406b52dd6a5b464625db467e56f34a18f6d219533582ca5496cdd36444e55"
+    },
+    "node_modules/@types/node": {
+      "version": "22.20.5",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-22.20.5.tgz",
+      "integrity": "sha512-U2+DNr+wSjpsTS/wZGYHq7GcwfuSmKiKvoPvK22zwTlRhU91yOniN4qRR5KhIjvif7ysw/dz/hKmfDH0Ris4aA==",
+      "archiveSha256": "1d382e6ea27221dcf02fc1cada5c5d396c4ca499552201323ca43713baa60012"
+    },
+    "node_modules/acorn": {
+      "version": "8.19.0",
+      "resolved": "https://registry.npmjs.org/acorn/-/acorn-8.19.0.tgz",
+      "integrity": "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==",
+      "archiveSha256": "c6fad21ffa1f2ba20338bf1dde1de911c2093c1aaf7b3af17c477661bd3bfaaf"
+    },
+    "node_modules/acorn-walk": {
+      "version": "8.3.5",
+      "resolved": "https://registry.npmjs.org/acorn-walk/-/acorn-walk-8.3.5.tgz",
+      "integrity": "sha512-HEHNfbars9v4pgpW6SO1KSPkfoS0xVOM/9UzkJltjlsHZmJasxg8aXkuZa7SMf8vKGIBhpUsPluQSqhJFCqebw==",
+      "archiveSha256": "4ee2ff737c58ac95afb2969a3c6134ffc1e78a99e178e75ba54c602aa4d3ffcd"
+    },
+    "node_modules/arg": {
+      "version": "4.1.3",
+      "resolved": "https://registry.npmjs.org/arg/-/arg-4.1.3.tgz",
+      "integrity": "sha512-58S9QDqG0Xx27YwPSt9fJxivjYl432YCwfDMfZ+71RAqUrZef7LrKQZ3LHLOwCS4FLNBplP533Zx895SeOCHvA==",
+      "archiveSha256": "d54a7e10c9ca438c21c33515e5d4fd3a749781d2775f7ef1ed699b21e6503fef"
+    },
+    "node_modules/base64-js": {
+      "version": "1.5.1",
+      "resolved": "https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz",
+      "integrity": "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==",
+      "archiveSha256": "b1b7a945b52685269083425216d6597e33d97bf21699d656e92fdb3eb5210a85"
+    },
+    "node_modules/better-sqlite3": {
+      "version": "12.11.1",
+      "resolved": "https://registry.npmjs.org/better-sqlite3/-/better-sqlite3-12.11.1.tgz",
+      "integrity": "sha512-dq9AtApgg5PGFtBzPFSBl3HZQjHok5gaQCM6zh2Yk0aSmDCs1CbnVI8/HgASQkNKsWFpseIO9beg5xxpYhbIfA==",
+      "archiveSha256": "ebf0ed75a7a59dbcb3b24bbd014ef49d9f15bc328e4adcbf516f2a8fadfa2835"
+    },
+    "node_modules/bindings": {
+      "version": "1.5.0",
+      "resolved": "https://registry.npmjs.org/bindings/-/bindings-1.5.0.tgz",
+      "integrity": "sha512-p2q/t/mhvuOj/UeLlV6566GD/guowlr0hHxClI0W9m7MWYkL1F0hLo+0Aexs9HSPCtR1SXQ0TD3MMKrXZajbiQ==",
+      "archiveSha256": "d77781178c5bd89a91b1f6c5556acd511b1b5927eb13e2ad8189cac29eeb0907"
+    },
+    "node_modules/bl": {
+      "version": "4.1.0",
+      "resolved": "https://registry.npmjs.org/bl/-/bl-4.1.0.tgz",
+      "integrity": "sha512-1W07cM9gS6DcLperZfFSj+bWLtaPGSOHWhPiGzXmvVJbRLdG82sH/Kn8EtW1VqWVA54AKf2h5k5BbnIbwF3h6w==",
+      "archiveSha256": "83deb909ad1829ca990e5b0852810dd1f4402fa5e3a00978fb16a05c49a5a7cb"
+    },
+    "node_modules/buffer": {
+      "version": "5.7.1",
+      "resolved": "https://registry.npmjs.org/buffer/-/buffer-5.7.1.tgz",
+      "integrity": "sha512-EHcyIPBQ4BSGlvjB16k5KgAJ27CIsHY/2JBmCRReo48y9rQ3MaUzWX3KVlBa4U7MyX02HdVj0K7C3WaB3ju7FQ==",
+      "archiveSha256": "98bfac55b7a37ade644f5eccbcf94a59269afd13e1f9af597e61fd06c057c0bc"
+    },
+    "node_modules/chownr": {
+      "version": "1.1.4",
+      "resolved": "https://registry.npmjs.org/chownr/-/chownr-1.1.4.tgz",
+      "integrity": "sha512-jJ0bqzaylmJtVnNgzTeSOs8DPavpbYgEr/b0YL8/2GO3xJEhInFmhKMUnEJQjZumK7KXGFhUy89PrsJWlakBVg==",
+      "archiveSha256": "72863e05d34d031def689cbc3609aff0443fab0c64e0e6e81bf86d885d59833e"
+    },
+    "node_modules/create-require": {
+      "version": "1.1.1",
+      "resolved": "https://registry.npmjs.org/create-require/-/create-require-1.1.1.tgz",
+      "integrity": "sha512-dcKFX3jn0MpIaXjisoRvexIJVEKzaq7z2rZKxf+MSr9TkdmHmsU4m2lcLojrj/FHl8mk5VxMmYA+ftRkP/3oKQ==",
+      "archiveSha256": "82b533c168e2eb5c1c7c6c807b02f824e10de3bb8034f4e68d5c1c11d7eda275"
+    },
+    "node_modules/decompress-response": {
+      "version": "6.0.0",
+      "resolved": "https://registry.npmjs.org/decompress-response/-/decompress-response-6.0.0.tgz",
+      "integrity": "sha512-aW35yZM6Bb/4oJlZncMH2LCoZtJXTRxES17vE3hoRiowU2kWHaJKFkSBDnDR+cm9J+9QhXmREyIfv0pji9ejCQ==",
+      "archiveSha256": "d57e4c5b047bcea4c47cb4cabc14f360d3399389a14ef5a7ce524d181d2a3b4f"
+    },
+    "node_modules/deep-extend": {
+      "version": "0.6.0",
+      "resolved": "https://registry.npmjs.org/deep-extend/-/deep-extend-0.6.0.tgz",
+      "integrity": "sha512-LOHxIOaPYdHlJRtCQfDIVZtfw/ufM8+rVj649RIHzcm/vGwQRXFt6OPqIFWsm2XEMrNIEtWR64sY1LEKD2vAOA==",
+      "archiveSha256": "0dcc5f34920c23f5da2916d1d42e53ae5574913dfb78c406902b7189cf0b1386"
+    },
+    "node_modules/detect-libc": {
+      "version": "2.1.2",
+      "resolved": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz",
+      "integrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==",
+      "archiveSha256": "270dec0fc06cff86481da8af2dd8f18dee6b602790b14ef0e1c2c18d7da39427"
+    },
+    "node_modules/diff": {
+      "version": "4.0.4",
+      "resolved": "https://registry.npmjs.org/diff/-/diff-4.0.4.tgz",
+      "integrity": "sha512-X07nttJQkwkfKfvTPG/KSnE2OMdcUCao6+eXF3wmnIQRn2aPAHH3VxDbDOdegkd6JbPsXqShpvEOHfAT+nCNwQ==",
+      "archiveSha256": "c65d9555d358e7f589926d72a85fe3c717d1c584bec31ac533fffb0b35a66579"
+    },
+    "node_modules/end-of-stream": {
+      "version": "1.4.5",
+      "resolved": "https://registry.npmjs.org/end-of-stream/-/end-of-stream-1.4.5.tgz",
+      "integrity": "sha512-ooEGc6HP26xXq/N+GCGOT0JKCLDGrq2bQUZrQ7gyrJiZANJ/8YDTxTpQBXGMn+WbIQXNVpyWymm7KYVICQnyOg==",
+      "archiveSha256": "6d9c2a6030dc642b77b3a4979dfa82138cdb426d2c0e5b09626ad063e384a309"
+    },
+    "node_modules/expand-template": {
+      "version": "2.0.3",
+      "resolved": "https://registry.npmjs.org/expand-template/-/expand-template-2.0.3.tgz",
+      "integrity": "sha512-XYfuKMvj4O35f/pOXLObndIRvyQ+/+6AhODh+OKWj9S9498pHHn/IMszH+gt0fBCRWMNfk1ZSp5x3AifmnI2vg==",
+      "archiveSha256": "135592c19c447b6f2c14d6c1d958538a0f4f44d35f87263d8ba2c40d1bc0e0df"
+    },
+    "node_modules/file-uri-to-path": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/file-uri-to-path/-/file-uri-to-path-1.0.0.tgz",
+      "integrity": "sha512-0Zt+s3L7Vf1biwWZ29aARiVYLx7iMGnEUl9x33fbB/j3jR81u/O2LbqK+Bm1CDSNDKVtJ/YjwY7TUd5SkeLQLw==",
+      "archiveSha256": "5440cdf67e75ab96f36a6be63c1d4c3d54255b1d0970273710fecfebfab06fb3"
+    },
+    "node_modules/fs-constants": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/fs-constants/-/fs-constants-1.0.0.tgz",
+      "integrity": "sha512-y6OAwoSIf7FyjMIv94u+b5rdheZEjzR63GTyZJm5qh4Bi+2YgwLCcI/fPFZkL5PSixOt6ZNKm+w+Hfp/Bciwow==",
+      "archiveSha256": "e7936d7e1b24475bd59312c4005f30d42539627dfc1c4f5dfe2326d7b7c7c5fa"
+    },
+    "node_modules/github-from-package": {
+      "version": "0.0.0",
+      "resolved": "https://registry.npmjs.org/github-from-package/-/github-from-package-0.0.0.tgz",
+      "integrity": "sha512-SyHy3T1v2NUXn29OsWdxmK6RwHD+vkj3v8en8AOBZ1wBQ/hCAQ5bAQTD02kW4W9tUp/3Qh6J8r9EvntiyCmOOw==",
+      "archiveSha256": "3e46f185e0772ae9b83a3383a2bc7182b9facaef63c247a76b0ffc91114443fa"
+    },
+    "node_modules/ieee754": {
+      "version": "1.2.1",
+      "resolved": "https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz",
+      "integrity": "sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==",
+      "archiveSha256": "8ef14b9b397e339db89db97881fb714f49319d8f0eb1275901f45567b28f9dac"
+    },
+    "node_modules/inherits": {
+      "version": "2.0.4",
+      "resolved": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz",
+      "integrity": "sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==",
+      "archiveSha256": "d94dbc6c1bb3c5ac0fb12a73ade187108fc60de273a1b754f55044eb5e24afaf"
+    },
+    "node_modules/ini": {
+      "version": "1.3.8",
+      "resolved": "https://registry.npmjs.org/ini/-/ini-1.3.8.tgz",
+      "integrity": "sha512-JV/yugV2uzW5iMRSiZAyDtQd+nxtUnjeLt0acNdw98kKLrvuRVyB80tsREOE7yvGVgalhZ6RNXCmEHkUKBKxew==",
+      "archiveSha256": "fd9e1145104d8594ba4ee70596feecb2fe2957f998dc18a2a643e858ee12695a"
+    },
+    "node_modules/make-error": {
+      "version": "1.3.6",
+      "resolved": "https://registry.npmjs.org/make-error/-/make-error-1.3.6.tgz",
+      "integrity": "sha512-s8UhlNe7vPKomQhC1qFelMokr/Sc3AgNbso3n74mVPA5LTZwkB9NlXf4XPamLxJE8h0gh73rM94xvwRT2CVInw==",
+      "archiveSha256": "6a1b1f4375e7d775be9443e8a4f7782ae8b6523eda3831fd25fc4da2f20fce1a"
+    },
+    "node_modules/mimic-response": {
+      "version": "3.1.0",
+      "resolved": "https://registry.npmjs.org/mimic-response/-/mimic-response-3.1.0.tgz",
+      "integrity": "sha512-z0yWI+4FDrrweS8Zmt4Ej5HdJmky15+L2e6Wgn3+iK5fWzb6T3fhNFq2+MeTRb064c6Wr4N/wv0DzQTjNzHNGQ==",
+      "archiveSha256": "321e9b7c155cd47183de9d9cdbd6c37bca8187e15b11a42443883330c063dd54"
+    },
+    "node_modules/minimist": {
+      "version": "1.2.8",
+      "resolved": "https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz",
+      "integrity": "sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==",
+      "archiveSha256": "350a76c115b393c19d24654834261e5dc9f0e8cc5e08f3937fa80140f3e4ce83"
+    },
+    "node_modules/mkdirp-classic": {
+      "version": "0.5.3",
+      "resolved": "https://registry.npmjs.org/mkdirp-classic/-/mkdirp-classic-0.5.3.tgz",
+      "integrity": "sha512-gKLcREMhtuZRwRAfqP3RFW+TK4JqApVBtOIftVgjuABpAtpxhPGaDcfvbhNvD0B8iD1oUr/txX35NjcaY6Ns/A==",
+      "archiveSha256": "29bcb44df9b5cc4a5b4c3f44f16ec48c53389d2f3892c95c779e31a980075246"
+    },
+    "node_modules/napi-build-utils": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/napi-build-utils/-/napi-build-utils-2.0.0.tgz",
+      "integrity": "sha512-GEbrYkbfF7MoNaoh2iGG84Mnf/WZfB0GdGEsM8wz7Expx/LlWf5U8t9nvJKXSp3qr5IsEbK04cBGhol/KwOsWA==",
+      "archiveSha256": "a597633b66d0406c4ddfcdcd4eb3fa33aa89cb97f9c46fb52aa13ae889046a9e"
+    },
+    "node_modules/node-abi": {
+      "version": "3.101.0",
+      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-3.101.0.tgz",
+      "integrity": "sha512-bkb/RkuWCE64eWu1PCh3Fu2pGc9mKRs+kOE+FU2bGHRYlQa86/D321DSATV54AsCQMKz3/xSt9sRgraZTpqdhQ==",
+      "archiveSha256": "9faae0436be9e53ee7347976279b45cb93552b88d87c8f9420934cebb4018951"
+    },
+    "node_modules/node-fetch": {
+      "version": "2.7.0",
+      "resolved": "https://registry.npmjs.org/node-fetch/-/node-fetch-2.7.0.tgz",
+      "integrity": "sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==",
+      "archiveSha256": "a70348669b01db602faf140e984e61b01c4380f9b4bf5e460b7960902412832b"
+    },
+    "node_modules/once": {
+      "version": "1.4.0",
+      "resolved": "https://registry.npmjs.org/once/-/once-1.4.0.tgz",
+      "integrity": "sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==",
+      "archiveSha256": "cf51460ba370c698f68b976e514d113497339ba018b6003e8e8eb569c6fccfcf"
+    },
+    "node_modules/prebuild-install": {
+      "version": "7.1.3",
+      "resolved": "https://registry.npmjs.org/prebuild-install/-/prebuild-install-7.1.3.tgz",
+      "integrity": "sha512-8Mf2cbV7x1cXPUILADGI3wuhfqWvtiLA1iclTDbFRZkgRQS0NqsPZphna9V+HyTEadheuPmjaJMsbzKQFOzLug==",
+      "archiveSha256": "6741b8ecf3c24c0a652748ca362560405b38797c760ccff531ab61f14930f9ab"
+    },
+    "node_modules/pump": {
+      "version": "3.0.4",
+      "resolved": "https://registry.npmjs.org/pump/-/pump-3.0.4.tgz",
+      "integrity": "sha512-VS7sjc6KR7e1ukRFhQSY5LM2uBWAUPiOPa/A3mkKmiMwSmRFUITt0xuj+/lesgnCv+dPIEYlkzrcyXgquIHMcA==",
+      "archiveSha256": "3c58c7fc4c30035cdabb0b33e81d8e048935e134469491767cbaf89bd64c9b36"
+    },
+    "node_modules/rc": {
+      "version": "1.2.8",
+      "resolved": "https://registry.npmjs.org/rc/-/rc-1.2.8.tgz",
+      "integrity": "sha512-y3bGgqKj3QBdxLbLkomlohkvsA8gdAiUQlSBJnBhfn+BPxg4bc62d8TcBW15wavDfgexCgccckhcZvywyQYPOw==",
+      "archiveSha256": "03a5fae485203eb424dd3e9b1c4cf9ce3d04c03b154cb4fb6604497815cae93b"
+    },
+    "node_modules/readable-stream": {
+      "version": "3.6.2",
+      "resolved": "https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz",
+      "integrity": "sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==",
+      "archiveSha256": "edd866c05e318aa9c091763eebdd4207409b7a7648be19c5317a96047305ab5d"
+    },
+    "node_modules/safe-buffer": {
+      "version": "5.2.1",
+      "resolved": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz",
+      "integrity": "sha512-rp3So07KcdmmKbGvgaNxQSJr7bGVSVk5S9Eq1F+ppbRo70+YeaDxkw5Dd8NPN+GD6bjnYm2VuPuCXmpuYvmCXQ==",
+      "archiveSha256": "5d181804516c4a693a384272a7bd0e42d17e0d4b301ccfbe408669ccafdcb3e8"
+    },
+    "node_modules/semver": {
+      "version": "7.8.5",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
+      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
+      "archiveSha256": "d85045d4300d7d57c891336b95df532e73f34c22ffcd222452b6d08b9d127d5d"
+    },
+    "node_modules/simple-concat": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/simple-concat/-/simple-concat-1.0.1.tgz",
+      "integrity": "sha512-cSFtAPtRhljv69IK0hTVZQ+OfE9nePi/rtJmw5UjHeVyVroEqJXP1sFztKUy1qU+xvz3u/sfYJLa947b7nAN2Q==",
+      "archiveSha256": "6afccb749cab9f33158ad30a51797a8e7e7b4cc7e09151d5537c6dcd8882763e"
+    },
+    "node_modules/simple-get": {
+      "version": "4.0.1",
+      "resolved": "https://registry.npmjs.org/simple-get/-/simple-get-4.0.1.tgz",
+      "integrity": "sha512-brv7p5WgH0jmQJr1ZDDfKDOSeWWg+OVypG99A/5vYGPqJ6pxiaHLy8nxtFjBA7oMa01ebA9gfh1uMCFqOuXxvA==",
+      "archiveSha256": "f902a1ee61bb7c404b631914833ddcd480dfc20350b275a7e72d45c589459754"
+    },
+    "node_modules/string_decoder": {
+      "version": "1.3.0",
+      "resolved": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.3.0.tgz",
+      "integrity": "sha512-hkRX8U1WjJFd8LsDJ2yQ/wWWxaopEsABU1XfkM8A+j0+85JAGppt16cr1Whg6KIbb4okU6Mql6BOj+uup/wKeA==",
+      "archiveSha256": "7d036900940345e423538371ae45b23bfaf4b454bc398c6ba604063b0597b3ad"
+    },
+    "node_modules/strip-json-comments": {
+      "version": "2.0.1",
+      "resolved": "https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-2.0.1.tgz",
+      "integrity": "sha512-4gB8na07fecVVkOI6Rs4e7T6NOTki5EmL7TUduTs6bu3EdnSycntVJ4re8kgZA+wx9IueI2Y11bfbgwtzuE0KQ==",
+      "archiveSha256": "dbe45febaf1bf7265c25733242bc0e7ac38b632db6a8e19f0341af4770425899"
+    },
+    "node_modules/tar-fs": {
+      "version": "2.1.5",
+      "resolved": "https://registry.npmjs.org/tar-fs/-/tar-fs-2.1.5.tgz",
+      "integrity": "sha512-OboTd8mmMhZDNPV+UjQcK9yKAatXu2aJ+r1w4im1Otd4M4fl2hwvdoXUxIYHFTHWK/3y3FarBP70v3vwmGlOxw==",
+      "archiveSha256": "ad3283c3f1f444bbe1b8d807373b682bebf0e145893cca164bb3b6a27135e5e0"
+    },
+    "node_modules/tar-stream": {
+      "version": "2.2.0",
+      "resolved": "https://registry.npmjs.org/tar-stream/-/tar-stream-2.2.0.tgz",
+      "integrity": "sha512-ujeqbceABgwMZxEJnk2HDY2DlnUZ+9oEcb1KzTVfYHio0UE6dG71n60d8D2I4qNvleWrrXpmjpt7vZeF1LnMZQ==",
+      "archiveSha256": "3a8f83dfd74e9b401ba679e18d7917830c04deed3e2346e9fbca17fab4a1395b"
+    },
+    "node_modules/teaql-ts": {
+      "version": "0.3.1",
+      "resolved": "https://registry.npmjs.org/@teaql/teaql/-/teaql-0.3.1.tgz",
+      "integrity": "sha512-rOUDLLWm/SQbjpLb0y6iUnpwfIgwapMeMWd4jB0mvyWTGCnq0qjWEyc+Hpe9uU7WpsMhGnVHx/nmXtBFt/q5PA==",
+      "archiveSha256": "cf3587e5c02ba5ad84be48134f141d73889054d00eae730d3fe7951bdcba73be"
+    },
+    "node_modules/tr46": {
+      "version": "0.0.3",
+      "resolved": "https://registry.npmjs.org/tr46/-/tr46-0.0.3.tgz",
+      "integrity": "sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==",
+      "archiveSha256": "164ae1eb32cea353551bbc7f9358dcaae4ffabbe65ec37a92ca464a9570a2a0a"
+    },
+    "node_modules/ts-node": {
+      "version": "10.9.2",
+      "resolved": "https://registry.npmjs.org/ts-node/-/ts-node-10.9.2.tgz",
+      "integrity": "sha512-f0FFpIdcHgn8zcPSbf1dRevwt047YMnaiJM3u2w2RewrB+fob/zePZcrOyQoLMMO7aBIddLcQIEK5dYjkLnGrQ==",
+      "archiveSha256": "0290b8a665925d581da75499425c7156b1f433619af62b0ea51d159c18dff968"
+    },
+    "node_modules/tunnel-agent": {
+      "version": "0.6.0",
+      "resolved": "https://registry.npmjs.org/tunnel-agent/-/tunnel-agent-0.6.0.tgz",
+      "integrity": "sha512-McnNiV1l8RYeY8tBgEpuodCC1mLUdbSN+CYBL7kJsJNInOP8UjDDEwdk6Mw60vdLLrr5NHKZhMAOSrR2NZuQ+w==",
+      "archiveSha256": "d3e3c04a50d6d2fa40654bf764fa1792f797bd5a62c69d03dceaa7d4a85c5012"
+    },
+    "node_modules/typescript": {
+      "version": "5.9.3",
+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+      "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
+      "archiveSha256": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3"
+    },
+    "node_modules/undici-types": {
+      "version": "6.21.0",
+      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-6.21.0.tgz",
+      "integrity": "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==",
+      "archiveSha256": "cfa1a9a5e18988850e548f4f6b629c58da32dc32bebb116e58ea301e516fd16d"
+    },
+    "node_modules/util-deprecate": {
+      "version": "1.0.2",
+      "resolved": "https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz",
+      "integrity": "sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==",
+      "archiveSha256": "79a1de983c1b393180c47456d6b73caab278a00ea6e37d5c6675f2dcdec2a3e5"
+    },
+    "node_modules/v8-compile-cache-lib": {
+      "version": "3.0.1",
+      "resolved": "https://registry.npmjs.org/v8-compile-cache-lib/-/v8-compile-cache-lib-3.0.1.tgz",
+      "integrity": "sha512-wa7YjyUGfNZngI/vtK0UHAN+lgDCxBPCylVXGp0zu59Fz5aiGtNXaq3DhIov063MorB+VfufLh3JlF2KdTK3xg==",
+      "archiveSha256": "196f4c667ca4703a522eb11ce2ea51815a0ce5bb1e6416067c643398f4a2298a"
+    },
+    "node_modules/webidl-conversions": {
+      "version": "3.0.1",
+      "resolved": "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-3.0.1.tgz",
+      "integrity": "sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ==",
+      "archiveSha256": "e4dfc34b40947c2cf0038cd95fa6de21f4dac93224a7ad8e169205f5c2e22da8"
+    },
+    "node_modules/whatwg-url": {
+      "version": "5.0.0",
+      "resolved": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-5.0.0.tgz",
+      "integrity": "sha512-saE57nupxk6v3HY35+jzBwYa0rKSy0XR8JSxZPwgLr7ys0IBzhGviA1/TUGJLmSVqs8pb9AnvICXEuOHLprYTw==",
+      "archiveSha256": "b09dc471f573a876eeac3902b8c1da62af5cdbbca2c6fba4a06f119f89cb7ed3"
+    },
+    "node_modules/wrappy": {
+      "version": "1.0.2",
+      "resolved": "https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz",
+      "integrity": "sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==",
+      "archiveSha256": "aff3730d91b7b1e143822956d14608f563163cf11b9d0ae602df1fe1e430fdfb"
+    },
+    "node_modules/yn": {
+      "version": "3.1.1",
+      "resolved": "https://registry.npmjs.org/yn/-/yn-3.1.1.tgz",
+      "integrity": "sha512-Ux4ygGWsu2c7isFWe8Yu1YluJmqVhxqK2cLXNQA5AcC3QfbGNpM7fu0Y8b/z16pXLnFxZYvWhd3fhBY9DLmC6Q==",
+      "archiveSha256": "677e8120a05c119993df555de0e66e3cf1fecd927c624d374785f9f9dc6d3822"
+    }
+  },
+  "nativeAddon": {
+    "path": "node_modules/better-sqlite3/build/Release/better_sqlite3.node",
+    "sha256": "1946ab352978b5b3493f99080dc04ed6d0a4157c511c7139cbf50b3d44d8d560",
+    "prebuildCache": {
+      "79d580-better-sqlite3-v12.11.1-node-v127-darwin-arm64.tar.gz": "8855551fa9a93d7141c5ff2156dd418bde42f63c23255b309a5b29c7c77925e2"
+    },
+    "nodeAbi": "127"
+  },
+  "commands": [
+    {
+      "label": "init",
+      "command": [
+        "bash",
+        "order.sh",
+        "init"
+      ],
+      "exitCode": 0,
+      "outputSha256": "3e2054c4de82e231abeb6c637fe7784fecdebb9e789cd554dc179c434557ceea"
+    },
+    {
+      "label": "database-seed",
+      "command": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "check_database.py",
+        "/private/tmp/teaql-typescript-first-run-20261115/verification/orders.sqlite",
+        "seed",
+        "fixture.json"
+      ],
+      "exitCode": 0,
+      "outputSha256": "8ef1c483a36e358f5a9243db912834bac889e1bc9382eb6dcf64ca093d89ab92"
+    },
+    {
+      "label": "init-existing",
+      "command": [
+        "bash",
+        "order.sh",
+        "init"
+      ],
+      "exitCode": 1,
+      "outputSha256": "8ec22d7bc59e3bfb2a9aa0f8c8164748a533e1b4b6b68dbe27b0d4a391f0f4b0"
+    },
+    {
+      "label": "read-missing",
+      "command": [
+        "bash",
+        "order.sh",
+        "read"
+      ],
+      "exitCode": 1,
+      "outputSha256": "02554b10b84f4d45b3e94ba92618929df4ec31b0e49bea7924cb1a71b2cdfd57"
+    },
+    {
+      "label": "read",
+      "command": [
+        "bash",
+        "order.sh",
+        "read"
+      ],
+      "exitCode": 0,
+      "outputSha256": "75ce722601c44215e83192c91528bdd1a5e3159eb648c3e0bc313a6b95d53ca2"
+    },
+    {
+      "label": "edit",
+      "command": [
+        "bash",
+        "order.sh",
+        "edit"
+      ],
+      "exitCode": 0,
+      "outputSha256": "4478e18716ac91ff7888f0f6a84abe252de4c89be79b1b98283c167f4b498e4b"
+    },
+    {
+      "label": "verify",
+      "command": [
+        "bash",
+        "order.sh",
+        "verify"
+      ],
+      "exitCode": 0,
+      "outputSha256": "fc44aacd2c4af83dedff756b4d0d192cce559c8b446618173540affb9e49b393"
+    },
+    {
+      "label": "database-edited",
+      "command": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "check_database.py",
+        "/private/tmp/teaql-typescript-first-run-20261115/verification/orders.sqlite",
+        "edited",
+        "fixture.json"
+      ],
+      "exitCode": 0,
+      "outputSha256": "6fa813506dc1aa1c430605aba77f0721fb29f92d10719d7e787c6b72753021c5"
+    },
+    {
+      "label": "runtime-resolution",
+      "command": [
+        "node",
+        "-e",
+        "const fs=require('fs');const p=JSON.parse(fs.readFileSync('node_modules/teaql-ts/package.json','utf8'));console.log(JSON.stringify({name:p.name,version:p.version,entries:Object.fromEntries(['teaql-ts','teaql-ts/sql/core','teaql-ts/sql/sqlite'].map(k=>[k,require.resolve(k)])),nodeAbi:process.versions.modules,platform:process.platform,arch:process.arch}));"
+      ],
+      "exitCode": 0,
+      "outputSha256": "f681c92f3b7ba5cee5972bdb346c53861cd0aa7b0056fa8a5c191d407bf26d96"
+    },
+    {
+      "label": "node-version",
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exitCode": 0,
+      "outputSha256": "2266957ed9a639bd7264d714bfa798a961510bf2e50695c668ab8fc0c3f4e906"
+    },
+    {
+      "label": "npm-version",
+      "command": [
+        "npm",
+        "--version"
+      ],
+      "exitCode": 0,
+      "outputSha256": "d49bd31f65cb736f4045946e1c8365657cfed300dc0e4f173af5e93ab4500e1a"
+    }
+  ],
+  "reports": {
+    "read": [
+      "ORDER_CASE {\"case\":\"draft-graph\",\"value\":[{\"orderNumber\":\"ORD-2026-1001\",\"totalMinor\":3850,\"note\":\"Leave at reception\",\"version\":1,\"items\":[{\"sku\":\"SKU-NOTEBOOK\",\"productName\":\"Notebook\",\"quantity\":2,\"unitPriceMinor\":1250,\"lineTotalMinor\":2500,\"version\":1},{\"sku\":\"SKU-PEN\",\"productName\":\"Pen\",\"quantity\":3,\"unitPriceMinor\":450,\"lineTotalMinor\":1350,\"version\":1}]},{\"orderNumber\":\"ORD-2026-1002\",\"totalMinor\":3850,\"note\":null,\"version\":1,\"items\":[{\"sku\":\"SKU-NOTEBOOK\",\"productName\":\"Notebook\",\"quantity\":2,\"unitPriceMinor\":1250,\"lineTotalMinor\":2500,\"version\":1},{\"sku\":\"SKU-PEN\",\"productName\":\"Pen\",\"quantity\":3,\"unitPriceMinor\":450,\"lineTotalMinor\":1350,\"version\":1}]},{\"orderNumber\":\"ORD-2026-1003\",\"totalMinor\":3850,\"note\":\"\",\"version\":1,\"items\":[{\"sku\":\"SKU-NOTEBOOK\",\"productName\":\"Notebook\",\"quantity\":2,\"unitPriceMinor\":1250,\"lineTotalMinor\":2500,\"version\":1},{\"sku\":\"SKU-PEN\",\"productName\":\"Pen\",\"quantity\":3,\"unitPriceMinor\":450,\"lineTotalMinor\":1350,\"version\":1}]}]}"
+    ],
+    "edit": [
+      "ORDER_CASE {\"case\":\"draft-edit\",\"value\":[{\"orderNumber\":\"ORD-2026-1001\",\"totalMinor\":5100,\"note\":\"Leave at reception\",\"version\":2,\"items\":[{\"sku\":\"SKU-NOTEBOOK\",\"productName\":\"Notebook\",\"quantity\":3,\"unitPriceMinor\":1250,\"lineTotalMinor\":3750,\"version\":2},{\"sku\":\"SKU-PEN\",\"productName\":\"Pen\",\"quantity\":3,\"unitPriceMinor\":450,\"lineTotalMinor\":1350,\"version\":1}]},{\"orderNumber\":\"ORD-2026-1002\",\"totalMinor\":3850,\"note\":null,\"version\":1,\"items\":[{\"sku\":\"SKU-NOTEBOOK\",\"productName\":\"Notebook\",\"quantity\":2,\"unitPriceMinor\":1250,\"lineTotalMinor\":2500,\"version\":1},{\"sku\":\"SKU-PEN\",\"productName\":\"Pen\",\"quantity\":3,\"unitPriceMinor\":450,\"lineTotalMinor\":1350,\"version\":1}]},{\"orderNumber\":\"ORD-2026-1003\",\"totalMinor\":3850,\"note\":\"\",\"version\":1,\"items\":[{\"sku\":\"SKU-NOTEBOOK\",\"productName\":\"Notebook\",\"quantity\":2,\"unitPriceMinor\":1250,\"lineTotalMinor\":2500,\"version\":1},{\"sku\":\"SKU-PEN\",\"productName\":\"Pen\",\"quantity\":3,\"unitPriceMinor\":450,\"lineTotalMinor\":1350,\"version\":1}]}]}"
+    ],
+    "verify": [
+      "ORDER_CASE {\"case\":\"restart-readback\",\"value\":[{\"orderNumber\":\"ORD-2026-1001\",\"totalMinor\":5100,\"note\":\"Leave at reception\",\"version\":2,\"items\":[{\"sku\":\"SKU-NOTEBOOK\",\"productName\":\"Notebook\",\"quantity\":3,\"unitPriceMinor\":1250,\"lineTotalMinor\":3750,\"version\":2},{\"sku\":\"SKU-PEN\",\"productName\":\"Pen\",\"quantity\":3,\"unitPriceMinor\":450,\"lineTotalMinor\":1350,\"version\":1}]},{\"orderNumber\":\"ORD-2026-1002\",\"totalMinor\":3850,\"note\":null,\"version\":1,\"items\":[{\"sku\":\"SKU-NOTEBOOK\",\"productName\":\"Notebook\",\"quantity\":2,\"unitPriceMinor\":1250,\"lineTotalMinor\":2500,\"version\":1},{\"sku\":\"SKU-PEN\",\"productName\":\"Pen\",\"quantity\":3,\"unitPriceMinor\":450,\"lineTotalMinor\":1350,\"version\":1}]},{\"orderNumber\":\"ORD-2026-1003\",\"totalMinor\":3850,\"note\":\"\",\"version\":1,\"items\":[{\"sku\":\"SKU-NOTEBOOK\",\"productName\":\"Notebook\",\"quantity\":2,\"unitPriceMinor\":1250,\"lineTotalMinor\":2500,\"version\":1},{\"sku\":\"SKU-PEN\",\"productName\":\"Pen\",\"quantity\":3,\"unitPriceMinor\":450,\"lineTotalMinor\":1350,\"version\":1}]}]}"
+    ]
+  },
+  "databaseChecks": {
+    "seed": {
+      "items": [
+        {
+          "create_time": 1794672696802,
+          "customer_order": 1,
+          "id": 1,
+          "line_total_minor": 2500,
+          "product_name": "Notebook",
+          "quantity": 2,
+          "sku_code": "SKU-NOTEBOOK",
+          "unit_price_minor": 1250,
+          "update_time": 1794672696802,
+          "version": 1
+        },
+        {
+          "create_time": 1794672696804,
+          "customer_order": 1,
+          "id": 2,
+          "line_total_minor": 1350,
+          "product_name": "Pen",
+          "quantity": 3,
+          "sku_code": "SKU-PEN",
+          "unit_price_minor": 450,
+          "update_time": 1794672696804,
+          "version": 1
+        },
+        {
+          "create_time": 1794672696806,
+          "customer_order": 2,
+          "id": 3,
+          "line_total_minor": 2500,
+          "product_name": "Notebook",
+          "quantity": 2,
+          "sku_code": "SKU-NOTEBOOK",
+          "unit_price_minor": 1250,
+          "update_time": 1794672696806,
+          "version": 1
+        },
+        {
+          "create_time": 1794672696807,
+          "customer_order": 2,
+          "id": 4,
+          "line_total_minor": 1350,
+          "product_name": "Pen",
+          "quantity": 3,
+          "sku_code": "SKU-PEN",
+          "unit_price_minor": 450,
+          "update_time": 1794672696807,
+          "version": 1
+        },
+        {
+          "create_time": 1794672696808,
+          "customer_order": 3,
+          "id": 5,
+          "line_total_minor": 2500,
+          "product_name": "Notebook",
+          "quantity": 2,
+          "sku_code": "SKU-NOTEBOOK",
+          "unit_price_minor": 1250,
+          "update_time": 1794672696808,
+          "version": 1
+        },
+        {
+          "create_time": 1794672696809,
+          "customer_order": 3,
+          "id": 6,
+          "line_total_minor": 1350,
+          "product_name": "Pen",
+          "quantity": 3,
+          "sku_code": "SKU-PEN",
+          "unit_price_minor": 450,
+          "update_time": 1794672696809,
+          "version": 1
+        }
+      ],
+      "orders": [
+        {
+          "buyer_reference": "BUYER-A",
+          "commerce_platform": 1,
+          "create_time": 1794672696796,
+          "currency_code": "USD",
+          "id": 1,
+          "order_note": "Leave at reception",
+          "order_number": "ORD-2026-1001",
+          "order_status": 1001,
+          "total_minor": 3850,
+          "update_time": 1794672696796,
+          "version": 1
+        },
+        {
+          "buyer_reference": "BUYER-A",
+          "commerce_platform": 1,
+          "create_time": 1794672696805,
+          "currency_code": "USD",
+          "id": 2,
+          "order_note": null,
+          "order_number": "ORD-2026-1002",
+          "order_status": 1001,
+          "total_minor": 3850,
+          "update_time": 1794672696805,
+          "version": 1
+        },
+        {
+          "buyer_reference": "BUYER-A",
+          "commerce_platform": 1,
+          "create_time": 1794672696807,
+          "currency_code": "USD",
+          "id": 3,
+          "order_note": "",
+          "order_number": "ORD-2026-1003",
+          "order_status": 1001,
+          "total_minor": 3850,
+          "update_time": 1794672696807,
+          "version": 1
+        }
+      ],
+      "roots": [
+        {
+          "create_time": 1794672695621,
+          "id": 1,
+          "name": "Example Order Platform",
+          "update_time": 1794672695621,
+          "version": 1
+        }
+      ],
+      "statuses": [
+        {
+          "code": "DRAFT",
+          "commerce_platform": 1,
+          "display_order": 1,
+          "id": 1001,
+          "name": "Draft",
+          "version": 1
+        },
+        {
+          "code": "CONFIRMED",
+          "commerce_platform": 1,
+          "display_order": 2,
+          "id": 1002,
+          "name": "Confirmed",
+          "version": 1
+        },
+        {
+          "code": "CANCELLED",
+          "commerce_platform": 1,
+          "display_order": 3,
+          "id": 1003,
+          "name": "Cancelled",
+          "version": 1
+        }
+      ]
+    },
+    "edited": {
+      "items": [
+        {
+          "create_time": 1794672696802,
+          "customer_order": 1,
+          "id": 1,
+          "line_total_minor": 3750,
+          "product_name": "Notebook",
+          "quantity": 3,
+          "sku_code": "SKU-NOTEBOOK",
+          "unit_price_minor": 1250,
+          "update_time": 1794672699259,
+          "version": 2
+        },
+        {
+          "create_time": 1794672696804,
+          "customer_order": 1,
+          "id": 2,
+          "line_total_minor": 1350,
+          "product_name": "Pen",
+          "quantity": 3,
+          "sku_code": "SKU-PEN",
+          "unit_price_minor": 450,
+          "update_time": 1794672696804,
+          "version": 1
+        },
+        {
+          "create_time": 1794672696806,
+          "customer_order": 2,
+          "id": 3,
+          "line_total_minor": 2500,
+          "product_name": "Notebook",
+          "quantity": 2,
+          "sku_code": "SKU-NOTEBOOK",
+          "unit_price_minor": 1250,
+          "update_time": 1794672696806,
+          "version": 1
+        },
+        {
+          "create_time": 1794672696807,
+          "customer_order": 2,
+          "id": 4,
+          "line_total_minor": 1350,
+          "product_name": "Pen",
+          "quantity": 3,
+          "sku_code": "SKU-PEN",
+          "unit_price_minor": 450,
+          "update_time": 1794672696807,
+          "version": 1
+        },
+        {
+          "create_time": 1794672696808,
+          "customer_order": 3,
+          "id": 5,
+          "line_total_minor": 2500,
+          "product_name": "Notebook",
+          "quantity": 2,
+          "sku_code": "SKU-NOTEBOOK",
+          "unit_price_minor": 1250,
+          "update_time": 1794672696808,
+          "version": 1
+        },
+        {
+          "create_time": 1794672696809,
+          "customer_order": 3,
+          "id": 6,
+          "line_total_minor": 1350,
+          "product_name": "Pen",
+          "quantity": 3,
+          "sku_code": "SKU-PEN",
+          "unit_price_minor": 450,
+          "update_time": 1794672696809,
+          "version": 1
+        }
+      ],
+      "orders": [
+        {
+          "buyer_reference": "BUYER-A",
+          "commerce_platform": 1,
+          "create_time": 1794672696796,
+          "currency_code": "USD",
+          "id": 1,
+          "order_note": "Leave at reception",
+          "order_number": "ORD-2026-1001",
+          "order_status": 1001,
+          "total_minor": 5100,
+          "update_time": 1794672699259,
+          "version": 2
+        },
+        {
+          "buyer_reference": "BUYER-A",
+          "commerce_platform": 1,
+          "create_time": 1794672696805,
+          "currency_code": "USD",
+          "id": 2,
+          "order_note": null,
+          "order_number": "ORD-2026-1002",
+          "order_status": 1001,
+          "total_minor": 3850,
+          "update_time": 1794672696805,
+          "version": 1
+        },
+        {
+          "buyer_reference": "BUYER-A",
+          "commerce_platform": 1,
+          "create_time": 1794672696807,
+          "currency_code": "USD",
+          "id": 3,
+          "order_note": "",
+          "order_number": "ORD-2026-1003",
+          "order_status": 1001,
+          "total_minor": 3850,
+          "update_time": 1794672696807,
+          "version": 1
+        }
+      ],
+      "roots": [
+        {
+          "create_time": 1794672695621,
+          "id": 1,
+          "name": "Example Order Platform",
+          "update_time": 1794672695621,
+          "version": 1
+        }
+      ],
+      "statuses": [
+        {
+          "code": "DRAFT",
+          "commerce_platform": 1,
+          "display_order": 1,
+          "id": 1001,
+          "name": "Draft",
+          "version": 1
+        },
+        {
+          "code": "CONFIRMED",
+          "commerce_platform": 1,
+          "display_order": 2,
+          "id": 1002,
+          "name": "Confirmed",
+          "version": 1
+        },
+        {
+          "code": "CANCELLED",
+          "commerce_platform": 1,
+          "display_order": 3,
+          "id": 1003,
+          "name": "Cancelled",
+          "version": 1
+        }
+      ]
+    }
+  },
+  "guards": {
+    "existingDatabaseInitRefusedWithoutChange": true,
+    "missingDatabaseReadRefusedWithoutCreation": true
+  },
+  "limitations": [
+    "Local empty-cache/source-package verification, not a fresh OS image or a public-site download check.",
+    "No new deletion, pagination, fault, cancellation, stress, tenant, browser/TFP or latest-runtime qualification."
+  ],
+  "logs": {
+    "build.log": {
+      "path": "2026-11-15/build.log",
+      "sha256": "8267d15364b547af362f25b4915a3440f3b5ac1b6d50eb9756ba032a9c2dc51f"
+    },
+    "database-edited.log": {
+      "path": "2026-11-15/database-edited.log",
+      "sha256": "6fa813506dc1aa1c430605aba77f0721fb29f92d10719d7e787c6b72753021c5"
+    },
+    "database-seed.log": {
+      "path": "2026-11-15/database-seed.log",
+      "sha256": "8ef1c483a36e358f5a9243db912834bac889e1bc9382eb6dcf64ca093d89ab92"
+    },
+    "edit.log": {
+      "path": "2026-11-15/edit.log",
+      "sha256": "4478e18716ac91ff7888f0f6a84abe252de4c89be79b1b98283c167f4b498e4b"
+    },
+    "init-existing.log": {
+      "path": "2026-11-15/init-existing.log",
+      "sha256": "8ec22d7bc59e3bfb2a9aa0f8c8164748a533e1b4b6b68dbe27b0d4a391f0f4b0"
+    },
+    "init.log": {
+      "path": "2026-11-15/init.log",
+      "sha256": "3e2054c4de82e231abeb6c637fe7784fecdebb9e789cd554dc179c434557ceea"
+    },
+    "node-version.log": {
+      "path": "2026-11-15/node-version.log",
+      "sha256": "2266957ed9a639bd7264d714bfa798a961510bf2e50695c668ab8fc0c3f4e906"
+    },
+    "npm-version.log": {
+      "path": "2026-11-15/npm-version.log",
+      "sha256": "d49bd31f65cb736f4045946e1c8365657cfed300dc0e4f173af5e93ab4500e1a"
+    },
+    "read-missing.log": {
+      "path": "2026-11-15/read-missing.log",
+      "sha256": "02554b10b84f4d45b3e94ba92618929df4ec31b0e49bea7924cb1a71b2cdfd57"
+    },
+    "read.log": {
+      "path": "2026-11-15/read.log",
+      "sha256": "75ce722601c44215e83192c91528bdd1a5e3159eb648c3e0bc313a6b95d53ca2"
+    },
+    "runtime-resolution.log": {
+      "path": "2026-11-15/runtime-resolution.log",
+      "sha256": "f681c92f3b7ba5cee5972bdb346c53861cd0aa7b0056fa8a5c191d407bf26d96"
+    },
+    "verify.log": {
+      "path": "2026-11-15/verify.log",
+      "sha256": "fc44aacd2c4af83dedff756b4d0d192cce559c8b446618173540affb9e49b393"
+    }
+  },
+  "toolchainDownload": {
+    "url": "https://nodejs.org/dist/v22.23.4/node-v22.23.4-darwin-arm64.tar.gz",
+    "sha256": "c9e1dbc748b33ed2d14f42445191ecaf14c56259c7a9a26d0042c49ec2b66428",
+    "checksumManifest": "https://nodejs.org/dist/v22.23.4/SHASUMS256.txt",
+    "officialChecksumMatched": true
+  }
+}

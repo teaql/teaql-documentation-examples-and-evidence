@@ -1,0 +1,253 @@
+[
+  {
+    "label": "typescript-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-typescript-runtime-rev-parse-1793114159951.log",
+    "startedAt": "2026-10-27T15:15:59.951Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:15:59.977Z"
+  },
+  {
+    "label": "typescript-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-typescript-runtime-rev-parse-1793114159978.log",
+    "startedAt": "2026-10-27T15:15:59.978Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:15:59.998Z"
+  },
+  {
+    "label": "typescript-runtime-status",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "status",
+      "--porcelain",
+      "--",
+      ".",
+      ":(exclude)dist/**"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-typescript-runtime-status-1793114159998.log",
+    "startedAt": "2026-10-27T15:15:59.998Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:16:00.041Z"
+  },
+  {
+    "label": "typescript-runtime-ls-files",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-typescript-runtime-ls-files-1793114160041.log",
+    "startedAt": "2026-10-27T15:16:00.041Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:16:00.063Z"
+  },
+  {
+    "label": "typescript-resolved-dependencies",
+    "executable": "node",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/scripts/school-typescript-resolution.mjs",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/typescript-app-console"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/typescript-app-console",
+    "environment": {},
+    "log": "isolation-typescript-resolved-dependencies-1793114160128.log",
+    "startedAt": "2026-10-27T15:16:00.128Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:16:00.220Z"
+  },
+  {
+    "label": "typescript-isolation-bootstrap-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "bootstrap"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/isolation-rounds-IEu0Fk/seed.sqlite",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/isolation-rounds-IEu0Fk/seed.sqlite"
+    },
+    "log": "isolation-typescript-isolation-bootstrap-native-1793114160230.log",
+    "startedAt": "2026-10-27T15:16:00.230Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:16:03.811Z"
+  },
+  {
+    "label": "typescript-isolation-bootstrap-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/isolation-rounds-IEu0Fk/seed.sqlite",
+      "bootstrap"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-typescript-isolation-bootstrap-database-1793114163812.log",
+    "startedAt": "2026-10-27T15:16:03.812Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:16:03.879Z"
+  },
+  {
+    "label": "typescript-isolation-seed-native",
+    "executable": "node",
+    "args": [
+      "-r",
+      "ts-node/register",
+      "src/main.ts",
+      "seed"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/typescript-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/isolation-rounds-IEu0Fk/seed.sqlite",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/typescript/isolation-rounds-IEu0Fk/seed.sqlite"
+    },
+    "log": "isolation-typescript-isolation-seed-native-1793114163880.log",
+    "startedAt": "2026-10-27T15:16:03.880Z",
+    "exitCode": 1,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:16:05.320Z"
+  },
+  {
+    "label": "typescript-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-typescript-runtime-rev-parse-1793114165320.log",
+    "startedAt": "2026-10-27T15:16:05.321Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:16:05.338Z"
+  },
+  {
+    "label": "typescript-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-typescript-runtime-rev-parse-1793114165339.log",
+    "startedAt": "2026-10-27T15:16:05.339Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:16:05.356Z"
+  },
+  {
+    "label": "typescript-runtime-status",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "status",
+      "--porcelain",
+      "--",
+      ".",
+      ":(exclude)dist/**"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-typescript-runtime-status-1793114165356.log",
+    "startedAt": "2026-10-27T15:16:05.356Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:16:05.379Z"
+  },
+  {
+    "label": "typescript-runtime-ls-files",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-ts",
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+    "environment": {},
+    "log": "isolation-typescript-runtime-ls-files-1793114165379.log",
+    "startedAt": "2026-10-27T15:16:05.379Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T15:16:05.406Z"
+  }
+]

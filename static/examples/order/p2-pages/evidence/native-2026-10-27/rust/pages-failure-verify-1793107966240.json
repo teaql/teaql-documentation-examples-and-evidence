@@ -1,0 +1,4 @@
+{
+  "status": "FAIL",
+  "error": "export-missing-cursor: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    buyer: 'BUYER-EXPORT',\n    offset: 3,\n+   plan: 'OFFSET_FALLBACK:FIRST_PAGE',\n-   plan: 'OFFSET_FALLBACK:CACHE_MISS',\n    rows: [\n      {\n        buyer: 'BUYER-EXPORT',\n        id: 5,\n        orderNumber: 'ORD-EXPORT-0005',\n; export-composite-sort: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    buyer: 'BUYER-EXPORT',\n    offset: 0,\n+   plan: 'OFFSET_FALLBACK:ORDER_NOT_SEEKABLE_ID',\n-   plan: 'OFFSET_FALLBACK:FIRST_PAGE',\n    rows: [\n      {\n        buyer: 'BUYER-EXPORT',\n        id: 1,\n        orderNumber: 'ORD-EXPORT-0001',\n"
+}

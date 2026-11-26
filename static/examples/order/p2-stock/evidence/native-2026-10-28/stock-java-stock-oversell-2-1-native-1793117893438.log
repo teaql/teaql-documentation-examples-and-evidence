@@ -1,0 +1,56 @@
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Oct 28, 2026 12:18:14 AM io.teaql.runtime.TelemetryStartup notice
+INFO: TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+TeaQL schema ensured explicitly.
+TeaQL Console Application Started!
+ORDER_STOCK_BEGIN
+[TeaQL SQL][query][15148us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Load trusted tenant reservation aggregate purpose=Bind Order inventory and receipt to server session auditReason= traceChain=[0:PURPOSE:CommercePlatform=Bind Order inventory and receipt to server session -> 1:COMMENT:CommercePlatform=Load trusted tenant reservation aggregate] tracePath=[0:OPERATION:CommercePlatform=query -> 1:REQUEST:CommercePlatform= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, name, create_time AS createTime, update_time AS updateTime, tenant_key AS tenantKey, reservation_sequence AS reservationSequence, version FROM commerce_platform_data WHERE (version > 0) AND (tenant_key = 'TENANT-A') LIMIT 2 OFFSET 0
+[TeaQL SQL][query][1104us] 0 rows returned outcome=success batchOutcome=not_applicable comment=Read scoped reservation receipt purpose=Bind request key to trusted tenant and buyer auditReason= traceChain=[0:PURPOSE:StockReservation=Bind request key to trusted tenant and buyer -> 1:COMMENT:StockReservation=Read scoped reservation receipt] tracePath=[0:OPERATION:StockReservation=query -> 1:REQUEST:StockReservation= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, commerce_platform AS commercePlatform, inventory, customer_order AS customerOrder, request_key AS requestKey, buyer_reference AS buyerReference, quantity, create_time AS createTime, update_time AS updateTime, order_number AS orderNumber, sku_code AS skuCode, version FROM stock_reservation_data WHERE (version > 0) AND (commerce_platform = 1) AND (buyer_reference = 'BUYER-A') AND (request_key = 'REQ-RACE-B') LIMIT 2 OFFSET 0
+[TeaQL SQL][query][393us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Load authorized complete Order purpose=Reserve only the trusted buyer Order auditReason= traceChain=[0:PURPOSE:CustomerOrder=Reserve only the trusted buyer Order -> 1:COMMENT:CustomerOrder=Load authorized complete Order] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, commerce_platform AS commercePlatform, order_status AS orderStatus, order_number AS orderNumber, buyer_reference AS buyerReference, currency_code AS currencyCode, total_minor AS totalMinor, order_note AS orderNote, create_time AS createTime, update_time AS updateTime, version FROM customer_order_data WHERE (version > 0) AND (commerce_platform = 1) AND (buyer_reference = 'BUYER-A') AND (order_number = 'ORD-STOCK-002') LIMIT 2 OFFSET 0
+[TeaQL SQL][query][385us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Load tenant SKU inventory purpose=Reserve tenant-owned inventory auditReason= traceChain=[0:PURPOSE:Inventory=Reserve tenant-owned inventory -> 1:COMMENT:Inventory=Load tenant SKU inventory] tracePath=[0:OPERATION:Inventory=query -> 1:REQUEST:Inventory= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, commerce_platform AS commercePlatform, sku_code AS skuCode, available_quantity AS availableQuantity, reserved_quantity AS reservedQuantity, warehouse_note AS warehouseNote, create_time AS createTime, update_time AS updateTime, version FROM inventory_data WHERE (version > 0) AND (commerce_platform = 1) AND (sku_code = 'SKU-WIDGET') LIMIT 2 OFFSET 0
+[TeaQL SQL][query][481us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Validate complete bounded Order items purpose=Reject mismatched reservation quantity or SKU auditReason= traceChain=[0:PURPOSE:OrderItem=Reject mismatched reservation quantity or SKU -> 1:COMMENT:OrderItem=Validate complete bounded Order items] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, customer_order AS customerOrder, sku_code AS skuCode, product_name AS productName, quantity, unit_price_minor AS unitPriceMinor, line_total_minor AS lineTotalMinor, create_time AS createTime, update_time AS updateTime, version FROM order_item_data WHERE (version > 0) AND (customer_order = 2) LIMIT 2 OFFSET 0
+[TeaQL MUTATION GOVERNANCE][MUTATION-POLICY-001] request=CommercePlatform.saveGraph execution=db840c1b-ea7c-490e-9568-b6a4afb53f94 policy=none approval=NOT_APPLICABLE
+[TeaQL SQL][mutation][2778us] 1 rows affected outcome=success batchOutcome=not_applicable comment= purpose= auditReason=Reserve Order inventory atomically traceChain=[] tracePath=[0:OPERATION:CommercePlatform=mutation -> 1:ENTITY:CommercePlatform= -> 2:PROVIDER:sqlite= -> 3:SQL:update=] mutationLineage=[0:AUDIT_REASON:CommercePlatform#1=Reserve Order inventory atomically]
+SQL: -- TeaQL PLAIN
+UPDATE commerce_platform_data SET reservation_sequence = 1 , update_time = '2026-10-28 00:18:14.862965' , version = 3 WHERE id = 1 AND version = 2
+[TeaQL SQL][query][930us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Reserve Order inventory atomically purpose=runtime: read authoritative persisted mutation result auditReason=Reserve Order inventory atomically traceChain=[] tracePath=[0:OPERATION:CommercePlatform=query -> 1:REQUEST:CommercePlatform= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CommercePlatform#1=Reserve Order inventory atomically]
+SQL: -- TeaQL PLAIN
+SELECT * FROM commerce_platform_data WHERE id = 1
+[TeaQL MUTATION GOVERNANCE][MUTATION-POLICY-001] request=CustomerOrder.saveGraph execution=cb2dd4d4-6bee-4987-8252-2afd27ee959b policy=none approval=NOT_APPLICABLE
+[TeaQL SQL][mutation][465us] 1 rows affected outcome=success batchOutcome=not_applicable comment= purpose= auditReason=Reserve Order inventory atomically traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:update=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#2=Reserve Order inventory atomically]
+SQL: -- TeaQL PLAIN
+UPDATE customer_order_data SET order_status = 1002 , update_time = '2026-10-28 00:18:14.890168' , version = 2 WHERE id = 2 AND version = 1
+[TeaQL SQL][query][197us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Reserve Order inventory atomically purpose=runtime: read authoritative persisted mutation result auditReason=Reserve Order inventory atomically traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#2=Reserve Order inventory atomically]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 2
+[TeaQL MUTATION GOVERNANCE][MUTATION-POLICY-001] request=Inventory.saveGraph execution=645705c4-03df-4366-9044-98fa304b3d60 policy=none approval=NOT_APPLICABLE
+[TeaQL SQL][mutation][134us] 1 rows affected outcome=success batchOutcome=not_applicable comment= purpose= auditReason=Reserve Order inventory atomically traceChain=[] tracePath=[0:OPERATION:Inventory=mutation -> 1:ENTITY:Inventory= -> 2:PROVIDER:sqlite= -> 3:SQL:update=] mutationLineage=[0:AUDIT_REASON:Inventory#1=Reserve Order inventory atomically]
+SQL: -- TeaQL PLAIN
+UPDATE inventory_data SET available_quantity = 1 , reserved_quantity = 4 , update_time = '2026-10-28 00:18:14.895361' , version = 2 WHERE id = 1 AND version = 1
+[TeaQL SQL][query][118us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Reserve Order inventory atomically purpose=runtime: read authoritative persisted mutation result auditReason=Reserve Order inventory atomically traceChain=[] tracePath=[0:OPERATION:Inventory=query -> 1:REQUEST:Inventory= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:Inventory#1=Reserve Order inventory atomically]
+SQL: -- TeaQL PLAIN
+SELECT * FROM inventory_data WHERE id = 1
+[TeaQL MUTATION GOVERNANCE][MUTATION-POLICY-001] request=StockReservation.saveGraph execution=8ab6e8bc-2bcc-43d3-b345-9d7a583cafd8 policy=none approval=NOT_APPLICABLE
+[TeaQL SQL][mutation][1882us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Reserve Order inventory atomically traceChain=[] tracePath=[0:OPERATION:StockReservation=mutation -> 1:ENTITY:StockReservation= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:StockReservation#1=Reserve Order inventory atomically]
+SQL: -- TeaQL PLAIN
+INSERT INTO stock_reservation_data (id,commerce_platform,inventory,customer_order,request_key,buyer_reference,quantity,create_time,update_time,order_number,sku_code,version) VALUES (1,1,1,2,'REQ-RACE-B','BUYER-A',4,'2026-10-28 00:18:14.898528','2026-10-28 00:18:14.898528','ORD-STOCK-002','SKU-WIDGET',1)
+[TeaQL SQL][query][171us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Reserve Order inventory atomically purpose=runtime: read authoritative persisted mutation result auditReason=Reserve Order inventory atomically traceChain=[] tracePath=[0:OPERATION:StockReservation=query -> 1:REQUEST:StockReservation= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:StockReservation#1=Reserve Order inventory atomically]
+SQL: -- TeaQL PLAIN
+SELECT * FROM stock_reservation_data WHERE id = 1
+[TeaQL SQL][query][317us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Read committed reservation receipt purpose=Return durable idempotency identity auditReason= traceChain=[0:PURPOSE:StockReservation=Return durable idempotency identity -> 1:COMMENT:StockReservation=Read committed reservation receipt] tracePath=[0:OPERATION:StockReservation=query -> 1:REQUEST:StockReservation= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, commerce_platform AS commercePlatform, inventory, customer_order AS customerOrder, request_key AS requestKey, buyer_reference AS buyerReference, quantity, create_time AS createTime, update_time AS updateTime, order_number AS orderNumber, sku_code AS skuCode, version FROM stock_reservation_data WHERE (version > 0) AND (commerce_platform = 1) AND (buyer_reference = 'BUYER-A') AND (request_key = 'REQ-RACE-B') LIMIT 2 OFFSET 0
+ORDER_STOCK_RESULT {"code":"RESERVED","receiptId":1,"attempts":1,"conflicts":0,"conflictReasons":[]}
+ORDER_OK phase=worker

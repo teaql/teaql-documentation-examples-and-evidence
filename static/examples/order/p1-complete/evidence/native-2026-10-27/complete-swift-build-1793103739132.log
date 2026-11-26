@@ -1,0 +1,103 @@
+[0/1] Planning build
+[1/1] Compiling plugin SwiftProtobufPlugin
+[2/2] Compiling plugin GRPCSwiftPlugin
+Building for debugging...
+[2/6] Write sources
+[3/6] Write swift-version--1AB21518FC5DEDBE.txt
+[5/8] Emitting module TeaQLConsole
+[6/8] Compiling TeaQLConsole main.swift
+/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/Sources/TeaQLConsole/main.swift:80:68: error: call can throw, but it is not marked with 'try' and the error is not handled
+ 78 |     let deleted=try await Q.orderItems().deletedRowsOnly().withSkuCodeIs("SKU-PEN").limit(10)
+ 79 |         .comment("Read retained deleted Order lines").purpose("Verify explicit soft deletion after restart").executeForList(context)
+ 80 |     let states:[[String:Any]]=try orders.map { o in ["orderNumber":required(E.customerOrder(o).orderNumber().eval()),"statusId":required(E.customerOrder(o).orderStatusId().eval()),"version":required(E.customerOrder(o).version().eval())] }
+    |                                                                    `- error: call can throw, but it is not marked with 'try' and the error is not handled
+ 81 |     let tombstones:[[String:Any]]=try deleted.map { i in ["sku":required(E.orderItem(i).skuCode().eval()),"version":required(E.orderItem(i).version().eval())] }
+ 82 |     return try await ["graph":graph(context),"states":states,"deleted":tombstones]
+
+/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/Sources/TeaQLConsole/main.swift:80:77: error: call can throw, but it is not marked with 'try' and the error is not handled
+ 78 |     let deleted=try await Q.orderItems().deletedRowsOnly().withSkuCodeIs("SKU-PEN").limit(10)
+ 79 |         .comment("Read retained deleted Order lines").purpose("Verify explicit soft deletion after restart").executeForList(context)
+ 80 |     let states:[[String:Any]]=try orders.map { o in ["orderNumber":required(E.customerOrder(o).orderNumber().eval()),"statusId":required(E.customerOrder(o).orderStatusId().eval()),"version":required(E.customerOrder(o).version().eval())] }
+    |                                                                             `- error: call can throw, but it is not marked with 'try' and the error is not handled
+ 81 |     let tombstones:[[String:Any]]=try deleted.map { i in ["sku":required(E.orderItem(i).skuCode().eval()),"version":required(E.orderItem(i).version().eval())] }
+ 82 |     return try await ["graph":graph(context),"states":states,"deleted":tombstones]
+
+/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/Sources/TeaQLConsole/main.swift:80:129: error: call can throw, but it is not marked with 'try' and the error is not handled
+ 78 |     let deleted=try await Q.orderItems().deletedRowsOnly().withSkuCodeIs("SKU-PEN").limit(10)
+ 79 |         .comment("Read retained deleted Order lines").purpose("Verify explicit soft deletion after restart").executeForList(context)
+ 80 |     let states:[[String:Any]]=try orders.map { o in ["orderNumber":required(E.customerOrder(o).orderNumber().eval()),"statusId":required(E.customerOrder(o).orderStatusId().eval()),"version":required(E.customerOrder(o).version().eval())] }
+    |                                                                                                                                 `- error: call can throw, but it is not marked with 'try' and the error is not handled
+ 81 |     let tombstones:[[String:Any]]=try deleted.map { i in ["sku":required(E.orderItem(i).skuCode().eval()),"version":required(E.orderItem(i).version().eval())] }
+ 82 |     return try await ["graph":graph(context),"states":states,"deleted":tombstones]
+
+/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/Sources/TeaQLConsole/main.swift:80:138: error: call can throw, but it is not marked with 'try' and the error is not handled
+ 78 |     let deleted=try await Q.orderItems().deletedRowsOnly().withSkuCodeIs("SKU-PEN").limit(10)
+ 79 |         .comment("Read retained deleted Order lines").purpose("Verify explicit soft deletion after restart").executeForList(context)
+ 80 |     let states:[[String:Any]]=try orders.map { o in ["orderNumber":required(E.customerOrder(o).orderNumber().eval()),"statusId":required(E.customerOrder(o).orderStatusId().eval()),"version":required(E.customerOrder(o).version().eval())] }
+    |                                                                                                                                          `- error: call can throw, but it is not marked with 'try' and the error is not handled
+ 81 |     let tombstones:[[String:Any]]=try deleted.map { i in ["sku":required(E.orderItem(i).skuCode().eval()),"version":required(E.orderItem(i).version().eval())] }
+ 82 |     return try await ["graph":graph(context),"states":states,"deleted":tombstones]
+
+/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/Sources/TeaQLConsole/main.swift:80:191: error: call can throw, but it is not marked with 'try' and the error is not handled
+ 78 |     let deleted=try await Q.orderItems().deletedRowsOnly().withSkuCodeIs("SKU-PEN").limit(10)
+ 79 |         .comment("Read retained deleted Order lines").purpose("Verify explicit soft deletion after restart").executeForList(context)
+ 80 |     let states:[[String:Any]]=try orders.map { o in ["orderNumber":required(E.customerOrder(o).orderNumber().eval()),"statusId":required(E.customerOrder(o).orderStatusId().eval()),"version":required(E.customerOrder(o).version().eval())] }
+    |                                                                                                                                                                                               `- error: call can throw, but it is not marked with 'try' and the error is not handled
+ 81 |     let tombstones:[[String:Any]]=try deleted.map { i in ["sku":required(E.orderItem(i).skuCode().eval()),"version":required(E.orderItem(i).version().eval())] }
+ 82 |     return try await ["graph":graph(context),"states":states,"deleted":tombstones]
+
+/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/Sources/TeaQLConsole/main.swift:80:200: error: call can throw, but it is not marked with 'try' and the error is not handled
+ 78 |     let deleted=try await Q.orderItems().deletedRowsOnly().withSkuCodeIs("SKU-PEN").limit(10)
+ 79 |         .comment("Read retained deleted Order lines").purpose("Verify explicit soft deletion after restart").executeForList(context)
+ 80 |     let states:[[String:Any]]=try orders.map { o in ["orderNumber":required(E.customerOrder(o).orderNumber().eval()),"statusId":required(E.customerOrder(o).orderStatusId().eval()),"version":required(E.customerOrder(o).version().eval())] }
+    |                                                                                                                                                                                                        `- error: call can throw, but it is not marked with 'try' and the error is not handled
+ 81 |     let tombstones:[[String:Any]]=try deleted.map { i in ["sku":required(E.orderItem(i).skuCode().eval()),"version":required(E.orderItem(i).version().eval())] }
+ 82 |     return try await ["graph":graph(context),"states":states,"deleted":tombstones]
+
+/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/Sources/TeaQLConsole/main.swift:80:31: warning: no calls to throwing functions occur within 'try' expression
+ 78 |     let deleted=try await Q.orderItems().deletedRowsOnly().withSkuCodeIs("SKU-PEN").limit(10)
+ 79 |         .comment("Read retained deleted Order lines").purpose("Verify explicit soft deletion after restart").executeForList(context)
+ 80 |     let states:[[String:Any]]=try orders.map { o in ["orderNumber":required(E.customerOrder(o).orderNumber().eval()),"statusId":required(E.customerOrder(o).orderStatusId().eval()),"version":required(E.customerOrder(o).version().eval())] }
+    |                               `- warning: no calls to throwing functions occur within 'try' expression
+ 81 |     let tombstones:[[String:Any]]=try deleted.map { i in ["sku":required(E.orderItem(i).skuCode().eval()),"version":required(E.orderItem(i).version().eval())] }
+ 82 |     return try await ["graph":graph(context),"states":states,"deleted":tombstones]
+
+/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/Sources/TeaQLConsole/main.swift:81:65: error: call can throw, but it is not marked with 'try' and the error is not handled
+ 79 |         .comment("Read retained deleted Order lines").purpose("Verify explicit soft deletion after restart").executeForList(context)
+ 80 |     let states:[[String:Any]]=try orders.map { o in ["orderNumber":required(E.customerOrder(o).orderNumber().eval()),"statusId":required(E.customerOrder(o).orderStatusId().eval()),"version":required(E.customerOrder(o).version().eval())] }
+ 81 |     let tombstones:[[String:Any]]=try deleted.map { i in ["sku":required(E.orderItem(i).skuCode().eval()),"version":required(E.orderItem(i).version().eval())] }
+    |                                                                 `- error: call can throw, but it is not marked with 'try' and the error is not handled
+ 82 |     return try await ["graph":graph(context),"states":states,"deleted":tombstones]
+ 83 | }
+
+/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/Sources/TeaQLConsole/main.swift:81:74: error: call can throw, but it is not marked with 'try' and the error is not handled
+ 79 |         .comment("Read retained deleted Order lines").purpose("Verify explicit soft deletion after restart").executeForList(context)
+ 80 |     let states:[[String:Any]]=try orders.map { o in ["orderNumber":required(E.customerOrder(o).orderNumber().eval()),"statusId":required(E.customerOrder(o).orderStatusId().eval()),"version":required(E.customerOrder(o).version().eval())] }
+ 81 |     let tombstones:[[String:Any]]=try deleted.map { i in ["sku":required(E.orderItem(i).skuCode().eval()),"version":required(E.orderItem(i).version().eval())] }
+    |                                                                          `- error: call can throw, but it is not marked with 'try' and the error is not handled
+ 82 |     return try await ["graph":graph(context),"states":states,"deleted":tombstones]
+ 83 | }
+
+/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/Sources/TeaQLConsole/main.swift:81:117: error: call can throw, but it is not marked with 'try' and the error is not handled
+ 79 |         .comment("Read retained deleted Order lines").purpose("Verify explicit soft deletion after restart").executeForList(context)
+ 80 |     let states:[[String:Any]]=try orders.map { o in ["orderNumber":required(E.customerOrder(o).orderNumber().eval()),"statusId":required(E.customerOrder(o).orderStatusId().eval()),"version":required(E.customerOrder(o).version().eval())] }
+ 81 |     let tombstones:[[String:Any]]=try deleted.map { i in ["sku":required(E.orderItem(i).skuCode().eval()),"version":required(E.orderItem(i).version().eval())] }
+    |                                                                                                                     `- error: call can throw, but it is not marked with 'try' and the error is not handled
+ 82 |     return try await ["graph":graph(context),"states":states,"deleted":tombstones]
+ 83 | }
+
+/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/Sources/TeaQLConsole/main.swift:81:126: error: call can throw, but it is not marked with 'try' and the error is not handled
+ 79 |         .comment("Read retained deleted Order lines").purpose("Verify explicit soft deletion after restart").executeForList(context)
+ 80 |     let states:[[String:Any]]=try orders.map { o in ["orderNumber":required(E.customerOrder(o).orderNumber().eval()),"statusId":required(E.customerOrder(o).orderStatusId().eval()),"version":required(E.customerOrder(o).version().eval())] }
+ 81 |     let tombstones:[[String:Any]]=try deleted.map { i in ["sku":required(E.orderItem(i).skuCode().eval()),"version":required(E.orderItem(i).version().eval())] }
+    |                                                                                                                              `- error: call can throw, but it is not marked with 'try' and the error is not handled
+ 82 |     return try await ["graph":graph(context),"states":states,"deleted":tombstones]
+ 83 | }
+
+/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/swift/swift-app-console/Sources/TeaQLConsole/main.swift:81:35: warning: no calls to throwing functions occur within 'try' expression
+ 79 |         .comment("Read retained deleted Order lines").purpose("Verify explicit soft deletion after restart").executeForList(context)
+ 80 |     let states:[[String:Any]]=try orders.map { o in ["orderNumber":required(E.customerOrder(o).orderNumber().eval()),"statusId":required(E.customerOrder(o).orderStatusId().eval()),"version":required(E.customerOrder(o).version().eval())] }
+ 81 |     let tombstones:[[String:Any]]=try deleted.map { i in ["sku":required(E.orderItem(i).skuCode().eval()),"version":required(E.orderItem(i).version().eval())] }
+    |                                   `- warning: no calls to throwing functions occur within 'try' expression
+ 82 |     return try await ["graph":graph(context),"states":states,"deleted":tombstones]
+ 83 | }

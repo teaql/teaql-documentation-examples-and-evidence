@@ -1,0 +1,41 @@
+{
+  "status": "workspace-tested-pending-deployment",
+  "modelSha256": "889a3da34df2edaf359ff169ec5dc8c146acbdd79297ed08cdeda3205e0397b4",
+  "generatorCommit": "54f1f9c6f4cf9c651f7fa6419413baadc4f6bc17",
+  "dirty": true,
+  "gap": "Published list-page/customer_order Assist omits concrete optional pagination APIs in all seven languages. Reuse the existing generator repair; render the exact Order model locally. No generated domain-library source discovery or manual edits.",
+  "tests": {
+    "OrderPaginationAssistTest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "sources": {
+    "generator/src/main/java/com/skynet/codegenerator/AdvancedQueryAssist.java": {
+      "copy": "generator-source/AdvancedQueryAssist.java",
+      "sha256": "8083b75593fae07218fede1b9c6fbe3fe88514c838a21f9325dc979e37e3a2c9"
+    },
+    "generator/src/main/java/com/skynet/codegenerator/TemplatePreviewService.java": {
+      "copy": "generator-source/TemplatePreviewService.java",
+      "sha256": "8442f036d432fa27eb93903332586d6f2a01fbaff2896f84a92ed104693d244e"
+    },
+    "generator/src/test/java/com/skynet/codegenerator/OrderPaginationAssistTest.java": {
+      "copy": "generator-source/OrderPaginationAssistTest.java",
+      "sha256": "bfca82ceb3f37fc7db09b39fa4eceea2cce382bd68ce88e0dc517bb935bcde61"
+    }
+  },
+  "testLogSha256": "c5742a39e2f4ade7e5d97b518fa430f583893ab13d08ee6d9a88bb64977f2d68",
+  "command": [
+    "mvn",
+    "-pl",
+    "generator",
+    "-am",
+    "-Dtest=OrderPaginationAssistTest",
+    "-Dsurefire.failIfNoSpecifiedTests=false",
+    "-Dorder.pagination.model=/Users/Philip/githome/teaql-io-site/static/examples/order/model.xml",
+    "-Dorder.pagination.output=/Users/Philip/githome/teaql-io-site/static/examples/order/p2-pages/discovery",
+    "test"
+  ]
+}

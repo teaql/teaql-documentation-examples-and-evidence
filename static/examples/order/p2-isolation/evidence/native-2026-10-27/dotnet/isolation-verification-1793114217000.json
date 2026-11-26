@@ -1,0 +1,379 @@
+{
+  "status": "FAIL",
+  "passed": 0,
+  "total": 1,
+  "steps": [],
+  "checkpoints": [
+    {
+      "phase": "bootstrap",
+      "database": "isolation-rounds-Dkx65V/seed.sqlite",
+      "snapshot": {
+        "items": [],
+        "orders": [],
+        "roots": [
+          {
+            "create_time": 1793114216512,
+            "id": 1,
+            "name": "Example Order Platform",
+            "tenant_key": "TENANT-A",
+            "update_time": 1793114216512,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    "dotnet-isolation-seed-native failed: SIGABRT; see /Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/isolation-dotnet-isolation-seed-native-1793114216624.log"
+  ],
+  "suite": "order-isolation",
+  "provider": "SQLite",
+  "runtimeSource": {
+    "kind": "workspace",
+    "path": "/private/tmp/teaql-school-tools/teaql-dotnet",
+    "commit": "f3658d320215f5655aacdb7f028da42499649c8d",
+    "dirty": true,
+    "sourceSha256": "8a6098ba587e96c0a25d79be449ef02bf70b35367f2f05dc47f8276d55cb26a7"
+  },
+  "qualification": "workspace-pending-release",
+  "generatedFiles": {
+    "status": "PASS",
+    "applicationGuideSha256": "8b4b584004647ee952a04b1915a3485fb6f927c29e8f9a1278c4e364669db90a",
+    "mode": "local-generator",
+    "files": {
+      "dotnet-app-console/AGENTS.md": "8b4b584004647ee952a04b1915a3485fb6f927c29e8f9a1278c4e364669db90a",
+      "dotnet-app-console/E.cs": "f96303eb0c1d03c2cf69efdbf3f28dbe2bb00dc7ffdf12feddf4bbf98c87f015",
+      "dotnet-app-console/GeneratedRuntimeModule.cs": "4f3d101139b87235d66a933c2a6dc89584aaf0a0c6c87ffb7a5fb523adc5c08c",
+      "dotnet-app-console/Models/CommercePlatform.cs": "16c721ae8a8153adab7189facec975c39addf0c1c1840af30c5f127b8c9c452d",
+      "dotnet-app-console/Models/CustomerOrder.cs": "dbeffb490399f9acde2eccd7c8d12bf72df5c3007b45c3fc85ce4f210ba7791e",
+      "dotnet-app-console/Models/OrderItem.cs": "dce027024ca3e63d304306c570e5617672f1a484a0d2b1ad324e9d61c5aad244",
+      "dotnet-app-console/Models/OrderStatus.cs": "c986e52e9dc07da73e6615eda299618159e29b5776cd228c7e23a81a97e90600",
+      "dotnet-app-console/Program.cs": "3f56423aee12a7b632b39b2af27e664e09059e48d759525059f02dceb1922713",
+      "dotnet-app-console/Q.cs": "90724124bdce82acfdb3920e1c29aa59c4aae15dc2a3da5fff1a9e84de4e6424",
+      "dotnet-app-console/README.md": "02b0b963eedab03ba48dc287088ff50d5bb99529ce2d76e791ca4fecc6b71c0a",
+      "dotnet-app-console/Requests/CommercePlatformRequest.cs": "2e0f8dca7b3c07985c6e8958ba700c52568abacdea9714b5649ada96e8ce2275",
+      "dotnet-app-console/Requests/CustomerOrderRequest.cs": "70ce69abee7cadcfed4d88a852c36dc3e0f5c016197990eb5277736ae18b5bb7",
+      "dotnet-app-console/Requests/OrderItemRequest.cs": "f2370ee766e3130d168ea67136c81b8c069f01e1a322fd20062ebc17a714305a",
+      "dotnet-app-console/Requests/OrderStatusRequest.cs": "97e3228b8b041b1b24e7e6b2f8dbf6dda7c9f53dad0b125048428b481e7b03f1",
+      "dotnet-app-console/order-workflow-service-console.csproj": "217446dca3cae69ba86062b198369049409db28917400425842ee070a2104d5d",
+      "dotnet-app-console/teaql-i18n.json": "323d8cecdce493eff834ad86d428614c975c5d63ad826247a4af8c753d283b11",
+      "dotnet-lib-core/E.cs": "f96303eb0c1d03c2cf69efdbf3f28dbe2bb00dc7ffdf12feddf4bbf98c87f015",
+      "dotnet-lib-core/GeneratedRuntimeModule.cs": "4f3d101139b87235d66a933c2a6dc89584aaf0a0c6c87ffb7a5fb523adc5c08c",
+      "dotnet-lib-core/Models/CommercePlatform.cs": "16c721ae8a8153adab7189facec975c39addf0c1c1840af30c5f127b8c9c452d",
+      "dotnet-lib-core/Models/CustomerOrder.cs": "dbeffb490399f9acde2eccd7c8d12bf72df5c3007b45c3fc85ce4f210ba7791e",
+      "dotnet-lib-core/Models/OrderItem.cs": "dce027024ca3e63d304306c570e5617672f1a484a0d2b1ad324e9d61c5aad244",
+      "dotnet-lib-core/Models/OrderStatus.cs": "c986e52e9dc07da73e6615eda299618159e29b5776cd228c7e23a81a97e90600",
+      "dotnet-lib-core/Q.cs": "90724124bdce82acfdb3920e1c29aa59c4aae15dc2a3da5fff1a9e84de4e6424",
+      "dotnet-lib-core/Requests/CommercePlatformRequest.cs": "2e0f8dca7b3c07985c6e8958ba700c52568abacdea9714b5649ada96e8ce2275",
+      "dotnet-lib-core/Requests/CustomerOrderRequest.cs": "70ce69abee7cadcfed4d88a852c36dc3e0f5c016197990eb5277736ae18b5bb7",
+      "dotnet-lib-core/Requests/OrderItemRequest.cs": "f2370ee766e3130d168ea67136c81b8c069f01e1a322fd20062ebc17a714305a",
+      "dotnet-lib-core/Requests/OrderStatusRequest.cs": "97e3228b8b041b1b24e7e6b2f8dbf6dda7c9f53dad0b125048428b481e7b03f1",
+      "dotnet-lib-core/order-workflow-service-lib.csproj": "217446dca3cae69ba86062b198369049409db28917400425842ee070a2104d5d",
+      "dotnet-lib-core/teaql-i18n.json": "323d8cecdce493eff834ad86d428614c975c5d63ad826247a4af8c753d283b11"
+    }
+  },
+  "inputs": {
+    "static/examples/order/p2-isolation/model.xml": "0b58f5ba0c8d2a9afbb8977659bd8ac5d3425d9a8609bc1a102fd49ac17e1009",
+    "static/examples/order/p2-isolation/fixture.json": "17fc796b5039927f1fd88d85a5d53ae699408639be05c5e2873534105b60f6ba",
+    "static/examples/order/p2-isolation/scenario-catalog.json": "9252e2c444b468105f04a1dad5703bde6fd232622021bbc6d7e50264b852c097",
+    "static/examples/order/p2-isolation/check_database.py": "b665550c05d586012c0e4e77ad919cf48c1e3b481b341a8b82fc67abe3c87cc5",
+    "static/examples/order/p2-isolation/AGENTS.md": "b29fb3b4db874bac411a0805172ae43bbe4d634988d7c947449173c794a2ec2e",
+    "scripts/order-isolation-examples.mjs": "db28481849aa92fc16da442f923ea30cf1c495cd65d3f91615aa1886563e1ccd",
+    "scripts/order-isolation.mjs": "a9205377926e264584989545633b9646345ddad7346047076e38104d9db8ca95",
+    "scripts/school-extra-runtimes.mjs": "17604c33c20537b22a9bef1a3f83d3f2ad7ec29b29a554fc878098e1fa0dc5e8",
+    "scripts/school-runtime-source.mjs": "a88268b9a9e38be26ef8e0365cd60259cb46c8944a7e5aabb5766cec4101faac",
+    "scripts/school-typescript-resolution.mjs": "f596910428cd9288316ddeca1e72af8a5d932091482b329caf704c1b651faf61",
+    "scripts/school-runtime-archive.py": "50c62ffdb7c8f6790245bd18be2f0cda6e38ccfc313c471e554004a0cc432469"
+  },
+  "executionFiles": {
+    "dotnet-app-console/Program.cs": "6150ca619161d7e89f87e3952949f2c564a23f6f76d57d6dde81604aff6dd699",
+    "dotnet-app-console/bin/Debug/net8.0/order-workflow-service-console.dll": "b7742aa1ae9d811ffed6178c8df6eca4c1899c04764c7418df68e59d573cf08a"
+  },
+  "logs": [
+    {
+      "label": "dotnet-runtime-rev-parse",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/private/tmp/teaql-school-tools/teaql-dotnet",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-dotnet-runtime-rev-parse-1793114215629.log",
+      "startedAt": "2026-10-27T15:16:55.629Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:55.645Z",
+      "sha256": "3c19b21caa0422ad2732a0988eefe2cb30cc6bd636ec9f8020fb1b3d2f585963"
+    },
+    {
+      "label": "dotnet-runtime-rev-parse",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/private/tmp/teaql-school-tools/teaql-dotnet",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-dotnet-runtime-rev-parse-1793114215645.log",
+      "startedAt": "2026-10-27T15:16:55.645Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:55.663Z",
+      "sha256": "32513af1377fa0a06b005574c7c1c1ffa9185eba09899199a56ba142e1eb1a0a"
+    },
+    {
+      "label": "dotnet-runtime-status",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/private/tmp/teaql-school-tools/teaql-dotnet",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-dotnet-runtime-status-1793114215663.log",
+      "startedAt": "2026-10-27T15:16:55.663Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:55.690Z",
+      "sha256": "585882627c29d91b1ec6018061e36a1e3859084b369b187948e2b2bad8ff4bac"
+    },
+    {
+      "label": "dotnet-runtime-ls-files",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/private/tmp/teaql-school-tools/teaql-dotnet",
+        "ls-files",
+        "-z",
+        "--cached",
+        "--others",
+        "--exclude-standard"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-dotnet-runtime-ls-files-1793114215690.log",
+      "startedAt": "2026-10-27T15:16:55.690Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:55.710Z",
+      "sha256": "a8de497a2ea8fbd2e3fac910572fec43602913eae43f748790e2fd44ec75b3e6"
+    },
+    {
+      "label": "dotnet-runtime-artifact-check",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/scripts/school-runtime-archive.py",
+        "dotnet",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/dotnet-app-console",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/runtime-insights-97nCoF/feed/TeaQL.Core.0.3.1.nupkg",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/runtime-insights-97nCoF/feed/TeaQL.DataService.0.3.1.nupkg",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/runtime-insights-97nCoF/feed/TeaQL.Provider.Sqlite.0.3.1.nupkg",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/runtime-insights-97nCoF/feed/TeaQL.Runtime.0.3.1.nupkg",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/runtime-insights-97nCoF/feed/TeaQL.Sql.0.3.1.nupkg"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-dotnet-runtime-artifact-check-1793114215774.log",
+      "startedAt": "2026-10-27T15:16:55.774Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:55.828Z",
+      "sha256": "d7d4470f5265ea371ac807c2cfa09dc77fa6c68a3bad279e04e513cd2d3c6222"
+    },
+    {
+      "label": "dotnet-isolation-bootstrap-native",
+      "executable": "/tmp/teaql-school-tools/dotnet/dotnet",
+      "args": [
+        "bin/Debug/net8.0/order-workflow-service-console.dll",
+        "bootstrap"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/dotnet-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/target",
+        "GOWORK": "off",
+        "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "CARGO_NET_OFFLINE": "true",
+        "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+        "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+        "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+        "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/isolation-rounds-Dkx65V/seed.sqlite",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/isolation-rounds-Dkx65V/seed.sqlite"
+      },
+      "log": "isolation-dotnet-isolation-bootstrap-native-1793114215834.log",
+      "startedAt": "2026-10-27T15:16:55.834Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:56.558Z",
+      "sha256": "5076b58e29f7a97b1ab71998035065dec82e50ddf92b7ffab612ff651621c981"
+    },
+    {
+      "label": "dotnet-isolation-bootstrap-database",
+      "executable": "python3",
+      "args": [
+        "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+        "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/isolation-rounds-Dkx65V/seed.sqlite",
+        "bootstrap"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-dotnet-isolation-bootstrap-database-1793114216559.log",
+      "startedAt": "2026-10-27T15:16:56.559Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:56.623Z",
+      "sha256": "11c73bd05726e8615b959669c0c2bb4bdebf2a6efb8f439ab54d1f5574562c64"
+    },
+    {
+      "label": "dotnet-isolation-seed-native",
+      "executable": "/tmp/teaql-school-tools/dotnet/dotnet",
+      "args": [
+        "bin/Debug/net8.0/order-workflow-service-console.dll",
+        "seed"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/dotnet-app-console",
+      "environment": {
+        "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/target",
+        "GOWORK": "off",
+        "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "CARGO_NET_OFFLINE": "true",
+        "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+        "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+        "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+        "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "PYTHONOPTIMIZE": "",
+        "TEAQL_SQL_LOG": "_full",
+        "TEAQL_LOG_ENDPOINT": "stdout",
+        "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+        "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/isolation-rounds-Dkx65V/seed.sqlite",
+        "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/dotnet/isolation-rounds-Dkx65V/seed.sqlite"
+      },
+      "log": "isolation-dotnet-isolation-seed-native-1793114216624.log",
+      "startedAt": "2026-10-27T15:16:56.624Z",
+      "exitCode": null,
+      "signal": "SIGABRT",
+      "finishedAt": "2026-10-27T15:16:56.901Z",
+      "sha256": "17326faec322714b6f4d3f7a078fd74c8587d9ed3acc11253263c599f9256c8f"
+    },
+    {
+      "label": "dotnet-runtime-rev-parse",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/private/tmp/teaql-school-tools/teaql-dotnet",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-dotnet-runtime-rev-parse-1793114216901.log",
+      "startedAt": "2026-10-27T15:16:56.902Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:56.918Z",
+      "sha256": "3c19b21caa0422ad2732a0988eefe2cb30cc6bd636ec9f8020fb1b3d2f585963"
+    },
+    {
+      "label": "dotnet-runtime-rev-parse",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/private/tmp/teaql-school-tools/teaql-dotnet",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-dotnet-runtime-rev-parse-1793114216919.log",
+      "startedAt": "2026-10-27T15:16:56.919Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:56.935Z",
+      "sha256": "32513af1377fa0a06b005574c7c1c1ffa9185eba09899199a56ba142e1eb1a0a"
+    },
+    {
+      "label": "dotnet-runtime-status",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/private/tmp/teaql-school-tools/teaql-dotnet",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-dotnet-runtime-status-1793114216936.log",
+      "startedAt": "2026-10-27T15:16:56.936Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:56.959Z",
+      "sha256": "585882627c29d91b1ec6018061e36a1e3859084b369b187948e2b2bad8ff4bac"
+    },
+    {
+      "label": "dotnet-runtime-ls-files",
+      "executable": "git",
+      "args": [
+        "-C",
+        "/private/tmp/teaql-school-tools/teaql-dotnet",
+        "ls-files",
+        "-z",
+        "--cached",
+        "--others",
+        "--exclude-standard"
+      ],
+      "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27",
+      "environment": {},
+      "log": "isolation-dotnet-runtime-ls-files-1793114216959.log",
+      "startedAt": "2026-10-27T15:16:56.959Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-10-27T15:16:56.979Z",
+      "sha256": "a8de497a2ea8fbd2e3fac910572fec43602913eae43f748790e2fd44ec75b3e6"
+    }
+  ]
+}

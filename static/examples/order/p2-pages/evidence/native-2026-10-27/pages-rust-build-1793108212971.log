@@ -1,0 +1,42 @@
+    Updating crates.io index
+     Locking 8 packages to latest compatible versions
+      Adding futures-sink v0.3.34
+      Adding teaql-core v5.0.7 (/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-core)
+      Adding teaql-data-service v5.0.7 (/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-data-service)
+      Adding teaql-macros v5.0.7 (/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-macros)
+      Adding teaql-provider-sqlite v5.0.7 (/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-provider-sqlite)
+      Adding teaql-runtime v5.0.7 (/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-runtime)
+      Adding teaql-sql v5.0.7 (/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-sql)
+      Adding tokio-util v0.7.20
+   Compiling bytes v1.12.1
+   Compiling tokio v1.54.1
+   Compiling futures-sink v0.3.34
+   Compiling teaql-macros v5.0.7 (/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-macros)
+   Compiling teaql-core v5.0.7 (/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-core)
+   Compiling tokio-util v0.7.20
+   Compiling teaql-data-service v5.0.7 (/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-data-service)
+   Compiling teaql-sql v5.0.7 (/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-sql)
+   Compiling teaql-runtime v5.0.7 (/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-runtime)
+   Compiling teaql-provider-sqlite v5.0.7 (/private/tmp/teaql-school-tools/teaql-rs-pagination/teaql-provider-sqlite)
+   Compiling order-workflow-service-core v1.0.0 (/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/rust/rust-lib-core/lib)
+warning: variable does not need to be mutable
+   --> /Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/rust/rust-lib-core/lib/src/request_support.rs:540:5
+    |
+540 |     mut selection: QuerySelection,
+    |     ----^^^^^^^^^
+    |     |
+    |     help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `restrict_facet_to_outer_query` is never used
+   --> /Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/rust/rust-lib-core/lib/src/request_support.rs:538:15
+    |
+538 | pub(crate) fn restrict_facet_to_outer_query<C>(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling order-workflow-service-core-workspace v0.1.0 (/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/rust/rust-app-console)
+warning: `order-workflow-service-core` (lib) generated 2 warnings (run `cargo fix --lib -p order-workflow-service-core` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 30.60s

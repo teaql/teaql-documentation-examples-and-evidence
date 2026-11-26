@@ -1,0 +1,501 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Detecting the operating system and CPU architecture
+[INFO] ------------------------------------------------------------------------
+[INFO] os.detected.name: osx
+[INFO] os.detected.arch: aarch_64
+[INFO] os.detected.bitness: 64
+[INFO] os.detected.version: 26.6
+[INFO] os.detected.version.major: 26
+[INFO] os.detected.version.minor: 6
+[INFO] os.detected.classifier: osx-aarch_64
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] code-generator                                                     [pom]
+[INFO] codegen-core                                                       [jar]
+[INFO] generator                                                          [jar]
+[INFO] 
+[INFO] ----------------------< io.teaql:code-generator >-----------------------
+[INFO] Building code-generator 1.1.0                                      [1/3]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ code-generator ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] -----------------------< io.teaql:codegen-core >------------------------
+[INFO] Building codegen-core 1.1.0                                        [2/3]
+[INFO]   from model/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ codegen-core ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- protobuf:0.6.1:compile (default) @ codegen-core ---
+[INFO] Compiling 1 proto file(s) to /Users/Philip/githome/teaql-code-gen/model/target/generated-sources/protobuf/java
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ codegen-core ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/proto to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ codegen-core ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 79 source files with javac [debug release 17] to target/classes
+[INFO] /Users/Philip/githome/teaql-code-gen/model/src/main/java/com/skynet/codegenerator/AbstractGenerator.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/Philip/githome/teaql-code-gen/model/src/main/java/com/skynet/codegenerator/AbstractGenerator.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- protobuf:0.6.1:test-compile (default) @ codegen-core ---
+[INFO] /Users/Philip/githome/teaql-code-gen/model/src/test/proto does not exist. Review the configuration or consider disabling the plugin.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ codegen-core ---
+[INFO] skip non existing resourceDirectory /Users/Philip/githome/teaql-code-gen/model/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ codegen-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 9 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ codegen-core ---
+[INFO] 
+[INFO] -------------------------< io.teaql:generator >-------------------------
+[INFO] Building generator 1.1.0                                           [3/3]
+[INFO]   from generator/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ generator ---
+[INFO] 
+[INFO] --- exec:3.1.0:exec (generate-version-info) @ generator ---
+[INFO] 
+[INFO] --- exec:3.1.0:exec (generate-git-commits) @ generator ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ generator ---
+[INFO] Copying 348 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ generator ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 185 source files with javac [debug release 17] to target/classes
+[INFO] /Users/Philip/githome/teaql-code-gen/generator/src/main/java/com/skynet/codegenerator/DomainGenerationService.java: /Users/Philip/githome/teaql-code-gen/generator/src/main/java/com/skynet/codegenerator/DomainGenerationService.java uses or overrides a deprecated API.
+[INFO] /Users/Philip/githome/teaql-code-gen/generator/src/main/java/com/skynet/codegenerator/DomainGenerationService.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/Philip/githome/teaql-code-gen/generator/src/main/java/com/skynet/codegenerator/TemplatePreviewService.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/Philip/githome/teaql-code-gen/generator/src/main/java/com/skynet/codegenerator/TemplatePreviewService.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ generator ---
+[INFO] Copying 28 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ generator ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 154 source files with javac [debug release 17] to target/test-classes
+[INFO] /Users/Philip/githome/teaql-code-gen/generator/src/test/java/com/skynet/codegenerator/AssistPredicateVocabularyTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/Philip/githome/teaql-code-gen/generator/src/test/java/com/skynet/codegenerator/AssistPredicateVocabularyTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ generator ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.skynet.codegenerator.OrderStockLocalGenerationTest
+00:02:19.176 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files started: domainName=order-workflow-service, scope=java-lib-core
+00:02:19.241 [main] INFO com.skynet.codegenerator.DomainGenerationService - Total generators found: 129
+00:02:19.242 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-lib-core, generator=com.skynet.codegenerator.request.Q
+00:02:19.318 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-lib-core, generator=com.skynet.codegenerator.request.Q, fileCount=1
+00:02:19.319 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-lib-core, generator=com.skynet.codegenerator.usercontext.UserContextGenerator
+00:02:19.322 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-lib-core, generator=com.skynet.codegenerator.usercontext.UserContextGenerator, fileCount=1
+00:02:19.323 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-lib-core, generator=com.skynet.codegenerator.runtime.JavaRuntimeModuleGenerator
+00:02:19.328 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-lib-core, generator=com.skynet.codegenerator.runtime.JavaRuntimeModuleGenerator, fileCount=1
+00:02:19.329 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-lib-core, generator=com.skynet.codegenerator.project.ProjectAutoConfig
+00:02:19.330 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-lib-core, generator=com.skynet.codegenerator.project.ProjectAutoConfig, fileCount=1
+00:02:19.330 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-lib-core, generator=com.skynet.codegenerator.baseservice.BaseServiceGenerator
+00:02:19.331 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-lib-core, generator=com.skynet.codegenerator.baseservice.BaseServiceGenerator, fileCount=1
+00:02:19.331 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-lib-core, generator=com.skynet.codegenerator.request.RequestGenerator
+00:02:19.598 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-lib-core, generator=com.skynet.codegenerator.request.RequestGenerator, fileCount=6
+00:02:19.599 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-lib-core, generator=com.skynet.codegenerator.entitymeta.EntityMetaGenerator
+00:02:19.629 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-lib-core, generator=com.skynet.codegenerator.entitymeta.EntityMetaGenerator, fileCount=1
+00:02:19.630 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-lib-core, generator=com.skynet.codegenerator.pojo.PojoGenerator
+00:02:19.672 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-lib-core, generator=com.skynet.codegenerator.pojo.PojoGenerator, fileCount=6
+00:02:19.672 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-lib-core, generator=com.skynet.codegenerator.validator.CheckerGenerator
+00:02:19.694 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-lib-core, generator=com.skynet.codegenerator.validator.CheckerGenerator, fileCount=7
+00:02:19.695 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-lib-core, generator=com.skynet.codegenerator.sampledata.JavaSampleDataGenerator
+00:02:19.698 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-lib-core, generator=com.skynet.codegenerator.sampledata.JavaSampleDataGenerator, fileCount=1
+00:02:19.699 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-lib-core, generator=com.skynet.codegenerator.expression.ListExpressionGenerator
+00:02:19.702 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-lib-core, generator=com.skynet.codegenerator.expression.ListExpressionGenerator, fileCount=6
+00:02:19.703 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-lib-core, generator=com.skynet.codegenerator.constants.ConstantGenerator
+00:02:19.704 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-lib-core, generator=com.skynet.codegenerator.constants.ConstantGenerator, fileCount=1
+00:02:19.705 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-lib-core, generator=com.skynet.codegenerator.request.QAlias
+00:02:19.705 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-lib-core, generator=com.skynet.codegenerator.request.QAlias, fileCount=0
+00:02:19.705 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-lib-core, generator=com.skynet.codegenerator.project.Repositories
+00:02:19.706 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-lib-core, generator=com.skynet.codegenerator.project.Repositories, fileCount=1
+00:02:19.709 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-lib-core, generator=com.skynet.codegenerator.project.SpringBootMavenProject
+00:02:19.711 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-lib-core, generator=com.skynet.codegenerator.project.SpringBootMavenProject, fileCount=1
+00:02:19.711 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-lib-core, generator=com.skynet.codegenerator.expression.ExpressionGenerator
+00:02:19.726 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-lib-core, generator=com.skynet.codegenerator.expression.ExpressionGenerator, fileCount=7
+00:02:19.726 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files completed: domainName=order-workflow-service, scope=java-lib-core, fileCount=42
+00:02:19.756 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files started: domainName=order-workflow-service, scope=java-app-console
+00:02:19.762 [main] INFO com.skynet.codegenerator.DomainGenerationService - Total generators found: 129
+00:02:19.762 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceRuntimeCustomGuideGenerator
+00:02:19.763 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceRuntimeCustomGuideGenerator, fileCount=1
+00:02:19.763 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspacePomGenerator
+00:02:19.765 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspacePomGenerator, fileCount=1
+00:02:19.765 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.request.Q
+00:02:19.768 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.request.Q, fileCount=1
+00:02:19.768 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.usercontext.UserContextGenerator
+00:02:19.768 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.usercontext.UserContextGenerator, fileCount=1
+00:02:19.769 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceAgentInstructionsGenerator
+00:02:19.770 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceAgentInstructionsGenerator, fileCount=1
+00:02:19.770 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.runtime.JavaRuntimeModuleGenerator
+00:02:19.771 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.runtime.JavaRuntimeModuleGenerator, fileCount=1
+00:02:19.771 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.project.ProjectAutoConfig
+00:02:19.771 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.project.ProjectAutoConfig, fileCount=1
+00:02:19.771 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.baseservice.BaseServiceGenerator
+00:02:19.771 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.baseservice.BaseServiceGenerator, fileCount=1
+00:02:19.772 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.request.RequestGenerator
+00:02:19.905 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.request.RequestGenerator, fileCount=6
+00:02:19.905 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.entitymeta.EntityMetaGenerator
+00:02:19.919 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.entitymeta.EntityMetaGenerator, fileCount=1
+00:02:19.919 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.pojo.PojoGenerator
+00:02:19.940 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.pojo.PojoGenerator, fileCount=6
+00:02:19.940 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.validator.CheckerGenerator
+00:02:19.953 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.validator.CheckerGenerator, fileCount=7
+00:02:19.953 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceCrudGuideGenerator
+00:02:19.958 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceCrudGuideGenerator, fileCount=1
+00:02:19.958 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceGitIgnoreGenerator
+00:02:19.959 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceGitIgnoreGenerator, fileCount=1
+00:02:19.959 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceApiGuideGenerator
+00:02:19.960 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceApiGuideGenerator, fileCount=1
+00:02:19.960 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.sampledata.JavaSampleDataGenerator
+00:02:19.960 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.sampledata.JavaSampleDataGenerator, fileCount=1
+00:02:19.960 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceI18nSampleGenerator
+00:02:19.967 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceI18nSampleGenerator, fileCount=1
+00:02:19.967 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.expression.ListExpressionGenerator
+00:02:19.969 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.expression.ListExpressionGenerator, fileCount=6
+00:02:19.969 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.constants.ConstantGenerator
+00:02:19.970 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.constants.ConstantGenerator, fileCount=1
+00:02:19.970 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceApplicationPropertiesGenerator
+00:02:19.971 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceApplicationPropertiesGenerator, fileCount=1
+00:02:19.971 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.request.QAlias
+00:02:19.971 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.request.QAlias, fileCount=0
+00:02:19.971 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.project.Repositories
+00:02:19.971 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.project.Repositories, fileCount=1
+00:02:19.972 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceAppGenerator
+00:02:19.973 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceAppGenerator, fileCount=1
+00:02:19.973 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceCustomUserContextGenerator
+00:02:19.974 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceCustomUserContextGenerator, fileCount=1
+00:02:19.974 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceToolApiGenerator
+00:02:19.975 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceToolApiGenerator, fileCount=1
+00:02:19.975 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceDatabaseAdapterGenerator
+00:02:19.976 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceDatabaseAdapterGenerator, fileCount=1
+00:02:19.976 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.project.SpringBootMavenProject
+00:02:19.977 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.project.SpringBootMavenProject, fileCount=1
+00:02:19.977 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.expression.ExpressionGenerator
+00:02:19.985 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.expression.ExpressionGenerator, fileCount=7
+00:02:19.985 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceMakefileGenerator
+00:02:19.987 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=java-app-console, generator=com.skynet.codegenerator.workspace.JavaWorkspaceMakefileGenerator, fileCount=1
+00:02:19.987 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files completed: domainName=order-workflow-service, scope=java-app-console, fileCount=55
+00:02:20.896 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files started: domainName=order-workflow-service, scope=rust-lib-core
+00:02:20.904 [main] INFO com.skynet.codegenerator.DomainGenerationService - Total generators found: 129
+00:02:20.904 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustQGenerator
+00:02:20.913 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustQGenerator, fileCount=1
+00:02:20.913 [main] INFO com.skynet.codegenerator.DomainGenerationService - PojoGenerator skipped. scope=rust-lib-core, generator.getScopes()=[java-lib-core]
+00:02:20.913 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustEntityExpressionGenerator
+00:02:20.917 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustEntityExpressionGenerator, fileCount=6
+00:02:20.918 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustCheckerGenerator
+00:02:20.929 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustCheckerGenerator, fileCount=6
+00:02:20.929 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustExpressionGenerator
+00:02:20.930 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustExpressionGenerator, fileCount=1
+00:02:20.931 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustLibGenerator
+00:02:20.932 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustLibGenerator, fileCount=1
+00:02:20.932 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustBehaviorGenerator
+00:02:20.938 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustBehaviorGenerator, fileCount=6
+00:02:20.938 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustRequestEntityGenerator
+00:02:20.987 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustRequestEntityGenerator, fileCount=6
+00:02:20.987 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustRequestGenerator
+00:02:20.996 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustRequestGenerator, fileCount=1
+00:02:20.996 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.CargoTomlGenerator
+00:02:20.999 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.CargoTomlGenerator, fileCount=1
+00:02:20.999 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustEntityStructGenerator
+00:02:21.049 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustEntityStructGenerator, fileCount=6
+00:02:21.049 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustSampleDataGenerator
+00:02:21.060 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustSampleDataGenerator, fileCount=1
+00:02:21.060 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustRuntimeGenerator
+00:02:21.073 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustRuntimeGenerator, fileCount=1
+00:02:21.073 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustEntityModGenerator
+00:02:21.073 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-lib-core, generator=com.skynet.codegenerator.rust.RustEntityModGenerator, fileCount=6
+00:02:21.073 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files completed: domainName=order-workflow-service, scope=rust-lib-core, fileCount=43
+00:02:21.097 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files started: domainName=order-workflow-service, scope=rust-app-console
+00:02:21.109 [main] INFO com.skynet.codegenerator.DomainGenerationService - Total generators found: 129
+00:02:21.110 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceCargoTomlGenerator
+00:02:21.111 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceCargoTomlGenerator, fileCount=1
+00:02:21.111 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceLibGenerator
+00:02:21.112 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceLibGenerator, fileCount=1
+00:02:21.112 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustQGenerator
+00:02:21.128 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustQGenerator, fileCount=1
+00:02:21.128 [main] INFO com.skynet.codegenerator.DomainGenerationService - PojoGenerator skipped. scope=rust-app-console, generator.getScopes()=[java-lib-core]
+00:02:21.129 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustEntityExpressionGenerator
+00:02:21.132 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustEntityExpressionGenerator, fileCount=6
+00:02:21.132 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustCheckerGenerator
+00:02:21.152 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustCheckerGenerator, fileCount=6
+00:02:21.152 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceI18nGenerator
+00:02:21.153 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceI18nGenerator, fileCount=1
+00:02:21.153 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceRuntimeCustomGuideGenerator
+00:02:21.154 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceRuntimeCustomGuideGenerator, fileCount=1
+00:02:21.154 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustExpressionGenerator
+00:02:21.160 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustExpressionGenerator, fileCount=1
+00:02:21.160 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceGitIgnoreGenerator
+00:02:21.161 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceGitIgnoreGenerator, fileCount=1
+00:02:21.161 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustLibGenerator
+00:02:21.161 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustLibGenerator, fileCount=1
+00:02:21.161 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustBehaviorGenerator
+00:02:21.162 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustBehaviorGenerator, fileCount=6
+00:02:21.162 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustRequestEntityGenerator
+00:02:21.231 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustRequestEntityGenerator, fileCount=6
+00:02:21.231 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustRequestGenerator
+00:02:21.245 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustRequestGenerator, fileCount=1
+00:02:21.245 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.CargoTomlGenerator
+00:02:21.246 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.CargoTomlGenerator, fileCount=1
+00:02:21.256 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceAgentInstructionsGenerator
+00:02:21.257 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceAgentInstructionsGenerator, fileCount=1
+00:02:21.257 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustEntityStructGenerator
+00:02:21.296 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustEntityStructGenerator, fileCount=6
+00:02:21.296 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceToolApiGenerator
+00:02:21.301 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceToolApiGenerator, fileCount=1
+00:02:21.302 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceMakefileGenerator
+00:02:21.304 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceMakefileGenerator, fileCount=1
+00:02:21.304 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceMainGenerator
+00:02:21.305 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceMainGenerator, fileCount=1
+00:02:21.305 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustSampleDataGenerator
+00:02:21.307 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustSampleDataGenerator, fileCount=1
+00:02:21.308 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustRuntimeGenerator
+00:02:21.312 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustRuntimeGenerator, fileCount=1
+00:02:21.312 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustEntityModGenerator
+00:02:21.312 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustEntityModGenerator, fileCount=6
+00:02:21.312 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceReadmeGenerator
+00:02:21.313 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=rust-app-console, generator=com.skynet.codegenerator.rust.RustWorkspaceReadmeGenerator, fileCount=1
+00:02:21.313 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files completed: domainName=order-workflow-service, scope=rust-app-console, fileCount=53
+00:02:22.026 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files started: domainName=order-workflow-service, scope=typescript-lib-core
+00:02:22.035 [main] INFO com.skynet.codegenerator.DomainGenerationService - Total generators found: 129
+00:02:22.035 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-lib-core, generator=com.skynet.codegenerator.typescript.TypescriptModelGenerator
+00:02:22.078 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-lib-core, generator=com.skynet.codegenerator.typescript.TypescriptModelGenerator, fileCount=6
+00:02:22.078 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-lib-core, generator=com.skynet.codegenerator.typescript.TypescriptWorkspaceI18nGenerator
+00:02:22.079 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-lib-core, generator=com.skynet.codegenerator.typescript.TypescriptWorkspaceI18nGenerator, fileCount=1
+00:02:22.079 [main] INFO com.skynet.codegenerator.DomainGenerationService - PojoGenerator skipped. scope=typescript-lib-core, generator.getScopes()=[java-lib-core]
+00:02:22.079 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-lib-core, generator=com.skynet.codegenerator.typescript.TypescriptExpressionGenerator
+00:02:22.092 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-lib-core, generator=com.skynet.codegenerator.typescript.TypescriptExpressionGenerator, fileCount=1
+00:02:22.093 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-lib-core, generator=com.skynet.codegenerator.typescript.TypescriptQGenerator
+00:02:22.095 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-lib-core, generator=com.skynet.codegenerator.typescript.TypescriptQGenerator, fileCount=1
+00:02:22.095 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-lib-core, generator=com.skynet.codegenerator.typescript.TypescriptWorkspaceGenerator
+00:02:22.108 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-lib-core, generator=com.skynet.codegenerator.typescript.TypescriptWorkspaceGenerator, fileCount=6
+00:02:22.109 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-lib-core, generator=com.skynet.codegenerator.typescript.TypescriptRequestGenerator
+00:02:22.174 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-lib-core, generator=com.skynet.codegenerator.typescript.TypescriptRequestGenerator, fileCount=6
+00:02:22.174 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files completed: domainName=order-workflow-service, scope=typescript-lib-core, fileCount=21
+00:02:22.182 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files started: domainName=order-workflow-service, scope=typescript-app-console
+00:02:22.188 [main] INFO com.skynet.codegenerator.DomainGenerationService - Total generators found: 129
+00:02:22.188 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-app-console, generator=com.skynet.codegenerator.workspace.ConsoleAgentInstructionsGenerator
+00:02:22.188 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-app-console, generator=com.skynet.codegenerator.workspace.ConsoleAgentInstructionsGenerator, fileCount=1
+00:02:22.188 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptModelGenerator
+00:02:22.203 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptModelGenerator, fileCount=6
+00:02:22.203 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptWorkspaceI18nGenerator
+00:02:22.203 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptWorkspaceI18nGenerator, fileCount=1
+00:02:22.203 [main] INFO com.skynet.codegenerator.DomainGenerationService - PojoGenerator skipped. scope=typescript-app-console, generator.getScopes()=[java-lib-core]
+00:02:22.203 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptExpressionGenerator
+00:02:22.210 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptExpressionGenerator, fileCount=1
+00:02:22.210 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptQGenerator
+00:02:22.210 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptQGenerator, fileCount=1
+00:02:22.210 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptWorkspaceGenerator
+00:02:22.219 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptWorkspaceGenerator, fileCount=9
+00:02:22.219 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptRequestGenerator
+00:02:22.252 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=typescript-app-console, generator=com.skynet.codegenerator.typescript.TypescriptRequestGenerator, fileCount=6
+00:02:22.253 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files completed: domainName=order-workflow-service, scope=typescript-app-console, fileCount=25
+00:02:22.636 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files started: domainName=order-workflow-service, scope=python-lib-core
+00:02:22.642 [main] INFO com.skynet.codegenerator.DomainGenerationService - Total generators found: 129
+00:02:22.642 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=python-lib-core, generator=com.skynet.codegenerator.python.PythonRequestGenerator
+00:02:22.664 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=python-lib-core, generator=com.skynet.codegenerator.python.PythonRequestGenerator, fileCount=6
+00:02:22.664 [main] INFO com.skynet.codegenerator.DomainGenerationService - PojoGenerator skipped. scope=python-lib-core, generator.getScopes()=[java-lib-core]
+00:02:22.664 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=python-lib-core, generator=com.skynet.codegenerator.python.PythonRuntimeModuleGenerator
+00:02:22.670 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=python-lib-core, generator=com.skynet.codegenerator.python.PythonRuntimeModuleGenerator, fileCount=1
+00:02:22.671 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=python-lib-core, generator=com.skynet.codegenerator.python.PythonWorkspaceGenerator
+00:02:22.671 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=python-lib-core, generator=com.skynet.codegenerator.python.PythonWorkspaceGenerator, fileCount=3
+00:02:22.671 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=python-lib-core, generator=com.skynet.codegenerator.python.PythonQGenerator
+00:02:22.672 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=python-lib-core, generator=com.skynet.codegenerator.python.PythonQGenerator, fileCount=1
+00:02:22.672 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=python-lib-core, generator=com.skynet.codegenerator.python.PythonModelGenerator
+00:02:22.685 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=python-lib-core, generator=com.skynet.codegenerator.python.PythonModelGenerator, fileCount=6
+00:02:22.685 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=python-lib-core, generator=com.skynet.codegenerator.python.PythonExpressionGenerator
+00:02:22.687 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=python-lib-core, generator=com.skynet.codegenerator.python.PythonExpressionGenerator, fileCount=1
+00:02:22.687 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=python-lib-core, generator=com.skynet.codegenerator.python.PythonWorkspaceI18nGenerator
+00:02:22.688 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=python-lib-core, generator=com.skynet.codegenerator.python.PythonWorkspaceI18nGenerator, fileCount=1
+00:02:22.688 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files completed: domainName=order-workflow-service, scope=python-lib-core, fileCount=19
+00:02:22.692 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files started: domainName=order-workflow-service, scope=python-app-console
+00:02:22.697 [main] INFO com.skynet.codegenerator.DomainGenerationService - Total generators found: 129
+00:02:22.697 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=python-app-console, generator=com.skynet.codegenerator.workspace.ConsoleAgentInstructionsGenerator
+00:02:22.697 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=python-app-console, generator=com.skynet.codegenerator.workspace.ConsoleAgentInstructionsGenerator, fileCount=1
+00:02:22.697 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=python-app-console, generator=com.skynet.codegenerator.python.PythonRequestGenerator
+00:02:22.718 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=python-app-console, generator=com.skynet.codegenerator.python.PythonRequestGenerator, fileCount=6
+00:02:22.718 [main] INFO com.skynet.codegenerator.DomainGenerationService - PojoGenerator skipped. scope=python-app-console, generator.getScopes()=[java-lib-core]
+00:02:22.718 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=python-app-console, generator=com.skynet.codegenerator.python.PythonRuntimeModuleGenerator
+00:02:22.723 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=python-app-console, generator=com.skynet.codegenerator.python.PythonRuntimeModuleGenerator, fileCount=1
+00:02:22.723 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=python-app-console, generator=com.skynet.codegenerator.python.PythonWorkspaceGenerator
+00:02:22.724 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=python-app-console, generator=com.skynet.codegenerator.python.PythonWorkspaceGenerator, fileCount=6
+00:02:22.724 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=python-app-console, generator=com.skynet.codegenerator.python.PythonQGenerator
+00:02:22.725 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=python-app-console, generator=com.skynet.codegenerator.python.PythonQGenerator, fileCount=1
+00:02:22.725 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=python-app-console, generator=com.skynet.codegenerator.python.PythonModelGenerator
+00:02:22.737 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=python-app-console, generator=com.skynet.codegenerator.python.PythonModelGenerator, fileCount=6
+00:02:22.737 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=python-app-console, generator=com.skynet.codegenerator.python.PythonExpressionGenerator
+00:02:22.738 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=python-app-console, generator=com.skynet.codegenerator.python.PythonExpressionGenerator, fileCount=1
+00:02:22.738 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=python-app-console, generator=com.skynet.codegenerator.python.PythonWorkspaceI18nGenerator
+00:02:22.738 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=python-app-console, generator=com.skynet.codegenerator.python.PythonWorkspaceI18nGenerator, fileCount=1
+00:02:22.738 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files completed: domainName=order-workflow-service, scope=python-app-console, fileCount=23
+00:02:23.118 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files started: domainName=order-workflow-service, scope=golang-lib-core
+00:02:23.124 [main] INFO com.skynet.codegenerator.DomainGenerationService - Total generators found: 129
+00:02:23.124 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangExpressionGenerator
+00:02:23.125 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangExpressionGenerator, fileCount=1
+00:02:23.125 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangSampleDataGenerator
+00:02:23.126 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangSampleDataGenerator, fileCount=0
+00:02:23.126 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GoModGenerator
+00:02:23.126 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GoModGenerator, fileCount=1
+00:02:23.126 [main] INFO com.skynet.codegenerator.DomainGenerationService - PojoGenerator skipped. scope=golang-lib-core, generator.getScopes()=[java-lib-core]
+00:02:23.126 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangRequestEntityGenerator
+00:02:23.170 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangRequestEntityGenerator, fileCount=6
+00:02:23.170 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangRequestGenerator
+00:02:23.170 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangRequestGenerator, fileCount=0
+00:02:23.170 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangCheckerGenerator
+00:02:23.173 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangCheckerGenerator, fileCount=6
+00:02:23.173 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangEntityModGenerator
+00:02:23.173 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangEntityModGenerator, fileCount=0
+00:02:23.173 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangRuntimeGenerator
+00:02:23.180 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangRuntimeGenerator, fileCount=1
+00:02:23.180 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangQGenerator
+00:02:23.185 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangQGenerator, fileCount=1
+00:02:23.185 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangLibGenerator
+00:02:23.185 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangLibGenerator, fileCount=1
+00:02:23.185 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangBehaviorGenerator
+00:02:23.187 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangBehaviorGenerator, fileCount=6
+00:02:23.187 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangEntityExpressionGenerator
+00:02:23.199 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangEntityExpressionGenerator, fileCount=6
+00:02:23.200 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangEntityStructGenerator
+00:02:23.225 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-lib-core, generator=com.skynet.codegenerator.golang.GolangEntityStructGenerator, fileCount=6
+00:02:23.225 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files completed: domainName=order-workflow-service, scope=golang-lib-core, fileCount=35
+00:02:23.231 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files started: domainName=order-workflow-service, scope=golang-app-console
+00:02:23.237 [main] INFO com.skynet.codegenerator.DomainGenerationService - Total generators found: 129
+00:02:23.237 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceMainGenerator
+00:02:23.238 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceMainGenerator, fileCount=1
+00:02:23.238 [main] INFO com.skynet.codegenerator.DomainGenerationService - PojoGenerator skipped. scope=golang-app-console, generator.getScopes()=[java-lib-core]
+00:02:23.238 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceGitIgnoreGenerator
+00:02:23.239 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceGitIgnoreGenerator, fileCount=1
+00:02:23.239 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceGoModGenerator
+00:02:23.239 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceGoModGenerator, fileCount=1
+00:02:23.239 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceRuntimeCustomGuideGenerator
+00:02:23.240 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceRuntimeCustomGuideGenerator, fileCount=1
+00:02:23.240 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceI18nGenerator
+00:02:23.240 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceI18nGenerator, fileCount=1
+00:02:23.240 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceMakefileGenerator
+00:02:23.241 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceMakefileGenerator, fileCount=1
+00:02:23.241 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceToolApiGenerator
+00:02:23.241 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceToolApiGenerator, fileCount=1
+00:02:23.242 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceAgentInstructionsGenerator
+00:02:23.242 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceAgentInstructionsGenerator, fileCount=1
+00:02:23.242 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceReadmeGenerator
+00:02:23.243 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=golang-app-console, generator=com.skynet.codegenerator.golang.GolangWorkspaceReadmeGenerator, fileCount=1
+00:02:23.243 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files completed: domainName=order-workflow-service, scope=golang-app-console, fileCount=9
+00:02:23.614 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files started: domainName=order-workflow-service, scope=dotnet-lib-core
+00:02:23.622 [main] INFO com.skynet.codegenerator.DomainGenerationService - Total generators found: 129
+00:02:23.622 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=dotnet-lib-core, generator=com.skynet.codegenerator.dotnet.DotnetExpressionGenerator
+00:02:23.628 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=dotnet-lib-core, generator=com.skynet.codegenerator.dotnet.DotnetExpressionGenerator, fileCount=1
+00:02:23.629 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=dotnet-lib-core, generator=com.skynet.codegenerator.dotnet.DotnetModelGenerator
+00:02:23.652 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=dotnet-lib-core, generator=com.skynet.codegenerator.dotnet.DotnetModelGenerator, fileCount=6
+00:02:23.652 [main] INFO com.skynet.codegenerator.DomainGenerationService - PojoGenerator skipped. scope=dotnet-lib-core, generator.getScopes()=[java-lib-core]
+00:02:23.652 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=dotnet-lib-core, generator=com.skynet.codegenerator.dotnet.DotnetRequestGenerator
+00:02:23.690 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=dotnet-lib-core, generator=com.skynet.codegenerator.dotnet.DotnetRequestGenerator, fileCount=6
+00:02:23.690 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=dotnet-lib-core, generator=com.skynet.codegenerator.dotnet.DotnetRuntimeModuleGenerator
+00:02:23.695 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=dotnet-lib-core, generator=com.skynet.codegenerator.dotnet.DotnetRuntimeModuleGenerator, fileCount=1
+00:02:23.695 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=dotnet-lib-core, generator=com.skynet.codegenerator.dotnet.DotnetWorkspaceI18nGenerator
+00:02:23.695 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=dotnet-lib-core, generator=com.skynet.codegenerator.dotnet.DotnetWorkspaceI18nGenerator, fileCount=1
+00:02:23.695 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=dotnet-lib-core, generator=com.skynet.codegenerator.dotnet.DotnetQGenerator
+00:02:23.696 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=dotnet-lib-core, generator=com.skynet.codegenerator.dotnet.DotnetQGenerator, fileCount=1
+00:02:23.696 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=dotnet-lib-core, generator=com.skynet.codegenerator.dotnet.DotnetWorkspaceGenerator
+00:02:23.697 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=dotnet-lib-core, generator=com.skynet.codegenerator.dotnet.DotnetWorkspaceGenerator, fileCount=1
+00:02:23.697 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files completed: domainName=order-workflow-service, scope=dotnet-lib-core, fileCount=17
+00:02:23.702 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files started: domainName=order-workflow-service, scope=dotnet-app-console
+00:02:23.707 [main] INFO com.skynet.codegenerator.DomainGenerationService - Total generators found: 129
+00:02:23.707 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=dotnet-app-console, generator=com.skynet.codegenerator.workspace.ConsoleAgentInstructionsGenerator
+00:02:23.707 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=dotnet-app-console, generator=com.skynet.codegenerator.workspace.ConsoleAgentInstructionsGenerator, fileCount=1
+00:02:23.707 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=dotnet-app-console, generator=com.skynet.codegenerator.dotnet.DotnetExpressionGenerator
+00:02:23.710 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=dotnet-app-console, generator=com.skynet.codegenerator.dotnet.DotnetExpressionGenerator, fileCount=1
+00:02:23.711 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=dotnet-app-console, generator=com.skynet.codegenerator.dotnet.DotnetModelGenerator
+00:02:23.726 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=dotnet-app-console, generator=com.skynet.codegenerator.dotnet.DotnetModelGenerator, fileCount=6
+00:02:23.726 [main] INFO com.skynet.codegenerator.DomainGenerationService - PojoGenerator skipped. scope=dotnet-app-console, generator.getScopes()=[java-lib-core]
+00:02:23.726 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=dotnet-app-console, generator=com.skynet.codegenerator.dotnet.DotnetRequestGenerator
+00:02:23.750 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=dotnet-app-console, generator=com.skynet.codegenerator.dotnet.DotnetRequestGenerator, fileCount=6
+00:02:23.750 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=dotnet-app-console, generator=com.skynet.codegenerator.dotnet.DotnetRuntimeModuleGenerator
+00:02:23.754 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=dotnet-app-console, generator=com.skynet.codegenerator.dotnet.DotnetRuntimeModuleGenerator, fileCount=1
+00:02:23.754 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=dotnet-app-console, generator=com.skynet.codegenerator.dotnet.DotnetWorkspaceI18nGenerator
+00:02:23.754 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=dotnet-app-console, generator=com.skynet.codegenerator.dotnet.DotnetWorkspaceI18nGenerator, fileCount=1
+00:02:23.754 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=dotnet-app-console, generator=com.skynet.codegenerator.dotnet.DotnetQGenerator
+00:02:23.755 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=dotnet-app-console, generator=com.skynet.codegenerator.dotnet.DotnetQGenerator, fileCount=1
+00:02:23.755 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=dotnet-app-console, generator=com.skynet.codegenerator.dotnet.DotnetWorkspaceGenerator
+00:02:23.757 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=dotnet-app-console, generator=com.skynet.codegenerator.dotnet.DotnetWorkspaceGenerator, fileCount=3
+00:02:23.757 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files completed: domainName=order-workflow-service, scope=dotnet-app-console, fileCount=20
+00:02:24.104 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files started: domainName=order-workflow-service, scope=swift-lib-core
+00:02:24.109 [main] INFO com.skynet.codegenerator.DomainGenerationService - Total generators found: 129
+00:02:24.109 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftQGenerator
+00:02:24.110 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftQGenerator, fileCount=1
+00:02:24.111 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftExpressionGenerator
+00:02:24.113 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftExpressionGenerator, fileCount=1
+00:02:24.113 [main] INFO com.skynet.codegenerator.DomainGenerationService - PojoGenerator skipped. scope=swift-lib-core, generator.getScopes()=[java-lib-core]
+00:02:24.113 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftModelGenerator
+00:02:24.129 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftModelGenerator, fileCount=6
+00:02:24.130 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftReadmeGenerator
+00:02:24.130 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftReadmeGenerator, fileCount=1
+00:02:24.130 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftRequestSupportGenerator
+00:02:24.131 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftRequestSupportGenerator, fileCount=1
+00:02:24.131 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftRuntimeModuleGenerator
+00:02:24.134 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftRuntimeModuleGenerator, fileCount=1
+00:02:24.134 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftPackageGenerator
+00:02:24.135 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftPackageGenerator, fileCount=1
+00:02:24.135 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftWorkspaceI18nGenerator
+00:02:24.135 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftWorkspaceI18nGenerator, fileCount=1
+00:02:24.135 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftRequestGenerator
+00:02:24.158 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-lib-core, generator=com.skynet.codegenerator.swift.SwiftRequestGenerator, fileCount=6
+00:02:24.158 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files completed: domainName=order-workflow-service, scope=swift-lib-core, fileCount=19
+00:02:24.163 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files started: domainName=order-workflow-service, scope=swift-app-console
+00:02:24.168 [main] INFO com.skynet.codegenerator.DomainGenerationService - Total generators found: 129
+00:02:24.168 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-app-console, generator=com.skynet.codegenerator.workspace.ConsoleAgentInstructionsGenerator
+00:02:24.168 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-app-console, generator=com.skynet.codegenerator.workspace.ConsoleAgentInstructionsGenerator, fileCount=1
+00:02:24.168 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftQGenerator
+00:02:24.169 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftQGenerator, fileCount=1
+00:02:24.169 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftExpressionGenerator
+00:02:24.171 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftExpressionGenerator, fileCount=1
+00:02:24.171 [main] INFO com.skynet.codegenerator.DomainGenerationService - PojoGenerator skipped. scope=swift-app-console, generator.getScopes()=[java-lib-core]
+00:02:24.171 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftConsoleGenerator
+00:02:24.171 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftConsoleGenerator, fileCount=1
+00:02:24.171 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftModelGenerator
+00:02:24.187 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftModelGenerator, fileCount=6
+00:02:24.187 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftReadmeGenerator
+00:02:24.188 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftReadmeGenerator, fileCount=1
+00:02:24.188 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftRequestSupportGenerator
+00:02:24.188 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftRequestSupportGenerator, fileCount=1
+00:02:24.188 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftRuntimeModuleGenerator
+00:02:24.190 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftRuntimeModuleGenerator, fileCount=1
+00:02:24.190 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftPackageGenerator
+00:02:24.191 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftPackageGenerator, fileCount=1
+00:02:24.191 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftWorkspaceI18nGenerator
+00:02:24.191 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftWorkspaceI18nGenerator, fileCount=1
+00:02:24.191 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator matched scope: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftRequestGenerator
+00:02:24.215 [main] INFO com.skynet.codegenerator.DomainGenerationService - generator produced files: scope=swift-app-console, generator=com.skynet.codegenerator.swift.SwiftRequestGenerator, fileCount=6
+00:02:24.215 [main] INFO com.skynet.codegenerator.DomainGenerationService - generate domain files completed: domainName=order-workflow-service, scope=swift-app-console, fileCount=21
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.927 s -- in com.skynet.codegenerator.OrderStockLocalGenerationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for code-generator 1.1.0:
+[INFO] 
+[INFO] code-generator ..................................... SUCCESS [  0.173 s]
+[INFO] codegen-core ....................................... SUCCESS [  2.584 s]
+[INFO] generator .......................................... SUCCESS [  8.973 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.010 s
+[INFO] Finished at: 2026-10-28T00:02:24+08:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,159 @@
+{
+  "profile": "soak",
+  "workersPerRuntime": 4,
+  "loadDurationSeconds": 120,
+  "loadOperationsPerWorker": 480,
+  "intervalMs": 250,
+  "businessOperationsPerRuntime": 1993,
+  "phases": [
+    "held transaction calibration",
+    "warmup and all-path priming",
+    "sustained mixed load",
+    "drain",
+    "cooldown",
+    "same-provider recovery",
+    "close"
+  ],
+  "taskAndConnectionObservations": {
+    "java": "Hikari total/active/waiting and explicit pool close; joined executor tasks and executor termination; OS FD count",
+    "go": "sql.DB Stats plus explicit Close; joined per-request goroutines, native goroutine count and FD names; fixed 5 ms quiescence before gauges",
+    "rust": "SQLite is_autocommit, completed or dropped request futures, Arc ownership returned and physical Connection.close",
+    "typescript": "Native BetterSqlite3 open/inTransaction, settled Promise bookkeeping, Node active resource categories and FD count, driver.close",
+    "python": "Weak references to actual aiosqlite connection handles, joined asyncio tasks, thread and FD counts",
+    "dotnet": "Native SqliteConnection.State with Pooling=False, disposed native transactions, joined Tasks, FD and thread pool gauges",
+    "swift": "Observed native transaction boundaries plus independent writer probes, joined Tasks, weak SQLiteDataService actor release; SDK deinit closes sqlite3 handle, native FD count"
+  },
+  "fdGrowthTolerance": 8,
+  "transientObservation": "Warm all success, cancellation, provider exception and optimistic conflict paths before plateau. Go samples quiescent resources after 5 ms; raw goroutine stacks retained if count exceeds four. No force GC or hidden retry.",
+  "scopeLimits": [
+    "SQLite on this host; independent process workers, not shared UserContext concurrent safety",
+    "Fixed admission schedule and finite 120 second load; measured counts are not maximum throughput",
+    "Cooperative cancellation after Order UPDATE, not arbitrary SQL interruption",
+    "No claim of no unbounded heap/RSS leak; native connection, transaction, task, FD and bounded plateau evidence only",
+    "Previous real COMMIT failure evidence remains separate and immutable"
+  ],
+  "historicalEvidence": "School and every Order receipt including published Java lifecycle failure remain unchanged",
+  "discovery": "Exact evaluated model and existing generation/Assist reused; only local SDK and generator-template resource API discovery",
+  "goCancellationRace": "database/sql can auto-rollback the cancelled native sql.Tx before the explicit rollback. The observer recognizes errors.Is(sql.ErrTxDone) only when the request context is cancelled, marks the observed transaction terminal and still returns/preserves the original native error. Independent unchanged snapshots, write-lock probes, leased/open-connection gauges and same-provider recovery validate actual cleanup.",
+  "measuredRuns": {
+    "java": {
+      "loadDurationMs": 120002.475666,
+      "loadOutcomes": {
+        "CANCELLED": 160,
+        "PROVIDER_FAILED": 160,
+        "COMMITTED": 1071,
+        "CONFLICT": 529
+      },
+      "businessOperations": 1993,
+      "largestFdIncreaseFromOwnWarmBaseline": 1,
+      "finalOpenConnections": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "rust": {
+      "loadDurationMs": 120000.064667,
+      "loadOutcomes": {
+        "CANCELLED": 160,
+        "PROVIDER_FAILED": 160,
+        "COMMITTED": 1034,
+        "CONFLICT": 566
+      },
+      "businessOperations": 1993,
+      "largestFdIncreaseFromOwnWarmBaseline": 0,
+      "finalOpenConnections": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "typescript": {
+      "loadDurationMs": 120001.138125,
+      "loadOutcomes": {
+        "CANCELLED": 160,
+        "PROVIDER_FAILED": 160,
+        "COMMITTED": 1099,
+        "CONFLICT": 501
+      },
+      "businessOperations": 1993,
+      "largestFdIncreaseFromOwnWarmBaseline": 0,
+      "finalOpenConnections": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "python": {
+      "loadDurationMs": 120002.604625,
+      "loadOutcomes": {
+        "CANCELLED": 160,
+        "PROVIDER_FAILED": 160,
+        "COMMITTED": 1000,
+        "CONFLICT": 600
+      },
+      "businessOperations": 1993,
+      "largestFdIncreaseFromOwnWarmBaseline": 0,
+      "finalOpenConnections": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "go": {
+      "loadDurationMs": 120000.32320799999,
+      "loadOutcomes": {
+        "CANCELLED": 160,
+        "PROVIDER_FAILED": 160,
+        "CONFLICT": 492,
+        "COMMITTED": 1108
+      },
+      "businessOperations": 1993,
+      "largestFdIncreaseFromOwnWarmBaseline": 0,
+      "finalOpenConnections": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "dotnet": {
+      "loadDurationMs": 160060.263542,
+      "loadOutcomes": {
+        "CANCELLED": 160,
+        "PROVIDER_FAILED": 160,
+        "COMMITTED": 1168,
+        "CONFLICT": 432
+      },
+      "businessOperations": 1993,
+      "largestFdIncreaseFromOwnWarmBaseline": 0,
+      "finalOpenConnections": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "swift": {
+      "loadDurationMs": 120001.204667,
+      "loadOutcomes": {
+        "CANCELLED": 160,
+        "PROVIDER_FAILED": 160,
+        "COMMITTED": 1000,
+        "CONFLICT": 600
+      },
+      "businessOperations": 1993,
+      "largestFdIncreaseFromOwnWarmBaseline": 0,
+      "finalOpenConnections": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

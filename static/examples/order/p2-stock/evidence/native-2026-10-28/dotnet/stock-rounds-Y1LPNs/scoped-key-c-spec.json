@@ -1,0 +1,33 @@
+{
+  "id": "scoped-key-c",
+  "session": "c",
+  "request": {
+    "requestKey": "REQ-ONE",
+    "orderNumber": "ORD-STOCK-001",
+    "sku": "SKU-WIDGET",
+    "quantity": 4
+  },
+  "code": "RESERVED",
+  "commits": [
+    {
+      "session": "a",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": 4
+      }
+    },
+    {
+      "session": "c",
+      "request": {
+        "requestKey": "REQ-ONE",
+        "orderNumber": "ORD-STOCK-001",
+        "sku": "SKU-WIDGET",
+        "quantity": 4
+      }
+    }
+  ],
+  "options": {},
+  "status": "FAIL"
+}

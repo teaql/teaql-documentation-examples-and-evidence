@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "tenant-isolation",
+      "priority": "P2",
+      "title": "Buyer and tenant isolation",
+      "modelRequirement": "isolation-v1.1.0",
+      "acceptance": "Server-owned sessions constrain list, detail, item access, provider count/sum, retained IDs and audited edits by tenant root and buyer; reject forged identity, forbidden fields, invalid limits and foreign IDs with unchanged unrelated rows."
+    }
+  ],
+  "cacheActors": [
+    "a",
+    "b",
+    "c",
+    "a"
+  ],
+  "cachePlans": [
+    "ID_SET_BUILD",
+    "ID_SET_BUILD",
+    "ID_SET_BUILD",
+    "ID_SET_HIT"
+  ],
+  "probes": [
+    {
+      "id": "list-a",
+      "session": "a",
+      "request": {
+        "op": "list"
+      },
+      "code": "OK"
+    },
+    {
+      "id": "list-b",
+      "session": "b",
+      "request": {
+        "op": "list"
+      },
+      "code": "OK"
+    },
+    {
+      "id": "list-c",
+      "session": "c",
+      "request": {
+        "op": "list"
+      },
+      "code": "OK"
+    },
+    {
+      "id": "list-d",
+      "session": "d",
+      "request": {
+        "op": "list"
+      },
+      "code": "OK"
+    },
+    {
+      "id": "summary-a",
+      "session": "a",
+      "request": {
+        "op": "summary"
+      },
+      "code": "OK"
+    },
+    {
+      "id": "summary-b",
+      "session": "b",
+      "request": {
+        "op": "summary"
+      },
+      "code": "OK"
+    },
+    {
+      "id": "summary-c",
+      "session": "c",
+      "request": {
+        "op": "summary"
+      },
+      "code": "OK"
+    },
+    {
+      "id": "summary-d",
+      "session": "d",
+      "request": {
+        "op": "summary"
+      },
+      "code": "OK"
+    },
+    {
+      "id": "own-detail",
+      "session": "a",
+      "request": {
+        "op": "detail",
+        "orderId": "$ownOrder"
+      },
+      "code": "OK"
+    },
+    {
+      "id": "scoped-business-key",
+      "session": "a",
+      "request": {
+        "op": "detail",
+        "orderNumber": "ORD-SHARED-001"
+      },
+      "code": "OK"
+    },
+    {
+      "id": "own-item",
+      "session": "a",
+      "request": {
+        "op": "items",
+        "orderId": "$ownOrder",
+        "itemId": "$ownItem"
+      },
+      "code": "OK"
+    },
+    {
+      "id": "foreignBuyer-detail",
+      "session": "a",
+      "request": {
+        "op": "detail",
+        "orderId": "$foreignBuyerOrder"
+      },
+      "code": "NOT_FOUND"
+    },
+    {
+      "id": "foreignBuyer-write",
+      "session": "a",
+      "request": {
+        "op": "edit-note",
+        "orderId": "$foreignBuyerOrder",
+        "patch": {
+          "orderNote": "Unauthorized"
+        }
+      },
+      "code": "NOT_FOUND"
+    },
+    {
+      "id": "foreignTenant-detail",
+      "session": "a",
+      "request": {
+        "op": "detail",
+        "orderId": "$foreignTenantOrder"
+      },
+      "code": "NOT_FOUND"
+    },
+    {
+      "id": "foreignTenant-write",
+      "session": "a",
+      "request": {
+        "op": "edit-note",
+        "orderId": "$foreignTenantOrder",
+        "patch": {
+          "orderNote": "Unauthorized"
+        }
+      },
+      "code": "NOT_FOUND"
+    },
+    {
+      "id": "missing-order",
+      "session": "a",
+      "request": {
+        "op": "detail",
+        "orderId": 999999
+      },
+      "code": "NOT_FOUND"
+    },
+    {
+      "id": "foreign-parent-item",
+      "session": "a",
+      "request": {
+        "op": "items",
+        "orderId": "$foreignTenantOrder",
+        "itemId": "$foreignTenantItem"
+      },
+      "code": "NOT_FOUND"
+    },
+    {
+      "id": "foreign-item",
+      "session": "a",
+      "request": {
+        "op": "items",
+        "orderId": "$ownOrder",
+        "itemId": "$foreignBuyerItem"
+      },
+      "code": "NOT_FOUND"
+    },
+    {
+      "id": "foreign-item-write",
+      "session": "a",
+      "request": {
+        "op": "edit-item",
+        "orderId": "$ownOrder",
+        "itemId": "$foreignTenantItem",
+        "patch": {
+          "productName": "Unauthorized"
+        }
+      },
+      "code": "NOT_FOUND"
+    },
+    {
+      "id": "forged-tenant",
+      "session": "a",
+      "request": {
+        "op": "list",
+        "tenant": "TENANT-B"
+      },
+      "code": "FORGED_SCOPE"
+    },
+    {
+      "id": "forged-buyer",
+      "session": "a",
+      "request": {
+        "op": "list",
+        "buyer": "BUYER-B"
+      },
+      "code": "FORGED_SCOPE"
+    },
+    {
+      "id": "forged-actor",
+      "session": "a",
+      "request": {
+        "op": "list",
+        "actor": "ACTOR-C"
+      },
+      "code": "FORGED_SCOPE"
+    },
+    {
+      "id": "forged-permissions",
+      "session": "a",
+      "request": {
+        "op": "list",
+        "permissions": [
+          "admin"
+        ]
+      },
+      "code": "FORGED_SCOPE"
+    },
+    {
+      "id": "forged-policy",
+      "session": "a",
+      "request": {
+        "op": "list",
+        "policy": {
+          "allowAll": true
+        }
+      },
+      "code": "FORGED_SCOPE"
+    },
+    {
+      "id": "forged-userContext",
+      "session": "a",
+      "request": {
+        "op": "list",
+        "userContext": {
+          "tenant": "TENANT-B"
+        }
+      },
+      "code": "FORGED_SCOPE"
+    },
+    {
+      "id": "forbidden-patch-tenant",
+      "session": "a",
+      "request": {
+        "op": "edit-note",
+        "orderId": "$ownOrder",
+        "patch": {
+          "orderNote": "Allowed shape but extra field",
+          "tenant": "TENANT-B"
+        }
+      },
+      "code": "FORBIDDEN_FIELD"
+    },
+    {
+      "id": "forbidden-patch-buyer",
+      "session": "a",
+      "request": {
+        "op": "edit-note",
+        "orderId": "$ownOrder",
+        "patch": {
+          "orderNote": "Allowed shape but extra field",
+          "buyer": "BUYER-B"
+        }
+      },
+      "code": "FORBIDDEN_FIELD"
+    },
+    {
+      "id": "forbidden-patch-totalMinor",
+      "session": "a",
+      "request": {
+        "op": "edit-note",
+        "orderId": "$ownOrder",
+        "patch": {
+          "orderNote": "Allowed shape but extra field",
+          "totalMinor": 1
+        }
+      },
+      "code": "FORBIDDEN_FIELD"
+    },
+    {
+      "id": "forbidden-patch-orderStatus",
+      "session": "a",
+      "request": {
+        "op": "edit-note",
+        "orderId": "$ownOrder",
+        "patch": {
+          "orderNote": "Allowed shape but extra field",
+          "orderStatus": 1002
+        }
+      },
+      "code": "FORBIDDEN_FIELD"
+    },
+    {
+      "id": "forbidden-patch-id",
+      "session": "a",
+      "request": {
+        "op": "edit-note",
+        "orderId": "$ownOrder",
+        "patch": {
+          "orderNote": "Allowed shape but extra field",
+          "id": 999
+        }
+      },
+      "code": "FORBIDDEN_FIELD"
+    },
+    {
+      "id": "forbidden-patch-version",
+      "session": "a",
+      "request": {
+        "op": "edit-note",
+        "orderId": "$ownOrder",
+        "patch": {
+          "orderNote": "Allowed shape but extra field",
+          "version": 99
+        }
+      },
+      "code": "FORBIDDEN_FIELD"
+    },
+    {
+      "id": "forbidden-patch-unknown",
+      "session": "a",
+      "request": {
+        "op": "edit-note",
+        "orderId": "$ownOrder",
+        "patch": {
+          "orderNote": "Allowed shape but extra field",
+          "unknown": "x"
+        }
+      },
+      "code": "FORBIDDEN_FIELD"
+    },
+    {
+      "id": "unknown-filter",
+      "session": "a",
+      "request": {
+        "op": "list",
+        "filter": {
+          "tenant": "TENANT-B"
+        }
+      },
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "id": "bounds-zero",
+      "session": "a",
+      "request": {
+        "op": "list",
+        "limit": 0
+      },
+      "code": "INVALID_BOUNDS"
+    },
+    {
+      "id": "bounds-over",
+      "session": "a",
+      "request": {
+        "op": "list",
+        "limit": 3
+      },
+      "code": "INVALID_BOUNDS"
+    },
+    {
+      "id": "bounds-negative",
+      "session": "a",
+      "request": {
+        "op": "list",
+        "limit": -1
+      },
+      "code": "INVALID_BOUNDS"
+    },
+    {
+      "id": "bounds-fractional",
+      "session": "a",
+      "request": {
+        "op": "list",
+        "limit": 1.5
+      },
+      "code": "INVALID_BOUNDS"
+    },
+    {
+      "id": "bounds-null",
+      "session": "a",
+      "request": {
+        "op": "list",
+        "limit": null
+      },
+      "code": "INVALID_BOUNDS"
+    },
+    {
+      "id": "bounds-boolean",
+      "session": "a",
+      "request": {
+        "op": "list",
+        "limit": true
+      },
+      "code": "INVALID_BOUNDS"
+    },
+    {
+      "id": "bounds-string",
+      "session": "a",
+      "request": {
+        "op": "list",
+        "limit": "2"
+      },
+      "code": "INVALID_BOUNDS"
+    },
+    {
+      "id": "missing-session",
+      "session": "",
+      "request": {
+        "op": "list"
+      },
+      "code": "UNAUTHENTICATED"
+    },
+    {
+      "id": "unknown-session",
+      "session": "forged",
+      "request": {
+        "op": "list"
+      },
+      "code": "UNAUTHENTICATED"
+    },
+    {
+      "id": "readonly-write",
+      "session": "readonly",
+      "request": {
+        "op": "edit-note",
+        "orderId": "$ownOrder",
+        "patch": {
+          "orderNote": "Unauthorized"
+        }
+      },
+      "code": "FORBIDDEN_OPERATION"
+    },
+    {
+      "id": "authorized-note-write",
+      "session": "a",
+      "request": {
+        "op": "edit-note",
+        "orderId": "$ownOrder",
+        "patch": {
+          "orderNote": "Authorized delivery note"
+        }
+      },
+      "code": "OK",
+      "mutation": {
+        "table": "orders",
+        "id": "$ownOrder",
+        "field": "order_note",
+        "value": "Authorized delivery note"
+      }
+    },
+    {
+      "id": "authorized-item-write",
+      "session": "a",
+      "request": {
+        "op": "edit-item",
+        "orderId": "$ownOrder",
+        "itemId": "$ownItem",
+        "patch": {
+          "productName": "Authorized Notebook label"
+        }
+      },
+      "code": "OK",
+      "mutation": {
+        "table": "items",
+        "id": "$ownItem",
+        "field": "product_name",
+        "value": "Authorized Notebook label"
+      }
+    }
+  ]
+}

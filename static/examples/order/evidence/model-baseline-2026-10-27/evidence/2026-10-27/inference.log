@@ -1,0 +1,49 @@
+model input: static/examples/order/model.xml
+using https://api.teaql.io/latest/generate
+## ❌ Bad Request (400)
+
+A bad request error occurred during code generation:
+
+```
+Invalid or unsupported scope requested.
+
+Requested scope: inference
+
+Supported scopes:
+  - data-design
+  - doc
+  - dotnet-app-console
+  - dotnet-lib-core
+  - dotnet-web-aspnet
+  - frontend
+  - golang-app-console
+  - golang-lib-core
+  - golang-web-gin
+  - inference-accepted-constraints
+  - inference-check-constraint-candidates
+  - inference-constraint-candidates
+  - java-app-console
+  - java-lib-core
+  - java-web-micronaut
+  - java-web-quarkus
+  - java-web-spring-boot
+  - model-view
+  - python-app-console
+  - python-lib-core
+  - python-web-fastapi
+  - rust-app-console
+  - rust-lib-core
+  - rust-lib-inference
+  - rust-web-axum
+  - rust-web-topcoat
+  - swift-app-console
+  - swift-lib-core
+  - tool
+  - typescript-app-console
+  - typescript-app-expo
+  - typescript-lib-core
+  - typescript-node-lib-core
+  - typescript-web-hono
+```
+
+Please check the server logs for more details.

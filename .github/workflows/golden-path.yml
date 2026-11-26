@@ -1,0 +1,198 @@
+name: TeaQL Golden Path — seven-runtime School SQLite
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  school:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {language: java, suite: basic, os: ubuntu-latest}
+          - {language: rust, suite: basic, os: ubuntu-latest}
+          - {language: typescript, suite: basic, os: ubuntu-latest}
+          - {language: python, suite: basic, os: ubuntu-latest}
+          - {language: go, suite: basic, os: ubuntu-latest}
+          - {language: dotnet, suite: basic, os: ubuntu-latest}
+          - {language: swift, suite: basic, os: macos-latest}
+          - {language: java, suite: advanced, os: ubuntu-latest}
+          - {language: rust, suite: advanced, os: ubuntu-latest}
+          - {language: typescript, suite: advanced, os: ubuntu-latest}
+          - {language: python, suite: advanced, os: ubuntu-latest}
+          - {language: go, suite: advanced, os: ubuntu-latest}
+          - {language: dotnet, suite: advanced, os: ubuntu-latest}
+          - {language: swift, suite: advanced, os: macos-latest}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      # v0.3.1 lacks the internal-ID APIs emitted by the deployed generator.
+      # Keep this source qualification until a released consumer passes the gate.
+      - name: Check out Go runtime — WORKSPACE / RELEASE PENDING
+        if: matrix.language == 'go'
+        uses: actions/checkout@v7
+        with:
+          repository: teaql/teaql-golang
+          ref: aed59b7babb30008e22a95f1234785d57f1797d2
+          path: runtimes/teaql-golang
+          persist-credentials: false
+      - name: Check out TypeScript runtime — WORKSPACE / RELEASE PENDING
+        if: matrix.language == 'typescript' && matrix.suite == 'advanced'
+        uses: actions/checkout@v7
+        with:
+          repository: teaql/teaql-ts
+          ref: e87b5d843a1bc2ae5f677f402b6b3177a7d40b50
+          path: runtimes/teaql-ts
+          persist-credentials: false
+      - name: Apply the recorded TypeScript deletion fix
+        if: matrix.language == 'typescript' && matrix.suite == 'advanced'
+        run: git -C runtimes/teaql-ts apply "$PWD/static/examples/school/advanced/runtime-fixes/typescript-deleted-rows.patch"
+      - name: Apply the recorded Go relation isolation fix
+        if: matrix.language == 'go' && matrix.suite == 'advanced'
+        run: git -C runtimes/teaql-golang apply "$PWD/static/examples/school/advanced/runtime-fixes/go-relation-query-isolation.patch"
+      - name: Check out rust pagination runtime — WORKSPACE / RELEASE PENDING
+        if: matrix.language == 'rust' && matrix.suite == 'advanced'
+        uses: actions/checkout@v7
+        with:
+          repository: teaql/teaql-rs
+          ref: 12e3de7d99b6de16646bd353df7d52299743f176
+          path: runtimes/teaql-rs
+          persist-credentials: false
+      - name: Apply recorded rust pagination repair
+        if: matrix.language == 'rust' && matrix.suite == 'advanced'
+        run: git -C runtimes/teaql-rs apply "$PWD/static/examples/school/advanced/runtime-fixes/rust-continuous-observation.patch"
+      - name: Check out python pagination runtime — WORKSPACE / RELEASE PENDING
+        if: matrix.language == 'python' && matrix.suite == 'advanced'
+        uses: actions/checkout@v7
+        with:
+          repository: teaql/teaql-python
+          ref: f216497a51aa5fb4eea0c2894c680ca8acad7904
+          path: runtimes/teaql-python
+          persist-credentials: false
+      - name: Apply recorded python pagination repair
+        if: matrix.language == 'python' && matrix.suite == 'advanced'
+        run: git -C runtimes/teaql-python apply "$PWD/static/examples/school/advanced/runtime-fixes/python-continuous-pagination.patch"
+      - name: Check out dotnet pagination runtime — WORKSPACE / RELEASE PENDING
+        if: matrix.language == 'dotnet' && matrix.suite == 'advanced'
+        uses: actions/checkout@v7
+        with:
+          repository: teaql/teaql-dotnet
+          ref: f3658d320215f5655aacdb7f028da42499649c8d
+          path: runtimes/teaql-dotnet
+          persist-credentials: false
+      - name: Apply recorded dotnet pagination repair
+        if: matrix.language == 'dotnet' && matrix.suite == 'advanced'
+        run: git -C runtimes/teaql-dotnet apply "$PWD/static/examples/school/advanced/runtime-fixes/dotnet-continuous-pagination.patch"
+      - name: Apply Go ID-set observation repair
+        if: matrix.language == 'go' && matrix.suite == 'advanced'
+        run: git -C runtimes/teaql-golang apply "$PWD/static/examples/school/advanced/runtime-fixes/go-id-set-observation.patch"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-java@v6
+        if: matrix.language == 'java'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-go@v6
+        if: matrix.language == 'go'
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - uses: actions/setup-dotnet@v5
+        if: matrix.language == 'dotnet'
+        with:
+          dotnet-version: '8.0.x'
+      - name: Install TeaQL client and Rust toolchain
+        run: |
+          rustup toolchain install nightly --profile minimal
+          rustup default nightly
+          cargo install cargo-teaql --version 2.0.14 --locked
+      - name: Generate, build and verify School
+        if: matrix.language != 'go' && (matrix.suite != 'advanced' || matrix.language == 'java' || matrix.language == 'swift')
+        run: node scripts/school-examples.mjs --suite '${{ matrix.suite }}' --language '${{ matrix.language }}' --output artifacts/school
+      - name: Generate, build and verify Go School — WORKSPACE / RELEASE PENDING
+        if: matrix.language == 'go'
+        run: |
+          node scripts/school-examples.mjs --suite '${{ matrix.suite }}' --language go --go-runtime "$PWD/runtimes/teaql-golang" --output artifacts/school
+          echo 'Go: **WORKSPACE PASS — RELEASE PENDING** (base aed59b7babb30008e22a95f1234785d57f1797d2; the advanced suite also applies the recorded relation-isolation and ID-set observation patches). This does not certify the published runtime.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Generate, build and verify TypeScript School — WORKSPACE / RELEASE PENDING
+        if: matrix.language == 'typescript' && matrix.suite == 'advanced'
+        run: |
+          node scripts/school-examples.mjs --suite advanced --language typescript --typescript-runtime "$PWD/runtimes/teaql-ts" --output artifacts/school
+          echo 'TypeScript: **WORKSPACE PASS — RELEASE PENDING** (e87b5d8 + recorded deletion fix). Published 0.3.1 is not certified.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Test TypeScript deletion and relation contracts
+        if: matrix.language == 'typescript' && matrix.suite == 'advanced'
+        run: npm --prefix runtimes/teaql-ts test -- --runInBand tests/sql-deleted-rows.test.ts tests/sqlite-bootstrap.test.ts tests/sql-relation.test.ts
+      - name: Test Go filtered relation isolation — WORKSPACE / RELEASE PENDING
+        if: matrix.language == 'go' && matrix.suite == 'advanced'
+        env:
+          GOWORK: 'off'
+        run: go -C runtimes/teaql-golang test -race ./core ./runtime ./provider/sqlite -count=1
+      - name: Verify Go runtime and owning workspace School example
+        if: matrix.language == 'go' && matrix.suite == 'basic'
+        shell: bash
+        env:
+          GOWORK: 'off'
+        run: |
+          mkdir -p artifacts/school/workspace-contract
+          go -C runtimes/teaql-golang test -race ./runtime -count=1 2>&1 | tee artifacts/school/workspace-contract/runtime.log
+          go -C runtimes/teaql-golang/examples/school-management test -race ./... -count=1 2>&1 | tee artifacts/school/workspace-contract/school.log
+          TMPDIR="$PWD/artifacts/school/workspace-contract" bash runtimes/teaql-golang/scripts/verify-school-bootstrap-example.sh
+      - name: Generate, build and verify rust advanced scenarios — WORKSPACE / RELEASE PENDING
+        if: matrix.language == 'rust' && matrix.suite == 'advanced'
+        run: |
+          node scripts/school-examples.mjs --suite advanced --language rust --rust-runtime "$PWD/runtimes/teaql-rs" --output artifacts/school
+          echo 'rust: WORKSPACE PASS — RELEASE PENDING; see retained source and artifact identity.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Generate, build and verify python advanced scenarios — WORKSPACE / RELEASE PENDING
+        if: matrix.language == 'python' && matrix.suite == 'advanced'
+        run: |
+          node scripts/school-examples.mjs --suite advanced --language python --python-runtime "$PWD/runtimes/teaql-python" --output artifacts/school
+          echo 'python: WORKSPACE PASS — RELEASE PENDING; see retained source and artifact identity.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Generate, build and verify dotnet advanced scenarios — WORKSPACE / RELEASE PENDING
+        if: matrix.language == 'dotnet' && matrix.suite == 'advanced'
+        run: |
+          node scripts/school-examples.mjs --suite advanced --language dotnet --dotnet-runtime "$PWD/runtimes/teaql-dotnet" --output artifacts/school
+          echo 'dotnet: WORKSPACE PASS — RELEASE PENDING; see retained source and artifact identity.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain evidence including failures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: school-${{ matrix.suite }}-${{ matrix.language }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            artifacts/school/*.json
+            artifacts/school/*.xml
+            artifacts/school/*.md
+            artifacts/school/*.log
+            artifacts/school/*/*.json
+            artifacts/school/*/*.sqlite
+            artifacts/school/*-barrier-*/*.ready
+            artifacts/school/*-barrier-*/release
+            artifacts/school/*/assist/*.md
+            artifacts/school/*/*/Cargo.lock
+            artifacts/school/*/*/Cargo.toml
+            artifacts/school/*/*/package-lock.json
+            artifacts/school/*/*/package.json
+            artifacts/school/*/*/*.tgz
+            artifacts/school/*/runtime-workspace-*/**/*.whl
+            artifacts/school/*/runtime-workspace-*/feed/*.nupkg
+            artifacts/school/*/runtime-workspace-*/cargo.toml
+            artifacts/school/*/*/go.mod
+            artifacts/school/*/*/go.sum
+            artifacts/school/*/*/go.work
+            artifacts/school/*/*/go.work.sum
+            artifacts/school/*/*/Package.resolved
+            artifacts/school/*/*/Package.swift
+            artifacts/school/*/*/pyproject.toml
+            artifacts/school/*/*/pom.xml
+            artifacts/school/*/*/lib/pom.xml
+            artifacts/school/*/*/obj/project.assets.json
+            artifacts/school/workspace-contract/
+          retention-days: 30

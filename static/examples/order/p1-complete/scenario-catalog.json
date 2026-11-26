@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {"id":"explicit-item-removal","title":"Explicit line removal","priority":"P1","modelRequirement":"v1","acceptance":"A filtered projection never deletes omitted items. Explicitly soft-delete SKU-PEN with order total 2500 in one transaction; retain tombstone version -2, reject stale deletion with full rollback, and verify fresh normal/deleted-only reads."},
+    {"id":"state-transitions","title":"Confirm and cancel an order","priority":"P1","modelRequirement":"v1","acceptance":"Verify all nine DRAFT/CONFIRMED/CANCELLED pairs: allow only DRAFT to CONFIRMED or CANCELLED and CONFIRMED to CANCELLED. Reject repeated states, unknown targets and edits outside DRAFT; preserve amounts, items and unrelated rows."}
+  ],
+  "removal": {"target":"ORD-2026-1001","sku":"SKU-PEN","expectedTotalMinor":2500,"tombstoneVersion":-2,"omissionNote":"Edited through an item preview","winnerLabel":"Pen (concurrent winner)"},
+  "allowedTransitions": [[1001,1002],[1001,1003],[1002,1003]],
+  "states": {"DRAFT":1001,"CONFIRMED":1002,"CANCELLED":1003},
+  "repeatedStatePolicy": "reject without writing",
+  "auditReasons": {"omission":"Edit Order note without replacing its item collection","removal":"Remove Order line and recompute total atomically","winner":"Advance Order item before stale deletion probe","transition":"Apply an allowed Order status transition"}
+}

@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import {gzipSync} from 'node:zlib';
+import {stressReceiptPath,validateStressRun,validateStressReceipt} from './order-stress-contract.mjs';import {faultsReceiptPath} from './order-faults-contract.mjs';import {nativeRuntimeIds} from './order-native-contract.mjs';
+const site=path.resolve(import.meta.dirname,'..'),base='static/examples/order/p2-stress',read=f=>JSON.parse(fs.readFileSync(f)),hash=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex'),target=path.join(site,stressReceiptPath);
+if(process.argv.includes('--check')){validateStressReceipt(read(target),site);console.log('Order sustained concurrency: 7/7, 13,951 operations, 77 database snapshots, 49 writer probes. All historical scopes retained.');}
+else{
+ assert(!fs.existsSync(target),'Never overwrite a dated receipt');const source=path.resolve(process.argv[2]||'artifacts/order-stress/2026-10-28'),previous=read(path.join(site,faultsReceiptPath));
+ const r={schemaVersion:1,stage:'order-p2-stress-native-sqlite-verified',verifiedAt:new Date().toISOString(),passedAssertions:7,totalAssertions:7,passedDatabases:7,businessOperations:13951,databaseCheckpoints:77,lockProbes:49,provider:'SQLite',freshOnlineEvaluation:false,freshGeneration:false,onlineModelTransmission:false,previousBaseline:{path:faultsReceiptPath,sha256:hash(path.join(site,faultsReceiptPath))},schoolBaseline:previous.schoolBaseline,coreBaseline:previous.coreBaseline,logDirectory:base+'/evidence/native-2026-10-28',inputs:{},evidence:{},databaseFiles:{},runtimes:{}};
+ for(const language of nativeRuntimeIds){const key=language==='go'?'golang':language,dir=path.join(source,key),build=read(path.join(dir,'stress-build.json')),verification=read(path.join(dir,'stress-verification.json'));validateStressRun(build,verification,{readLog:f=>fs.readFileSync(path.join(source,f)),readFile:f=>fs.readFileSync(path.join(dir,f))},language);
+  for(const[file,digest]of Object.entries(build.inputs)){assert.equal(hash(path.join(site,file)),digest);r.inputs[file]=digest;}for(const[file,digest]of Object.entries(build.applicationSources)){const name=base+`/native/${language}/${file}`;assert.equal(hash(path.join(site,name)),digest);r.inputs[name]=digest;}
+  r.runtimes[language]={generation:read(path.join(dir,'generation.json')),build,verification};
+ }
+ const capture=(from,name,compress=false)=>{const file=path.join(site,r.logDirectory,name+(compress?'.gz':''));fs.mkdirSync(path.dirname(file),{recursive:true});const bytes=fs.readFileSync(from);fs.writeFileSync(file,compress?gzipSync(bytes,{level:9}):bytes);r.evidence[path.relative(site,file)]=hash(file);};
+ // Keep all attempts, failures and smoke runs, with byte-exact decompressed command output.
+ for(const name of fs.readdirSync(source))if(/^stress-.*\.(log|json)$/.test(name))capture(path.join(source,name),name,name.endsWith('.log'));
+ for(const language of nativeRuntimeIds){const key=language==='go'?'golang':language,dir=path.join(source,key);for(const name of fs.readdirSync(dir))if(name.startsWith('stress-rounds-')){
+  const from=path.join(dir,name),protocol={};
+  if(name===r.runtimes[language].verification.folder){const file=key+'/'+name+'/stress.sqlite';capture(path.join(from,'stress.sqlite'),file,true);r.databaseFiles[language]=r.logDirectory+'/'+file+'.gz';}const visit=(folder,prefix='')=>{for(const item of fs.readdirSync(folder,{withFileTypes:true})){const file=path.join(folder,item.name),relative=path.posix.join(prefix,item.name);if(item.isDirectory())visit(file,relative);else if(!/sqlite/.test(item.name))protocol[relative]=fs.readFileSync(file,'utf8');}};visit(from);
+  const file=path.join(site,r.logDirectory,key,name,'protocol.json.gz');fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,gzipSync(Buffer.from(JSON.stringify(protocol)),{level:9}));r.evidence[path.relative(site,file)]=hash(file);
+ }else if(/^stress-.*\.json$/.test(name)||['generation.json','generated-files.json'].includes(name))capture(path.join(dir,name),key+'/'+name);}
+ const bind=folder=>{for(const item of fs.readdirSync(folder,{withFileTypes:true})){const file=path.join(folder,item.name);if(item.isDirectory())bind(file);else r.inputs[path.relative(site,file)]=hash(file);}};bind(path.join(site,base,'discovery'));
+ for(const file of ['scripts/order-stress-contract.mjs','scripts/write-order-stress-evidence.mjs',base+'/execution-notes.json'])r.inputs[file]=hash(path.join(site,file));
+ validateStressReceipt(r,site);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,JSON.stringify(r,null,2)+'\n');console.log('Wrote '+stressReceiptPath+' · 7/7 sustained concurrency scopes.');
+}

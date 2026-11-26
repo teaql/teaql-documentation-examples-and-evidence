@@ -1,0 +1,401 @@
+{
+  "query": {
+    "pagination": {
+      "names": [
+        "Riverside Primary School",
+        "West Primary School"
+      ],
+      "total": 3
+    },
+    "relations": {
+      "school": "Riverside Primary School",
+      "type": "PRIMARY",
+      "platform": "Campus Learning Platform"
+    },
+    "groups": [
+      {
+        "type": 1001,
+        "count": 3,
+        "total": 1600,
+        "average": 533.3333333333334
+      },
+      {
+        "type": 1002,
+        "count": 2,
+        "total": 1700,
+        "average": 850
+      }
+    ],
+    "relation-metrics": {
+      "PRIMARY": {
+        "count": 3,
+        "total": 1600
+      },
+      "SECONDARY": {
+        "count": 2,
+        "total": 1700
+      }
+    },
+    "facets": {
+      "includeAll": {
+        "PRIMARY": 1,
+        "SECONDARY": 0
+      },
+      "matchedOnly": {
+        "PRIMARY": 1
+      },
+      "platforms": {
+        "Campus Learning Platform": 1
+      },
+      "rows": [
+        "Riverside Primary School"
+      ]
+    },
+    "top-n": {
+      "PRIMARY": [
+        "Riverside Primary School",
+        "West Primary School"
+      ],
+      "SECONDARY": [
+        "Lakeside Secondary School",
+        "Hill Secondary School"
+      ]
+    },
+    "page-boundaries": {
+      "pages": [
+        [
+          "Lakeside Secondary School",
+          "Riverside Primary School"
+        ],
+        [
+          "Hill Secondary School",
+          "West Primary School"
+        ],
+        [
+          "North Primary School"
+        ],
+        []
+      ],
+      "totals": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "empty-page": {
+      "names": [],
+      "total": 0
+    },
+    "empty-facets": {
+      "includeAll": {
+        "PRIMARY": 0,
+        "SECONDARY": 0
+      },
+      "matchedOnly": {},
+      "platforms": {},
+      "rows": []
+    },
+    "relation-predicates": {
+      "matching": [
+        "North Primary School",
+        "Riverside Primary School",
+        "West Primary School"
+      ],
+      "excluding": [
+        "Hill Secondary School",
+        "Lakeside Secondary School"
+      ],
+      "nested": [
+        "North Primary School",
+        "Riverside Primary School",
+        "West Primary School"
+      ]
+    },
+    "filtered-children": {
+      "PRIMARY": [],
+      "SECONDARY": [
+        "Hill Secondary School"
+      ]
+    },
+    "filtered-groups": [
+      {
+        "type": 1001,
+        "count": 2,
+        "total": 1300,
+        "average": 650
+      },
+      {
+        "type": 1002,
+        "count": 1,
+        "total": 1200,
+        "average": 1200
+      }
+    ],
+    "blank-intent": {
+      "blankComment": true,
+      "blankPurpose": true
+    },
+    "continuous-ascending": {
+      "pages": [
+        [
+          "Riverside Primary School",
+          "North Primary School"
+        ],
+        [
+          "West Primary School",
+          "Lakeside Secondary School"
+        ],
+        [
+          "Hill Secondary School"
+        ]
+      ],
+      "plans": [
+        "OFFSET_FALLBACK:FIRST_PAGE",
+        "CURSOR_SEEK",
+        "CURSOR_SEEK"
+      ]
+    },
+    "continuous-descending": {
+      "pages": [
+        [
+          "Hill Secondary School",
+          "Lakeside Secondary School"
+        ],
+        [
+          "West Primary School",
+          "North Primary School"
+        ],
+        [
+          "Riverside Primary School"
+        ]
+      ],
+      "plans": [
+        "OFFSET_FALLBACK:FIRST_PAGE",
+        "CURSOR_SEEK",
+        "CURSOR_SEEK"
+      ]
+    },
+    "continuous-cache-miss": {
+      "pages": [
+        [
+          "West Primary School",
+          "Lakeside Secondary School"
+        ],
+        [
+          "Hill Secondary School"
+        ]
+      ],
+      "plans": [
+        "OFFSET_FALLBACK:CACHE_MISS",
+        "CURSOR_SEEK"
+      ]
+    },
+    "id-set-jump": {
+      "pages": [
+        [
+          "North Primary School"
+        ],
+        [
+          "Lakeside Secondary School",
+          "Riverside Primary School"
+        ],
+        [
+          "Hill Secondary School",
+          "West Primary School"
+        ],
+        []
+      ],
+      "plans": [
+        "ID_SET_BUILD",
+        "ID_SET_HIT",
+        "ID_SET_HIT",
+        "ID_SET_HIT"
+      ],
+      "totals": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "observedCounts": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "id-set-empty": {
+      "pages": [
+        [],
+        []
+      ],
+      "plans": [
+        "ID_SET_BUILD",
+        "ID_SET_HIT"
+      ],
+      "totals": [
+        0,
+        0
+      ],
+      "observedCounts": [
+        0,
+        0
+      ]
+    },
+    "id-set-overflow": {
+      "pages": [
+        [
+          "Hill Secondary School",
+          "West Primary School"
+        ]
+      ],
+      "plans": [
+        "ID_SET_FALLBACK_LIMIT_EXCEEDED"
+      ],
+      "totals": [
+        5
+      ],
+      "observedCounts": [
+        4
+      ]
+    },
+    "id-set-isolation": {
+      "pages": [
+        [
+          "Lakeside Secondary School",
+          "Riverside Primary School"
+        ],
+        [
+          "Lakeside Secondary School"
+        ],
+        [
+          "Lakeside Secondary School",
+          "Riverside Primary School"
+        ]
+      ],
+      "plans": [
+        "ID_SET_BUILD",
+        "ID_SET_BUILD",
+        "ID_SET_HIT"
+      ],
+      "totals": [
+        4,
+        1,
+        4
+      ],
+      "observedCounts": [
+        4,
+        1,
+        4
+      ]
+    }
+  },
+  "update": {
+    "update": {
+      "before": 1,
+      "after": 2,
+      "capacity": 950
+    },
+    "stale-write": {
+      "rejected": true
+    }
+  },
+  "read-update": {
+    "read-update": {
+      "capacity": 950,
+      "version": 2
+    }
+  },
+  "delete": {
+    "delete": {
+      "visible": 0
+    }
+  },
+  "read-delete": {
+    "read-delete": {
+      "visible": 0,
+      "deleted": 1
+    },
+    "deleted-groups": [
+      {
+        "type": 1001,
+        "count": 3,
+        "total": 1750,
+        "average": 583.3333333333334
+      },
+      {
+        "type": 1002,
+        "count": 1,
+        "total": 1200,
+        "average": 1200
+      }
+    ],
+    "deleted-metrics": {
+      "PRIMARY": {
+        "count": 3,
+        "total": 1750
+      },
+      "SECONDARY": {
+        "count": 1,
+        "total": 1200
+      }
+    },
+    "deleted-facets": {
+      "includeAll": {
+        "PRIMARY": 3,
+        "SECONDARY": 1
+      },
+      "matchedOnly": {
+        "PRIMARY": 3,
+        "SECONDARY": 1
+      },
+      "platforms": {
+        "Campus Learning Platform": 4
+      },
+      "rows": [
+        "Lakeside Secondary School",
+        "Riverside Primary School"
+      ]
+    },
+    "deleted-children": {
+      "PRIMARY": [
+        "Riverside Primary School",
+        "West Primary School"
+      ],
+      "SECONDARY": [
+        "Lakeside Secondary School"
+      ]
+    },
+    "deleted-child-tombstones": {
+      "PRIMARY": [],
+      "SECONDARY": [
+        "Hill Secondary School"
+      ]
+    }
+  },
+  "transaction": {
+    "transaction-commit": {
+      "rejected": false
+    },
+    "transaction-rollback": {
+      "rejected": true
+    },
+    "concurrent-same": {
+      "committed": 1,
+      "conflicts": 1,
+      "observedVersions": [
+        1,
+        1
+      ]
+    },
+    "concurrent-distinct": {
+      "committed": 2,
+      "conflicts": 0,
+      "observedVersions": [
+        1,
+        1
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+diff --git a/generator/src/main/resources/generator/golang-app-console/AGENTS.md.stg b/generator/src/main/resources/generator/golang-app-console/AGENTS.md.stg
+index 6b8ef4fe..2bf01599 100644
+--- a/generator/src/main/resources/generator/golang-app-console/AGENTS.md.stg
++++ b/generator/src/main/resources/generator/golang-app-console/AGENTS.md.stg
+@@ -1,14 +1,14 @@
+ index(domain) ::= <<
+ \<!-- DISCARD_BLOCK: phase_modeling --\>
+ 
+-# TeaQL Rust Agent Instructions
++# TeaQL Go Agent Instructions
+ 
+ > [!WARNING]
+ > **IGNORE GENERIC ORM EXPERIENCE**
+ >
+ > Do **not** use pre-trained habits from data-access frameworks, ORMs, or database integration libraries.
+ >
+-> Do **not** use SeaORM, Diesel, SQLx, rbatis, or similar frameworks.
++> Do **not** replace generated TeaQL persistence with an ORM or custom repository.
+ >
+ > Do **not** write raw SQL, DAOs, Repository implementations, or custom persistence layers.
+ >
+@@ -19,7 +19,7 @@ index(domain) ::= <<
+ To get the exact API usage and query examples for the entity you are working on, execute the following command:
+ 
+ ```bash
+-cargo teaql --input models/<domain.name>.xml rust-assist-[action]/[entity-name]
++cargo teaql --input models/<domain.name>.xml golang-assist-[action]/[entity-name]
+ ```
+ 
+ > `models/<domain.name>.xml` is the default model path. If the model file is located elsewhere, adjust the `--input` path to match the actual file location in this project.
+@@ -28,11 +28,11 @@ Replace `[action]` with one of the following:
+ 
+ | action | when-to-use |
+ |--------|-------------|
+-| query | Read/find records from the database using Q:: |
++| query | Read/find records from the database using the generated Q facade |
+ | create | Insert a new record into the database |
+ | update | Modify and save an existing record |
+ | delete | Remove or soft-delete a record |
+-| expression | Safely extract nested relation values using E:: |
++| expression | Safely extract values using generated expression constructors |
+ | list-page | Implement a paginated query returning SmartList |
+ | debug | View instructions for enabling SQL logging and debugging |
+ 
+@@ -47,6 +47,11 @@ Once the command succeeds, read its output. Use the printed code as a template t
+ 
+ If the command cannot be executed, stop and report the missing context. Do not invent APIs.
+ 
++Request entity/action Assist first, then field-level query Assist for fields being used.
++Keep generated libraries unchanged; never inspect or search generated source to discover
++APIs. Report MISSING_ASSIST with the exact entity, action, field and compiler diagnostic.
++Use one trusted context, bounded queries with comment and purpose, and audited saves.
++
+ ## Additional References
+ 
+ Read these only when the task requires them:

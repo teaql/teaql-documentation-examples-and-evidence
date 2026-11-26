@@ -1,0 +1,42 @@
+{
+  "status": "workspace-pending-release",
+  "baselineSource": {
+    "kind": "workspace",
+    "path": "/private/tmp/teaql-school-tools/teaql-dotnet",
+    "commit": "f3658d320215f5655aacdb7f028da42499649c8d",
+    "dirty": true,
+    "sourceSha256": "3a7375b76d6949fe25a0ac88ebe1986eb548b0ac13ee8a38d16c5666d68e7ad5"
+  },
+  "repairedSource": {
+    "kind": "workspace",
+    "path": "/private/tmp/teaql-school-tools/teaql-dotnet",
+    "commit": "f3658d320215f5655aacdb7f028da42499649c8d",
+    "dirty": true,
+    "sourceSha256": "8a6098ba587e96c0a25d79be449ef02bf70b35367f2f05dc47f8276d55cb26a7"
+  },
+  "reason": "Compound filter record ToString omitted List<Expr> operands, causing retained-set and cursor key collisions. Serialize typed condition trees and structured key components.",
+  "sources": [
+    {
+      "source": "src/TeaQL.Runtime/RuntimeDataService.cs",
+      "copy": "dotnet-source/RuntimeDataService.cs",
+      "sha256": "73232f6bf1d57699876b26008e3b16ae4fa51dc89dee9d9e770cfba67ecc1dd6"
+    },
+    {
+      "source": "src/TeaQL.Runtime.Tests/IdSetPaginationTests.cs",
+      "copy": "dotnet-source/IdSetPaginationTests.cs",
+      "sha256": "a63f73a082336bf92644ff83ff14d9cfb4e1f180c31af42ea6e5e0494d7c3829"
+    }
+  ],
+  "patch": "dotnet-insights.patch",
+  "patchSha256": "09007a81b7ff10c9291bf0ff454a08da06468a25983c9e8f0fbc9039aca474a6",
+  "testLog": "dotnet-pagination-tests-final.log",
+  "testLogSha256": "b3a9afae53dbee477fef8b2a3e0f216eee9e9f0ed7a7136018cb419f1757b680",
+  "tests": {
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0
+  },
+  "failedAttempt": "dotnet/insights-verification-1793111290527.json",
+  "failedAttemptSha256": "bd7200da2ca7c9d2dcfb1614c2a5d9355accdb24a42b003b6a6bf0d785ee4ab5",
+  "nativeConfirmation": "Independent SQLite buyer isolation and all seventeen Order cases are required by the final receipt."
+}

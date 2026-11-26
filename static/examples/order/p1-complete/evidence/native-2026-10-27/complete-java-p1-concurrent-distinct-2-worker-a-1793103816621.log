@@ -1,0 +1,19 @@
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Oct 27, 2026 8:23:37 PM io.teaql.runtime.TelemetryStartup notice
+INFO: TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+TeaQL schema ensured explicitly.
+TeaQL Console Application Started!
+[TeaQL SQL][query][16932us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Load complete Order before write barrier purpose=Retain original version for concurrent note update auditReason= traceChain=[0:PURPOSE:CustomerOrder=Retain original version for concurrent note update -> 1:COMMENT:CustomerOrder=Load complete Order before write barrier] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, commerce_platform, order_status, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version FROM customer_order_data WHERE (version > 0) AND (order_number = 'ORD-2026-1001') LIMIT 2 OFFSET 0
+[TeaQL MUTATION GOVERNANCE][MUTATION-POLICY-001] request=CustomerOrder.saveGraph execution=83637a72-b9fa-4e0b-9407-9e2fc0e63a28 policy=none approval=NOT_APPLICABLE
+[TeaQL SQL][mutation][13007us] 1 rows affected outcome=success batchOutcome=not_applicable comment= purpose= auditReason=Revise Order note with optimistic version traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:update=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#1=Revise Order note with optimistic version]
+SQL: -- TeaQL PLAIN
+UPDATE customer_order_data SET order_note = 'Delivery note from writer A' , update_time = '2026-10-27 20:23:37.911876' , version = 2 WHERE id = 1 AND version = 1
+[TeaQL SQL][query][807us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Revise Order note with optimistic version purpose=runtime: read authoritative persisted mutation result auditReason=Revise Order note with optimistic version traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#1=Revise Order note with optimistic version]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 1
+ORDER_WORKER {"worker":"a","target":"ORD-2026-1001","note":"Delivery note from writer A","pid":16699,"observedVersion":1,"observedNote":"Leave at reception","outcome":"committed","conflictReason":""}
+ORDER_OK phase=worker

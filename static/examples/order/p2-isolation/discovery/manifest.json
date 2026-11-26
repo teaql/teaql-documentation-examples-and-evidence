@@ -1,0 +1,1364 @@
+{
+  "mode": "local-evaluation-generation-and-assist",
+  "modelSha256": "0b58f5ba0c8d2a9afbb8977659bd8ac5d3425d9a8609bc1a102fd49ac17e1009",
+  "freshOnlineEvaluation": false,
+  "generatorCommit": "54f1f9c6f4cf9c651f7fa6419413baadc4f6bc17",
+  "generatorDirty": true,
+  "qualification": "workspace-tested-pending-generator-deployment",
+  "log": "final-local-generation.log",
+  "logSha256": "d0aa721b44ebce13ddf3d3df6d7c34d55a0008e1a3fe9200d960c6ab6525f5c3",
+  "tests": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sources": [
+    {
+      "source": "generator/src/test/java/com/skynet/codegenerator/OrderIsolationLocalGenerationTest.java",
+      "copy": "generator-source/test/java/com/skynet/codegenerator/OrderIsolationLocalGenerationTest.java",
+      "sha256": "5ab95b1c8071f171e9121b0a3c22a797f342f0640ed1f89f7576c6efab14356b"
+    },
+    {
+      "source": "generator/src/main/resources/generator/typescript-assist-query/field.md.stg",
+      "copy": "generator-source/main/resources/generator/typescript-assist-query/field.md.stg",
+      "sha256": "c79e4bcf938c7b04a1d9ffe9789d76533ec5e7e8be1076237b2605863f240ef6"
+    },
+    {
+      "source": "generator/src/main/resources/generator/typescript-lib-core/model/index.stg",
+      "copy": "generator-source/main/resources/generator/typescript-lib-core/model/index.stg",
+      "sha256": "390e38ad15acfe4a007eee8bef07064ba42ca1ddd554f5ff58f6885d08139857"
+    },
+    {
+      "source": "generator/src/main/resources/generator/python-lib-core/model/index.stg",
+      "copy": "generator-source/main/resources/generator/python-lib-core/model/index.stg",
+      "sha256": "3b7b48529408a90334fc96957935f2667fd83a0ccee226de78d8bb93c88a2a19"
+    },
+    {
+      "source": "generator/src/main/resources/generator/dotnet-lib-core/model/index.stg",
+      "copy": "generator-source/main/resources/generator/dotnet-lib-core/model/index.stg",
+      "sha256": "d56ddbcf2acddab9e286e0001be77586bcc448adcbc4d6ad284b190a4cec1d3e"
+    },
+    {
+      "source": "generator/src/main/resources/generator/typescript-lib-core/workspace/teaql-ts.ts.stg",
+      "copy": "generator-source/main/resources/generator/typescript-lib-core/workspace/teaql-ts.ts.stg",
+      "sha256": "8019a3e49ce84adcdf8900fe6a0d77ae14579abac9bf1fad020240fa28461256"
+    },
+    {
+      "source": "generator/src/main/resources/generator/golang-lib-core/entity/struct.go.stg",
+      "copy": "generator-source/main/resources/generator/golang-lib-core/entity/struct.go.stg",
+      "sha256": "5d76daa10f8c8b34a324ca5b512f9222c7acf5f8ceca6139b0ceba3bbc24d1b2"
+    }
+  ],
+  "languages": [
+    {
+      "id": "java",
+      "language": "java",
+      "guide": "java/AGENTS.md",
+      "guideSha256": "cf2aff32cbed8623d6c276750f01ebadb15214ba60bda7ebdf2d05f991e9c8b5",
+      "generatedFiles": {
+        "java-app-console/.gitignore": "feaae8bdd78d514fe53fecdeef1b652686b73a1b2c5f25db3e31cc5f23d54f3c",
+        "java-app-console/AGENTS.md": "cf2aff32cbed8623d6c276750f01ebadb15214ba60bda7ebdf2d05f991e9c8b5",
+        "java-app-console/DOMAIN_API_GUIDE.md": "49488643369dbb44df71be62217cc1def767851d10910bde749267ae3f0cac5c",
+        "java-app-console/Makefile": "937b6fad6846b2b4d3deed77bbd95ca2e39db2313b677cce987d1b47176666ce",
+        "java-app-console/RUNTIME_CUSTOM_GUIDE.md": "cdc15b43ddd67eaad07f5cf5ab8eef74e1447cead0ca2cbfbb92e67cf021500c",
+        "java-app-console/TOOL_API_GUIDE.md": "45955dd4b0ba97b581c40a005136cd7ddd3138879717cce0b8a58809a41ff52c",
+        "java-app-console/docs/teaql-java-crud-guide.md": "3196f626a11d76653ee2528349289df826fc0fce0155633e708a93e6766d8b18",
+        "java-app-console/lib/pom.xml": "015e8a72ad634df1e21a4406eb85d9b1041eb35cf043f1757f0eab4badd819f6",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/BaseServiceConfiguration.java": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/Checkers.java": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/Constants.java": "e1d56676a12db33786446d819e08433ef7154ac5c5546aed8247684873951ac3",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/E.java": "be05dcf0641a03425e9859b35c197b12ffdcf772fc5df8b8870a3211950f622d",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/EntityMetaRegistry.java": "0c517efda5edd28b25035dd741295754076b6e84a62eef5f917eeebb6856ae04",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/GeneratedRuntimeModule.java": "878893d43faaf9cd91c72673d5036ac946a7f10af7c5fe238488c2611610021a",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/OrderWorkflowServiceUserContext.java": "a59491162851ec6f27ee8ee49c9af2395f36a69f444b69cc48673d59d9bc5e46",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/Q.java": "9c9b8cd703181b6603dda1da63c8dcb7ba45afb66e568f471e76dcfadba0c597",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/Repositories.java": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/commerceplatform/CommercePlatform.java": "54d472c8cf9b3c348554af0d259b640b6d5b3cf60f0fb2e8120f8a58b58d325b",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/commerceplatform/CommercePlatformChecker.java": "3f3b2209993274ff8489d2a2c3b13236d03e2c455b72dfe25939500cb03519de",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/commerceplatform/CommercePlatformExpression.java": "432cf65dc3cf637bc52619a843210dfd1a84b220de63479cdc8ad641fa86e97f",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/commerceplatform/CommercePlatformListExpression.java": "3dbef0c45e81623391276eaf05311671110f51d64674c0df6a2de15c63828206",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/commerceplatform/CommercePlatformRequest.java": "649d693b260fcd1e2c990f57c6594df1edc043d7efb283d4c99491b7a1dbd3df",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/customerorder/CustomerOrder.java": "b3c7c62a0ba1ec05eff0528194f89355387c5d138ef4b27831edc213a021a7a3",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/customerorder/CustomerOrderChecker.java": "eb6794343aa8b0d6dabb6bb0fd13d5114a54ad43fb846bbe93c3aa0ba8b7a30a",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/customerorder/CustomerOrderExpression.java": "5556e82c8bab42611d10358eebbdeabe4d328f748525354909b2bbb873d3aec0",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/customerorder/CustomerOrderListExpression.java": "9021dcccbbd15dc758ccab09603eabfdcefc511c91064b6c39890858dfaedbfc",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/customerorder/CustomerOrderRequest.java": "49ea23066aab5ea521ccdb46751c120ca68872a7e79af8ba1b5d129c8a554681",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/orderitem/OrderItem.java": "9b8d1899c81eac6fe03d1749e5938237825fa220e88abcf758afda2e7f4f3489",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/orderitem/OrderItemChecker.java": "c812e9786c64e89dc1fd6749e98d1fc4c4e1e7f9d58e4bf163c6086285475d42",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/orderitem/OrderItemExpression.java": "6571ada40493f5ee093a0de39854c10c59b24a1eee6ff3e108890f6c38782158",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/orderitem/OrderItemListExpression.java": "f5b3ab0dcd9813f738acb17216c33051a587ba39b37f7f19f1644dcdb9620af2",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/orderitem/OrderItemRequest.java": "add1ebf7f17eb7fc9f186207b72133f4c7e86ed14956b0f97659f99cc8d412de",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/orderstatus/OrderStatus.java": "fa143cf22a924ae901ee6e71a2c03d357e9c982160212b0a65bbde88d9751e26",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/orderstatus/OrderStatusChecker.java": "4a6d67e61b4f7685251f3c48fc48e1e43c69131f35719e76f088d025a059711c",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/orderstatus/OrderStatusExpression.java": "4af3eceb9046f75e48ef16c055892c56890d254a73ae44e0dde5c1a97d816cb1",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/orderstatus/OrderStatusListExpression.java": "16d4ee3ff50369adf0cc53dd60600a65b5ca4675536d02ba6f1d7d1f8e12c289",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/orderstatus/OrderStatusRequest.java": "661d7c4de8eae03a0e6acccdecc187074a78f59f370053a7ec92b59230a176d6",
+        "java-app-console/lib/src/main/java/com/example/orderworkflowservice/sampledata/SampleDataService.java": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "java-app-console/lib/src/main/resources/META-INF/services/io.teaql.core.meta.EntityMetaAssembler": "b3db7f0ddcd562e97d751e06a95457d690e2c38603a37f2237467c172306b4fd",
+        "java-app-console/pom.xml": "e3047e0edf3012c1ddf2a271d18691643716458a042bfeff2ad3778297bd01eb",
+        "java-app-console/src/main/java/com/example/orderworkflowservice/App.java": "722b1cb862c959f86cb1132c77a484e6568420db1c1be161fb04343d5a3a5345",
+        "java-app-console/src/main/java/com/example/orderworkflowservice/CustomUserContext.java": "e24c8ce6725c070f5743332a0576bc6a1785ddd18b2ba2a9cf6c775d1fd76b6b",
+        "java-app-console/src/main/java/com/example/orderworkflowservice/WorkspaceTeaQLDatabase.java": "ef87e80de7c6a8f77e093757a990fd1fbf8d5dec0535109cb7b0d59f803316eb",
+        "java-app-console/src/main/resources/application.properties": "e75947a4b8f9f09d90d95cb1057cb2063afcfd5326c8da8154d27331d0bae4b2",
+        "java-app-console/teaql-i18n.json": "323d8cecdce493eff834ad86d428614c975c5d63ad826247a4af8c753d283b11",
+        "java-lib-core/lib/pom.xml": "b2d0d93612ce51e55bf064398a63a57a443defd0eceb76aaac200d2df93801c1",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/BaseServiceConfiguration.java": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/Checkers.java": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/Constants.java": "e1d56676a12db33786446d819e08433ef7154ac5c5546aed8247684873951ac3",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/E.java": "be05dcf0641a03425e9859b35c197b12ffdcf772fc5df8b8870a3211950f622d",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/EntityMetaRegistry.java": "0c517efda5edd28b25035dd741295754076b6e84a62eef5f917eeebb6856ae04",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/GeneratedRuntimeModule.java": "878893d43faaf9cd91c72673d5036ac946a7f10af7c5fe238488c2611610021a",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/OrderWorkflowServiceUserContext.java": "a59491162851ec6f27ee8ee49c9af2395f36a69f444b69cc48673d59d9bc5e46",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/Q.java": "9c9b8cd703181b6603dda1da63c8dcb7ba45afb66e568f471e76dcfadba0c597",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/Repositories.java": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/commerceplatform/CommercePlatform.java": "54d472c8cf9b3c348554af0d259b640b6d5b3cf60f0fb2e8120f8a58b58d325b",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/commerceplatform/CommercePlatformChecker.java": "3f3b2209993274ff8489d2a2c3b13236d03e2c455b72dfe25939500cb03519de",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/commerceplatform/CommercePlatformExpression.java": "432cf65dc3cf637bc52619a843210dfd1a84b220de63479cdc8ad641fa86e97f",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/commerceplatform/CommercePlatformListExpression.java": "3dbef0c45e81623391276eaf05311671110f51d64674c0df6a2de15c63828206",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/commerceplatform/CommercePlatformRequest.java": "649d693b260fcd1e2c990f57c6594df1edc043d7efb283d4c99491b7a1dbd3df",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/customerorder/CustomerOrder.java": "b3c7c62a0ba1ec05eff0528194f89355387c5d138ef4b27831edc213a021a7a3",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/customerorder/CustomerOrderChecker.java": "eb6794343aa8b0d6dabb6bb0fd13d5114a54ad43fb846bbe93c3aa0ba8b7a30a",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/customerorder/CustomerOrderExpression.java": "5556e82c8bab42611d10358eebbdeabe4d328f748525354909b2bbb873d3aec0",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/customerorder/CustomerOrderListExpression.java": "9021dcccbbd15dc758ccab09603eabfdcefc511c91064b6c39890858dfaedbfc",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/customerorder/CustomerOrderRequest.java": "49ea23066aab5ea521ccdb46751c120ca68872a7e79af8ba1b5d129c8a554681",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/orderitem/OrderItem.java": "9b8d1899c81eac6fe03d1749e5938237825fa220e88abcf758afda2e7f4f3489",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/orderitem/OrderItemChecker.java": "c812e9786c64e89dc1fd6749e98d1fc4c4e1e7f9d58e4bf163c6086285475d42",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/orderitem/OrderItemExpression.java": "6571ada40493f5ee093a0de39854c10c59b24a1eee6ff3e108890f6c38782158",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/orderitem/OrderItemListExpression.java": "f5b3ab0dcd9813f738acb17216c33051a587ba39b37f7f19f1644dcdb9620af2",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/orderitem/OrderItemRequest.java": "add1ebf7f17eb7fc9f186207b72133f4c7e86ed14956b0f97659f99cc8d412de",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/orderstatus/OrderStatus.java": "fa143cf22a924ae901ee6e71a2c03d357e9c982160212b0a65bbde88d9751e26",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/orderstatus/OrderStatusChecker.java": "4a6d67e61b4f7685251f3c48fc48e1e43c69131f35719e76f088d025a059711c",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/orderstatus/OrderStatusExpression.java": "4af3eceb9046f75e48ef16c055892c56890d254a73ae44e0dde5c1a97d816cb1",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/orderstatus/OrderStatusListExpression.java": "16d4ee3ff50369adf0cc53dd60600a65b5ca4675536d02ba6f1d7d1f8e12c289",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/orderstatus/OrderStatusRequest.java": "661d7c4de8eae03a0e6acccdecc187074a78f59f370053a7ec92b59230a176d6",
+        "java-lib-core/lib/src/main/java/com/example/orderworkflowservice/sampledata/SampleDataService.java": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "java-lib-core/lib/src/main/resources/META-INF/services/io.teaql.core.meta.EntityMetaAssembler": "b3db7f0ddcd562e97d751e06a95457d690e2c38603a37f2237467c172306b4fd"
+      },
+      "calls": [
+        {
+          "scope": "ensure-schema",
+          "file": "java/ensure-schema.md",
+          "sha256": "a93d7a3990df07667d8e358b17cced351608774420be1101b72ed3eb27e9885b"
+        },
+        {
+          "scope": "runtime-custom",
+          "file": "java/runtime-custom.md",
+          "sha256": "077f2ecedfb981c01729912e5c21f14b45f68fd9c88cb9cadb4a7ac5661fe057"
+        },
+        {
+          "scope": "create/commerce_platform",
+          "file": "java/create-commerce_platform.md",
+          "sha256": "d0d1b5ed06393843454f14e859a01880090d6b79f4b291fc53dc774e67cea0af"
+        },
+        {
+          "scope": "create/customer_order",
+          "file": "java/create-customer_order.md",
+          "sha256": "2f47aae22d3e4ba3d5998a43affdbdeb63563bcf7513576040e4aa60a5ddca2f"
+        },
+        {
+          "scope": "create/order_item",
+          "file": "java/create-order_item.md",
+          "sha256": "57289cb64bd0edf264e2c7234b59897e001f214469bd0fd8c4c90a888943e250"
+        },
+        {
+          "scope": "update/commerce_platform",
+          "file": "java/update-commerce_platform.md",
+          "sha256": "c9876e0ca409f342ab9252040401d1cc40bfc89248516a2f3f57c47cab153ba1"
+        },
+        {
+          "scope": "update/customer_order",
+          "file": "java/update-customer_order.md",
+          "sha256": "e8a7ccfe20e7dfe18f40596e27a1ca98a0cf174edd1ca3227247f1373162ac43"
+        },
+        {
+          "scope": "update/order_item",
+          "file": "java/update-order_item.md",
+          "sha256": "e0e5778023d96529aae47505658cb242ab71e791bcfd9c3d56d97e6b0e0cf233"
+        },
+        {
+          "scope": "query/commerce_platform",
+          "file": "java/query-commerce_platform.md",
+          "sha256": "a65f4a34cb27d9cc2af799e4739ff44358bc90a444b34d4de96de3a575616111"
+        },
+        {
+          "scope": "query/customer_order",
+          "file": "java/query-customer_order.md",
+          "sha256": "9af53ee384e9368d017284b67655093fe3708f75122418b39bc89661562158a9"
+        },
+        {
+          "scope": "query/order_item",
+          "file": "java/query-order_item.md",
+          "sha256": "1c01b4356f0e1ea1bdcf58dc01cb19ed3026c013c9e4cbaf773baa65080298e2"
+        },
+        {
+          "scope": "expression/commerce_platform",
+          "file": "java/expression-commerce_platform.md",
+          "sha256": "cb01f05a17bf5473b3cda017c0a5b31fed53eccc01a12c51a2a52ae20b194b4e"
+        },
+        {
+          "scope": "expression/customer_order",
+          "file": "java/expression-customer_order.md",
+          "sha256": "bf20d1eb83813a3c41b867155a24671d1e96044aec457e8247a660ee45e6ec53"
+        },
+        {
+          "scope": "expression/order_item",
+          "file": "java/expression-order_item.md",
+          "sha256": "dd39d5105277efc2caf495d2c9dce64a74d9c27e78f48d3e1c8e58825023f2d8"
+        },
+        {
+          "scope": "list-page/customer_order",
+          "file": "java/list-page-customer_order.md",
+          "sha256": "6794d76942f676acdf1b19651161ba4c022aea7a193061c68030e229a4f7e4de"
+        },
+        {
+          "scope": "query/commerce_platform.id",
+          "file": "java/query-commerce_platform.id.md",
+          "sha256": "5c9eecaff55bac699c4e1583091dc2f4091aabde5b0bb5054e6c13dd939f7379"
+        },
+        {
+          "scope": "query/commerce_platform.tenant_key",
+          "file": "java/query-commerce_platform.tenant_key.md",
+          "sha256": "d8c6509a64b32ec296034214d286ff8782690948d5629e9a6cc8b9883a5b3c4e"
+        },
+        {
+          "scope": "query/customer_order.commerce_platform",
+          "file": "java/query-customer_order.commerce_platform.md",
+          "sha256": "a936d186b1176cd9880649dffbcca905466d8a550bce45121c508b2dbc1331e6"
+        },
+        {
+          "scope": "query/customer_order.buyer_reference",
+          "file": "java/query-customer_order.buyer_reference.md",
+          "sha256": "2a82a68ba8d8adae13d57f48fdd49bfb6e9f59d01b777d234e981048a793fffa"
+        },
+        {
+          "scope": "query/customer_order.order_number",
+          "file": "java/query-customer_order.order_number.md",
+          "sha256": "c3fdffdad8d832078d136a27fdf53d35cf2916994bf1af8683be899c2a49f680"
+        },
+        {
+          "scope": "query/customer_order.id",
+          "file": "java/query-customer_order.id.md",
+          "sha256": "3df61ca68157269885b0692bfb81bc485b686ed2b9e1651794dfeabcebe94123"
+        },
+        {
+          "scope": "query/customer_order.order_note",
+          "file": "java/query-customer_order.order_note.md",
+          "sha256": "cdd666f4c19e5f8991676015c70ee775d7385956ea51bdbf1e38da34f668bb68"
+        },
+        {
+          "scope": "query/customer_order.order_item_list",
+          "file": "java/query-customer_order.order_item_list.md",
+          "sha256": "fda989c7f5d8b597e06b9ae9d64c2fd2e1fd0b661a767b72b81038e0fe1298be"
+        },
+        {
+          "scope": "query/customer_order.total_minor",
+          "file": "java/query-customer_order.total_minor.md",
+          "sha256": "95dbb9157289315fe9ad3ae585edfc19f38b468e882f0862048dd9aa319622d8"
+        },
+        {
+          "scope": "query/order_item.customer_order",
+          "file": "java/query-order_item.customer_order.md",
+          "sha256": "ae523c6083bbddefa69839b3dd88480666ac9e0569e54695d70936b16aabc59e"
+        },
+        {
+          "scope": "query/order_item.id",
+          "file": "java/query-order_item.id.md",
+          "sha256": "3eab6d50faa21399a7a892e7272fa6eedc3cc1c6fde0509a883a7d89ac3cf5f1"
+        }
+      ]
+    },
+    {
+      "id": "rust",
+      "language": "rust",
+      "guide": "rust/AGENTS.md",
+      "guideSha256": "3eae289dbf6f04470c008ec440fcb2691cd0deea5353206b714cf5e97cf6ca95",
+      "generatedFiles": {
+        "rust-app-console/.gitignore": "972b33a84a81d2392c9a97c243c8a4920867224eb9f03884a9d3ebfef11004d5",
+        "rust-app-console/AGENTS.md": "3eae289dbf6f04470c008ec440fcb2691cd0deea5353206b714cf5e97cf6ca95",
+        "rust-app-console/Cargo.toml": "74fdca665f9da7bc2c59f2aee674b4d999299eaef47c7e0be554e6fa2810d7f3",
+        "rust-app-console/Makefile": "24386057d3745c5df20eb6a30e93c06e601be47ca2e88f3d3b18e59300c058e8",
+        "rust-app-console/README.md": "3f3a8baa96bd768851be6cfc68f06bc4d761a70453bd29e92cc40c98443da8d4",
+        "rust-app-console/RUNTIME_CUSTOM_GUIDE.md": "dd9389300b32a0fed8dc4b5c698a7e2231e289066d24abf96c815bfdb6a11be5",
+        "rust-app-console/TOOL_API_GUIDE.md": "abd5ab27bd570bbb188e4c7387c52376f11357794c3f3ac1dfdbeb9bc954c5f3",
+        "rust-app-console/lib/Cargo.toml": "25e5772be773d0da73e13ebf08fa86e3aa2be69f9f5d4d48b0299efe0b88dec0",
+        "rust-app-console/lib/src/commerce_platform/behavior.rs": "afb53440865bcd128af96f86eead169b61f8b84a82f78657771cb5ae7ff8ef9a",
+        "rust-app-console/lib/src/commerce_platform/checker.rs": "dcb276bbd01bb9f7ea3fb37bd498ae813523f5de5aa47cc26ed8f1acbb134c68",
+        "rust-app-console/lib/src/commerce_platform/entity.rs": "b0a18caf8f10e5daee8e75d1a9f76ece757c7cb0ed647f6c84077bd323f694fe",
+        "rust-app-console/lib/src/commerce_platform/expression.rs": "2af9caf477abe5ec0b501ac0da4cb4b6565fde9ae125fe70b6faf903aec92031",
+        "rust-app-console/lib/src/commerce_platform/mod.rs": "2ec0f868bea19295ab6b4af4bd8e7e538c9d46aa88c4948383712752cc821ac7",
+        "rust-app-console/lib/src/commerce_platform/request.rs": "3d6961930f4090180d9aff4b36a449e2939a8d705f7f8246dee67853ce8aec01",
+        "rust-app-console/lib/src/customer_order/behavior.rs": "a377b4e7b9896eb7d19813afa7eea409c58a2249ef0f5c4c3ffea6a67a0049fa",
+        "rust-app-console/lib/src/customer_order/checker.rs": "425f0c385c9fcdb9a55e6cc808602ff6d504fca1116ec9cf21efc263b2b05dde",
+        "rust-app-console/lib/src/customer_order/entity.rs": "479f11999b6534f7318b50b597cca446440353c65bb801eff04970b78acb3d4a",
+        "rust-app-console/lib/src/customer_order/expression.rs": "3c7013b6b80a598ba0d1c07e3d253864621d1d6e127b8c9f175fa51b281f802e",
+        "rust-app-console/lib/src/customer_order/mod.rs": "2ec0f868bea19295ab6b4af4bd8e7e538c9d46aa88c4948383712752cc821ac7",
+        "rust-app-console/lib/src/customer_order/request.rs": "a5800a267d472cd77978f161d2c17e057cacf56aa0346881b634a8d8951e29f0",
+        "rust-app-console/lib/src/e.rs": "2e821b9b5306701b60fa4be0df0c63604fd51c1b5cacee064e71355dcc6683a3",
+        "rust-app-console/lib/src/lib.rs": "e167672ad37e33c861e83f93ff1ffae9dc4373cc59a08a7b53e45d6c730bd961",
+        "rust-app-console/lib/src/order_item/behavior.rs": "e750698e7c96fa25a927a7f9245ee0a9cd870be35194bed86c82c05d7257460f",
+        "rust-app-console/lib/src/order_item/checker.rs": "d07fa18cf902a0ec37aa3e5cdf1022e502b6229c0805dd0a396228f4167acb3a",
+        "rust-app-console/lib/src/order_item/entity.rs": "153f585053801fb24ae6c79ceb43ea41020b191a2d7cc6aca0ba2d6f17349c81",
+        "rust-app-console/lib/src/order_item/expression.rs": "bc710aaaae5822cc56c912a05b7eefe7c8fc7286df7571b27e1efc29610dc31c",
+        "rust-app-console/lib/src/order_item/mod.rs": "2ec0f868bea19295ab6b4af4bd8e7e538c9d46aa88c4948383712752cc821ac7",
+        "rust-app-console/lib/src/order_item/request.rs": "93608e1de97d9e7d0d4bc6719afcfb630e26eee21dc56ab91df432a9735a809f",
+        "rust-app-console/lib/src/order_status/behavior.rs": "c4f599269f23538fd6018d0ba0ed3956f2a365c94cb5dd9644c9a352a9e29241",
+        "rust-app-console/lib/src/order_status/checker.rs": "1c5f5e1afa828fca66a26f6dbf9265dbeba7a99b01a2092ce3e9f248c6714cb9",
+        "rust-app-console/lib/src/order_status/entity.rs": "24f6efda9d03abb088e0bcd4799fdc68371ffa4fb134c496b25504827697d810",
+        "rust-app-console/lib/src/order_status/expression.rs": "71f46f29d85b07376799cafdb999169c2024e8fafae606d787eb104c9f64ab45",
+        "rust-app-console/lib/src/order_status/mod.rs": "2ec0f868bea19295ab6b4af4bd8e7e538c9d46aa88c4948383712752cc821ac7",
+        "rust-app-console/lib/src/order_status/request.rs": "3a3c336f4cf1353ed4f23d9028da845ebe69ccaeb17ef48722293174eade93a3",
+        "rust-app-console/lib/src/q.rs": "0fb4c2caf0667b13b96d5e848caeaf63efb4358d1c094ff5786023c1f8642331",
+        "rust-app-console/lib/src/request_support.rs": "6e687753429e8c02c0f42c5590ff6bc018065a8e98c56a053d456425815fd243",
+        "rust-app-console/lib/src/runtime.rs": "93eda63cf0f7dad666d1a2a4a88bac5c959cdc64c8d6241eed7f2105ad4971e8",
+        "rust-app-console/lib/src/sample_data.rs": "8d14abf37c15a374880037ae7e7ed44afbedc6727f7192db72480af91afc59b6",
+        "rust-app-console/src/lib.rs": "be874c7705a020441899e7cb0caf42bd143464c8dd0f70ca6ee721120377b2e6",
+        "rust-app-console/src/main.rs": "840250fbdc11c770fc0f51a38bb26bb7ee5c82448ace2befa9e70c1b97666be1",
+        "rust-app-console/teaql-i18n.json": "323d8cecdce493eff834ad86d428614c975c5d63ad826247a4af8c753d283b11",
+        "rust-lib-core/lib/Cargo.toml": "25e5772be773d0da73e13ebf08fa86e3aa2be69f9f5d4d48b0299efe0b88dec0",
+        "rust-lib-core/lib/src/commerce_platform/behavior.rs": "afb53440865bcd128af96f86eead169b61f8b84a82f78657771cb5ae7ff8ef9a",
+        "rust-lib-core/lib/src/commerce_platform/checker.rs": "dcb276bbd01bb9f7ea3fb37bd498ae813523f5de5aa47cc26ed8f1acbb134c68",
+        "rust-lib-core/lib/src/commerce_platform/entity.rs": "b0a18caf8f10e5daee8e75d1a9f76ece757c7cb0ed647f6c84077bd323f694fe",
+        "rust-lib-core/lib/src/commerce_platform/expression.rs": "2af9caf477abe5ec0b501ac0da4cb4b6565fde9ae125fe70b6faf903aec92031",
+        "rust-lib-core/lib/src/commerce_platform/mod.rs": "2ec0f868bea19295ab6b4af4bd8e7e538c9d46aa88c4948383712752cc821ac7",
+        "rust-lib-core/lib/src/commerce_platform/request.rs": "3d6961930f4090180d9aff4b36a449e2939a8d705f7f8246dee67853ce8aec01",
+        "rust-lib-core/lib/src/customer_order/behavior.rs": "a377b4e7b9896eb7d19813afa7eea409c58a2249ef0f5c4c3ffea6a67a0049fa",
+        "rust-lib-core/lib/src/customer_order/checker.rs": "425f0c385c9fcdb9a55e6cc808602ff6d504fca1116ec9cf21efc263b2b05dde",
+        "rust-lib-core/lib/src/customer_order/entity.rs": "479f11999b6534f7318b50b597cca446440353c65bb801eff04970b78acb3d4a",
+        "rust-lib-core/lib/src/customer_order/expression.rs": "3c7013b6b80a598ba0d1c07e3d253864621d1d6e127b8c9f175fa51b281f802e",
+        "rust-lib-core/lib/src/customer_order/mod.rs": "2ec0f868bea19295ab6b4af4bd8e7e538c9d46aa88c4948383712752cc821ac7",
+        "rust-lib-core/lib/src/customer_order/request.rs": "a5800a267d472cd77978f161d2c17e057cacf56aa0346881b634a8d8951e29f0",
+        "rust-lib-core/lib/src/e.rs": "2e821b9b5306701b60fa4be0df0c63604fd51c1b5cacee064e71355dcc6683a3",
+        "rust-lib-core/lib/src/lib.rs": "e167672ad37e33c861e83f93ff1ffae9dc4373cc59a08a7b53e45d6c730bd961",
+        "rust-lib-core/lib/src/order_item/behavior.rs": "e750698e7c96fa25a927a7f9245ee0a9cd870be35194bed86c82c05d7257460f",
+        "rust-lib-core/lib/src/order_item/checker.rs": "d07fa18cf902a0ec37aa3e5cdf1022e502b6229c0805dd0a396228f4167acb3a",
+        "rust-lib-core/lib/src/order_item/entity.rs": "153f585053801fb24ae6c79ceb43ea41020b191a2d7cc6aca0ba2d6f17349c81",
+        "rust-lib-core/lib/src/order_item/expression.rs": "bc710aaaae5822cc56c912a05b7eefe7c8fc7286df7571b27e1efc29610dc31c",
+        "rust-lib-core/lib/src/order_item/mod.rs": "2ec0f868bea19295ab6b4af4bd8e7e538c9d46aa88c4948383712752cc821ac7",
+        "rust-lib-core/lib/src/order_item/request.rs": "93608e1de97d9e7d0d4bc6719afcfb630e26eee21dc56ab91df432a9735a809f",
+        "rust-lib-core/lib/src/order_status/behavior.rs": "c4f599269f23538fd6018d0ba0ed3956f2a365c94cb5dd9644c9a352a9e29241",
+        "rust-lib-core/lib/src/order_status/checker.rs": "1c5f5e1afa828fca66a26f6dbf9265dbeba7a99b01a2092ce3e9f248c6714cb9",
+        "rust-lib-core/lib/src/order_status/entity.rs": "24f6efda9d03abb088e0bcd4799fdc68371ffa4fb134c496b25504827697d810",
+        "rust-lib-core/lib/src/order_status/expression.rs": "71f46f29d85b07376799cafdb999169c2024e8fafae606d787eb104c9f64ab45",
+        "rust-lib-core/lib/src/order_status/mod.rs": "2ec0f868bea19295ab6b4af4bd8e7e538c9d46aa88c4948383712752cc821ac7",
+        "rust-lib-core/lib/src/order_status/request.rs": "3a3c336f4cf1353ed4f23d9028da845ebe69ccaeb17ef48722293174eade93a3",
+        "rust-lib-core/lib/src/q.rs": "0fb4c2caf0667b13b96d5e848caeaf63efb4358d1c094ff5786023c1f8642331",
+        "rust-lib-core/lib/src/request_support.rs": "6e687753429e8c02c0f42c5590ff6bc018065a8e98c56a053d456425815fd243",
+        "rust-lib-core/lib/src/runtime.rs": "93eda63cf0f7dad666d1a2a4a88bac5c959cdc64c8d6241eed7f2105ad4971e8",
+        "rust-lib-core/lib/src/sample_data.rs": "8d14abf37c15a374880037ae7e7ed44afbedc6727f7192db72480af91afc59b6"
+      },
+      "calls": [
+        {
+          "scope": "ensure-schema",
+          "file": "rust/ensure-schema.md",
+          "sha256": "62fbe84c8da5508b0e3fcec3259256fdf56c1045db31e969b12ee59ac962abee"
+        },
+        {
+          "scope": "runtime-custom",
+          "file": "rust/runtime-custom.md",
+          "sha256": "c9ab15d7a9fc6caa8bed03d9da7c71819c38c4b4d0f087b2abc95850a443c161"
+        },
+        {
+          "scope": "create/commerce_platform",
+          "file": "rust/create-commerce_platform.md",
+          "sha256": "faa02d4bce6dbcb26d9199e5cc39f9f1674ee1aaba5b16ac80bfa0a47a366908"
+        },
+        {
+          "scope": "create/customer_order",
+          "file": "rust/create-customer_order.md",
+          "sha256": "86111aebac9526ced2eb9170a87756b8cc428bb5c3ee26bced62a20704c976fd"
+        },
+        {
+          "scope": "create/order_item",
+          "file": "rust/create-order_item.md",
+          "sha256": "5fcb50a7e3760a9b3175d8868880d2037932a86f31106bdf484a783cd9369125"
+        },
+        {
+          "scope": "update/commerce_platform",
+          "file": "rust/update-commerce_platform.md",
+          "sha256": "e1ec80005a4bc0e7549b00243850f5c7695c0d4bf00e6b20a337414f112dbfec"
+        },
+        {
+          "scope": "update/customer_order",
+          "file": "rust/update-customer_order.md",
+          "sha256": "eb33d34d0a03ce51a87af9fc713f8c37e085423cc438e9a404caeea2566ba13c"
+        },
+        {
+          "scope": "update/order_item",
+          "file": "rust/update-order_item.md",
+          "sha256": "677c3c46bc6ecfb17cf90a65d36448cd6b8989b3b10dc51971162737b1d76e10"
+        },
+        {
+          "scope": "query/commerce_platform",
+          "file": "rust/query-commerce_platform.md",
+          "sha256": "9bc11b864abff219e269a8a9366bdc720081ab4fb32f045f638f63a9e01712ec"
+        },
+        {
+          "scope": "query/customer_order",
+          "file": "rust/query-customer_order.md",
+          "sha256": "5402820431d36d5c46377b7e63bcd6d97596e379afea5901716a2009fa37438c"
+        },
+        {
+          "scope": "query/order_item",
+          "file": "rust/query-order_item.md",
+          "sha256": "1c8a205d69645e2e32f3ec979b78a3ea170168c5b4281ba8386b692e67521edf"
+        },
+        {
+          "scope": "expression/commerce_platform",
+          "file": "rust/expression-commerce_platform.md",
+          "sha256": "576d9b9e80de683e21ad765fdc1a463137787abc1307170130f5baac962f0964"
+        },
+        {
+          "scope": "expression/customer_order",
+          "file": "rust/expression-customer_order.md",
+          "sha256": "684ba5d3f3e30c61484e99d8bc9175efa18714783e1bdb9d15b99cdd2e42ee0c"
+        },
+        {
+          "scope": "expression/order_item",
+          "file": "rust/expression-order_item.md",
+          "sha256": "053a9c19badd5bd2449cfdb5c7cec2d77ab97a8f87150e00692e0eaa31f829bc"
+        },
+        {
+          "scope": "list-page/customer_order",
+          "file": "rust/list-page-customer_order.md",
+          "sha256": "ef13b3946a8dcf749cdffd421bd11fb6d69186cb061b79f7360ea0cdb7b6b5a2"
+        },
+        {
+          "scope": "query/commerce_platform.id",
+          "file": "rust/query-commerce_platform.id.md",
+          "sha256": "83a0cf2f3e639ea4dc30c8426a204eb126fdd0dd071711abed6e404875cd2bee"
+        },
+        {
+          "scope": "query/commerce_platform.tenant_key",
+          "file": "rust/query-commerce_platform.tenant_key.md",
+          "sha256": "d385c8bc0fb07e1bbd09a4dc65c424cc165defb9e7f46d03c0f23d957320064c"
+        },
+        {
+          "scope": "query/customer_order.commerce_platform",
+          "file": "rust/query-customer_order.commerce_platform.md",
+          "sha256": "3953cda0bb7835b64b17484f661897244114fac25dc1d4abb844c84dfd78bd53"
+        },
+        {
+          "scope": "query/customer_order.buyer_reference",
+          "file": "rust/query-customer_order.buyer_reference.md",
+          "sha256": "4ef2665b66cf4b2ab7ae228509d193589498cf65912b2c164a7d300f8e4fdeb6"
+        },
+        {
+          "scope": "query/customer_order.order_number",
+          "file": "rust/query-customer_order.order_number.md",
+          "sha256": "6b0716610eed71dac68fa4774fe1a68392d8e62bb8dc6dfe4aed17faa8e3a0ca"
+        },
+        {
+          "scope": "query/customer_order.id",
+          "file": "rust/query-customer_order.id.md",
+          "sha256": "467174cd17752e7b01c166f2c6bb697503e015276531e09ee32d338b9a94255a"
+        },
+        {
+          "scope": "query/customer_order.order_note",
+          "file": "rust/query-customer_order.order_note.md",
+          "sha256": "d594f08b2ff5bb2fbd959aa6665e3271e8e91551cff4a19c2c753e75f40a45fe"
+        },
+        {
+          "scope": "query/customer_order.order_item_list",
+          "file": "rust/query-customer_order.order_item_list.md",
+          "sha256": "b485fc97538e234640d2ed7ba581ff621db7d1df3b23d1ded23991aa5653a996"
+        },
+        {
+          "scope": "query/customer_order.total_minor",
+          "file": "rust/query-customer_order.total_minor.md",
+          "sha256": "d63ae84cea6cf2f3fef41f23b15b87788b24e885f1c4f2a6e445ae9b1226b646"
+        },
+        {
+          "scope": "query/order_item.customer_order",
+          "file": "rust/query-order_item.customer_order.md",
+          "sha256": "44112bd4304871cf6b73baf418a30e9ee062a3759490de90fc10e2c078478075"
+        },
+        {
+          "scope": "query/order_item.id",
+          "file": "rust/query-order_item.id.md",
+          "sha256": "445e2c49bf3b6aa2fabdc69b3f37efb69d88de5f4309dd5bda59b83c009dc29f"
+        }
+      ]
+    },
+    {
+      "id": "typescript",
+      "language": "typescript",
+      "guide": "typescript/AGENTS.md",
+      "guideSha256": "080e47fb207faa440595cce14c9049b78e945ebd48614b04e68b6940ce7a9eaf",
+      "generatedFiles": {
+        "typescript-app-console/AGENTS.md": "080e47fb207faa440595cce14c9049b78e945ebd48614b04e68b6940ce7a9eaf",
+        "typescript-app-console/README.md": "6aee17836e1d7b20fd8de9b22a12f10aa280fdca565d8c1a2b277041b9adf3f9",
+        "typescript-app-console/package.json": "dba73038946028483a91eff6cc46bb29e586fb6f9ed82202f9c6f85e339f5942",
+        "typescript-app-console/src/generated-bootstrap.ts": "f773867f763372efb3e325369b00d7e61424909cb24509a939cd3bdf5f1985ba",
+        "typescript-app-console/src/generated/E.ts": "f40670700c1ee8440fd1179191c01e4521e7c8aed43aa91d01e92b5a364869be",
+        "typescript-app-console/src/generated/Q.ts": "37fe7e8b60699d07642fe4399b7943e018b8c6d93310b82e1f1d11919bb55bbc",
+        "typescript-app-console/src/generated/models/CommercePlatform.ts": "e103f257bd4f549f305c85fdae8223040f4ebc2aad8fce275d641ffed525c8cd",
+        "typescript-app-console/src/generated/models/CustomerOrder.ts": "c898ae67fda500c3403f8086e671ef1377ac377187760d187dccad043f8fcc39",
+        "typescript-app-console/src/generated/models/OrderItem.ts": "c10ca8dc82a1b5607089b410658aa07506a2431c7c23a2bb3730f46a5421a0bc",
+        "typescript-app-console/src/generated/models/OrderStatus.ts": "63c1593b7940a180e3dafab4cd34ecefcf8ac8c0873c135ea0ecfd5ea5517928",
+        "typescript-app-console/src/generated/requests/CommercePlatformRequest.ts": "d567999f45ce18fd43683f1c77830ecc355515efbd7e41ab3de0efd704acfd7b",
+        "typescript-app-console/src/generated/requests/CustomerOrderRequest.ts": "9694a334c169fd49d886f9624a66f9ad739eaea27c3bd44cdb67eadfee666912",
+        "typescript-app-console/src/generated/requests/OrderItemRequest.ts": "e16c5e8a542471854701969b6d44aaa496cd4a813d832205fbc90b55c75d3890",
+        "typescript-app-console/src/generated/requests/OrderStatusRequest.ts": "fcf5be83771363d51cb3144ec5e4c918ca777573bc699bcc585699077a945819",
+        "typescript-app-console/src/main.ts": "0190592d8e2dcaf47dc74d40d044bf031b222c44c3b2412793ea47aaec05097c",
+        "typescript-app-console/src/runtime-module.ts": "0268d87f2e3f899289124498f6b7a8065528f459b6aef5548785544a4b463460",
+        "typescript-app-console/src/teaql-node-sql.ts": "6893dd5da2f394e8d2beef9e824ac3eb40eb89ae11fdb20508704d80943aa99c",
+        "typescript-app-console/src/teaql-node-sqlite.ts": "7a984388cc13bfdc4230a85cd4b360b4e0cc63ed8f122c516a2361a5e483a91c",
+        "typescript-app-console/src/teaql-ts.ts": "a27b4e6e89361906e1dc6898f2eb295a37a850d074a76c7b424948e4c819e1a3",
+        "typescript-app-console/teaql-i18n.json": "323d8cecdce493eff834ad86d428614c975c5d63ad826247a4af8c753d283b11",
+        "typescript-app-console/tsconfig.json": "cf9a9767019ac7f4035a6d16952a5ae75b964b1c10c4584822b90799e6ce2037",
+        "typescript-lib-core/package.json": "9e1dedcafaeffca813afa49294d89e30056585e3bcf0dd516f0f5febb9918dfc",
+        "typescript-lib-core/src/generated-bootstrap.ts": "f773867f763372efb3e325369b00d7e61424909cb24509a939cd3bdf5f1985ba",
+        "typescript-lib-core/src/generated/E.ts": "f40670700c1ee8440fd1179191c01e4521e7c8aed43aa91d01e92b5a364869be",
+        "typescript-lib-core/src/generated/Q.ts": "37fe7e8b60699d07642fe4399b7943e018b8c6d93310b82e1f1d11919bb55bbc",
+        "typescript-lib-core/src/generated/models/CommercePlatform.ts": "e103f257bd4f549f305c85fdae8223040f4ebc2aad8fce275d641ffed525c8cd",
+        "typescript-lib-core/src/generated/models/CustomerOrder.ts": "c898ae67fda500c3403f8086e671ef1377ac377187760d187dccad043f8fcc39",
+        "typescript-lib-core/src/generated/models/OrderItem.ts": "c10ca8dc82a1b5607089b410658aa07506a2431c7c23a2bb3730f46a5421a0bc",
+        "typescript-lib-core/src/generated/models/OrderStatus.ts": "63c1593b7940a180e3dafab4cd34ecefcf8ac8c0873c135ea0ecfd5ea5517928",
+        "typescript-lib-core/src/generated/requests/CommercePlatformRequest.ts": "d567999f45ce18fd43683f1c77830ecc355515efbd7e41ab3de0efd704acfd7b",
+        "typescript-lib-core/src/generated/requests/CustomerOrderRequest.ts": "9694a334c169fd49d886f9624a66f9ad739eaea27c3bd44cdb67eadfee666912",
+        "typescript-lib-core/src/generated/requests/OrderItemRequest.ts": "e16c5e8a542471854701969b6d44aaa496cd4a813d832205fbc90b55c75d3890",
+        "typescript-lib-core/src/generated/requests/OrderStatusRequest.ts": "fcf5be83771363d51cb3144ec5e4c918ca777573bc699bcc585699077a945819",
+        "typescript-lib-core/src/runtime-module.ts": "ba83a3623c8ff067d8576597384c0e6d812aade4984e0523045d2e53f7b328e8",
+        "typescript-lib-core/src/teaql-schemas.ts": "6893dd5da2f394e8d2beef9e824ac3eb40eb89ae11fdb20508704d80943aa99c",
+        "typescript-lib-core/src/teaql-ts.ts": "a27b4e6e89361906e1dc6898f2eb295a37a850d074a76c7b424948e4c819e1a3",
+        "typescript-lib-core/teaql-i18n.json": "323d8cecdce493eff834ad86d428614c975c5d63ad826247a4af8c753d283b11",
+        "typescript-lib-core/tsconfig.json": "cf9a9767019ac7f4035a6d16952a5ae75b964b1c10c4584822b90799e6ce2037"
+      },
+      "calls": [
+        {
+          "scope": "ensure-schema",
+          "file": "typescript/ensure-schema.md",
+          "sha256": "80ad0743f78452a6f29cb2c359365ddff67b47acbf1e9875f3c42ecc8326f18e"
+        },
+        {
+          "scope": "runtime-custom",
+          "file": "typescript/runtime-custom.md",
+          "sha256": "f3b2fe1183724603a09ed43d1aeffa9a8ee3a12e8dc05b1c5933cd15cf872416"
+        },
+        {
+          "scope": "create/commerce_platform",
+          "file": "typescript/create-commerce_platform.md",
+          "sha256": "75369bf6e8dd65ae39d9ef3f05b773992543a03a7625763502090c57da27e6da"
+        },
+        {
+          "scope": "create/customer_order",
+          "file": "typescript/create-customer_order.md",
+          "sha256": "11067acd80ad66dec1e78178c4a738ad8a7559f3f158efb0ce4a291fa0bfe1ab"
+        },
+        {
+          "scope": "create/order_item",
+          "file": "typescript/create-order_item.md",
+          "sha256": "0966373b1d0b854f7c6e063dcd66cf1c2eb514077e094253f9c7727b6c8e463b"
+        },
+        {
+          "scope": "update/commerce_platform",
+          "file": "typescript/update-commerce_platform.md",
+          "sha256": "c9429a19e6e964af67df9ff61b05ab9b08d71c102740785d8abccf4d82656b62"
+        },
+        {
+          "scope": "update/customer_order",
+          "file": "typescript/update-customer_order.md",
+          "sha256": "8e012e201963ef327cf9fe6c7e1d74496e6f99b8cc86655b1dc4fe7a0fa51ca5"
+        },
+        {
+          "scope": "update/order_item",
+          "file": "typescript/update-order_item.md",
+          "sha256": "f759f06a2e570d65988bda2ab571760b3d9fa50034be19bde052315a4405cf4b"
+        },
+        {
+          "scope": "query/commerce_platform",
+          "file": "typescript/query-commerce_platform.md",
+          "sha256": "909fc28efbec2051fd306f08356e9651523728d3a853e7beb3ff4509942f9fbb"
+        },
+        {
+          "scope": "query/customer_order",
+          "file": "typescript/query-customer_order.md",
+          "sha256": "1f9755f8c3e29040ba68f56ebaad360e5bf50818a4be6335241da2eaab1f1914"
+        },
+        {
+          "scope": "query/order_item",
+          "file": "typescript/query-order_item.md",
+          "sha256": "8fd364c37fc52cc595e74584ac26eca6c195821e57ca9d21ba80da1661018271"
+        },
+        {
+          "scope": "expression/commerce_platform",
+          "file": "typescript/expression-commerce_platform.md",
+          "sha256": "b7ec6f6c74f4f40fbd08295cf089ed08a08a6ad90e61ed32aa0c01ba28b311fe"
+        },
+        {
+          "scope": "expression/customer_order",
+          "file": "typescript/expression-customer_order.md",
+          "sha256": "05225614d07870f3888e67f6ad970be634e30f609e89bd73af5d30844df7d55b"
+        },
+        {
+          "scope": "expression/order_item",
+          "file": "typescript/expression-order_item.md",
+          "sha256": "7e6faffc905e80d5daf7794e390c5b51da5c1ad5096d9c02ee2676a2dce0e5d4"
+        },
+        {
+          "scope": "list-page/customer_order",
+          "file": "typescript/list-page-customer_order.md",
+          "sha256": "8dd38eb8c26abd4e41dfa94771307e3cd326e571e0134462352066e2b867a771"
+        },
+        {
+          "scope": "query/commerce_platform.id",
+          "file": "typescript/query-commerce_platform.id.md",
+          "sha256": "fcae3457cafa81e4d98e8c70bbbdc595a7331e6acc9140861f29aa4659269790"
+        },
+        {
+          "scope": "query/commerce_platform.tenant_key",
+          "file": "typescript/query-commerce_platform.tenant_key.md",
+          "sha256": "1a01d492e008b2761fa495f7dfa9b3e111e1ca6eda6d76d687ef85bb24cee85a"
+        },
+        {
+          "scope": "query/customer_order.commerce_platform",
+          "file": "typescript/query-customer_order.commerce_platform.md",
+          "sha256": "d09920c988c456f0e4e8b18709f648f85e78a22d10bada4ff4fc3264c36b28a0"
+        },
+        {
+          "scope": "query/customer_order.buyer_reference",
+          "file": "typescript/query-customer_order.buyer_reference.md",
+          "sha256": "981a7b34adf942dff230e70cd71e0bc0ce1a5713fbbc3ed9793dbf2448dd40b4"
+        },
+        {
+          "scope": "query/customer_order.order_number",
+          "file": "typescript/query-customer_order.order_number.md",
+          "sha256": "f432b62ba66c64e9f1bfa80b72494a36696daaf6dfc5141ca929705aeb18af1c"
+        },
+        {
+          "scope": "query/customer_order.id",
+          "file": "typescript/query-customer_order.id.md",
+          "sha256": "85652106700a8cbe76096b03c84a246e72dc82bbe7156ace71075f3d94457fe5"
+        },
+        {
+          "scope": "query/customer_order.order_note",
+          "file": "typescript/query-customer_order.order_note.md",
+          "sha256": "7a999b89179718b2743efbb1387dfd343c43bcd4abe11df011e560a38472e062"
+        },
+        {
+          "scope": "query/customer_order.order_item_list",
+          "file": "typescript/query-customer_order.order_item_list.md",
+          "sha256": "972a48aa079fc5fc04f6588514dfdf69d9cf7f5b843bcac2bdbe8dc0ceb9a8f0"
+        },
+        {
+          "scope": "query/customer_order.total_minor",
+          "file": "typescript/query-customer_order.total_minor.md",
+          "sha256": "2de3a642181babc0108c7b485eee2265efdab9077c85bb8c8345c52467bfa5ef"
+        },
+        {
+          "scope": "query/order_item.customer_order",
+          "file": "typescript/query-order_item.customer_order.md",
+          "sha256": "afea0375e17c6ebbde04cafc823128acb3946e7500f5582b142c0bd852393659"
+        },
+        {
+          "scope": "query/order_item.id",
+          "file": "typescript/query-order_item.id.md",
+          "sha256": "1d66393ebb22dd9e74e5b20f81176c63c4e77d06e92fdf829468f59ab27f999d"
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "language": "python",
+      "guide": "python/AGENTS.md",
+      "guideSha256": "f82254af1d5e0a285c639b0486fb391a13d2d7ef2af9050b8bf1562d9b9e4c15",
+      "generatedFiles": {
+        "python-app-console/AGENTS.md": "f82254af1d5e0a285c639b0486fb391a13d2d7ef2af9050b8bf1562d9b9e4c15",
+        "python-app-console/E.py": "b4b0c76c810bb6ead252bc7deb30e246ec00ef25e7e44109d6fb592316ac84a7",
+        "python-app-console/Q.py": "e38a89f62097f9a0dc630a31aa755c29362ff4a8293510108bd31ba6bbf90214",
+        "python-app-console/README.md": "deb52d283c859b7ce1cc761330f04c0a327772fb38b337fdb981f1faa37e790b",
+        "python-app-console/app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "python-app-console/app/main.py": "4a6577aee1a8a7d38ad57c871bf5a5967ddc8d10364b6d74d9bb366b036f512f",
+        "python-app-console/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "python-app-console/models/commerce_platform.py": "fa7d455396c8bbd7e0bc78a555a0ca8647093dd9090ca1f76a1bb2ef150c404d",
+        "python-app-console/models/customer_order.py": "5ac02fb22ce473367171d32fac2104d8fc565cbcb81789b3b858cfc646b8eb1b",
+        "python-app-console/models/order_item.py": "0cc3cfa7f8a6847c49a7a0d35b82f31408b4a1a88592f06d457183560ac18611",
+        "python-app-console/models/order_status.py": "fc078e405eea606794ea56db2819bd834b72d0da30b4d8f7d9a53ff29502a09a",
+        "python-app-console/pyproject.toml": "c679fc2091580906ba2ffcd83fee00e5ee5e12fa34264816f734bc86e347f32f",
+        "python-app-console/requests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "python-app-console/requests/commerce_platform_request.py": "f7b077f88c730a3d033248040bc1a30de52742dd1b545f549534258e25d1cde1",
+        "python-app-console/requests/customer_order_request.py": "f3558a46ea55360ad8cb2893d927ef272b6939a289b5785f439a12d138871809",
+        "python-app-console/requests/order_item_request.py": "9944fe3c47d05f1a750301e7abbe38c93859bc2da777e5f7f4ff225ee52a4d30",
+        "python-app-console/requests/order_status_request.py": "29c615a58f876581601cd8f26c26e4d1b6bd1c547620c81f467534ed6f0571e8",
+        "python-app-console/runtime_module.py": "97d90ae3fb80a1dd9cc7e67d4f8d2f7e8b7aa650dada676c5cfeaac9d4567016",
+        "python-app-console/teaql-i18n.json": "323d8cecdce493eff834ad86d428614c975c5d63ad826247a4af8c753d283b11",
+        "python-lib-core/E.py": "b4b0c76c810bb6ead252bc7deb30e246ec00ef25e7e44109d6fb592316ac84a7",
+        "python-lib-core/Q.py": "e38a89f62097f9a0dc630a31aa755c29362ff4a8293510108bd31ba6bbf90214",
+        "python-lib-core/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "python-lib-core/models/commerce_platform.py": "fa7d455396c8bbd7e0bc78a555a0ca8647093dd9090ca1f76a1bb2ef150c404d",
+        "python-lib-core/models/customer_order.py": "5ac02fb22ce473367171d32fac2104d8fc565cbcb81789b3b858cfc646b8eb1b",
+        "python-lib-core/models/order_item.py": "0cc3cfa7f8a6847c49a7a0d35b82f31408b4a1a88592f06d457183560ac18611",
+        "python-lib-core/models/order_status.py": "fc078e405eea606794ea56db2819bd834b72d0da30b4d8f7d9a53ff29502a09a",
+        "python-lib-core/pyproject.toml": "c679fc2091580906ba2ffcd83fee00e5ee5e12fa34264816f734bc86e347f32f",
+        "python-lib-core/requests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "python-lib-core/requests/commerce_platform_request.py": "f7b077f88c730a3d033248040bc1a30de52742dd1b545f549534258e25d1cde1",
+        "python-lib-core/requests/customer_order_request.py": "f3558a46ea55360ad8cb2893d927ef272b6939a289b5785f439a12d138871809",
+        "python-lib-core/requests/order_item_request.py": "9944fe3c47d05f1a750301e7abbe38c93859bc2da777e5f7f4ff225ee52a4d30",
+        "python-lib-core/requests/order_status_request.py": "29c615a58f876581601cd8f26c26e4d1b6bd1c547620c81f467534ed6f0571e8",
+        "python-lib-core/runtime_module.py": "97d90ae3fb80a1dd9cc7e67d4f8d2f7e8b7aa650dada676c5cfeaac9d4567016",
+        "python-lib-core/teaql-i18n.json": "323d8cecdce493eff834ad86d428614c975c5d63ad826247a4af8c753d283b11"
+      },
+      "calls": [
+        {
+          "scope": "ensure-schema",
+          "file": "python/ensure-schema.md",
+          "sha256": "6ef07e8034ae90cbba977f9cc02c99c66cb50f59e414831ae1d48d7d1a2f7a1d"
+        },
+        {
+          "scope": "runtime-custom",
+          "file": "python/runtime-custom.md",
+          "sha256": "fcffa2c0d22a227140321b5beb10c636676270302ae70923ee3492446aee9080"
+        },
+        {
+          "scope": "create/commerce_platform",
+          "file": "python/create-commerce_platform.md",
+          "sha256": "f160d63fd5f48977ba1c0191688d047736bf2609bb824c20b11ebc2783d7a01d"
+        },
+        {
+          "scope": "create/customer_order",
+          "file": "python/create-customer_order.md",
+          "sha256": "7f3e743c43785e311d00946becf3f4c1215231bd74df969180a4ae353dbd132a"
+        },
+        {
+          "scope": "create/order_item",
+          "file": "python/create-order_item.md",
+          "sha256": "aadb314c7cb6d4fd95eb7e5f7dbb97204633b45a31e6d5d13ccb9d059e6fc161"
+        },
+        {
+          "scope": "update/commerce_platform",
+          "file": "python/update-commerce_platform.md",
+          "sha256": "96482002e07b8fa30963e7935c8b2e107b20bbcf0cacf1d40514e559484a6309"
+        },
+        {
+          "scope": "update/customer_order",
+          "file": "python/update-customer_order.md",
+          "sha256": "53e079c0865fbb0ec7306ed2f9773512992daa506084d1f78cc905283a4648b5"
+        },
+        {
+          "scope": "update/order_item",
+          "file": "python/update-order_item.md",
+          "sha256": "5b5042144eaa2876c106a39496a971c44a914adcdbf1a8fbdd91ab9a14fef96c"
+        },
+        {
+          "scope": "query/commerce_platform",
+          "file": "python/query-commerce_platform.md",
+          "sha256": "4a5b0891dcddd1a4fd0320840ff34f1ce1ad6332c84d8899eca2c3525118cf7b"
+        },
+        {
+          "scope": "query/customer_order",
+          "file": "python/query-customer_order.md",
+          "sha256": "9d6b6699b0bb0f75000ac12902e8dc3e4df497942e9980cb008d9274e7e1cb25"
+        },
+        {
+          "scope": "query/order_item",
+          "file": "python/query-order_item.md",
+          "sha256": "a21ce906b1925402a687fa88361f6cca857c10c2be8117f42ad0c8b666231c2b"
+        },
+        {
+          "scope": "expression/commerce_platform",
+          "file": "python/expression-commerce_platform.md",
+          "sha256": "d52c7887332bc2df607b33f6ca583fdc354ff975a26798487bc5b2be6d6ad264"
+        },
+        {
+          "scope": "expression/customer_order",
+          "file": "python/expression-customer_order.md",
+          "sha256": "59387db6dc69040de27dc932096a4dd2e5efa05b2212f00cb6c4e5e16d05ea4a"
+        },
+        {
+          "scope": "expression/order_item",
+          "file": "python/expression-order_item.md",
+          "sha256": "040c6b71b70978485e95506525a2ebeadff7153c3bc8919fe075b781dd520b81"
+        },
+        {
+          "scope": "list-page/customer_order",
+          "file": "python/list-page-customer_order.md",
+          "sha256": "93c65738cf580cf89617cd94a80d96c9450362cf7a8e96afc9223af1f49fb2a2"
+        },
+        {
+          "scope": "query/commerce_platform.id",
+          "file": "python/query-commerce_platform.id.md",
+          "sha256": "50be3fd02ce8b57622490e4c8e934071f4c92d4a67ee77162c96c74aaf568669"
+        },
+        {
+          "scope": "query/commerce_platform.tenant_key",
+          "file": "python/query-commerce_platform.tenant_key.md",
+          "sha256": "d55bc60d009149592f9f6715961d28a4df7b77f130cd85025e9b83bfadd3a6d6"
+        },
+        {
+          "scope": "query/customer_order.commerce_platform",
+          "file": "python/query-customer_order.commerce_platform.md",
+          "sha256": "0aadcd104c0f6e1317bb281edf91c9841ea7f8bd3ffd5dd2dad044b0d9d2e954"
+        },
+        {
+          "scope": "query/customer_order.buyer_reference",
+          "file": "python/query-customer_order.buyer_reference.md",
+          "sha256": "75249f6dde0b41dc0c78e69cb04ec3b5c3d9af692493febee42e215148e6dc9a"
+        },
+        {
+          "scope": "query/customer_order.order_number",
+          "file": "python/query-customer_order.order_number.md",
+          "sha256": "ae0a3df85b577cae06e171ea7f927b39edfdad84943d6a0dce55945bfbbf0402"
+        },
+        {
+          "scope": "query/customer_order.id",
+          "file": "python/query-customer_order.id.md",
+          "sha256": "3228ff1aaa6394120941e0f273119cb7d277a4ec8bb5567aae859a2f45d83df9"
+        },
+        {
+          "scope": "query/customer_order.order_note",
+          "file": "python/query-customer_order.order_note.md",
+          "sha256": "03d80d7910f7b9d7eec9961e2d8f6a50714acf148ab0841723c9f2299583b9a9"
+        },
+        {
+          "scope": "query/customer_order.order_item_list",
+          "file": "python/query-customer_order.order_item_list.md",
+          "sha256": "e297b2fcafe1db4f0c3b17109bdb2afa0fcc779d3113b48b0e3d36a10bea90dc"
+        },
+        {
+          "scope": "query/customer_order.total_minor",
+          "file": "python/query-customer_order.total_minor.md",
+          "sha256": "541a7a38b4d000895c110ca9a36a7b39998579b79681389f49ae8b895e0188e2"
+        },
+        {
+          "scope": "query/order_item.customer_order",
+          "file": "python/query-order_item.customer_order.md",
+          "sha256": "b27f1115f38f6b73ffd6966bc3fda8c03114c8250117fe30e55e883259b9919d"
+        },
+        {
+          "scope": "query/order_item.id",
+          "file": "python/query-order_item.id.md",
+          "sha256": "e1dd400fb7c46d310bacbdcb4707dda4cc5e218e9b99c02fa8f88957a64431d2"
+        }
+      ]
+    },
+    {
+      "id": "go",
+      "language": "golang",
+      "guide": "golang/AGENTS.md",
+      "guideSha256": "ebb8b61b45a43297ab4bb0719c107584f810446b623a4619d89bab64db4d05ef",
+      "generatedFiles": {
+        "golang-app-console/.gitignore": "48fc3a4590eaf6568ce898f8b1925998d7076eea091d05787063e266e0253e5f",
+        "golang-app-console/AGENTS.md": "ebb8b61b45a43297ab4bb0719c107584f810446b623a4619d89bab64db4d05ef",
+        "golang-app-console/Makefile": "cfce38caa8a3c79e8f3f13a409b9504fd8e46b7868eaf4a71c212d62f4045456",
+        "golang-app-console/README.md": "a1523507ed751bf96ea9057f368ebab2143c9366a36234dc97f908af6f093f87",
+        "golang-app-console/RUNTIME_CUSTOM_GUIDE.md": "68c7ea245b673efcf4fc7bb560a645c2592bf712403eaec8e651a0dc8f98740c",
+        "golang-app-console/TOOL_API_GUIDE.md": "cf2d189d7d9c460d9fce5c6cbffb47c5232e5a34aa8aa3649fac9d52caf4a3e6",
+        "golang-app-console/go.mod": "c17543905384d6cd246102eb4e3a17b55d455dd15ab329869694de12d47ac2de",
+        "golang-app-console/src/main.go": "3fc47d134af35d7a58474a6518bfe90e1deda818ecdef511ebbd5d4ae9e28bd7",
+        "golang-app-console/teaql-i18n.json": "323d8cecdce493eff834ad86d428614c975c5d63ad826247a4af8c753d283b11",
+        "golang-lib-core/commerce_platform/behavior.go": "3b900c94d801b10720936cf327a6d6df64e0dc7cab7316d1bf55b92ad80be78b",
+        "golang-lib-core/commerce_platform/checker.go": "ad2db2adb1fa49dc3363f64f67c58cdd084fbb6b8acfc5ad21ba21c6c98bfdf5",
+        "golang-lib-core/commerce_platform/entity.go": "a24530ce9362943d382aa5dd2b51666482546cc5d485da676001277951230692",
+        "golang-lib-core/commerce_platform/expression.go": "110e0ca5e33586f3839e9f1c6d2391476e8a3ec853b07db72383bd18df25ea44",
+        "golang-lib-core/commerce_platform/request.go": "9056c4a11aed50a646940e451f7138c0e8d12908fb545cd5f050e0d2f788378e",
+        "golang-lib-core/customer_order/behavior.go": "fc0f1cee247d602428a1dab95836106976e137375b5ba1fa4d295dfbd562612c",
+        "golang-lib-core/customer_order/checker.go": "6c93030644a04f0f89a2f01b12207189110623051812a081270efe5c9f583dd6",
+        "golang-lib-core/customer_order/entity.go": "8a4e9da5d774882da6046176aa157b00aea6a532eb6d138ceb4530e8d742fc55",
+        "golang-lib-core/customer_order/expression.go": "fb6d80d79afdb7b5b34afae21985c55311ded6c5329d70b0cee6bbc154a234f2",
+        "golang-lib-core/customer_order/request.go": "49d3da5f975fb152420ed9013d6f4ad76a172f9f6621af7d2b2ce30f803557ed",
+        "golang-lib-core/e.go": "27ea367128e106ef8287295813d1f7d9c97294f078e0c1dc288e9f48ff5cd3cd",
+        "golang-lib-core/go.mod": "533305c3bd8c27d0b10d1c0f67be47b89b518e93e14857b603f82ef829fd8429",
+        "golang-lib-core/lib.go": "6476dc5385953a88f80ba6c56244a9c8fac8ad549bacaed0cf68bf6065f89330",
+        "golang-lib-core/order_item/behavior.go": "0d1c08bf44cc8f2268b5b5c998fae61e24b6a6c07589bb0b49337e5882d9dc6a",
+        "golang-lib-core/order_item/checker.go": "02e151227137a4eb1df8824d4ba83bcd08057bc88c57beb33f63096a0b0434af",
+        "golang-lib-core/order_item/entity.go": "918146dce1886acd7effadcb8489eaf26f1c9140c0f849986d03b647981be71e",
+        "golang-lib-core/order_item/expression.go": "72aca777ad77d66f9c2f91bc4c24001bbcaa7ac4de0874ffdded72b60de9738a",
+        "golang-lib-core/order_item/request.go": "91375755daffd1afbb7c8edbe28cb92633b3cbd2ca5984f0b9ddef18d930730a",
+        "golang-lib-core/order_status/behavior.go": "5b06d271ff1d4717142d9dcb3b7c798943c87884f4e2dd7c19c5fa5cd5506ad3",
+        "golang-lib-core/order_status/checker.go": "079c517ae72dc93bad8875c8596086f3f7cc56bdc6e3d047ec21810b4210f6f7",
+        "golang-lib-core/order_status/entity.go": "49f8af732402d2bdf74d8c7cda261b35e9e86d34103cb691493bb0cd78b3dce6",
+        "golang-lib-core/order_status/expression.go": "138ef947033c06569cf7a3e56f67f6fb225abd6fcd4aa74977a98ad9c9138122",
+        "golang-lib-core/order_status/request.go": "0826702547bbf533f8cae7a6746ce3b17a896b3add5c5607fcff53c24ed2cf7c",
+        "golang-lib-core/q.go": "9c0f87638c5b872d8af5cdc6d2b0e6f28167862b48097ae17456395ce46cbeb5",
+        "golang-lib-core/runtime.go": "094bca704709be1ec5ea3b63f708d1dd48d86d86009f07c8d4d2329ae3d0e7b0"
+      },
+      "calls": [
+        {
+          "scope": "ensure-schema",
+          "file": "golang/ensure-schema.md",
+          "sha256": "8abde5347431b5772fdcdea1d9b0f8d0bc35b8b1c86f54cef58fb098504d659e"
+        },
+        {
+          "scope": "runtime-custom",
+          "file": "golang/runtime-custom.md",
+          "sha256": "b7c3ee345a864b69bab0d6db91eb8d26db130b494cb6589aaa8df042df964445"
+        },
+        {
+          "scope": "create/commerce_platform",
+          "file": "golang/create-commerce_platform.md",
+          "sha256": "21d100add2ca50867a8feddca1fbf4b2862c07193eb846ba1b124fd9b886eea5"
+        },
+        {
+          "scope": "create/customer_order",
+          "file": "golang/create-customer_order.md",
+          "sha256": "ec28573cb6f2cf61a01babecce75e19ba380491948696356f7344d953e5560c3"
+        },
+        {
+          "scope": "create/order_item",
+          "file": "golang/create-order_item.md",
+          "sha256": "2927a5e38aaf9c4fb3549fdcc2097b9c09219391bad280ccdf7a5f9d7f4d36b4"
+        },
+        {
+          "scope": "update/commerce_platform",
+          "file": "golang/update-commerce_platform.md",
+          "sha256": "0566d13d82d38be04297b43b87e35b22dadb8447e1d858f32d7010cc2d95a101"
+        },
+        {
+          "scope": "update/customer_order",
+          "file": "golang/update-customer_order.md",
+          "sha256": "8b33a13d3ae1444caddf5ea901ccaf4236fe76b5642b1c3c7fe1da309ca11fb2"
+        },
+        {
+          "scope": "update/order_item",
+          "file": "golang/update-order_item.md",
+          "sha256": "ed1dc3f81ad0152a4d0742da3d82017ce48d66ee31a2ff842dc8889c19bf7f6c"
+        },
+        {
+          "scope": "query/commerce_platform",
+          "file": "golang/query-commerce_platform.md",
+          "sha256": "7d102940ceb9e5bad210aeb5b59d66b67b6a7ad023db7b454a656bbc8c8b7fb6"
+        },
+        {
+          "scope": "query/customer_order",
+          "file": "golang/query-customer_order.md",
+          "sha256": "5ea7a61771b27ee8854e7f223a4cbe5024bf40adb3a0c5401ba6da76059e6bb8"
+        },
+        {
+          "scope": "query/order_item",
+          "file": "golang/query-order_item.md",
+          "sha256": "5e9b00230a18bc24242212584c24b5a4a5aa1a453b13adc74ba35d4165c38bf6"
+        },
+        {
+          "scope": "expression/commerce_platform",
+          "file": "golang/expression-commerce_platform.md",
+          "sha256": "39481fd221531e2aa5c9aea874a8452192557d37fd864524c7ab70089a01a211"
+        },
+        {
+          "scope": "expression/customer_order",
+          "file": "golang/expression-customer_order.md",
+          "sha256": "d26e14c9788e13294e5014effdec1c5155ef3e4bb41fd10e8e9822dcc4a683e4"
+        },
+        {
+          "scope": "expression/order_item",
+          "file": "golang/expression-order_item.md",
+          "sha256": "229c2f779ee67b202592f74fc92b6a9dc5d38f9f6502f14d3472c7d83884fc17"
+        },
+        {
+          "scope": "list-page/customer_order",
+          "file": "golang/list-page-customer_order.md",
+          "sha256": "6ad51165f467b079f218d6df86088a5dc429c975ac159fe9f75435a8bf545708"
+        },
+        {
+          "scope": "query/commerce_platform.id",
+          "file": "golang/query-commerce_platform.id.md",
+          "sha256": "2ebe4ebc5a57f0f76943e7eca4fb048e3d6070f17215de5b0b09f8284ee35197"
+        },
+        {
+          "scope": "query/commerce_platform.tenant_key",
+          "file": "golang/query-commerce_platform.tenant_key.md",
+          "sha256": "9cfb1454bfba944052ee8aecf9657b2230be6c000cf635b422eef899f8d43be0"
+        },
+        {
+          "scope": "query/customer_order.commerce_platform",
+          "file": "golang/query-customer_order.commerce_platform.md",
+          "sha256": "3848db0fe0f7147e3d25bc36cdb67b61934c8a716235561f7a4f53c061b7e3d3"
+        },
+        {
+          "scope": "query/customer_order.buyer_reference",
+          "file": "golang/query-customer_order.buyer_reference.md",
+          "sha256": "66ec1a937828901c741c4787f4088ca69c44b31b3746ffbc8347a5d2b3d9a6da"
+        },
+        {
+          "scope": "query/customer_order.order_number",
+          "file": "golang/query-customer_order.order_number.md",
+          "sha256": "f28c04196a9998b2e2a6fd6fa66714919b73a19b868910786cc35f08298c99e2"
+        },
+        {
+          "scope": "query/customer_order.id",
+          "file": "golang/query-customer_order.id.md",
+          "sha256": "0cd18e602c7147a8aa3dcab260c231545c8337aa115e1ab748f8c320743cf136"
+        },
+        {
+          "scope": "query/customer_order.order_note",
+          "file": "golang/query-customer_order.order_note.md",
+          "sha256": "6996041e7f4e1ea2478bb7c232cc3985e1c0db3a2acdb0369cf8982d636cafa1"
+        },
+        {
+          "scope": "query/customer_order.order_item_list",
+          "file": "golang/query-customer_order.order_item_list.md",
+          "sha256": "fcad0a411b6168dde2e2895be52b02c024f42db3c8cf5428e7c967b5e3efedd3"
+        },
+        {
+          "scope": "query/customer_order.total_minor",
+          "file": "golang/query-customer_order.total_minor.md",
+          "sha256": "79adcfed0db46cd276ba8989f089dd7a2d55015bbd4849db714669ea97a809c5"
+        },
+        {
+          "scope": "query/order_item.customer_order",
+          "file": "golang/query-order_item.customer_order.md",
+          "sha256": "52abe680848466df5f513032400cc79f2cf92528542bd966f217e953e16b61fc"
+        },
+        {
+          "scope": "query/order_item.id",
+          "file": "golang/query-order_item.id.md",
+          "sha256": "05ca1a8fc015a8e065dd3f9a381dc3c20bf07bce7f83dc9aac2269dc5201dda1"
+        }
+      ]
+    },
+    {
+      "id": "dotnet",
+      "language": "dotnet",
+      "guide": "dotnet/AGENTS.md",
+      "guideSha256": "8b4b584004647ee952a04b1915a3485fb6f927c29e8f9a1278c4e364669db90a",
+      "generatedFiles": {
+        "dotnet-app-console/AGENTS.md": "8b4b584004647ee952a04b1915a3485fb6f927c29e8f9a1278c4e364669db90a",
+        "dotnet-app-console/E.cs": "f96303eb0c1d03c2cf69efdbf3f28dbe2bb00dc7ffdf12feddf4bbf98c87f015",
+        "dotnet-app-console/GeneratedRuntimeModule.cs": "4f3d101139b87235d66a933c2a6dc89584aaf0a0c6c87ffb7a5fb523adc5c08c",
+        "dotnet-app-console/Models/CommercePlatform.cs": "fdf87b3dc6d5c8b468721eb179270b9124e6f0f96647a368af5b0bc355b27707",
+        "dotnet-app-console/Models/CustomerOrder.cs": "7472ef6bc808a589c2d7f3004a604bf40b5600488794e04b1fa1d77c8cf4ee78",
+        "dotnet-app-console/Models/OrderItem.cs": "395b1106255be0662beb176e75d61e34f36221078e9a843a4ed5f0666375b678",
+        "dotnet-app-console/Models/OrderStatus.cs": "5d5ca6244a624877a01b815f71c2d0eae1e554b7f3f527957137766b02b80dac",
+        "dotnet-app-console/Program.cs": "3f56423aee12a7b632b39b2af27e664e09059e48d759525059f02dceb1922713",
+        "dotnet-app-console/Q.cs": "90724124bdce82acfdb3920e1c29aa59c4aae15dc2a3da5fff1a9e84de4e6424",
+        "dotnet-app-console/README.md": "02b0b963eedab03ba48dc287088ff50d5bb99529ce2d76e791ca4fecc6b71c0a",
+        "dotnet-app-console/Requests/CommercePlatformRequest.cs": "2e0f8dca7b3c07985c6e8958ba700c52568abacdea9714b5649ada96e8ce2275",
+        "dotnet-app-console/Requests/CustomerOrderRequest.cs": "70ce69abee7cadcfed4d88a852c36dc3e0f5c016197990eb5277736ae18b5bb7",
+        "dotnet-app-console/Requests/OrderItemRequest.cs": "f2370ee766e3130d168ea67136c81b8c069f01e1a322fd20062ebc17a714305a",
+        "dotnet-app-console/Requests/OrderStatusRequest.cs": "97e3228b8b041b1b24e7e6b2f8dbf6dda7c9f53dad0b125048428b481e7b03f1",
+        "dotnet-app-console/order-workflow-service-console.csproj": "217446dca3cae69ba86062b198369049409db28917400425842ee070a2104d5d",
+        "dotnet-app-console/teaql-i18n.json": "323d8cecdce493eff834ad86d428614c975c5d63ad826247a4af8c753d283b11",
+        "dotnet-lib-core/E.cs": "f96303eb0c1d03c2cf69efdbf3f28dbe2bb00dc7ffdf12feddf4bbf98c87f015",
+        "dotnet-lib-core/GeneratedRuntimeModule.cs": "4f3d101139b87235d66a933c2a6dc89584aaf0a0c6c87ffb7a5fb523adc5c08c",
+        "dotnet-lib-core/Models/CommercePlatform.cs": "fdf87b3dc6d5c8b468721eb179270b9124e6f0f96647a368af5b0bc355b27707",
+        "dotnet-lib-core/Models/CustomerOrder.cs": "7472ef6bc808a589c2d7f3004a604bf40b5600488794e04b1fa1d77c8cf4ee78",
+        "dotnet-lib-core/Models/OrderItem.cs": "395b1106255be0662beb176e75d61e34f36221078e9a843a4ed5f0666375b678",
+        "dotnet-lib-core/Models/OrderStatus.cs": "5d5ca6244a624877a01b815f71c2d0eae1e554b7f3f527957137766b02b80dac",
+        "dotnet-lib-core/Q.cs": "90724124bdce82acfdb3920e1c29aa59c4aae15dc2a3da5fff1a9e84de4e6424",
+        "dotnet-lib-core/Requests/CommercePlatformRequest.cs": "2e0f8dca7b3c07985c6e8958ba700c52568abacdea9714b5649ada96e8ce2275",
+        "dotnet-lib-core/Requests/CustomerOrderRequest.cs": "70ce69abee7cadcfed4d88a852c36dc3e0f5c016197990eb5277736ae18b5bb7",
+        "dotnet-lib-core/Requests/OrderItemRequest.cs": "f2370ee766e3130d168ea67136c81b8c069f01e1a322fd20062ebc17a714305a",
+        "dotnet-lib-core/Requests/OrderStatusRequest.cs": "97e3228b8b041b1b24e7e6b2f8dbf6dda7c9f53dad0b125048428b481e7b03f1",
+        "dotnet-lib-core/order-workflow-service-lib.csproj": "217446dca3cae69ba86062b198369049409db28917400425842ee070a2104d5d",
+        "dotnet-lib-core/teaql-i18n.json": "323d8cecdce493eff834ad86d428614c975c5d63ad826247a4af8c753d283b11"
+      },
+      "calls": [
+        {
+          "scope": "ensure-schema",
+          "file": "dotnet/ensure-schema.md",
+          "sha256": "7427e5bd6f5b9c3f576f29160e6db8a21997b759bebb1e0fa490c2a6d3f1df5c"
+        },
+        {
+          "scope": "runtime-custom",
+          "file": "dotnet/runtime-custom.md",
+          "sha256": "985e7a978da9bbf3f95a438c307094b58972d7019509cd7e2ba675bd281c8ac0"
+        },
+        {
+          "scope": "create/commerce_platform",
+          "file": "dotnet/create-commerce_platform.md",
+          "sha256": "f4ee2fab0ae689e79e2daee39ffb9bc98f3d9261a37261c8bbdfaf80cbd51aae"
+        },
+        {
+          "scope": "create/customer_order",
+          "file": "dotnet/create-customer_order.md",
+          "sha256": "ed5597bc6438d2fae22903894ca9ac61c254fb1ee46155dd6ce6f852b50ad7cf"
+        },
+        {
+          "scope": "create/order_item",
+          "file": "dotnet/create-order_item.md",
+          "sha256": "d671cfb195c9d2ed38ffc20b1303be7aecfaa775f933159aea489df11af25708"
+        },
+        {
+          "scope": "update/commerce_platform",
+          "file": "dotnet/update-commerce_platform.md",
+          "sha256": "a2f931653975b144d15fbdd7e826910e52b2d68ec45f2a75d7a9ed9dc5d838c7"
+        },
+        {
+          "scope": "update/customer_order",
+          "file": "dotnet/update-customer_order.md",
+          "sha256": "5271a011af4f00a89c64a0776a10ca936b45105ac4d6a603b5b8aba54259203b"
+        },
+        {
+          "scope": "update/order_item",
+          "file": "dotnet/update-order_item.md",
+          "sha256": "4153686825a6fedb7bc71d148dd2b18a2da247d3bda0fbff0ce52911e0376a1e"
+        },
+        {
+          "scope": "query/commerce_platform",
+          "file": "dotnet/query-commerce_platform.md",
+          "sha256": "76327202c7f5f9f37f16dd61dd687afd151f23c3eb5309ce00e97c26b4aaf96f"
+        },
+        {
+          "scope": "query/customer_order",
+          "file": "dotnet/query-customer_order.md",
+          "sha256": "b9b2c310633bbd0c9ad8a1156f7de7f3dc79e3920020b8521961f19a538e8c6c"
+        },
+        {
+          "scope": "query/order_item",
+          "file": "dotnet/query-order_item.md",
+          "sha256": "58f95317fb673def6464b822bd8bff2dccbfde4d77e36f6e2f52f6ca1bccc0c5"
+        },
+        {
+          "scope": "expression/commerce_platform",
+          "file": "dotnet/expression-commerce_platform.md",
+          "sha256": "f8610627f2e8f3d6e3a0cc26368781ddfbc999a5f08f3734d9a232704a07628b"
+        },
+        {
+          "scope": "expression/customer_order",
+          "file": "dotnet/expression-customer_order.md",
+          "sha256": "5d6dd5049ee1c4a795346b5aba01384395bb6735f0f7c3ad6c1a32970b4444b7"
+        },
+        {
+          "scope": "expression/order_item",
+          "file": "dotnet/expression-order_item.md",
+          "sha256": "17b71f360a2c4da5a81f08df7f7940dabf5320f0ce76a6e99f411be6f53e7fbf"
+        },
+        {
+          "scope": "list-page/customer_order",
+          "file": "dotnet/list-page-customer_order.md",
+          "sha256": "9debb00bb0df24bacee7efbd8567b2ee140c05231b5da1a2d9455c2efe05c679"
+        },
+        {
+          "scope": "query/commerce_platform.id",
+          "file": "dotnet/query-commerce_platform.id.md",
+          "sha256": "9826db2ed243a880915276ba9974d5a9a9f37af0f887c9bbd9c09d80c5bdabde"
+        },
+        {
+          "scope": "query/commerce_platform.tenant_key",
+          "file": "dotnet/query-commerce_platform.tenant_key.md",
+          "sha256": "9e0b3369781af562ff9b29b65d245f646b052d4465082c1bee3342c70868fd82"
+        },
+        {
+          "scope": "query/customer_order.commerce_platform",
+          "file": "dotnet/query-customer_order.commerce_platform.md",
+          "sha256": "5d14839611fa1236371c54226dedbd54c63184a632a07fa8a241541bc9d93751"
+        },
+        {
+          "scope": "query/customer_order.buyer_reference",
+          "file": "dotnet/query-customer_order.buyer_reference.md",
+          "sha256": "e40ad4bdf6e9d0fa6de3918bc724db5af60281df96c3541ae77b1bef965359cd"
+        },
+        {
+          "scope": "query/customer_order.order_number",
+          "file": "dotnet/query-customer_order.order_number.md",
+          "sha256": "a34dcfc0e08c82d3bc634e329d3bd77878ce95ae978864e5e28513fe048dcf97"
+        },
+        {
+          "scope": "query/customer_order.id",
+          "file": "dotnet/query-customer_order.id.md",
+          "sha256": "f776035505cab1c753f619423dd7998a07b4bb257cf7b82e6490befffbcea4bb"
+        },
+        {
+          "scope": "query/customer_order.order_note",
+          "file": "dotnet/query-customer_order.order_note.md",
+          "sha256": "88cc5694414399b7fa3483690ff0d965922110cf53357c947e41bae94748a007"
+        },
+        {
+          "scope": "query/customer_order.order_item_list",
+          "file": "dotnet/query-customer_order.order_item_list.md",
+          "sha256": "0ee957ceb68bf8669722181b67397801506deaef6f2133e0412e99ee40dd53e1"
+        },
+        {
+          "scope": "query/customer_order.total_minor",
+          "file": "dotnet/query-customer_order.total_minor.md",
+          "sha256": "3d56cfaf2da485cbe5c3f32f48da54cbb160b8aba110f56fe574afd4b74b0a09"
+        },
+        {
+          "scope": "query/order_item.customer_order",
+          "file": "dotnet/query-order_item.customer_order.md",
+          "sha256": "ae09654977067dcf8ceda83d40a609051a2453f89779fd0cc11f22581d77f3d5"
+        },
+        {
+          "scope": "query/order_item.id",
+          "file": "dotnet/query-order_item.id.md",
+          "sha256": "f7d86e5cf263c49697758acf82f08800983055be6fa8379f292e7a5a81f8d4da"
+        }
+      ]
+    },
+    {
+      "id": "swift",
+      "language": "swift",
+      "guide": "swift/AGENTS.md",
+      "guideSha256": "4e65cd185890c7c54fe1f1c73e3826646b5babfde7b9bb4ca296bdd7414bc1f6",
+      "generatedFiles": {
+        "swift-app-console/AGENTS.md": "4e65cd185890c7c54fe1f1c73e3826646b5babfde7b9bb4ca296bdd7414bc1f6",
+        "swift-app-console/Package.swift": "2d1cec02f2f2adad5482e541de82be104c1814a2a8aee8f12d6880dd4e58d270",
+        "swift-app-console/README.md": "0b41dfee0ce95d8112fa3a376814bf7c6a5e56e64a2554a36c3fa576bdb2770a",
+        "swift-app-console/Sources/GeneratedTeaQL/E.swift": "6d4e705e7185fa6393edf9c853532f5d4f8600e6ef3f42c5f7175c52b47c7730",
+        "swift-app-console/Sources/GeneratedTeaQL/Models/CommercePlatform.swift": "3cb8dc26d5f8b3d558dec9c93c4fb9b1cdb0436868da90858aa65db1a3882611",
+        "swift-app-console/Sources/GeneratedTeaQL/Models/CustomerOrder.swift": "3e8e36878936d7c76e066a325bbd0ca046299f35846f4c5c4d8c694aa7b5fc30",
+        "swift-app-console/Sources/GeneratedTeaQL/Models/OrderItem.swift": "a211dc304d3f3a586d680040a2f09a71ad18bb9347886dcc10d67a716d257ce2",
+        "swift-app-console/Sources/GeneratedTeaQL/Models/OrderStatus.swift": "1298cfb358f9b8387e9ec2a353dbc7b6933bd87c68bb2fc2c98a326f98b2f23d",
+        "swift-app-console/Sources/GeneratedTeaQL/Q.swift": "0f514450d75ce35b9fa9a71268705b7077147b82515e9c070dd79e98c72e8bab",
+        "swift-app-console/Sources/GeneratedTeaQL/RequestState.swift": "85b75526d6445ff92166c4765a3ec0490e88d1e23ee69ebe47ce14bad0249b9c",
+        "swift-app-console/Sources/GeneratedTeaQL/Requests/CommercePlatformRequest.swift": "6410989aabb53065ce0c0e348f80dcc87e86107f11f6fa6678561ee625c6ec3f",
+        "swift-app-console/Sources/GeneratedTeaQL/Requests/CustomerOrderRequest.swift": "22bb5ac8c9ce89572f851f067f626340aa895eed6326f34e1a78c83144669f11",
+        "swift-app-console/Sources/GeneratedTeaQL/Requests/OrderItemRequest.swift": "7943e9f56cf3ab9dd1ec30be0d1e416d68a7f2f7f017d6a4508ffc95a919790e",
+        "swift-app-console/Sources/GeneratedTeaQL/Requests/OrderStatusRequest.swift": "4f2e95e65d92aa8ed1fb0230a1238e254577c9cfe6daef8a2a11425a18751e43",
+        "swift-app-console/Sources/GeneratedTeaQL/RuntimeModule.swift": "c168025dc9a321a19dfbd597eb3c7f5313c4205931c9e83469252a3eb1817d86",
+        "swift-app-console/Sources/TeaQLConsole/main.swift": "781dd135758e2376937c9fadd8b4111bcb3f6302033f203308e0ea9dec5e5d2b",
+        "swift-app-console/teaql-i18n.json": "323d8cecdce493eff834ad86d428614c975c5d63ad826247a4af8c753d283b11",
+        "swift-lib-core/Package.swift": "1bd2e07ed966c37c8ae7ae4c522aa55aa60e9c41c4d9905a0326673af09ff533",
+        "swift-lib-core/README.md": "eda0c45eb2bd327243b1f3e9b06418a696f8154673f9a6766a8942e6948e5f0e",
+        "swift-lib-core/Sources/GeneratedTeaQL/E.swift": "6d4e705e7185fa6393edf9c853532f5d4f8600e6ef3f42c5f7175c52b47c7730",
+        "swift-lib-core/Sources/GeneratedTeaQL/Models/CommercePlatform.swift": "3cb8dc26d5f8b3d558dec9c93c4fb9b1cdb0436868da90858aa65db1a3882611",
+        "swift-lib-core/Sources/GeneratedTeaQL/Models/CustomerOrder.swift": "3e8e36878936d7c76e066a325bbd0ca046299f35846f4c5c4d8c694aa7b5fc30",
+        "swift-lib-core/Sources/GeneratedTeaQL/Models/OrderItem.swift": "a211dc304d3f3a586d680040a2f09a71ad18bb9347886dcc10d67a716d257ce2",
+        "swift-lib-core/Sources/GeneratedTeaQL/Models/OrderStatus.swift": "1298cfb358f9b8387e9ec2a353dbc7b6933bd87c68bb2fc2c98a326f98b2f23d",
+        "swift-lib-core/Sources/GeneratedTeaQL/Q.swift": "0f514450d75ce35b9fa9a71268705b7077147b82515e9c070dd79e98c72e8bab",
+        "swift-lib-core/Sources/GeneratedTeaQL/RequestState.swift": "85b75526d6445ff92166c4765a3ec0490e88d1e23ee69ebe47ce14bad0249b9c",
+        "swift-lib-core/Sources/GeneratedTeaQL/Requests/CommercePlatformRequest.swift": "6410989aabb53065ce0c0e348f80dcc87e86107f11f6fa6678561ee625c6ec3f",
+        "swift-lib-core/Sources/GeneratedTeaQL/Requests/CustomerOrderRequest.swift": "22bb5ac8c9ce89572f851f067f626340aa895eed6326f34e1a78c83144669f11",
+        "swift-lib-core/Sources/GeneratedTeaQL/Requests/OrderItemRequest.swift": "7943e9f56cf3ab9dd1ec30be0d1e416d68a7f2f7f017d6a4508ffc95a919790e",
+        "swift-lib-core/Sources/GeneratedTeaQL/Requests/OrderStatusRequest.swift": "4f2e95e65d92aa8ed1fb0230a1238e254577c9cfe6daef8a2a11425a18751e43",
+        "swift-lib-core/Sources/GeneratedTeaQL/RuntimeModule.swift": "c168025dc9a321a19dfbd597eb3c7f5313c4205931c9e83469252a3eb1817d86",
+        "swift-lib-core/teaql-i18n.json": "323d8cecdce493eff834ad86d428614c975c5d63ad826247a4af8c753d283b11"
+      },
+      "calls": [
+        {
+          "scope": "ensure-schema",
+          "file": "swift/ensure-schema.md",
+          "sha256": "aef908a41aa28b05f08eeea06c396718ea99ae49031cb0cb533e17f45383f54f"
+        },
+        {
+          "scope": "runtime-custom",
+          "file": "swift/runtime-custom.md",
+          "sha256": "6f9619d23d1d7c3b8721feaf9f57a061b79ed0cd3bd2a66dea22a8883af82ec7"
+        },
+        {
+          "scope": "create/commerce_platform",
+          "file": "swift/create-commerce_platform.md",
+          "sha256": "5344d8ebc126fc47e4ddf21109bed59eb99f277b79f9aab1c6a058c3f60e6860"
+        },
+        {
+          "scope": "create/customer_order",
+          "file": "swift/create-customer_order.md",
+          "sha256": "ea26a0a09333f80c7f279e5ec5196a9c3ca750ea57f1a7056fdc93b49a49a0e5"
+        },
+        {
+          "scope": "create/order_item",
+          "file": "swift/create-order_item.md",
+          "sha256": "8f96ae92607de2644b277008635a3be93d4acb6d5c3bd470fa2430b56dd666b7"
+        },
+        {
+          "scope": "update/commerce_platform",
+          "file": "swift/update-commerce_platform.md",
+          "sha256": "47b70af161e38b230fc614fed3939c12b250bc7999a51d60826b55dd15628efe"
+        },
+        {
+          "scope": "update/customer_order",
+          "file": "swift/update-customer_order.md",
+          "sha256": "5cf255e81768d14a7470e4c44ed724d17f4f59a4cdf794afef8ebf2d6bc52012"
+        },
+        {
+          "scope": "update/order_item",
+          "file": "swift/update-order_item.md",
+          "sha256": "05179b02464832d9913d3740444562b362a42e0864505b4c4751e4f7e3b6f85a"
+        },
+        {
+          "scope": "query/commerce_platform",
+          "file": "swift/query-commerce_platform.md",
+          "sha256": "37e466f024f85bb5d338e59edf8e7f65294191ef11237424e5e1100aad9aed41"
+        },
+        {
+          "scope": "query/customer_order",
+          "file": "swift/query-customer_order.md",
+          "sha256": "ea496d5dd7e3a877c3932d07c3372b34c408e2c4edf3ec70956596b7aaa4eeff"
+        },
+        {
+          "scope": "query/order_item",
+          "file": "swift/query-order_item.md",
+          "sha256": "bc5d5f3c0852a3c996cfd898c77ca1db16b4e5dfac000330bdb6d9b2c17b107c"
+        },
+        {
+          "scope": "expression/commerce_platform",
+          "file": "swift/expression-commerce_platform.md",
+          "sha256": "7ea07f13484d969ea3ca1518927083902b996a2599da82e6605c580988967919"
+        },
+        {
+          "scope": "expression/customer_order",
+          "file": "swift/expression-customer_order.md",
+          "sha256": "ea67de73b56c583158585a36f42166b8e19ef584a79f3ae3c0c30c0facc32ef2"
+        },
+        {
+          "scope": "expression/order_item",
+          "file": "swift/expression-order_item.md",
+          "sha256": "4628791a9578fbb462de03b81bc0062e4b5ae989afb7535ca52c8b9d68552919"
+        },
+        {
+          "scope": "list-page/customer_order",
+          "file": "swift/list-page-customer_order.md",
+          "sha256": "d5daebe24c497737339df4f6e1555c7bbd375d519bb4c36051c29d1679398596"
+        },
+        {
+          "scope": "query/commerce_platform.id",
+          "file": "swift/query-commerce_platform.id.md",
+          "sha256": "2df97a5d7324f44ae1da14e33c3d9f3216a9b26c117d417b0ea6d72921f0cc2a"
+        },
+        {
+          "scope": "query/commerce_platform.tenant_key",
+          "file": "swift/query-commerce_platform.tenant_key.md",
+          "sha256": "27e5bce840582c35c47df3f7e88a93995d4fa658742da16600309cf914c8834a"
+        },
+        {
+          "scope": "query/customer_order.commerce_platform",
+          "file": "swift/query-customer_order.commerce_platform.md",
+          "sha256": "3f212e61b450e6cf73a4ca55067ae7ffb58a0b043d7b4da23ce4536e012eed6a"
+        },
+        {
+          "scope": "query/customer_order.buyer_reference",
+          "file": "swift/query-customer_order.buyer_reference.md",
+          "sha256": "8e711b1a3c906e96e610a568f9a7eae0738ee8fe07ee6b5f59177e44be920dc6"
+        },
+        {
+          "scope": "query/customer_order.order_number",
+          "file": "swift/query-customer_order.order_number.md",
+          "sha256": "66813dce74501c9dfd6edeeab04093f8c298247f9e427ea1687dabda3eaceb09"
+        },
+        {
+          "scope": "query/customer_order.id",
+          "file": "swift/query-customer_order.id.md",
+          "sha256": "edb5fb887420f572889141b3fe82c7414f67029a4ec1bc37b59aeefcf22b4771"
+        },
+        {
+          "scope": "query/customer_order.order_note",
+          "file": "swift/query-customer_order.order_note.md",
+          "sha256": "234d6499bc185b4cda4ac17c7d48032c677ecc43ed3b3b4dcb42c345ef321e68"
+        },
+        {
+          "scope": "query/customer_order.order_item_list",
+          "file": "swift/query-customer_order.order_item_list.md",
+          "sha256": "129d917b79354084613a2293af15e9220a6f523d810e9e96825dfc54aea9f9f1"
+        },
+        {
+          "scope": "query/customer_order.total_minor",
+          "file": "swift/query-customer_order.total_minor.md",
+          "sha256": "32842f8cc4d4164cd92c5828b198e2645b2fc229e1d10de5929dcc876697a510"
+        },
+        {
+          "scope": "query/order_item.customer_order",
+          "file": "swift/query-order_item.customer_order.md",
+          "sha256": "ac4dfe29e7b3174d2aaf31c18d6f7fab851c54808c74b325d833b2fdad986497"
+        },
+        {
+          "scope": "query/order_item.id",
+          "file": "swift/query-order_item.id.md",
+          "sha256": "29385685788fbc87849709a38915e4f8bfa44aac15bddef779d418351df54239"
+        }
+      ]
+    }
+  ],
+  "generationCommand": [
+    "mvn",
+    "-o",
+    "-pl",
+    "generator",
+    "-am",
+    "-Dtest=OrderIsolationLocalGenerationTest,OrderNullableContractTest,OrderPaginationAssistTest,OrderInsightsAssistTest",
+    "-Dsurefire.failIfNoSpecifiedTests=false",
+    "-Dorder.pagination.model=/Users/Philip/githome/teaql-io-site/static/examples/order/p2-isolation/model.xml",
+    "-Dorder.isolation.model=/Users/Philip/githome/teaql-io-site/static/examples/order/p2-isolation/model.xml",
+    "-Dorder.isolation.output=/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/final-local-generation",
+    "-Dorder.isolation.evidence=/Users/Philip/githome/teaql-io-site/static/examples/order/p2-isolation/discovery",
+    "test"
+  ]
+}

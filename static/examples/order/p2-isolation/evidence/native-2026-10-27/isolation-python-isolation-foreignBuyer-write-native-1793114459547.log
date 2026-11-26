@@ -1,0 +1,65 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+ORDER_ISOLATION_BEGIN
+Traceback (most recent call last):
+  File "<frozen runpy>", line 201, in _run_module_as_main
+  File "<frozen runpy>", line 87, in _run_code
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/app/main.py", line 112, in <module>
+    if __name__=='__main__':asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/lib/python3.15/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/lib/python3.15/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/lib/python3.15/asyncio/base_events.py", line 724, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/app/main.py", line 105, in main
+    result=await handle(context,os.environ.get('ORDER_SESSION',''),request);print('ORDER_ISOLATION_RESULT '+json.dumps(result))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/app/main.py", line 73, in handle
+    order.update_order_note(r['patch']['orderNote']);await order.audit_as(NOTE).save(context);return {'code':'OK','changed':True}
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/models/customer_order.py", line 144, in save
+    return await context.execute_graph_save(lambda graph: self._teaql_preflight_and_save(graph), comment=self._comment)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/lib/python3.15/site-packages/teaql/runtime/context.py", line 272, in execute_graph_save
+    return await observe_runtime_operation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._runtime_telemetry, RuntimeOperation('mutation', 'graph.save'),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        lambda: self._execute_graph_transaction(work, intent, GraphMutationSession))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/lib/python3.15/site-packages/teaql/runtime/telemetry.py", line 200, in observe_runtime_operation
+    result = await work()
+             ^^^^^^^^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/lib/python3.15/site-packages/teaql/runtime/context.py", line 287, in _execute_graph_transaction
+    result = await work(session)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/models/customer_order.py", line 175, in _teaql_preflight_and_save
+    self._teaql_preflight_graph(context, graph)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/models/customer_order.py", line 263, in _teaql_preflight_graph
+    context.preflight_mutation(cmd)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/lib/python3.15/site-packages/teaql/runtime/context.py", line 913, in preflight_mutation
+    self.check_and_fix_mutation(mutation)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/lib/python3.15/site-packages/teaql/runtime/context.py", line 800, in check_and_fix_mutation
+    self.check_and_fix_record(entity, record)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/lib/python3.15/site-packages/teaql/runtime/context.py", line 767, in check_and_fix_record
+    self.check_and_fix_record_at(entity, record, None)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Philip/githome/teaql-io-site/artifacts/order-isolation/2026-10-27/python/python-app-console/.venv/lib/python3.15/site-packages/teaql/runtime/context.py", line 786, in check_and_fix_record_at
+    raise CheckException(results)
+teaql.runtime.i18n.CheckException: Check failed: The commerce_platform is required; The order_status is required; The order_number is required; The buyer_reference is required; The currency_code is required; The total_minor is required
+[TeaQL SQL][select][1442us] 1 rows returned outcome=success comment='Resolve tenant from trusted server session' purpose='Bind the authorized Order scope' auditReason=None tracePath=[TraceNode(entity_type='', entity_id=None, comment='query', kind='operation', name='CommercePlatform'), TraceNode(entity_type='', entity_id=None, comment='', kind='request', name='CommercePlatform'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='select')] traceChain=(TraceNode(entity_type='', entity_id=None, comment='Bind the authorized Order scope', kind='purpose', name='CommercePlatform'), TraceNode(entity_type='', entity_id=None, comment='Resolve tenant from trusted server session', kind='comment', name='CommercePlatform'))
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, create_time, update_time, tenant_key, version FROM commerce_platform_data WHERE ((version >= 1) AND (tenant_key = 'TENANT-A')) LIMIT 2
+[TeaQL SQL][select][1088us] 1 rows returned outcome=success comment='Load authorized Orders and bounded owned items' purpose='Apply trusted tenant and buyer predicates before provider access' auditReason=None tracePath=[TraceNode(entity_type='', entity_id=None, comment='query', kind='operation', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='', kind='request', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='', kind='provider', name='sqlite'), TraceNode(entity_type='', entity_id=None, comment='', kind='sql', name='select')] traceChain=(TraceNode(entity_type='', entity_id=None, comment='Apply trusted tenant and buyer predicates before provider access', kind='purpose', name='CustomerOrder'), TraceNode(entity_type='', entity_id=None, comment='Load authorized Orders and bounded owned items', kind='comment', name='CustomerOrder'))
+SQL omission reason: none
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, commerce_platform, order_status, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, COUNT(id) AS count FROM customer_order_data WHERE ((((version >= 1) AND (commerce_platform = 1)) AND (buyer_reference = 'BUYER-A')) AND (id = 3)) ORDER BY id ASC LIMIT 2

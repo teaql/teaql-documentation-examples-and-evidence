@@ -1,0 +1,76 @@
+Processing ./.
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting teaql==0.3.1 (from order-workflow-service-lib==1.0.0)
+  Using cached teaql-0.3.1-py3-none-any.whl.metadata (21 kB)
+Collecting aiosqlite>=0.22.1 (from order-workflow-service-lib==1.0.0)
+  Using cached aiosqlite-0.22.1-py3-none-any.whl.metadata (4.3 kB)
+Collecting pydantic>=2.0.0 (from teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached pydantic-2.14.1-py3-none-any.whl.metadata (133 kB)
+Collecting aiomysql>=0.2.0 (from teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached aiomysql-0.3.2-py3-none-any.whl.metadata (5.1 kB)
+Collecting asyncpg>=0.29.0 (from teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached asyncpg-0.32.0-cp315-cp315-macosx_11_0_arm64.whl.metadata (4.4 kB)
+Collecting httpx>=0.24.0 (from teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting cryptography>=42.0.0 (from teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached cryptography-50.0.2-cp315-abi3.abi3t-macosx_11_0_arm64.whl.metadata (4.4 kB)
+Collecting PyMySQL>=1.0 (from aiomysql>=0.2.0->teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached pymysql-1.2.3-py3-none-any.whl.metadata (4.2 kB)
+Collecting cffi>=2.0.0 (from cryptography>=42.0.0->teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached cffi-2.1.1-cp315-cp315-macosx_11_0_arm64.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=42.0.0->teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting anyio (from httpx>=0.24.0->teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached anyio-4.15.1-py3-none-any.whl.metadata (4.7 kB)
+Collecting certifi (from httpx>=0.24.0->teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx>=0.24.0->teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting idna (from httpx>=0.24.0->teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.24.0->teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.0.0->teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.1 (from pydantic>=2.0.0->teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached pydantic_core-2.50.1-cp315-cp315-macosx_11_0_arm64.whl.metadata (6.5 kB)
+Collecting typing-extensions>=4.16.0 (from pydantic>=2.0.0->teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic>=2.0.0->teaql==0.3.1->order-workflow-service-lib==1.0.0)
+  Using cached typing_inspection-0.4.4-py3-none-any.whl.metadata (2.6 kB)
+Using cached teaql-0.3.1-py3-none-any.whl (147 kB)
+Using cached aiomysql-0.3.2-py3-none-any.whl (71 kB)
+Using cached aiosqlite-0.22.1-py3-none-any.whl (17 kB)
+Using cached asyncpg-0.32.0-cp315-cp315-macosx_11_0_arm64.whl (689 kB)
+Using cached cryptography-50.0.2-cp315-abi3.abi3t-macosx_11_0_arm64.whl (4.1 MB)
+Using cached cffi-2.1.1-cp315-cp315-macosx_11_0_arm64.whl (185 kB)
+Using cached httpx-0.28.1-py3-none-any.whl (73 kB)
+Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Using cached pydantic-2.14.1-py3-none-any.whl (488 kB)
+Using cached pydantic_core-2.50.1-cp315-cp315-macosx_11_0_arm64.whl (2.0 MB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached pymysql-1.2.3-py3-none-any.whl (46 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+Using cached anyio-4.15.1-py3-none-any.whl (132 kB)
+Using cached idna-3.20-py3-none-any.whl (69 kB)
+Using cached certifi-2026.10.23-py3-none-any.whl (135 kB)
+Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Building wheels for collected packages: order-workflow-service-lib
+  Building wheel for order-workflow-service-lib (pyproject.toml): started
+  Building wheel for order-workflow-service-lib (pyproject.toml): finished with status 'done'
+  Created wheel for order-workflow-service-lib: filename=order_workflow_service_lib-1.0.0-py3-none-any.whl size=41843 sha256=77e74f397f9b2e4eabef74b27787e6beb2c4c4d230b42b37bff74980f6d73a75
+  Stored in directory: /private/var/folders/dx/p67cxp5s5v33s5kl8gm9z_600000gn/T/pip-ephem-wheel-cache-qiqmukp1/wheels/0c/27/07/3889e5027bf69f5d3b082eaf1b66f03814981f70b031d50a09
+Successfully built order-workflow-service-lib
+Installing collected packages: typing-extensions, PyMySQL, pycparser, idna, h11, certifi, asyncpg, annotated-types, aiosqlite, typing-inspection, pydantic-core, httpcore, cffi, anyio, aiomysql, pydantic, httpx, cryptography, teaql, order-workflow-service-lib
+
+Successfully installed PyMySQL-1.2.3 aiomysql-0.3.2 aiosqlite-0.22.1 annotated-types-0.8.0 anyio-4.15.1 asyncpg-0.32.0 certifi-2026.10.23 cffi-2.1.1 cryptography-50.0.2 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.20 order-workflow-service-lib-1.0.0 pycparser-3.12 pydantic-2.14.1 pydantic-core-2.50.1 teaql-0.3.1 typing-extensions-4.16.0 typing-inspection-0.4.4
+
+[notice] A new release of pip is available: 26.2.1 -> 26.2.2
+[notice] To update, run: /Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/python/python-app-console/.venv/bin/python -m pip install --upgrade pip

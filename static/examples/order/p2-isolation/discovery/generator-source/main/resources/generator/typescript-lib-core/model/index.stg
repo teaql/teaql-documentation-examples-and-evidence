@@ -1,0 +1,301 @@
+index(domain, naming, objectDescriptor) ::= <<
+import { CheckException, EntityKey, EntityRoot, GraphMutationSession, MutationIntent, ObjectLocation, TeaQLDataService, UserContext } from '../../teaql-ts';
+<objectDescriptor.objectFields:forward_relation_import();separator="\n">
+<objectDescriptor.reverseRelations:reverse_relation_import();separator="\n">
+
+export class <objectDescriptor.EntityName> {
+    private static teaqlTemporaryId = 0;
+    <objectDescriptor.fields:prop();separator="\n">
+
+    constructor(init?: Partial\<<objectDescriptor.EntityName>\>) {
+        Object.defineProperty(this, "_action", { value: init && init.id ? "Update" : "Create", writable: true, enumerable: false });
+        Object.defineProperty(this, "_comment", { value: undefined, writable: true, enumerable: false });
+        Object.defineProperty(this, "_fullyLoaded", { value: !init || !init.id, writable: true, enumerable: false });
+        Object.defineProperty(this, "_loadedFields", { value: new Set(Object.keys(init || {})), writable: true, enumerable: false });
+        Object.defineProperty(this, "_root", { value: new EntityRoot(), writable: true, enumerable: false });
+        Object.defineProperty(this, "_ledgerId", { value: init?.id ?? --<objectDescriptor.EntityName>.teaqlTemporaryId, writable: true, enumerable: false });
+        <objectDescriptor.reverseRelations:reverse_list_init();separator="\n">
+        if (init) {
+            const fields: Record\<string, unknown\> = { ...(init as Record\<string, unknown\>) };
+<objectDescriptor.reverseRelations:remove_relation_field();separator="\n">
+            Object.assign(this, fields);
+<objectDescriptor.objectFields:hydrate_forward_relation();separator="\n">
+<objectDescriptor.reverseRelations:hydrate_relation();separator="\n">
+        }
+        const key = this.teaqlEntityKey();
+        if ((this as any)._action === "Create") (this as any)._root.markAsNew(key);
+        else if ((this as any).version !== undefined) (this as any)._root.setOriginalVersion(key, Number((this as any).version));
+    }
+
+    private teaqlEntityKey(): EntityKey { return { entity: "<objectDescriptor.EntityName>", id: (this as any)._ledgerId }; }
+    private teaqlAttachRoot(root: EntityRoot): this {
+        if ((this as any)._root !== root) { root.mergeFrom((this as any)._root); (this as any)._root = root; }
+        <objectDescriptor.reverseRelations:attach_root();separator="\n">
+        return this;
+    }
+
+    static fromRecord(record: Record\<string, unknown\>, root?: EntityRoot): <objectDescriptor.EntityName> {
+        const entity = new <objectDescriptor.EntityName>(record as Partial\<<objectDescriptor.EntityName>\>);
+        return root ? entity.teaqlAttachRoot(root) : entity;
+    }
+
+    isLoaded(field: string): boolean {
+        return (this as any)._fullyLoaded || (this as any)._loadedFields.has(field);
+    }
+
+    markLoaded(...fields: string[]): this {
+        for (const field of fields) (this as any)._loadedFields.add(field);
+        return this;
+    }
+
+    markLoadedOnly(...fields: string[]): this {
+        (this as any)._fullyLoaded = false;
+        (this as any)._loadedFields = new Set(fields);
+        return this;
+    }
+
+    static refer(id: string | number): <objectDescriptor.EntityName> {
+        return new <objectDescriptor.EntityName>({ id: String(id) } as Partial\<<objectDescriptor.EntityName>\>);
+    }
+
+    /** @internal Generated Runtime Module fixed-ID construction capability. */
+    static teaqlBootstrapNew(id: string | number): <objectDescriptor.EntityName> {
+        return new <objectDescriptor.EntityName>().updateId(String(id));
+    }
+
+    markForDeletion(): this {
+        (this as any)._action = "Delete";
+        (this as any)._root.markAsDeleted(this.teaqlEntityKey());
+        return this;
+    }
+
+    auditAs(comment: string): this {
+        if (!comment?.trim()) {
+            throw new Error("Security audit failure: auditAs() requires a non-empty reason");
+        }
+        (this as any)._comment = comment;
+        return this;
+    }
+
+    async save(context: UserContext): Promise\<<objectDescriptor.EntityName>\> {
+        const service = context.requireResource\<TeaQLDataService\>("dataService");
+        return service.executeGraphSave(new MutationIntent((this as any)._comment), async graph => {
+            this.teaqlPreflightGraph(context, service, graph);
+            return this.teaqlSaveWithinGraph(context, service, graph);
+        });
+    }
+
+    /** @internal Validates and fixes the complete graph before its first mutation. */
+    teaqlPreflightGraph(context: UserContext, service: TeaQLDataService, graph: GraphMutationSession): void {
+        if (!(this as any)._comment?.trim()) {
+            throw new Error("Security audit failure: auditAs() must be called before save()");
+        }
+        const action = (this as any)._action;
+        if (action === "Update") {
+            const notLoaded = [<objectDescriptor.fields:tsLoadedField();separator=", ">]
+                .find(field => !this.isLoaded(field.member));
+            if (notLoaded) {
+                throw new CheckException([{
+                    ruleId: "invalid_type",
+                    location: ObjectLocation.property(notLoaded.canonical),
+                    message: "Mutation requires a fully loaded entity",
+                }]);
+            }
+        }
+        service.preflightMutation(graph.request({
+            entity: "<objectDescriptor.EntityName>", action,
+            payload: action === "Update"
+                ? (this as any)._root.change(this.teaqlEntityKey())
+                : this.teaqlMutationPayload(),
+            id: (this as any).id, version: (this as any).version,
+            comment: (this as any)._comment,
+            ledgerKey: this.teaqlEntityKey(), ledgerRoot: (this as any)._root,
+        }));
+        <objectDescriptor.reverseRelations:preflight_relation();separator="\n">
+    }
+
+    /** @internal Used by generated relation cascades inside the root graph transaction. */
+    async teaqlSaveWithinGraph(context: UserContext, service: TeaQLDataService, graph: GraphMutationSession): Promise\<<objectDescriptor.EntityName>\> {
+        if (!(this as any)._comment?.trim()) {
+            throw new Error("Security audit failure: auditAs() must be called before save()");
+        }
+        const action = (this as any)._action;
+        const ledgerPayload = (this as any)._root.change(this.teaqlEntityKey());
+        const mutation = {
+            entity: "<objectDescriptor.EntityName>",
+            action: (this as any)._action,
+            payload: action === "Update" ? ledgerPayload : this.teaqlMutationPayload(),
+            id: (this as any).id,
+            version: (this as any).version,
+            comment: (this as any)._comment
+            ,ledgerKey: this.teaqlEntityKey()
+            ,ledgerRoot: (this as any)._root
+        };
+        const result = await service.executeMutation(graph.request(mutation));
+        for (const [field, value] of Object.entries(mutation.payload as Record\<string, unknown\>)) {
+            if (field !== "id" && field !== "version") (this as any)._root.set(this.teaqlEntityKey(), field, value);
+        }
+        if (!result.persistedRecord) {
+            throw new Error("Mutation did not return the authoritative persisted record");
+        }
+        const rollbackState = {
+            payload: this.teaqlMutationPayload(),
+            ledgerId: (this as any)._ledgerId,
+            action: (this as any)._action,
+            loadedFields: new Set((this as any)._loadedFields),
+            fullyLoaded: (this as any)._fullyLoaded,
+        };
+        const oldKey = this.teaqlEntityKey();
+        Object.assign(this, result.persistedRecord);
+        (this as any)._ledgerId = (this as any).id ?? (this as any)._ledgerId;
+        const newKey = this.teaqlEntityKey();
+        (this as any)._root.rekey(oldKey, newKey);
+        service.afterGraphRollback(() => {
+            Object.assign(this, rollbackState.payload);
+            (this as any)._ledgerId = rollbackState.ledgerId;
+            (this as any)._action = rollbackState.action;
+            (this as any)._loadedFields = rollbackState.loadedFields;
+            (this as any)._fullyLoaded = rollbackState.fullyLoaded;
+            (this as any)._root.rekey(newKey, oldKey);
+        });
+        (this as any)._loadedFields = new Set(Object.keys(result.persistedRecord));
+        (this as any)._fullyLoaded = false;
+        if (mutation.action !== "Delete") (this as any)._action = "Update";
+        <objectDescriptor.reverseRelations:cascade_save();separator="\n">
+        service.afterGraphCommit(() => {
+            (this as any)._root.clearEntity(newKey);
+            if ((this as any).version !== undefined) (this as any)._root.acceptCommittedVersion(newKey, Number((this as any).version));
+        });
+        return this;
+    }
+
+    private teaqlMutationPayload(): Record\<string, unknown\> {
+        return {
+<objectDescriptor.fields:mutation_field();separator=",\n">
+        };
+    }
+
+    <objectDescriptor.scalarFields:update_method();separator="\n\n">
+    <objectDescriptor.objectFields:update_relation();separator="\n\n">
+    <objectDescriptor.reverseRelations:reverse_list_getter();separator="\n\n">
+}
+>>
+
+tsLoadedField(field) ::= <<{ member: "<field.memberName>", canonical: "<field.canonicalPropertyName>" }>>
+
+mutation_field(field) ::= <<
+            "<field.canonicalPropertyName>": this.<field.memberName>
+>>
+
+update_method(field) ::= <<
+update<field.MemberName>(value: <tsType(field)><if(!field.required)> | null<endif>): this {
+    this.<field.memberName> = value;
+    this.markLoaded("<field.memberName>");
+    (this as any)._root.set(this.teaqlEntityKey(), "<field.canonicalPropertyName>", value);
+    return this;
+}
+>>
+
+update_relation(field) ::= <<
+<if(field.contextRoot)>private teaqlSet<else>update<endif><field.MemberName>(value: any): this {
+    this.<field.memberName> = value?.id ?? value;
+    this.markLoaded("<field.memberName>");
+    (this as any)._root.set(this.teaqlEntityKey(), "<field.canonicalPropertyName>", this.<field.memberName>);
+    return this;
+}
+<if(field.constantObjectField)>
+<field.referenceObject.constantItemList:{constantItem |
+public update<field.MemberName>To<constantItem.methodName>(): <objectDescriptor.EntityName> {
+    this.<field.memberName> = "<constantItem.id>";
+    this.markLoaded("<field.memberName>");
+    (this as any)._root.set(this.teaqlEntityKey(), "<field.canonicalPropertyName>", this.<field.memberName>);
+    return this;
+\}};separator="\n">
+<endif>
+>>
+
+reverse_list_init(relation) ::= <<
+Object.defineProperty(this, "_<relation.memberName>", { value: [], writable: true, enumerable: false });
+>>
+
+attach_root(relation) ::= <<
+for (const child of (this as any)._<relation.memberName>) child.teaqlAttachRoot(root);
+>>
+
+reverse_relation_import(relation) ::= <<
+import { <relation.child.EntityName> } from './<relation.child.EntityName>';
+>>
+
+forward_relation_import(field) ::= <<
+import { <field.referenceObject.EntityName> } from './<field.referenceObject.EntityName>';
+>>
+
+hydrate_forward_relation(field) ::= <<
+            if ((init as any).<field.memberName> && typeof (init as any).<field.memberName> === "object") {
+                this.<field.memberName> = (init as any).<field.memberName> instanceof <field.referenceObject.EntityName>
+                    ? (init as any).<field.memberName>
+                    : <field.referenceObject.EntityName>.fromRecord((init as any).<field.memberName>);
+                this.markLoaded("<field.memberName>");
+            }
+>>
+
+remove_relation_field(relation) ::= <<
+            delete fields["<relation.memberName>"];
+>>
+
+hydrate_relation(relation) ::= <<
+            if (Array.isArray((init as any).<relation.memberName>)) {
+                (this as any)._<relation.memberName> = (init as any).<relation.memberName>.map(
+                    (child: unknown) =\> child instanceof <relation.child.EntityName>
+                        ? child
+                        : <relation.child.EntityName>.fromRecord(child as Record\<string, unknown\>),
+                );
+                this.markLoaded("<relation.memberName>");
+            }
+>>
+
+reverse_list_getter(relation) ::= <<
+<relation.memberName>(): <relation.child.EntityName>[] {
+    return (this as any)._<relation.memberName>;
+}
+>>
+
+cascade_save(relation) ::= <<
+for (const [index, child] of (this as any)._<relation.memberName>.entries()) {
+    child.teaqlAttachRoot((this as any)._root);
+    child.update<relation.property.MemberName>(this);
+    child.auditAs((this as any)._comment);
+    try { await child.teaqlSaveWithinGraph(context, service, graph); }
+    catch (error) {
+        if (!(error instanceof CheckException)) throw error;
+        const prefix = ObjectLocation.property("<relation.snakeName>").index(index);
+        throw new CheckException(error.violations.map(violation => ({
+            ...violation, location: violation.location.prefixedBy(prefix),
+        })));
+    }
+}
+>>
+
+preflight_relation(relation) ::= <<
+for (const [index, child] of (this as any)._<relation.memberName>.entries()) {
+    child.teaqlAttachRoot((this as any)._root);
+    child.update<relation.property.MemberName>(this);
+    child.auditAs((this as any)._comment);
+    try { child.teaqlPreflightGraph(context, service, graph); }
+    catch (error) {
+        if (!(error instanceof CheckException)) throw error;
+        const prefix = ObjectLocation.property("<relation.snakeName>").index(index);
+        throw new CheckException(error.violations.map(violation => ({
+            ...violation, location: violation.location.prefixedBy(prefix),
+        })));
+    }
+}
+>>
+
+prop(field) ::= <<
+    <field.memberName>?: <tsType(field)><if(!field.required)> | null<endif>;
+>>
+
+tsType(field) ::= <<
+<if(field.isString)>string<elseif(field.isBool)>boolean<elseif(field.isDouble)>number<elseif(field.isFloat)>number<elseif(field.isMoney)>number<elseif(field.isDecimal)>number<elseif(field.isInteger)>number<elseif(field.isLong)>number<elseif(field.isDate)>string<elseif(field.isDateTime)>string<elseif(field.isDateTimeWithZone)>string<elseif(field.isId)>string<elseif(field.isVersion)>number<elseif(field.objectProperty)><field.referenceObject.EntityName> | string<elseif(field.isJSON)>any<else>any<endif>
+>>

@@ -1,0 +1,12 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+ORDER_ISOLATION_BEGIN
+[TeaQL SQL][select][0us] 1 rows returned outcome=success
+comment=Resolve tenant from trusted server session purpose=Bind the authorized Order scope auditReason= tracePath=[{"kind":"operation","name":"CommercePlatform","detail":"query","level":0},{"kind":"request","name":"CommercePlatform","detail":"","level":1},{"kind":"provider","name":"sqlite","detail":"","level":2},{"kind":"sql","name":"select","detail":"","level":3}] traceChain=[{"kind":"purpose","name":"CommercePlatform","detail":"Bind the authorized Order scope"},{"kind":"comment","name":"CommercePlatform","detail":"Resolve tenant from trusted server session"}] mutationLineage=[]
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT "id" AS "id", "version" AS "version", "name" AS "name", "create_time" AS "createTime", "update_time" AS "updateTime", "tenant_key" AS "tenantKey" FROM "commerce_platform_data" WHERE (("version" >= 1) AND ("tenant_key" = 'TENANT-B')) LIMIT 2
+[TeaQL SQL][select][0us] 1 rows returned outcome=success
+comment=Summarize only authorized Orders purpose=Enforce tenant and buyer scope on aggregates auditReason= tracePath=[{"kind":"operation","name":"CustomerOrder","detail":"query","level":0},{"kind":"request","name":"CustomerOrder","detail":"","level":1},{"kind":"provider","name":"sqlite","detail":"","level":2},{"kind":"sql","name":"select","detail":"","level":3}] traceChain=[{"kind":"purpose","name":"CustomerOrder","detail":"Enforce tenant and buyer scope on aggregates"},{"kind":"comment","name":"CustomerOrder","detail":"Summarize only authorized Orders"}] mutationLineage=[]
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT COUNT("id") AS "count", SUM("total_minor") AS "amount" FROM "customer_order_data" WHERE (("version" >= 1) AND ("commerce_platform" = 2) AND ("buyer_reference" = 'BUYER-B')) LIMIT 1
+ORDER_ISOLATION_RESULT {"code":"OK","actor":"ACTOR-D","tenant":"TENANT-B","buyer":"BUYER-B","count":2,"amount":7700}
+ORDER_OK phase=request

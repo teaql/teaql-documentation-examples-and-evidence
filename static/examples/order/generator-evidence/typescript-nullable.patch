@@ -1,0 +1,48 @@
+diff --git a/generator/src/main/resources/generator/typescript-assist-create/prompt.md.stg b/generator/src/main/resources/generator/typescript-assist-create/prompt.md.stg
+index 3347ec61..c1eb2d40 100644
+--- a/generator/src/main/resources/generator/typescript-assist-create/prompt.md.stg
++++ b/generator/src/main/resources/generator/typescript-assist-create/prompt.md.stg
+@@ -26,7 +26,7 @@ import { Q } from './Q';
+ import { <entity.EntityName> } from './models/<entity.EntityName>';
+ 
+ export interface Create<entity.EntityName>Input {
+-<entity.fields:{f | <if(f.id)><elseif(f.version)><else>    <f.memberName>: <if(f.objectProperty)>string | number<elseif(f.isString)>string<elseif(f.isBool)>boolean<elseif(f.isDouble)>number<elseif(f.isFloat)>number<elseif(f.isMoney)>number<elseif(f.isDecimal)>number<elseif(f.isInteger)>number<elseif(f.isLong)>number<elseif(f.isDate)>string<elseif(f.isDateTime)>string<elseif(f.isDateTimeWithZone)>string<elseif(f.isJSON)>unknown<else>unknown<endif>;
++<entity.fields:{f | <if(f.id)><elseif(f.version)><else>    <f.memberName>: <if(f.objectProperty)>string | number<elseif(f.isString)>string<elseif(f.isBool)>boolean<elseif(f.isDouble)>number<elseif(f.isFloat)>number<elseif(f.isMoney)>number<elseif(f.isDecimal)>number<elseif(f.isInteger)>number<elseif(f.isLong)>number<elseif(f.isDate)>string<elseif(f.isDateTime)>string<elseif(f.isDateTimeWithZone)>string<elseif(f.isJSON)>unknown<else>unknown<endif><if(!f.required)> | null<endif>;
+ <endif>}>
+ }
+ 
+diff --git a/generator/src/main/resources/generator/typescript-assist-update/prompt.md.stg b/generator/src/main/resources/generator/typescript-assist-update/prompt.md.stg
+index 71539557..833348eb 100644
+--- a/generator/src/main/resources/generator/typescript-assist-update/prompt.md.stg
++++ b/generator/src/main/resources/generator/typescript-assist-update/prompt.md.stg
+@@ -16,7 +16,7 @@ import { Q } from './Q';
+ import { <entity.EntityName> } from './models/<entity.EntityName>';
+ 
+ export interface Update<entity.EntityName>Input {
+-<entity.fields:{f | <if(f.id)><elseif(f.version)><elseif(f.objectProperty)><elseif(f.candidateForConst)><else>    <f.memberName>: <if(f.isString)>string<elseif(f.isBool)>boolean<elseif(f.isDouble)>number<elseif(f.isFloat)>number<elseif(f.isMoney)>number<elseif(f.isDecimal)>number<elseif(f.isInteger)>number<elseif(f.isLong)>number<elseif(f.isDate)>string<elseif(f.isDateTime)>string<elseif(f.isDateTimeWithZone)>string<elseif(f.isJSON)>unknown<else>unknown<endif>;
++<entity.fields:{f | <if(f.id)><elseif(f.version)><elseif(f.objectProperty)><elseif(f.candidateForConst)><else>    <f.memberName>: <if(f.isString)>string<elseif(f.isBool)>boolean<elseif(f.isDouble)>number<elseif(f.isFloat)>number<elseif(f.isMoney)>number<elseif(f.isDecimal)>number<elseif(f.isInteger)>number<elseif(f.isLong)>number<elseif(f.isDate)>string<elseif(f.isDateTime)>string<elseif(f.isDateTimeWithZone)>string<elseif(f.isJSON)>unknown<else>unknown<endif><if(!f.required)> | null<endif>;
+ <endif>}>
+ }
+ 
+diff --git a/generator/src/main/resources/generator/typescript-lib-core/model/index.stg b/generator/src/main/resources/generator/typescript-lib-core/model/index.stg
+index 31717252..1692a61e 100644
+--- a/generator/src/main/resources/generator/typescript-lib-core/model/index.stg
++++ b/generator/src/main/resources/generator/typescript-lib-core/model/index.stg
+@@ -200,7 +200,7 @@ mutation_field(field) ::= <<
+ >>
+ 
+ update_method(field) ::= <<
+-update<field.MemberName>(value: <tsType(field)>): this {
++update<field.MemberName>(value: <tsType(field)><if(!field.required)> | null<endif>): this {
+     this.<field.memberName> = value;
+     this.markLoaded("<field.memberName>");
+     (this as any)._root.set(this.teaqlEntityKey(), "<field.canonicalPropertyName>", value);
+@@ -309,7 +309,7 @@ for (const [index, child] of (this as any)._<relation.memberName>.entries()) {
+ >>
+ 
+ prop(field) ::= <<
+-    <field.memberName>?: <tsType(field)>;
++    <field.memberName>?: <tsType(field)><if(!field.required)> | null<endif>;
+ >>
+ 
+ tsType(field) ::= <<

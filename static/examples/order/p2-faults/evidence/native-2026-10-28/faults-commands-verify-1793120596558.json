@@ -1,0 +1,2179 @@
+[
+  {
+    "label": "java-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-java",
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-runtime-rev-parse-1793120596586.log",
+    "startedAt": "2026-10-27T17:03:16.586Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:16.603Z"
+  },
+  {
+    "label": "java-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-java",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-runtime-rev-parse-1793120596604.log",
+    "startedAt": "2026-10-27T17:03:16.604Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:16.619Z"
+  },
+  {
+    "label": "java-runtime-status",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-java",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-runtime-status-1793120596619.log",
+    "startedAt": "2026-10-27T17:03:16.619Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:16.685Z"
+  },
+  {
+    "label": "java-runtime-ls-files",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-java",
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-runtime-ls-files-1793120596685.log",
+    "startedAt": "2026-10-27T17:03:16.685Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:16.718Z"
+  },
+  {
+    "label": "java-runtime-resolution",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import json,sys,zipfile,hashlib;z=zipfile.ZipFile(sys.argv[1]);m=json.load(open(sys.argv[2]));print(json.dumps({\"classes\":{name:hashlib.sha256(z.read(name)).hexdigest() for name in m[\"classes\"]}}))",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console/target/order-workflow-service-0.0.1-SNAPSHOT.jar",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java-runtime/package.json"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console",
+    "environment": {},
+    "log": "faults-java-runtime-resolution-1793120596796.log",
+    "startedAt": "2026-10-27T17:03:16.796Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:16.871Z"
+  },
+  {
+    "label": "java-faults-bootstrap-native",
+    "executable": "java",
+    "args": [
+      "-jar",
+      "target/order-workflow-service-0.0.1-SNAPSHOT.jar",
+      "--phase=bootstrap",
+      "--teaql.datasource.url=jdbc:sqlite:/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/fixture.json",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite"
+    },
+    "log": "faults-java-faults-bootstrap-native-1793120596882.log",
+    "startedAt": "2026-10-27T17:03:16.882Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:17.841Z"
+  },
+  {
+    "label": "java-faults-bootstrap-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite",
+      "bootstrap"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-bootstrap-database-1793120597841.log",
+    "startedAt": "2026-10-27T17:03:17.841Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:17.914Z"
+  },
+  {
+    "label": "java-faults-seed-native",
+    "executable": "java",
+    "args": [
+      "-jar",
+      "target/order-workflow-service-0.0.1-SNAPSHOT.jar",
+      "--phase=seed",
+      "--teaql.datasource.url=jdbc:sqlite:/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/fixture.json",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite"
+    },
+    "log": "faults-java-faults-seed-native-1793120597914.log",
+    "startedAt": "2026-10-27T17:03:17.914Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:18.974Z"
+  },
+  {
+    "label": "java-faults-seed-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite",
+      "seed"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-seed-database-1793120598975.log",
+    "startedAt": "2026-10-27T17:03:18.975Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:19.042Z"
+  },
+  {
+    "label": "java-faults-pre-cancel-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys;from pathlib import Path;s=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True);d=sqlite3.connect(sys.argv[2]);s.backup(d);d.close();s.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/pre-cancel.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-pre-cancel-clone-1793120599042.log",
+    "startedAt": "2026-10-27T17:03:19.042Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:19.105Z"
+  },
+  {
+    "label": "java-faults-pre-cancel-journal",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/pre-cancel.sqlite",
+      "journal"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-pre-cancel-journal-1793120599106.log",
+    "startedAt": "2026-10-27T17:03:19.106Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:19.138Z"
+  },
+  {
+    "label": "java-faults-pre-cancel-before-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/pre-cancel.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-pre-cancel-before-database-1793120599138.log",
+    "startedAt": "2026-10-27T17:03:19.139Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:19.201Z"
+  },
+  {
+    "label": "java-faults-pre-cancel-native",
+    "executable": "java",
+    "args": [
+      "-jar",
+      "target/order-workflow-service-0.0.1-SNAPSHOT.jar",
+      "--phase=fault",
+      "--teaql.datasource.url=jdbc:sqlite:/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/pre-cancel.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/fixture.json",
+      "ORDER_FAULT_MODE": "pre-cancel",
+      "ORDER_FAULT_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/pre-cancel-barrier",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/pre-cancel.sqlite",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/pre-cancel.sqlite"
+    },
+    "log": "faults-java-faults-pre-cancel-native-1793120599202.log",
+    "startedAt": "2026-10-27T17:03:19.202Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:20.268Z"
+  },
+  {
+    "label": "java-faults-pre-cancel-failed-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/pre-cancel.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-pre-cancel-failed-database-1793120600082.log",
+    "startedAt": "2026-10-27T17:03:20.083Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:20.148Z"
+  },
+  {
+    "label": "java-faults-pre-cancel-released-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/pre-cancel.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-pre-cancel-released-probe-1793120600149.log",
+    "startedAt": "2026-10-27T17:03:20.149Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:20.180Z"
+  },
+  {
+    "label": "java-faults-pre-cancel-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/pre-cancel.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-pre-cancel-after-database-1793120600269.log",
+    "startedAt": "2026-10-27T17:03:20.269Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:20.332Z"
+  },
+  {
+    "label": "java-faults-control-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys;from pathlib import Path;s=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True);d=sqlite3.connect(sys.argv[2]);s.backup(d);d.close();s.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/control.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-control-clone-1793120600334.log",
+    "startedAt": "2026-10-27T17:03:20.334Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:20.401Z"
+  },
+  {
+    "label": "java-faults-control-journal",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/control.sqlite",
+      "journal"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-control-journal-1793120600401.log",
+    "startedAt": "2026-10-27T17:03:20.401Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:20.432Z"
+  },
+  {
+    "label": "java-faults-control-before-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/control.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-control-before-database-1793120600432.log",
+    "startedAt": "2026-10-27T17:03:20.432Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:20.497Z"
+  },
+  {
+    "label": "java-faults-control-native",
+    "executable": "java",
+    "args": [
+      "-jar",
+      "target/order-workflow-service-0.0.1-SNAPSHOT.jar",
+      "--phase=fault",
+      "--teaql.datasource.url=jdbc:sqlite:/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/control.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/fixture.json",
+      "ORDER_FAULT_MODE": "control",
+      "ORDER_FAULT_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/control-barrier",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/control.sqlite",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/control.sqlite"
+    },
+    "log": "faults-java-faults-control-native-1793120600497.log",
+    "startedAt": "2026-10-27T17:03:20.497Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:21.654Z"
+  },
+  {
+    "label": "java-faults-control-held-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/control.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-control-held-database-1793120601411.log",
+    "startedAt": "2026-10-27T17:03:21.411Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:21.477Z"
+  },
+  {
+    "label": "java-faults-control-held-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/control.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-control-held-probe-1793120601477.log",
+    "startedAt": "2026-10-27T17:03:21.478Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:21.506Z"
+  },
+  {
+    "label": "java-faults-control-failed-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/control.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-control-failed-database-1793120601539.log",
+    "startedAt": "2026-10-27T17:03:21.539Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:21.602Z"
+  },
+  {
+    "label": "java-faults-control-released-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/control.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-control-released-probe-1793120601603.log",
+    "startedAt": "2026-10-27T17:03:21.603Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:21.631Z"
+  },
+  {
+    "label": "java-faults-control-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/control.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-control-after-database-1793120601655.log",
+    "startedAt": "2026-10-27T17:03:21.655Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:21.715Z"
+  },
+  {
+    "label": "java-faults-cancel-1-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys;from pathlib import Path;s=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True);d=sqlite3.connect(sys.argv[2]);s.backup(d);d.close();s.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-1.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-1-clone-1793120601717.log",
+    "startedAt": "2026-10-27T17:03:21.717Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:21.777Z"
+  },
+  {
+    "label": "java-faults-cancel-1-journal",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-1.sqlite",
+      "journal"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-1-journal-1793120601777.log",
+    "startedAt": "2026-10-27T17:03:21.778Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:21.807Z"
+  },
+  {
+    "label": "java-faults-cancel-1-before-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-1.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-1-before-database-1793120601807.log",
+    "startedAt": "2026-10-27T17:03:21.807Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:21.870Z"
+  },
+  {
+    "label": "java-faults-cancel-1-native",
+    "executable": "java",
+    "args": [
+      "-jar",
+      "target/order-workflow-service-0.0.1-SNAPSHOT.jar",
+      "--phase=fault",
+      "--teaql.datasource.url=jdbc:sqlite:/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-1.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/fixture.json",
+      "ORDER_FAULT_MODE": "cancel",
+      "ORDER_FAULT_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-1-barrier",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-1.sqlite",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-1.sqlite"
+    },
+    "log": "faults-java-faults-cancel-1-native-1793120601871.log",
+    "startedAt": "2026-10-27T17:03:21.871Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:23.045Z"
+  },
+  {
+    "label": "java-faults-cancel-1-held-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-1.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-1-held-database-1793120602778.log",
+    "startedAt": "2026-10-27T17:03:22.779Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:22.842Z"
+  },
+  {
+    "label": "java-faults-cancel-1-held-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-1.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-1-held-probe-1793120602843.log",
+    "startedAt": "2026-10-27T17:03:22.843Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:22.873Z"
+  },
+  {
+    "label": "java-faults-cancel-1-failed-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-1.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-1-failed-database-1793120602906.log",
+    "startedAt": "2026-10-27T17:03:22.906Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:22.969Z"
+  },
+  {
+    "label": "java-faults-cancel-1-released-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-1.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-1-released-probe-1793120602970.log",
+    "startedAt": "2026-10-27T17:03:22.970Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:22.999Z"
+  },
+  {
+    "label": "java-faults-cancel-1-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-1.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-1-after-database-1793120603045.log",
+    "startedAt": "2026-10-27T17:03:23.045Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:23.107Z"
+  },
+  {
+    "label": "java-faults-cancel-2-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys;from pathlib import Path;s=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True);d=sqlite3.connect(sys.argv[2]);s.backup(d);d.close();s.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-2.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-2-clone-1793120603108.log",
+    "startedAt": "2026-10-27T17:03:23.108Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:23.169Z"
+  },
+  {
+    "label": "java-faults-cancel-2-journal",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-2.sqlite",
+      "journal"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-2-journal-1793120603169.log",
+    "startedAt": "2026-10-27T17:03:23.170Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:23.200Z"
+  },
+  {
+    "label": "java-faults-cancel-2-before-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-2.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-2-before-database-1793120603200.log",
+    "startedAt": "2026-10-27T17:03:23.201Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:23.265Z"
+  },
+  {
+    "label": "java-faults-cancel-2-native",
+    "executable": "java",
+    "args": [
+      "-jar",
+      "target/order-workflow-service-0.0.1-SNAPSHOT.jar",
+      "--phase=fault",
+      "--teaql.datasource.url=jdbc:sqlite:/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-2.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/fixture.json",
+      "ORDER_FAULT_MODE": "cancel",
+      "ORDER_FAULT_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-2-barrier",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-2.sqlite",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-2.sqlite"
+    },
+    "log": "faults-java-faults-cancel-2-native-1793120603266.log",
+    "startedAt": "2026-10-27T17:03:23.266Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:24.462Z"
+  },
+  {
+    "label": "java-faults-cancel-2-held-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-2.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-2-held-database-1793120604169.log",
+    "startedAt": "2026-10-27T17:03:24.169Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:24.239Z"
+  },
+  {
+    "label": "java-faults-cancel-2-held-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-2.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-2-held-probe-1793120604240.log",
+    "startedAt": "2026-10-27T17:03:24.240Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:24.270Z"
+  },
+  {
+    "label": "java-faults-cancel-2-failed-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-2.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-2-failed-database-1793120604303.log",
+    "startedAt": "2026-10-27T17:03:24.303Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:24.369Z"
+  },
+  {
+    "label": "java-faults-cancel-2-released-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-2.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-2-released-probe-1793120604370.log",
+    "startedAt": "2026-10-27T17:03:24.370Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:24.403Z"
+  },
+  {
+    "label": "java-faults-cancel-2-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-2.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-2-after-database-1793120604463.log",
+    "startedAt": "2026-10-27T17:03:24.463Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:24.530Z"
+  },
+  {
+    "label": "java-faults-cancel-3-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys;from pathlib import Path;s=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True);d=sqlite3.connect(sys.argv[2]);s.backup(d);d.close();s.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-3.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-3-clone-1793120604532.log",
+    "startedAt": "2026-10-27T17:03:24.532Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:24.595Z"
+  },
+  {
+    "label": "java-faults-cancel-3-journal",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-3.sqlite",
+      "journal"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-3-journal-1793120604595.log",
+    "startedAt": "2026-10-27T17:03:24.595Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:24.624Z"
+  },
+  {
+    "label": "java-faults-cancel-3-before-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-3.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-3-before-database-1793120604624.log",
+    "startedAt": "2026-10-27T17:03:24.624Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:24.683Z"
+  },
+  {
+    "label": "java-faults-cancel-3-native",
+    "executable": "java",
+    "args": [
+      "-jar",
+      "target/order-workflow-service-0.0.1-SNAPSHOT.jar",
+      "--phase=fault",
+      "--teaql.datasource.url=jdbc:sqlite:/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-3.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/fixture.json",
+      "ORDER_FAULT_MODE": "cancel",
+      "ORDER_FAULT_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-3-barrier",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-3.sqlite",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-3.sqlite"
+    },
+    "log": "faults-java-faults-cancel-3-native-1793120604684.log",
+    "startedAt": "2026-10-27T17:03:24.684Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:25.861Z"
+  },
+  {
+    "label": "java-faults-cancel-3-held-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-3.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-3-held-database-1793120605592.log",
+    "startedAt": "2026-10-27T17:03:25.592Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:25.663Z"
+  },
+  {
+    "label": "java-faults-cancel-3-held-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-3.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-3-held-probe-1793120605663.log",
+    "startedAt": "2026-10-27T17:03:25.663Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:25.693Z"
+  },
+  {
+    "label": "java-faults-cancel-3-failed-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-3.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-3-failed-database-1793120605726.log",
+    "startedAt": "2026-10-27T17:03:25.726Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:25.788Z"
+  },
+  {
+    "label": "java-faults-cancel-3-released-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-3.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-3-released-probe-1793120605788.log",
+    "startedAt": "2026-10-27T17:03:25.788Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:25.818Z"
+  },
+  {
+    "label": "java-faults-cancel-3-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/cancel-3.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-cancel-3-after-database-1793120605862.log",
+    "startedAt": "2026-10-27T17:03:25.862Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:25.924Z"
+  },
+  {
+    "label": "java-faults-provider-1-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys;from pathlib import Path;s=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True);d=sqlite3.connect(sys.argv[2]);s.backup(d);d.close();s.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-1.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-1-clone-1793120605932.log",
+    "startedAt": "2026-10-27T17:03:25.932Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:25.994Z"
+  },
+  {
+    "label": "java-faults-provider-1-journal",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-1.sqlite",
+      "journal"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-1-journal-1793120605994.log",
+    "startedAt": "2026-10-27T17:03:25.994Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:26.024Z"
+  },
+  {
+    "label": "java-faults-provider-1-install",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-1.sqlite",
+      "install"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-1-install-1793120606024.log",
+    "startedAt": "2026-10-27T17:03:26.024Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:26.054Z"
+  },
+  {
+    "label": "java-faults-provider-1-before-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-1.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-1-before-database-1793120606055.log",
+    "startedAt": "2026-10-27T17:03:26.055Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:26.117Z"
+  },
+  {
+    "label": "java-faults-provider-1-native",
+    "executable": "java",
+    "args": [
+      "-jar",
+      "target/order-workflow-service-0.0.1-SNAPSHOT.jar",
+      "--phase=fault",
+      "--teaql.datasource.url=jdbc:sqlite:/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-1.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/fixture.json",
+      "ORDER_FAULT_MODE": "provider",
+      "ORDER_FAULT_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-1-barrier",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-1.sqlite",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-1.sqlite"
+    },
+    "log": "faults-java-faults-provider-1-native-1793120606117.log",
+    "startedAt": "2026-10-27T17:03:26.117Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:27.849Z"
+  },
+  {
+    "label": "java-faults-provider-1-held-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-1.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-1-held-database-1793120607419.log",
+    "startedAt": "2026-10-27T17:03:27.419Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:27.613Z"
+  },
+  {
+    "label": "java-faults-provider-1-held-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-1.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-1-held-probe-1793120607614.log",
+    "startedAt": "2026-10-27T17:03:27.614Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:27.648Z"
+  },
+  {
+    "label": "java-faults-provider-1-failed-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-1.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-1-failed-database-1793120607681.log",
+    "startedAt": "2026-10-27T17:03:27.681Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:27.751Z"
+  },
+  {
+    "label": "java-faults-provider-1-released-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-1.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-1-released-probe-1793120607752.log",
+    "startedAt": "2026-10-27T17:03:27.752Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:27.782Z"
+  },
+  {
+    "label": "java-faults-provider-1-remove",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-1.sqlite",
+      "remove"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-1-remove-1793120607783.log",
+    "startedAt": "2026-10-27T17:03:27.783Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:27.814Z"
+  },
+  {
+    "label": "java-faults-provider-1-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-1.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-1-after-database-1793120607850.log",
+    "startedAt": "2026-10-27T17:03:27.850Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:27.913Z"
+  },
+  {
+    "label": "java-faults-provider-2-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys;from pathlib import Path;s=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True);d=sqlite3.connect(sys.argv[2]);s.backup(d);d.close();s.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-2.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-2-clone-1793120607914.log",
+    "startedAt": "2026-10-27T17:03:27.914Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:27.976Z"
+  },
+  {
+    "label": "java-faults-provider-2-journal",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-2.sqlite",
+      "journal"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-2-journal-1793120607977.log",
+    "startedAt": "2026-10-27T17:03:27.977Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:28.011Z"
+  },
+  {
+    "label": "java-faults-provider-2-install",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-2.sqlite",
+      "install"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-2-install-1793120608011.log",
+    "startedAt": "2026-10-27T17:03:28.011Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:28.046Z"
+  },
+  {
+    "label": "java-faults-provider-2-before-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-2.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-2-before-database-1793120608046.log",
+    "startedAt": "2026-10-27T17:03:28.046Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:28.122Z"
+  },
+  {
+    "label": "java-faults-provider-2-native",
+    "executable": "java",
+    "args": [
+      "-jar",
+      "target/order-workflow-service-0.0.1-SNAPSHOT.jar",
+      "--phase=fault",
+      "--teaql.datasource.url=jdbc:sqlite:/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-2.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/fixture.json",
+      "ORDER_FAULT_MODE": "provider",
+      "ORDER_FAULT_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-2-barrier",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-2.sqlite",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-2.sqlite"
+    },
+    "log": "faults-java-faults-provider-2-native-1793120608122.log",
+    "startedAt": "2026-10-27T17:03:28.122Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:29.662Z"
+  },
+  {
+    "label": "java-faults-provider-2-held-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-2.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-2-held-database-1793120609152.log",
+    "startedAt": "2026-10-27T17:03:29.152Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:29.227Z"
+  },
+  {
+    "label": "java-faults-provider-2-held-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-2.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-2-held-probe-1793120609228.log",
+    "startedAt": "2026-10-27T17:03:29.228Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:29.278Z"
+  },
+  {
+    "label": "java-faults-provider-2-failed-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-2.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-2-failed-database-1793120609326.log",
+    "startedAt": "2026-10-27T17:03:29.327Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:29.464Z"
+  },
+  {
+    "label": "java-faults-provider-2-released-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-2.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-2-released-probe-1793120609466.log",
+    "startedAt": "2026-10-27T17:03:29.466Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:29.528Z"
+  },
+  {
+    "label": "java-faults-provider-2-remove",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-2.sqlite",
+      "remove"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-2-remove-1793120609529.log",
+    "startedAt": "2026-10-27T17:03:29.529Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:29.587Z"
+  },
+  {
+    "label": "java-faults-provider-2-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-2.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-2-after-database-1793120609662.log",
+    "startedAt": "2026-10-27T17:03:29.662Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:29.808Z"
+  },
+  {
+    "label": "java-faults-provider-3-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys;from pathlib import Path;s=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True);d=sqlite3.connect(sys.argv[2]);s.backup(d);d.close();s.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-3.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-3-clone-1793120609812.log",
+    "startedAt": "2026-10-27T17:03:29.812Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:29.954Z"
+  },
+  {
+    "label": "java-faults-provider-3-journal",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-3.sqlite",
+      "journal"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-3-journal-1793120609954.log",
+    "startedAt": "2026-10-27T17:03:29.954Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:30.013Z"
+  },
+  {
+    "label": "java-faults-provider-3-install",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-3.sqlite",
+      "install"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-3-install-1793120610015.log",
+    "startedAt": "2026-10-27T17:03:30.015Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:30.067Z"
+  },
+  {
+    "label": "java-faults-provider-3-before-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-3.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-3-before-database-1793120610068.log",
+    "startedAt": "2026-10-27T17:03:30.068Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:30.186Z"
+  },
+  {
+    "label": "java-faults-provider-3-native",
+    "executable": "java",
+    "args": [
+      "-jar",
+      "target/order-workflow-service-0.0.1-SNAPSHOT.jar",
+      "--phase=fault",
+      "--teaql.datasource.url=jdbc:sqlite:/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-3.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/fixture.json",
+      "ORDER_FAULT_MODE": "provider",
+      "ORDER_FAULT_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-3-barrier",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-3.sqlite",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-3.sqlite"
+    },
+    "log": "faults-java-faults-provider-3-native-1793120610186.log",
+    "startedAt": "2026-10-27T17:03:30.186Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:31.473Z"
+  },
+  {
+    "label": "java-faults-provider-3-held-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-3.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-3-held-database-1793120611151.log",
+    "startedAt": "2026-10-27T17:03:31.151Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:31.231Z"
+  },
+  {
+    "label": "java-faults-provider-3-held-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-3.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-3-held-probe-1793120611231.log",
+    "startedAt": "2026-10-27T17:03:31.232Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:31.266Z"
+  },
+  {
+    "label": "java-faults-provider-3-failed-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-3.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-3-failed-database-1793120611299.log",
+    "startedAt": "2026-10-27T17:03:31.299Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:31.369Z"
+  },
+  {
+    "label": "java-faults-provider-3-released-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-3.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-3-released-probe-1793120611370.log",
+    "startedAt": "2026-10-27T17:03:31.370Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:31.401Z"
+  },
+  {
+    "label": "java-faults-provider-3-remove",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-3.sqlite",
+      "remove"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-3-remove-1793120611402.log",
+    "startedAt": "2026-10-27T17:03:31.402Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:31.437Z"
+  },
+  {
+    "label": "java-faults-provider-3-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/provider-3.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-provider-3-after-database-1793120611473.log",
+    "startedAt": "2026-10-27T17:03:31.473Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:31.541Z"
+  },
+  {
+    "label": "java-faults-commit-1-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys;from pathlib import Path;s=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True);d=sqlite3.connect(sys.argv[2]);s.backup(d);d.close();s.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-1.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-1-clone-1793120611543.log",
+    "startedAt": "2026-10-27T17:03:31.543Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:31.607Z"
+  },
+  {
+    "label": "java-faults-commit-1-journal",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-1.sqlite",
+      "journal"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-1-journal-1793120611607.log",
+    "startedAt": "2026-10-27T17:03:31.607Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:31.641Z"
+  },
+  {
+    "label": "java-faults-commit-1-before-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-1.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-1-before-database-1793120611641.log",
+    "startedAt": "2026-10-27T17:03:31.641Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:31.716Z"
+  },
+  {
+    "label": "java-faults-commit-1-native",
+    "executable": "java",
+    "args": [
+      "-jar",
+      "target/order-workflow-service-0.0.1-SNAPSHOT.jar",
+      "--phase=fault",
+      "--teaql.datasource.url=jdbc:sqlite:/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-1.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/fixture.json",
+      "ORDER_FAULT_MODE": "commit",
+      "ORDER_FAULT_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-1-barrier",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-1.sqlite",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-1.sqlite"
+    },
+    "log": "faults-java-faults-commit-1-native-1793120611717.log",
+    "startedAt": "2026-10-27T17:03:31.717Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:36.553Z"
+  },
+  {
+    "label": "java-faults-commit-1-held-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-1.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-1-held-database-1793120613064.log",
+    "startedAt": "2026-10-27T17:03:33.064Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:33.128Z"
+  },
+  {
+    "label": "java-faults-commit-1-held-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-1.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-1-held-probe-1793120613128.log",
+    "startedAt": "2026-10-27T17:03:33.128Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:33.159Z"
+  },
+  {
+    "label": "java-faults-commit-1-failed-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-1.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-1-failed-database-1793120616408.log",
+    "startedAt": "2026-10-27T17:03:36.408Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:36.473Z"
+  },
+  {
+    "label": "java-faults-commit-1-released-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-1.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-1-released-probe-1793120616487.log",
+    "startedAt": "2026-10-27T17:03:36.487Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:36.518Z"
+  },
+  {
+    "label": "java-faults-commit-1-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-1.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-1-after-database-1793120616554.log",
+    "startedAt": "2026-10-27T17:03:36.554Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:36.621Z"
+  },
+  {
+    "label": "java-faults-commit-2-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys;from pathlib import Path;s=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True);d=sqlite3.connect(sys.argv[2]);s.backup(d);d.close();s.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-2.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-2-clone-1793120616622.log",
+    "startedAt": "2026-10-27T17:03:36.623Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:36.688Z"
+  },
+  {
+    "label": "java-faults-commit-2-journal",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-2.sqlite",
+      "journal"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-2-journal-1793120616689.log",
+    "startedAt": "2026-10-27T17:03:36.689Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:36.718Z"
+  },
+  {
+    "label": "java-faults-commit-2-before-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-2.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-2-before-database-1793120616719.log",
+    "startedAt": "2026-10-27T17:03:36.719Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:36.784Z"
+  },
+  {
+    "label": "java-faults-commit-2-native",
+    "executable": "java",
+    "args": [
+      "-jar",
+      "target/order-workflow-service-0.0.1-SNAPSHOT.jar",
+      "--phase=fault",
+      "--teaql.datasource.url=jdbc:sqlite:/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-2.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/fixture.json",
+      "ORDER_FAULT_MODE": "commit",
+      "ORDER_FAULT_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-2-barrier",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-2.sqlite",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-2.sqlite"
+    },
+    "log": "faults-java-faults-commit-2-native-1793120616784.log",
+    "startedAt": "2026-10-27T17:03:36.784Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:41.260Z"
+  },
+  {
+    "label": "java-faults-commit-2-held-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-2.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-2-held-database-1793120617749.log",
+    "startedAt": "2026-10-27T17:03:37.749Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:37.815Z"
+  },
+  {
+    "label": "java-faults-commit-2-held-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-2.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-2-held-probe-1793120617816.log",
+    "startedAt": "2026-10-27T17:03:37.816Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:37.847Z"
+  },
+  {
+    "label": "java-faults-commit-2-failed-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-2.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-2-failed-database-1793120621104.log",
+    "startedAt": "2026-10-27T17:03:41.104Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:41.176Z"
+  },
+  {
+    "label": "java-faults-commit-2-released-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-2.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-2-released-probe-1793120621186.log",
+    "startedAt": "2026-10-27T17:03:41.186Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:41.216Z"
+  },
+  {
+    "label": "java-faults-commit-2-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-2.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-2-after-database-1793120621261.log",
+    "startedAt": "2026-10-27T17:03:41.261Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:41.324Z"
+  },
+  {
+    "label": "java-faults-commit-3-clone",
+    "executable": "python3",
+    "args": [
+      "-c",
+      "import sqlite3,sys;from pathlib import Path;s=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True);d=sqlite3.connect(sys.argv[2]);s.backup(d);d.close();s.close()",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/seed.sqlite",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-3.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-3-clone-1793120621325.log",
+    "startedAt": "2026-10-27T17:03:41.325Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:41.390Z"
+  },
+  {
+    "label": "java-faults-commit-3-journal",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-3.sqlite",
+      "journal"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-3-journal-1793120621390.log",
+    "startedAt": "2026-10-27T17:03:41.390Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:41.420Z"
+  },
+  {
+    "label": "java-faults-commit-3-before-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-3.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-3-before-database-1793120621421.log",
+    "startedAt": "2026-10-27T17:03:41.421Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:41.491Z"
+  },
+  {
+    "label": "java-faults-commit-3-native",
+    "executable": "java",
+    "args": [
+      "-jar",
+      "target/order-workflow-service-0.0.1-SNAPSHOT.jar",
+      "--phase=fault",
+      "--teaql.datasource.url=jdbc:sqlite:/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-3.sqlite"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/java-app-console",
+    "environment": {
+      "CARGO_TARGET_DIR": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/target",
+      "GOWORK": "off",
+      "GOCACHE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/go-build",
+      "GOPROXY": "off",
+      "GOTOOLCHAIN": "local",
+      "CARGO_NET_OFFLINE": "true",
+      "npm_config_cache": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/npm-local",
+      "npm_config_nodedir": "/tmp/teaql-school-tools/node-v22.23.4-darwin-arm64",
+      "CLANG_MODULE_CACHE_PATH": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/clang-module-cache",
+      "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/swift-module-cache",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+      "DOTNET_NOLOGO": "1",
+      "PYTHONOPTIMIZE": "",
+      "TEAQL_SQL_LOG": "_full",
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "NUGET_PACKAGES": "/Users/Philip/githome/teaql-io-site/artifacts/school/2026-10-27/nuget-packages",
+      "ORDER_FIXTURE": "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/fixture.json",
+      "ORDER_FAULT_MODE": "commit",
+      "ORDER_FAULT_BARRIER": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-3-barrier",
+      "ORDER_DATABASE": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-3.sqlite",
+      "ORDER_WORKFLOW_SERVICE_CORE_DATABASE_URL": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-3.sqlite"
+    },
+    "log": "faults-java-faults-commit-3-native-1793120621492.log",
+    "startedAt": "2026-10-27T17:03:41.492Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:46.011Z"
+  },
+  {
+    "label": "java-faults-commit-3-held-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-3.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-3-held-database-1793120622486.log",
+    "startedAt": "2026-10-27T17:03:42.486Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:42.562Z"
+  },
+  {
+    "label": "java-faults-commit-3-held-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-3.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-3-held-probe-1793120622563.log",
+    "startedAt": "2026-10-27T17:03:42.563Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:42.597Z"
+  },
+  {
+    "label": "java-faults-commit-3-failed-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-3.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-3-failed-database-1793120625858.log",
+    "startedAt": "2026-10-27T17:03:45.858Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:45.935Z"
+  },
+  {
+    "label": "java-faults-commit-3-released-probe",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/install_fault.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-3.sqlite",
+      "probe"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-3-released-probe-1793120625947.log",
+    "startedAt": "2026-10-27T17:03:45.948Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:45.977Z"
+  },
+  {
+    "label": "java-faults-commit-3-after-database",
+    "executable": "python3",
+    "args": [
+      "/Users/Philip/githome/teaql-io-site/static/examples/order/p2-faults/check_database.py",
+      "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28/java/faults-rounds-I8VELc/commit-3.sqlite",
+      "check"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-faults-commit-3-after-database-1793120626012.log",
+    "startedAt": "2026-10-27T17:03:46.012Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:46.076Z"
+  },
+  {
+    "label": "java-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-java",
+      "rev-parse",
+      "--show-toplevel"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-runtime-rev-parse-1793120626077.log",
+    "startedAt": "2026-10-27T17:03:46.077Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:46.097Z"
+  },
+  {
+    "label": "java-runtime-rev-parse",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-java",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-runtime-rev-parse-1793120626097.log",
+    "startedAt": "2026-10-27T17:03:46.097Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:46.114Z"
+  },
+  {
+    "label": "java-runtime-status",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-java",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-runtime-status-1793120626114.log",
+    "startedAt": "2026-10-27T17:03:46.114Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:46.233Z"
+  },
+  {
+    "label": "java-runtime-ls-files",
+    "executable": "git",
+    "args": [
+      "-C",
+      "/Users/Philip/githome/teaql-java",
+      "ls-files",
+      "-z",
+      "--cached",
+      "--others",
+      "--exclude-standard"
+    ],
+    "cwd": "/Users/Philip/githome/teaql-io-site/artifacts/order-faults/2026-10-28",
+    "environment": {},
+    "log": "faults-java-runtime-ls-files-1793120626234.log",
+    "startedAt": "2026-10-27T17:03:46.234Z",
+    "exitCode": 0,
+    "signal": null,
+    "finishedAt": "2026-10-27T17:03:46.269Z"
+  }
+]

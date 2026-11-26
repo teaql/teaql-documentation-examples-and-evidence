@@ -1,0 +1,60 @@
+{
+  "qualification": "published-runtime-failed-commit-rollback",
+  "sources": {
+    "static/examples/order/p2-faults/model.xml": {
+      "copy": "sources/static/examples/order/p2-faults/model.xml",
+      "sha256": "435870bf335d1e90b909d5284dfc8d453ecd3c2297f8d659661d98a2fa7d260e"
+    },
+    "static/examples/order/p2-faults/fixture.json": {
+      "copy": "sources/static/examples/order/p2-faults/fixture.json",
+      "sha256": "d8014f4c20aeb3a8140cac01042fdc258e2858f1f2b1ce1f240b2a613b7c5590"
+    },
+    "static/examples/order/p2-faults/scenario-catalog.json": {
+      "copy": "sources/static/examples/order/p2-faults/scenario-catalog.json",
+      "sha256": "f3f28182b3a81a233f4cb5a76eaabb34a8a6c85bd9ecaddcb9f5642a654d6c1b"
+    },
+    "static/examples/order/p2-faults/check_database.py": {
+      "copy": "sources/static/examples/order/p2-faults/check_database.py",
+      "sha256": "7e86eae52c23bde025669738a46d96d9be5f637d764f9e7e14e5f3257c1141b8"
+    },
+    "static/examples/order/p2-faults/install_fault.py": {
+      "copy": "sources/static/examples/order/p2-faults/install_fault.py",
+      "sha256": "44b3a4a1c332257d4e272effed868e4626813369a35f69a04e8c92589d085d97"
+    },
+    "static/examples/order/p2-faults/AGENTS.md": {
+      "copy": "sources/static/examples/order/p2-faults/AGENTS.md",
+      "sha256": "aceb491ec2e59e22941d475f23a42c8265de018a84fe285326480ff86cf5fd60"
+    },
+    "scripts/order-faults-examples.mjs": {
+      "copy": "sources/scripts/order-faults-examples.mjs",
+      "sha256": "1366edb900589cc2028684ff300a415ff97f84396644663bc9c7d7e780596ebd"
+    },
+    "scripts/order-faults.mjs": {
+      "copy": "sources/scripts/order-faults.mjs",
+      "sha256": "e7dbdb463ffaeb74f437a4bcef0c50d3bb386100bf3fd33fec83e649e62b7d38"
+    },
+    "scripts/school-extra-runtimes.mjs": {
+      "copy": "sources/scripts/school-extra-runtimes.mjs",
+      "sha256": "17604c33c20537b22a9bef1a3f83d3f2ad7ec29b29a554fc878098e1fa0dc5e8"
+    },
+    "scripts/school-runtime-source.mjs": {
+      "copy": "sources/scripts/school-runtime-source.mjs",
+      "sha256": "a88268b9a9e38be26ef8e0365cd60259cb46c8944a7e5aabb5766cec4101faac"
+    },
+    "scripts/school-typescript-resolution.mjs": {
+      "copy": "sources/scripts/school-typescript-resolution.mjs",
+      "sha256": "f596910428cd9288316ddeca1e72af8a5d932091482b329caf704c1b651faf61"
+    },
+    "scripts/school-runtime-archive.py": {
+      "copy": "sources/scripts/school-runtime-archive.py",
+      "sha256": "50c62ffdb7c8f6790245bd18be2f0cda6e38ccfc313c471e554004a0cc432469"
+    },
+    "static/examples/order/p2-faults/native/java/OrderCheck.java": {
+      "copy": "sources/static/examples/order/p2-faults/native/java/OrderCheck.java",
+      "sha256": "389f3c4529d70fa2deab16e7d141c18254ac83528547af6154107d963feb745a"
+    }
+  },
+  "failure": "COMMIT SQLException bypassed rollback; auto-commit restoration failed under a reader lock. Independent oracle remained locked and same-provider recovery incorrectly replayed the dirty receipt. After process shutdown the independent snapshot contains zero receipts. This is leaked transaction/pool state; no durable commit is claimed.",
+  "snapshotSha256": "e8a6a2a49e14ff4e49a9d0458d8afcb4fb2e9e95582e871d3a9f9eb9ae39f4e2",
+  "databaseSha256": "384a35f3303ea7f4b3760faba36bd37ca20c72f686551fa60c281dfae84751a4"
+}

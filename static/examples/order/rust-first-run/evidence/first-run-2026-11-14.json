@@ -1,0 +1,724 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "verifiedAt": "2026-11-14T15:41:46.353632+00:00",
+  "scope": "Rust Order v1.0 source-package build and first read/edit/readback on native SQLite only",
+  "runtime": "5.0.7",
+  "qualification": "published-runtime",
+  "preservedQualification": "Rust later pagination/advanced Order: WORKSPACE PASS \u2014 RELEASE PENDING; nullable/pagination Assist: pending generator deployment",
+  "historicalReceipt": "/examples/order/evidence/native-sqlite-2026-10-27.json",
+  "noOnlineGenerationOrAssist": true,
+  "verificationRunnerSha256": "025fb681ed8637892d9e22238a87df5907b27c089d726c2fbb120742e95f983d",
+  "packagerSha256": "6453a401f4c3b002e6ac05bfdef771ae4b7337939091b720b8fc706696740827",
+  "archiveSha256": "2d04cb9805d3df263648e43d917a7ca8b6d6effa586e0e177e4a1ef72994ecc2",
+  "sourceFiles": {
+    ".gitignore": "1dc10089dc747db9fa4b42a8941d65afb5a2a2ea4dd8ec07409d4aa69c1fa491",
+    "README.md": "b82bcea3667a16e11eae40318007c727ce7dfd2e791402b04fc615124557a0c5",
+    "check_database.py": "5e2f5f4565f84e72e59388cd0b86ac247a4135d0fd8b765e269e28dc3dc6be39",
+    "expectations.json": "178cbb90fe28f013c976dab49a4d180e13e9adea72693c25f5dd77ccf638e461",
+    "fixture.json": "b0180ff77b66ad175309c4b02e18f4b84227ed624dd952b5edd0058eaf7ecf32",
+    "model.xml": "889a3da34df2edaf359ff169ec5dc8c146acbdd79297ed08cdeda3205e0397b4",
+    "order.sh": "06d04e0b733540ef68fd1493b12d55e6dbab571679cb394ba16124ccbd0ef782",
+    "provenance.json": "f492fe81db501c2881bf2b231a0cf9808c1996aced0b92cc9b4ffed3304f30ea",
+    "rust-app-console/Cargo.lock": "445624841d2ce746dec0e1ce919684e42bc957ed5ab7ea042c319b2e7401a4ca",
+    "rust-app-console/Cargo.toml": "a444eb7453f9fe9001d1a9ff2d2805ab7ada4658dbf739ed081ed8d3403a93c3",
+    "rust-app-console/src/main.rs": "bfee1267878a3a18e65c67e192e933598afc9d14df0345005525106dd6bd1242",
+    "rust-lib-core/lib/Cargo.toml": "72ffb5e7c4c277f6eb1914292a6e25ec848f0ea3361ecd0415fc6e4c67a565ad",
+    "rust-lib-core/lib/src/commerce_platform/behavior.rs": "afb53440865bcd128af96f86eead169b61f8b84a82f78657771cb5ae7ff8ef9a",
+    "rust-lib-core/lib/src/commerce_platform/checker.rs": "587ef061ffbcda401ed43003f67843a5872c7cb4153fe1eaefb6341fb61ec6dd",
+    "rust-lib-core/lib/src/commerce_platform/entity.rs": "bccc1d1791c467201f6afb729e7240171ff4d6e6e5c297a6365b6a4e2f7ca3c6",
+    "rust-lib-core/lib/src/commerce_platform/expression.rs": "1fbee560704204d2a1e85b158a1dc39ec20f0f55a77669031ea20011ec598afa",
+    "rust-lib-core/lib/src/commerce_platform/mod.rs": "2ec0f868bea19295ab6b4af4bd8e7e538c9d46aa88c4948383712752cc821ac7",
+    "rust-lib-core/lib/src/commerce_platform/request.rs": "69b373ff7a0bd0ee3272baad56682835ac2fd67b5c432636b49550a84281962c",
+    "rust-lib-core/lib/src/customer_order/behavior.rs": "a377b4e7b9896eb7d19813afa7eea409c58a2249ef0f5c4c3ffea6a67a0049fa",
+    "rust-lib-core/lib/src/customer_order/checker.rs": "425f0c385c9fcdb9a55e6cc808602ff6d504fca1116ec9cf21efc263b2b05dde",
+    "rust-lib-core/lib/src/customer_order/entity.rs": "f7f38639a9ad52f9e177ded4f144ac26444ce77ec5e809b02797fb1f8335a7c2",
+    "rust-lib-core/lib/src/customer_order/expression.rs": "3c7013b6b80a598ba0d1c07e3d253864621d1d6e127b8c9f175fa51b281f802e",
+    "rust-lib-core/lib/src/customer_order/mod.rs": "2ec0f868bea19295ab6b4af4bd8e7e538c9d46aa88c4948383712752cc821ac7",
+    "rust-lib-core/lib/src/customer_order/request.rs": "60fd2c4473ce52cd0fccbf10f2ec94d52a3a92d52f47d435ecb37160cff498a1",
+    "rust-lib-core/lib/src/e.rs": "2e821b9b5306701b60fa4be0df0c63604fd51c1b5cacee064e71355dcc6683a3",
+    "rust-lib-core/lib/src/lib.rs": "e167672ad37e33c861e83f93ff1ffae9dc4373cc59a08a7b53e45d6c730bd961",
+    "rust-lib-core/lib/src/order_item/behavior.rs": "e750698e7c96fa25a927a7f9245ee0a9cd870be35194bed86c82c05d7257460f",
+    "rust-lib-core/lib/src/order_item/checker.rs": "d07fa18cf902a0ec37aa3e5cdf1022e502b6229c0805dd0a396228f4167acb3a",
+    "rust-lib-core/lib/src/order_item/entity.rs": "5b2456bc19b61ea271ade6f470473d15a53065622c38ff857646f242e87c9488",
+    "rust-lib-core/lib/src/order_item/expression.rs": "bc710aaaae5822cc56c912a05b7eefe7c8fc7286df7571b27e1efc29610dc31c",
+    "rust-lib-core/lib/src/order_item/mod.rs": "2ec0f868bea19295ab6b4af4bd8e7e538c9d46aa88c4948383712752cc821ac7",
+    "rust-lib-core/lib/src/order_item/request.rs": "9b8298eb76b25417f04617b3441de09410a25bdc46c82fb3198d2244a8f22efb",
+    "rust-lib-core/lib/src/order_status/behavior.rs": "c4f599269f23538fd6018d0ba0ed3956f2a365c94cb5dd9644c9a352a9e29241",
+    "rust-lib-core/lib/src/order_status/checker.rs": "1c5f5e1afa828fca66a26f6dbf9265dbeba7a99b01a2092ce3e9f248c6714cb9",
+    "rust-lib-core/lib/src/order_status/entity.rs": "962a1ae672d335d64966d11e35358336f157f2d5b8f5519eae5cae61ffffbae8",
+    "rust-lib-core/lib/src/order_status/expression.rs": "71f46f29d85b07376799cafdb999169c2024e8fafae606d787eb104c9f64ab45",
+    "rust-lib-core/lib/src/order_status/mod.rs": "2ec0f868bea19295ab6b4af4bd8e7e538c9d46aa88c4948383712752cc821ac7",
+    "rust-lib-core/lib/src/order_status/request.rs": "998884c9b8cc81d0996d53707fd971d1dde1e84f67de536a807f06325e43f40a",
+    "rust-lib-core/lib/src/q.rs": "0fb4c2caf0667b13b96d5e848caeaf63efb4358d1c094ff5786023c1f8642331",
+    "rust-lib-core/lib/src/request_support.rs": "061a1e1d92d2b7a15724fba40ec2fdeba9c2aecabf3cd2759449606f690090a4",
+    "rust-lib-core/lib/src/runtime.rs": "a37012696c526c1e933b1f4bca901cf08a5be429fa67bceafa6b12196181479e",
+    "rust-lib-core/lib/src/sample_data.rs": "7ffde3367d17681d5d1e44bf3a446bc57a1b3a6ea04d7494279cfb57475d1750",
+    "rust-toolchain.toml": "3003a09987459e5921dcddde94f8ea929b2d5e66efbbc30160e9d78de7ff010a"
+  },
+  "build": {
+    "command": "RUSTUP_TOOLCHAIN=stable bash order.sh build",
+    "initiallyEmptyCache": "confirmed by operator at build launch; package-local .cargo-home and target did not exist",
+    "toolchainSelection": "RUSTUP_TOOLCHAIN override when set, otherwise rust-toolchain.toml; exact rustc 1.97.1 checked.",
+    "toolchainOverride": "stable",
+    "repositories": [
+      "https://index.crates.io/",
+      "https://static.crates.io/"
+    ],
+    "lockfileSha256": "445624841d2ce746dec0e1ce919684e42bc957ed5ab7ea042c319b2e7401a4ca",
+    "logSha256": "0378bbad9a5f35d1bf3b86a5261b4a9a854f682800ec3a3968a6177f48cede4b",
+    "locked": true,
+    "toolchain": {
+      "rustc-version": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: aarch64-apple-darwin\nrelease: 1.97.1\nLLVM version: 22.1.6",
+      "cargo-version": "cargo 1.97.1 (c980f4866 2026-06-30)"
+    },
+    "executableSha256": "afcbdd0016c9896642df38c3c661e9d7e2cac340912f85b3e1d0c55a7e6ec1a4"
+  },
+  "runtimePackages": {
+    "teaql-core-5.0.7.crate": "90368fe8602e52fa99fbab14dcb21672838dd71eeda3441d29a2b2769fe285e0",
+    "teaql-data-service-5.0.7.crate": "5f2b6dd34ad647a785842c7a4eae4329a38bd63adc5df07ea87b9845b7c68ae7",
+    "teaql-macros-5.0.7.crate": "a92f4e41a94daae61c9f61426d67d0c21dd062caaad095b8caa5640aa08151ab",
+    "teaql-provider-sqlite-5.0.7.crate": "17f428d4ada3fcdf4c360f06369d1035eca07bc582c7ff1e89a644e75cbf0dcf",
+    "teaql-runtime-5.0.7.crate": "75a05d96689ad0075ece7d021e7deda457abf873d0d491d42545f44ab287d01e",
+    "teaql-sql-5.0.7.crate": "59e6ef0561d2f31af164e4a4b246d5b2fdd85082e58976bb29187dd079518c49"
+  },
+  "resolvedPackages": {
+    "aead-0.5.2.crate": "d122413f284cf2d62fb1b7db97e02edb8cda96d769b16e443a4f6195e35662b0",
+    "aes-0.8.4.crate": "b169f7a6d4742236a0a00c541b845991d0ac43e546831af1249753ab4c3aa3a0",
+    "aes-gcm-0.10.3.crate": "831010a0f742e1209b3bcea8fab6a8e149051ba6099432c8cb2cc117dec3ead1",
+    "arrayvec-0.7.8.crate": "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56",
+    "async-stream-0.3.6.crate": "0b5a71a6f37880a80d1d7f19efd781e4b5de42c88f0722cc13bcb6cc2cfe8476",
+    "async-stream-impl-0.3.6.crate": "c7c24de15d275a1ecfd47a380fb4d5ec9bfe0933f309ed5e705b775596a3574d",
+    "async-trait-0.1.92.crate": "82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667",
+    "autocfg-1.5.1.crate": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+    "base64-0.22.1.crate": "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6",
+    "bitflags-2.13.2.crate": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06",
+    "block-buffer-0.10.4.crate": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+    "borsh-1.8.1.crate": "553c5d846a6ba5150c65e3b1b8ec073bcf1abc20f9b7220de384a4443ea4e20a",
+    "borsh-derive-1.8.1.crate": "12cdfe656708a01f89b451a7d36466e6fe6c414de0aa18fc54f864f6f9ca9f56",
+    "bytes-1.12.1.crate": "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04",
+    "cc-1.11.2.crate": "33ef9e3e8154a45c7a95cff4c1299702106ad94062d7bb85fdc5d3a5afd91d45",
+    "cfg-if-1.0.5.crate": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+    "cfg_aliases-0.2.2.crate": "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527",
+    "chrono-0.4.45.crate": "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327",
+    "cipher-0.4.4.crate": "773f3b9af64447d2ce9850330c473515014aa235e6a783b02db81ff39e4a3dad",
+    "core-foundation-sys-0.8.7.crate": "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b",
+    "cpufeatures-0.2.17.crate": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+    "crypto-common-0.1.7.crate": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+    "ctr-0.9.2.crate": "0369ee1ad671834580515889b80f2ea915f23b8be8d0daa4bbaf2ac5c7590835",
+    "digest-0.10.7.crate": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+    "displaydoc-0.2.7.crate": "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8",
+    "equivalent-1.0.3.crate": "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826",
+    "fallible-iterator-0.3.0.crate": "2acce4a10f12dc2fb14a218589d4f1f62ef011b2d0cc4b3cb1bba8e94da14649",
+    "fallible-streaming-iterator-0.1.9.crate": "7360491ce676a36bf9bb3c56c1aa791658183a54d2744120f27285738d90465a",
+    "find-msvc-tools-0.1.15.crate": "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48",
+    "foldhash-0.2.0.crate": "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb",
+    "form_urlencoded-1.2.2.crate": "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf",
+    "futures-core-0.3.34.crate": "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e",
+    "futures-macro-0.3.34.crate": "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44",
+    "futures-task-0.3.34.crate": "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd",
+    "futures-util-0.3.34.crate": "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc",
+    "generic-array-0.14.7.crate": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+    "getrandom-0.2.17.crate": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0",
+    "getrandom-0.3.4.crate": "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd",
+    "ghash-0.5.1.crate": "f0d8a4362ccb29cb0b265253fb0a2728f592895ee6854fd9bc13f2ffda266ff1",
+    "hashbrown-0.17.1.crate": "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a",
+    "hashlink-0.12.2.crate": "a596f1b20ed2cc5ecac41a164aaebc7258057060f06c0cf7a2ba3991ee7990fb",
+    "hkdf-0.12.4.crate": "7b5f8eb2ad728638ea2c7d47a21db23b7b58a72ed6a38256b8a1849f15fbbdf7",
+    "hmac-0.12.1.crate": "6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e",
+    "iana-time-zone-0.1.65.crate": "e31bc9ad994ba00e440a8aa5c9ef0ec67d5cb5e5cb0cc7f8b744a35b389cc470",
+    "icu_collections-2.4.0.crate": "fe090a42a0d3140fed8c63263ed1fecc02422cb2f4bfe55cd8de2de1b8e105dd",
+    "icu_locale_core-2.4.0.crate": "25d29b57c17c6528d0dc4c2141cfa2d08200465acb537a3909c8b9b8a4a984c0",
+    "icu_normalizer-2.4.0.crate": "404a3b8c486f205c87fe7f23ab6894d84a4ad76d6e4671ae1981ba7def87c599",
+    "icu_normalizer_data-2.4.0.crate": "20f0088bfb7441f7a37fa0c9e20cb1e9cba1cac6b9ce8cd2a6dc44294f8e8cbc",
+    "icu_properties-2.4.0.crate": "2ea83d991c56158f7cf898bf86436c1dfe7c07ee82fe88951f2695c9f37a379f",
+    "icu_properties_data-2.4.0.crate": "b98f29af82d02b163fe50161388350e743bb3107cc8e8c2f7314cb505faddfcf",
+    "icu_provider-2.4.0.crate": "413099315636c588ee8f011190b329b971a09a8fae9d157e01dcae8379468514",
+    "idna-1.1.0.crate": "3b0875f23caa03898994f6ddc501886a45c7d3d62d04d2d90788d47be1b1e4de",
+    "idna_adapter-1.2.2.crate": "cb68373c0d6620ef8105e855e7745e18b0d00d3bdb07fb532e434244cdb9a714",
+    "indexmap-2.14.2.crate": "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855",
+    "inout-0.1.4.crate": "879f10e63c20629ecabbb64a8010319738c66a5cd0c29b02d63d272b03751d01",
+    "itoa-1.0.19.crate": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4",
+    "libc-0.2.191.crate": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+    "libsqlite3-sys-0.38.2.crate": "f1d20bef17f513b9b3004532233187769cd072d790971f4e4da0e346eb6401e8",
+    "litemap-0.8.3.crate": "47d9d19d1d6efa0109d2f65ff4c85cddd50bd572e5a00127ab10987290bcefae",
+    "log-0.4.35.crate": "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c",
+    "memchr-2.8.3.crate": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98",
+    "num-traits-0.2.19.crate": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+    "once_cell-1.21.4.crate": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50",
+    "opaque-debug-0.3.1.crate": "c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381",
+    "percent-encoding-2.3.2.crate": "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220",
+    "pin-project-lite-0.2.17.crate": "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd",
+    "pkg-config-0.3.34.crate": "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548",
+    "polyval-0.6.2.crate": "9d1fe60d06143b2430aa532c94cfe9e29783047f06c0d7fd359a9a51b729fa25",
+    "potential_utf-0.1.6.crate": "d83eb9bc6d8e5cf568e7a1101d60ee05e81ed50ea106026f3d18deeb046d7661",
+    "ppv-lite86-0.2.21.crate": "85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9",
+    "proc-macro-crate-3.5.0.crate": "e67ba7e9b2b56446f1d419b1d807906278ffa1a658a8a5d8a39dcb1f5a78614f",
+    "proc-macro2-1.0.107.crate": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+    "quote-1.0.47.crate": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+    "rand-0.8.8.crate": "e058c7de0b26af77780c769414d6257830bb240f3c38477dbc2c16e5f54d6d4c",
+    "rand-0.9.5.crate": "b9ef1d0d795eb7d84685bca4f72f3649f064e6641543d3a8c415898726a57b41",
+    "rand_chacha-0.3.1.crate": "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88",
+    "rand_chacha-0.9.0.crate": "d3022b5f1df60f26e1ffddd6c66e8aa15de382ae63b3a0c1bfc0e4d3e3f325cb",
+    "rand_core-0.6.4.crate": "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c",
+    "rand_core-0.9.5.crate": "76afc826de14238e6e8c374ddcc1fa19e374fd8dd986b0d2af0d02377261d83c",
+    "rusqlite-0.40.2.crate": "23f2a97da3e3873c73cb2a2e71b35c40ff95e0b1eefa8d72d8499a6928c3b5b3",
+    "rust_decimal-1.43.0.crate": "7653272e75dcac41dc199fbea6f5797633994fafd339943c06c9af16bf29cd3a",
+    "serde-1.0.229.crate": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+    "serde_core-1.0.229.crate": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+    "serde_derive-1.0.229.crate": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+    "serde_json-1.0.154.crate": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6",
+    "sha2-0.10.9.crate": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+    "shlex-2.0.1.crate": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba",
+    "slab-0.4.12.crate": "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5",
+    "smallvec-1.16.5.crate": "149309498a5f7334b12ddae0cad8aba81ce785fe91755068867e017cf98fee46",
+    "stable_deref_trait-1.2.1.crate": "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596",
+    "subtle-2.6.1.crate": "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292",
+    "syn-2.0.119.crate": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+    "syn-3.0.10.crate": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79",
+    "synstructure-0.14.0.crate": "901704edd0dfe137f1987838ee4f259e4e063c31371bdb423f7ae38ec6f77f02",
+    "teaql-core-5.0.7.crate": "90368fe8602e52fa99fbab14dcb21672838dd71eeda3441d29a2b2769fe285e0",
+    "teaql-data-service-5.0.7.crate": "5f2b6dd34ad647a785842c7a4eae4329a38bd63adc5df07ea87b9845b7c68ae7",
+    "teaql-macros-5.0.7.crate": "a92f4e41a94daae61c9f61426d67d0c21dd062caaad095b8caa5640aa08151ab",
+    "teaql-provider-sqlite-5.0.7.crate": "17f428d4ada3fcdf4c360f06369d1035eca07bc582c7ff1e89a644e75cbf0dcf",
+    "teaql-runtime-5.0.7.crate": "75a05d96689ad0075ece7d021e7deda457abf873d0d491d42545f44ab287d01e",
+    "teaql-sql-5.0.7.crate": "59e6ef0561d2f31af164e4a4b246d5b2fdd85082e58976bb29187dd079518c49",
+    "tinystr-0.8.5.crate": "abc840c238154d58f9e86b2792261edfde565a17696e1cda1a449de27979801a",
+    "tokio-1.54.1.crate": "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3",
+    "tokio-macros-2.7.2.crate": "78773a2a397f451582ce068015985c33193cf6dea8b74d2a639fe457b2f07b0e",
+    "toml_datetime-1.1.3+spec-1.1.0.crate": "173f25c883cd2176a2d8212155638c0a60d484a9d84546d270866f40f56b6e49",
+    "toml_edit-0.25.19+spec-1.1.0.crate": "dd43688c4858d7264ae1cf9a9f874a67c3feb74a883b1cd7bebd6a4ea8307218",
+    "toml_parser-1.1.5+spec-1.1.0.crate": "baa693a8032d7e1cada7d0041e96126df243179ff061456783ac7f12bda4744c",
+    "typenum-1.20.1.crate": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+    "unicode-ident-1.0.27.crate": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+    "universal-hash-0.5.1.crate": "fc1de2c688dc15305988b563c3854064043356019f97a4b46276fe734c4f07ea",
+    "url-2.5.8.crate": "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed",
+    "utf8_iter-1.1.0.crate": "af3bd9d3e571c26fcce9d033b87ea5ab061b8d2ffe9b7a5675d810d68f03edf0",
+    "utf_types-1.0.0.crate": "3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6",
+    "vcpkg-0.2.15.crate": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426",
+    "version_check-0.9.5.crate": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+    "winnow-1.0.5.crate": "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef",
+    "writeable-0.6.4.crate": "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc",
+    "yoke-0.8.4.crate": "417ef3fcf6c300b7dbd25c85531a746931c02ad536f3cf4786ed1e88223340b3",
+    "yoke-derive-0.8.4.crate": "ec8ebde2db3681e8c9980cc27822030e68752690ddfa9473e739aeb4dbde6d71",
+    "zerocopy-0.8.63.crate": "e5fe1f8f1b06191a00962174c61aa5005e0bb391a6d80d07e24d115c01a92ed8",
+    "zerofrom-0.1.8.crate": "0ec05a11813ea801ff6d75110ad09cd0824ddba17dfe17128ea0d5f68e6c5272",
+    "zerofrom-derive-0.1.8.crate": "f75b4683f6c7f45248d4d64056a24298c6281e0993356d7d1b4a1a962ef10d4a",
+    "zerotrie-0.2.5.crate": "4ea269c3bd32f0a32c321907a2ae912ba6f4649bb0fc764a15627e99a7095a3f",
+    "zerovec-0.11.9.crate": "f58a2799cfe9a1670c7ea8edbd52ef8edb93cb37a7f83bf31ba9e35d9dae6a40",
+    "zerovec-derive-0.11.7.crate": "c3743ddbf47738d929cd1ae2e199d40d0162979dfe31aef8ae646d2bf00bf97a",
+    "zmij-1.0.23.crate": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+  },
+  "lockedPackagesNotDownloadedForThisTarget": [
+    "android_system_properties-0.1.6.crate",
+    "bumpalo-3.20.4.crate",
+    "hashbrown-0.16.1.crate",
+    "iana-time-zone-haiku-0.1.2.crate",
+    "js-sys-0.3.107.crate",
+    "r-efi-5.3.0.crate",
+    "rsqlite-vfs-0.1.1.crate",
+    "rustversion-1.0.23.crate",
+    "sqlite-wasm-rs-0.5.5.crate",
+    "thiserror-2.0.21.crate",
+    "thiserror-impl-2.0.21.crate",
+    "wasi-0.11.1+wasi-snapshot-preview1.crate",
+    "wasip2-1.0.4+wasi-0.2.12.crate",
+    "wasm-bindgen-0.2.130.crate",
+    "wasm-bindgen-macro-0.2.130.crate",
+    "wasm-bindgen-macro-support-0.2.130.crate",
+    "wasm-bindgen-shared-0.2.130.crate",
+    "windows-core-0.62.2.crate",
+    "windows-implement-0.60.2.crate",
+    "windows-interface-0.59.3.crate",
+    "windows-link-0.2.1.crate",
+    "windows-result-0.4.1.crate",
+    "windows-strings-0.5.1.crate",
+    "wit-bindgen-0.57.1.crate",
+    "zerocopy-derive-0.8.63.crate"
+  ],
+  "commands": [
+    {
+      "label": "init",
+      "command": [
+        "bash",
+        "order.sh",
+        "init"
+      ],
+      "exitCode": 0,
+      "outputSha256": "6a78a647108b3f73937355352ef998db6d441e095cc7d776d55a7533f1619dc0"
+    },
+    {
+      "label": "database-seed",
+      "command": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "check_database.py",
+        "/private/tmp/teaql-rust-first-run-20261114/verification-final/orders.sqlite",
+        "seed",
+        "fixture.json"
+      ],
+      "exitCode": 0,
+      "outputSha256": "8b6f9a798b558c0e1ed03182d875ceecb3884dfeb6389ac85f1270cc55e9f292"
+    },
+    {
+      "label": "init-existing",
+      "command": [
+        "bash",
+        "order.sh",
+        "init"
+      ],
+      "exitCode": 1,
+      "outputSha256": "8ec22d7bc59e3bfb2a9aa0f8c8164748a533e1b4b6b68dbe27b0d4a391f0f4b0"
+    },
+    {
+      "label": "read-missing",
+      "command": [
+        "bash",
+        "order.sh",
+        "read"
+      ],
+      "exitCode": 1,
+      "outputSha256": "02554b10b84f4d45b3e94ba92618929df4ec31b0e49bea7924cb1a71b2cdfd57"
+    },
+    {
+      "label": "read",
+      "command": [
+        "bash",
+        "order.sh",
+        "read"
+      ],
+      "exitCode": 0,
+      "outputSha256": "8ede5f4ed15ebd5aceb31d1d61891be0580c85dedfd71f6a5c66b6b0f0ede9a0"
+    },
+    {
+      "label": "edit",
+      "command": [
+        "bash",
+        "order.sh",
+        "edit"
+      ],
+      "exitCode": 0,
+      "outputSha256": "4bb3a2fc79819fc356f3d94ba5c0bc2767d582ec9fc69984d436f72e5e8aa4af"
+    },
+    {
+      "label": "verify",
+      "command": [
+        "bash",
+        "order.sh",
+        "verify"
+      ],
+      "exitCode": 0,
+      "outputSha256": "82b53e7953e5b590b16ba805844d43d2eaa005c2009b1a8c6dc4fb7da56ec275"
+    },
+    {
+      "label": "database-edited",
+      "command": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "check_database.py",
+        "/private/tmp/teaql-rust-first-run-20261114/verification-final/orders.sqlite",
+        "edited",
+        "fixture.json"
+      ],
+      "exitCode": 0,
+      "outputSha256": "dd2fca02b8a6094ea209fe8b223964f2c93b0905e1ffda6a3e18844260e54388"
+    },
+    {
+      "label": "rustc-version",
+      "command": [
+        "rustc",
+        "--version",
+        "--verbose"
+      ],
+      "exitCode": 0,
+      "outputSha256": "e794146d99fad54562fdcbd4a7c8b22b0240d2b0312ff6d879d67939b3131850"
+    },
+    {
+      "label": "cargo-version",
+      "command": [
+        "cargo",
+        "--version"
+      ],
+      "exitCode": 0,
+      "outputSha256": "1aedaa9cce116919d39b1eb303a58865771582bc24fc259aa8e26cb212e0f59e"
+    }
+  ],
+  "reports": {
+    "read": [
+      "ORDER_CASE {\"case\":\"draft-graph\",\"value\":[{\"items\":[{\"lineTotalMinor\":2500,\"productName\":\"Notebook\",\"quantity\":2,\"sku\":\"SKU-NOTEBOOK\",\"unitPriceMinor\":1250,\"version\":1},{\"lineTotalMinor\":1350,\"productName\":\"Pen\",\"quantity\":3,\"sku\":\"SKU-PEN\",\"unitPriceMinor\":450,\"version\":1}],\"note\":\"Leave at reception\",\"orderNumber\":\"ORD-2026-1001\",\"totalMinor\":3850,\"version\":1},{\"items\":[{\"lineTotalMinor\":2500,\"productName\":\"Notebook\",\"quantity\":2,\"sku\":\"SKU-NOTEBOOK\",\"unitPriceMinor\":1250,\"version\":1},{\"lineTotalMinor\":1350,\"productName\":\"Pen\",\"quantity\":3,\"sku\":\"SKU-PEN\",\"unitPriceMinor\":450,\"version\":1}],\"note\":null,\"orderNumber\":\"ORD-2026-1002\",\"totalMinor\":3850,\"version\":1},{\"items\":[{\"lineTotalMinor\":2500,\"productName\":\"Notebook\",\"quantity\":2,\"sku\":\"SKU-NOTEBOOK\",\"unitPriceMinor\":1250,\"version\":1},{\"lineTotalMinor\":1350,\"productName\":\"Pen\",\"quantity\":3,\"sku\":\"SKU-PEN\",\"unitPriceMinor\":450,\"version\":1}],\"note\":\"\",\"orderNumber\":\"ORD-2026-1003\",\"totalMinor\":3850,\"version\":1}]}"
+    ],
+    "edit": [
+      "ORDER_CASE {\"case\":\"draft-edit\",\"value\":[{\"items\":[{\"lineTotalMinor\":3750,\"productName\":\"Notebook\",\"quantity\":3,\"sku\":\"SKU-NOTEBOOK\",\"unitPriceMinor\":1250,\"version\":2},{\"lineTotalMinor\":1350,\"productName\":\"Pen\",\"quantity\":3,\"sku\":\"SKU-PEN\",\"unitPriceMinor\":450,\"version\":1}],\"note\":\"Leave at reception\",\"orderNumber\":\"ORD-2026-1001\",\"totalMinor\":5100,\"version\":2},{\"items\":[{\"lineTotalMinor\":2500,\"productName\":\"Notebook\",\"quantity\":2,\"sku\":\"SKU-NOTEBOOK\",\"unitPriceMinor\":1250,\"version\":1},{\"lineTotalMinor\":1350,\"productName\":\"Pen\",\"quantity\":3,\"sku\":\"SKU-PEN\",\"unitPriceMinor\":450,\"version\":1}],\"note\":null,\"orderNumber\":\"ORD-2026-1002\",\"totalMinor\":3850,\"version\":1},{\"items\":[{\"lineTotalMinor\":2500,\"productName\":\"Notebook\",\"quantity\":2,\"sku\":\"SKU-NOTEBOOK\",\"unitPriceMinor\":1250,\"version\":1},{\"lineTotalMinor\":1350,\"productName\":\"Pen\",\"quantity\":3,\"sku\":\"SKU-PEN\",\"unitPriceMinor\":450,\"version\":1}],\"note\":\"\",\"orderNumber\":\"ORD-2026-1003\",\"totalMinor\":3850,\"version\":1}]}"
+    ],
+    "verify": [
+      "ORDER_CASE {\"case\":\"restart-readback\",\"value\":[{\"items\":[{\"lineTotalMinor\":3750,\"productName\":\"Notebook\",\"quantity\":3,\"sku\":\"SKU-NOTEBOOK\",\"unitPriceMinor\":1250,\"version\":2},{\"lineTotalMinor\":1350,\"productName\":\"Pen\",\"quantity\":3,\"sku\":\"SKU-PEN\",\"unitPriceMinor\":450,\"version\":1}],\"note\":\"Leave at reception\",\"orderNumber\":\"ORD-2026-1001\",\"totalMinor\":5100,\"version\":2},{\"items\":[{\"lineTotalMinor\":2500,\"productName\":\"Notebook\",\"quantity\":2,\"sku\":\"SKU-NOTEBOOK\",\"unitPriceMinor\":1250,\"version\":1},{\"lineTotalMinor\":1350,\"productName\":\"Pen\",\"quantity\":3,\"sku\":\"SKU-PEN\",\"unitPriceMinor\":450,\"version\":1}],\"note\":null,\"orderNumber\":\"ORD-2026-1002\",\"totalMinor\":3850,\"version\":1},{\"items\":[{\"lineTotalMinor\":2500,\"productName\":\"Notebook\",\"quantity\":2,\"sku\":\"SKU-NOTEBOOK\",\"unitPriceMinor\":1250,\"version\":1},{\"lineTotalMinor\":1350,\"productName\":\"Pen\",\"quantity\":3,\"sku\":\"SKU-PEN\",\"unitPriceMinor\":450,\"version\":1}],\"note\":\"\",\"orderNumber\":\"ORD-2026-1003\",\"totalMinor\":3850,\"version\":1}]}"
+    ]
+  },
+  "databaseChecks": {
+    "seed": {
+      "items": [
+        {
+          "create_time": 1794670906032,
+          "customer_order": 1,
+          "id": 1,
+          "line_total_minor": 2500,
+          "product_name": "Notebook",
+          "quantity": 2,
+          "sku_code": "SKU-NOTEBOOK",
+          "unit_price_minor": 1250,
+          "update_time": 1794670906032,
+          "version": 1
+        },
+        {
+          "create_time": 1794670906034,
+          "customer_order": 1,
+          "id": 2,
+          "line_total_minor": 1350,
+          "product_name": "Pen",
+          "quantity": 3,
+          "sku_code": "SKU-PEN",
+          "unit_price_minor": 450,
+          "update_time": 1794670906034,
+          "version": 1
+        },
+        {
+          "create_time": 1794670906038,
+          "customer_order": 2,
+          "id": 3,
+          "line_total_minor": 2500,
+          "product_name": "Notebook",
+          "quantity": 2,
+          "sku_code": "SKU-NOTEBOOK",
+          "unit_price_minor": 1250,
+          "update_time": 1794670906038,
+          "version": 1
+        },
+        {
+          "create_time": 1794670906040,
+          "customer_order": 2,
+          "id": 4,
+          "line_total_minor": 1350,
+          "product_name": "Pen",
+          "quantity": 3,
+          "sku_code": "SKU-PEN",
+          "unit_price_minor": 450,
+          "update_time": 1794670906040,
+          "version": 1
+        },
+        {
+          "create_time": 1794670906045,
+          "customer_order": 3,
+          "id": 5,
+          "line_total_minor": 2500,
+          "product_name": "Notebook",
+          "quantity": 2,
+          "sku_code": "SKU-NOTEBOOK",
+          "unit_price_minor": 1250,
+          "update_time": 1794670906045,
+          "version": 1
+        },
+        {
+          "create_time": 1794670906047,
+          "customer_order": 3,
+          "id": 6,
+          "line_total_minor": 1350,
+          "product_name": "Pen",
+          "quantity": 3,
+          "sku_code": "SKU-PEN",
+          "unit_price_minor": 450,
+          "update_time": 1794670906047,
+          "version": 1
+        }
+      ],
+      "orders": [
+        {
+          "buyer_reference": "BUYER-A",
+          "commerce_platform": 1,
+          "create_time": 1794670906029,
+          "currency_code": "USD",
+          "id": 1,
+          "order_note": "Leave at reception",
+          "order_number": "ORD-2026-1001",
+          "order_status": 1001,
+          "total_minor": 3850,
+          "update_time": 1794670906029,
+          "version": 1
+        },
+        {
+          "buyer_reference": "BUYER-A",
+          "commerce_platform": 1,
+          "create_time": 1794670906036,
+          "currency_code": "USD",
+          "id": 2,
+          "order_note": null,
+          "order_number": "ORD-2026-1002",
+          "order_status": 1001,
+          "total_minor": 3850,
+          "update_time": 1794670906036,
+          "version": 1
+        },
+        {
+          "buyer_reference": "BUYER-A",
+          "commerce_platform": 1,
+          "create_time": 1794670906043,
+          "currency_code": "USD",
+          "id": 3,
+          "order_note": "",
+          "order_number": "ORD-2026-1003",
+          "order_status": 1001,
+          "total_minor": 3850,
+          "update_time": 1794670906043,
+          "version": 1
+        }
+      ],
+      "roots": [
+        {
+          "create_time": 1794670906008,
+          "id": 1,
+          "name": "Example Order Platform",
+          "update_time": 1794670906008,
+          "version": 1
+        }
+      ],
+      "statuses": [
+        {
+          "code": "DRAFT",
+          "commerce_platform": 1,
+          "display_order": 1,
+          "id": 1001,
+          "name": "Draft",
+          "version": 1
+        },
+        {
+          "code": "CONFIRMED",
+          "commerce_platform": 1,
+          "display_order": 2,
+          "id": 1002,
+          "name": "Confirmed",
+          "version": 1
+        },
+        {
+          "code": "CANCELLED",
+          "commerce_platform": 1,
+          "display_order": 3,
+          "id": 1003,
+          "name": "Cancelled",
+          "version": 1
+        }
+      ]
+    },
+    "edited": {
+      "items": [
+        {
+          "create_time": 1794670906032,
+          "customer_order": 1,
+          "id": 1,
+          "line_total_minor": 3750,
+          "product_name": "Notebook",
+          "quantity": 3,
+          "sku_code": "SKU-NOTEBOOK",
+          "unit_price_minor": 1250,
+          "update_time": 1794670906170,
+          "version": 2
+        },
+        {
+          "create_time": 1794670906034,
+          "customer_order": 1,
+          "id": 2,
+          "line_total_minor": 1350,
+          "product_name": "Pen",
+          "quantity": 3,
+          "sku_code": "SKU-PEN",
+          "unit_price_minor": 450,
+          "update_time": 1794670906034,
+          "version": 1
+        },
+        {
+          "create_time": 1794670906038,
+          "customer_order": 2,
+          "id": 3,
+          "line_total_minor": 2500,
+          "product_name": "Notebook",
+          "quantity": 2,
+          "sku_code": "SKU-NOTEBOOK",
+          "unit_price_minor": 1250,
+          "update_time": 1794670906038,
+          "version": 1
+        },
+        {
+          "create_time": 1794670906040,
+          "customer_order": 2,
+          "id": 4,
+          "line_total_minor": 1350,
+          "product_name": "Pen",
+          "quantity": 3,
+          "sku_code": "SKU-PEN",
+          "unit_price_minor": 450,
+          "update_time": 1794670906040,
+          "version": 1
+        },
+        {
+          "create_time": 1794670906045,
+          "customer_order": 3,
+          "id": 5,
+          "line_total_minor": 2500,
+          "product_name": "Notebook",
+          "quantity": 2,
+          "sku_code": "SKU-NOTEBOOK",
+          "unit_price_minor": 1250,
+          "update_time": 1794670906045,
+          "version": 1
+        },
+        {
+          "create_time": 1794670906047,
+          "customer_order": 3,
+          "id": 6,
+          "line_total_minor": 1350,
+          "product_name": "Pen",
+          "quantity": 3,
+          "sku_code": "SKU-PEN",
+          "unit_price_minor": 450,
+          "update_time": 1794670906047,
+          "version": 1
+        }
+      ],
+      "orders": [
+        {
+          "buyer_reference": "BUYER-A",
+          "commerce_platform": 1,
+          "create_time": 1794670906029,
+          "currency_code": "USD",
+          "id": 1,
+          "order_note": "Leave at reception",
+          "order_number": "ORD-2026-1001",
+          "order_status": 1001,
+          "total_minor": 5100,
+          "update_time": 1794670906169,
+          "version": 2
+        },
+        {
+          "buyer_reference": "BUYER-A",
+          "commerce_platform": 1,
+          "create_time": 1794670906036,
+          "currency_code": "USD",
+          "id": 2,
+          "order_note": null,
+          "order_number": "ORD-2026-1002",
+          "order_status": 1001,
+          "total_minor": 3850,
+          "update_time": 1794670906036,
+          "version": 1
+        },
+        {
+          "buyer_reference": "BUYER-A",
+          "commerce_platform": 1,
+          "create_time": 1794670906043,
+          "currency_code": "USD",
+          "id": 3,
+          "order_note": "",
+          "order_number": "ORD-2026-1003",
+          "order_status": 1001,
+          "total_minor": 3850,
+          "update_time": 1794670906043,
+          "version": 1
+        }
+      ],
+      "roots": [
+        {
+          "create_time": 1794670906008,
+          "id": 1,
+          "name": "Example Order Platform",
+          "update_time": 1794670906008,
+          "version": 1
+        }
+      ],
+      "statuses": [
+        {
+          "code": "DRAFT",
+          "commerce_platform": 1,
+          "display_order": 1,
+          "id": 1001,
+          "name": "Draft",
+          "version": 1
+        },
+        {
+          "code": "CONFIRMED",
+          "commerce_platform": 1,
+          "display_order": 2,
+          "id": 1002,
+          "name": "Confirmed",
+          "version": 1
+        },
+        {
+          "code": "CANCELLED",
+          "commerce_platform": 1,
+          "display_order": 3,
+          "id": 1003,
+          "name": "Cancelled",
+          "version": 1
+        }
+      ]
+    }
+  },
+  "guards": {
+    "existingDatabaseInitRefusedWithoutChange": true,
+    "missingDatabaseReadRefusedWithoutCreation": true
+  },
+  "limitations": [
+    "Local empty-cache/source-package verification, not a fresh OS image or a public-site download check.",
+    "No new fault, cancellation, stress, tenant, framework or latest-runtime qualification."
+  ],
+  "preparation": {
+    "lockResolution": "Separate discovery cache; downloaded dependencies were not reused for the extracted-ZIP build.",
+    "toolchainManifest": "https://static.rust-lang.org/dist/channel-rust-1.97.1.toml",
+    "toolchainManifestHttpStatus": 200
+  },
+  "logs": {
+    "build.log": {
+      "path": "2026-11-14/build.log",
+      "sha256": "0378bbad9a5f35d1bf3b86a5261b4a9a854f682800ec3a3968a6177f48cede4b"
+    },
+    "cargo-version.log": {
+      "path": "2026-11-14/cargo-version.log",
+      "sha256": "1aedaa9cce116919d39b1eb303a58865771582bc24fc259aa8e26cb212e0f59e"
+    },
+    "database-edited.log": {
+      "path": "2026-11-14/database-edited.log",
+      "sha256": "dd2fca02b8a6094ea209fe8b223964f2c93b0905e1ffda6a3e18844260e54388"
+    },
+    "database-seed.log": {
+      "path": "2026-11-14/database-seed.log",
+      "sha256": "8b6f9a798b558c0e1ed03182d875ceecb3884dfeb6389ac85f1270cc55e9f292"
+    },
+    "edit.log": {
+      "path": "2026-11-14/edit.log",
+      "sha256": "4bb3a2fc79819fc356f3d94ba5c0bc2767d582ec9fc69984d436f72e5e8aa4af"
+    },
+    "init-existing.log": {
+      "path": "2026-11-14/init-existing.log",
+      "sha256": "8ec22d7bc59e3bfb2a9aa0f8c8164748a533e1b4b6b68dbe27b0d4a391f0f4b0"
+    },
+    "init.log": {
+      "path": "2026-11-14/init.log",
+      "sha256": "6a78a647108b3f73937355352ef998db6d441e095cc7d776d55a7533f1619dc0"
+    },
+    "lock.log": {
+      "path": "2026-11-14/lock.log",
+      "sha256": "3f101609d237e4beb5c183b3625228bf590ba69aa5066cde3c7b97e469b92f84"
+    },
+    "read-missing.log": {
+      "path": "2026-11-14/read-missing.log",
+      "sha256": "02554b10b84f4d45b3e94ba92618929df4ec31b0e49bea7924cb1a71b2cdfd57"
+    },
+    "read.log": {
+      "path": "2026-11-14/read.log",
+      "sha256": "8ede5f4ed15ebd5aceb31d1d61891be0580c85dedfd71f6a5c66b6b0f0ede9a0"
+    },
+    "rustc-version.log": {
+      "path": "2026-11-14/rustc-version.log",
+      "sha256": "e794146d99fad54562fdcbd4a7c8b22b0240d2b0312ff6d879d67939b3131850"
+    },
+    "verify.log": {
+      "path": "2026-11-14/verify.log",
+      "sha256": "82b53e7953e5b590b16ba805844d43d2eaa005c2009b1a8c6dc4fb7da56ec275"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+name: Verify retained example evidence
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check:manifest
+      - run: npm run check:docs-contracts
+      - run: npm run check:school-docs
+      - run: npm run check:order-contract
+      - run: npm run test:school-evidence
+      - run: npm run test:order-contract

@@ -1,0 +1,255 @@
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Oct 28, 2026 1:03:18 AM io.teaql.runtime.TelemetryStartup notice
+INFO: TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+[TeaQL SQL][query][3351us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated Domain Root purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:CommercePlatform=why: idempotent runtime bootstrap -> 1:COMMENT:CommercePlatform=what: locate generated Domain Root] tracePath=[0:OPERATION:CommercePlatform=query -> 1:REQUEST:CommercePlatform= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, name, create_time AS createTime, update_time AS updateTime, tenant_key AS tenantKey, reservation_sequence AS reservationSequence, version FROM commerce_platform_data WHERE (version > 0) AND (id = 1) LIMIT 1000 OFFSET 0
+[TeaQL SQL][query][598us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated constant purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:OrderStatus=why: idempotent runtime bootstrap -> 1:COMMENT:OrderStatus=what: locate generated constant] tracePath=[0:OPERATION:OrderStatus=query -> 1:REQUEST:OrderStatus= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT commerce_platform AS commercePlatform, id, name, code, display_order AS displayOrder, version FROM order_status_data WHERE (version > 0) AND (id = 1001) LIMIT 1000 OFFSET 0
+[TeaQL SQL][query][126us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated constant purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:OrderStatus=why: idempotent runtime bootstrap -> 1:COMMENT:OrderStatus=what: locate generated constant] tracePath=[0:OPERATION:OrderStatus=query -> 1:REQUEST:OrderStatus= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT commerce_platform AS commercePlatform, id, name, code, display_order AS displayOrder, version FROM order_status_data WHERE (version > 0) AND (id = 1002) LIMIT 1000 OFFSET 0
+[TeaQL SQL][query][102us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated constant purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:OrderStatus=why: idempotent runtime bootstrap -> 1:COMMENT:OrderStatus=what: locate generated constant] tracePath=[0:OPERATION:OrderStatus=query -> 1:REQUEST:OrderStatus= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT commerce_platform AS commercePlatform, id, name, code, display_order AS displayOrder, version FROM order_status_data WHERE (version > 0) AND (id = 1003) LIMIT 1000 OFFSET 0
+TeaQL schema ensured explicitly.
+TeaQL Console Application Started!
+[TeaQL SQL][query][334us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Read initialized stock root purpose=Seed stock reservation fixture auditReason= traceChain=[0:PURPOSE:CommercePlatform=Seed stock reservation fixture -> 1:COMMENT:CommercePlatform=Read initialized stock root] tracePath=[0:OPERATION:CommercePlatform=query -> 1:REQUEST:CommercePlatform= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, name, create_time AS createTime, update_time AS updateTime, tenant_key AS tenantKey, reservation_sequence AS reservationSequence, version FROM commerce_platform_data WHERE version > 0 LIMIT 2 OFFSET 0
+[TeaQL MUTATION GOVERNANCE][MUTATION-POLICY-001] request=CommercePlatform.saveGraph execution=0533dcac-82d6-484a-b289-8d7da5ad3546 policy=none approval=NOT_APPLICABLE
+[TeaQL SQL][mutation][2668us] 1 rows affected outcome=success batchOutcome=not_applicable comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CommercePlatform=mutation -> 1:ENTITY:CommercePlatform= -> 2:PROVIDER:sqlite= -> 3:SQL:update=] mutationLineage=[0:AUDIT_REASON:CommercePlatform#1=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+UPDATE commerce_platform_data SET name = 'Tenant A' , update_time = '2026-10-28 01:03:18.759992' , version = 2 WHERE id = 1 AND version = 1
+[TeaQL SQL][query][111us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CommercePlatform=query -> 1:REQUEST:CommercePlatform= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CommercePlatform#1=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM commerce_platform_data WHERE id = 1
+[TeaQL MUTATION GOVERNANCE][MUTATION-POLICY-001] request=Inventory.saveGraph execution=97624f9f-93f2-413b-be2d-e54e282b6f98 policy=none approval=NOT_APPLICABLE
+[TeaQL SQL][mutation][2237us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:Inventory=mutation -> 1:ENTITY:Inventory= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:Inventory#1=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO inventory_data (id,commerce_platform,sku_code,available_quantity,reserved_quantity,warehouse_note,create_time,update_time,version) VALUES (1,1,'SKU-WIDGET',5,0,'Initial warehouse stock','2026-10-28 01:03:18.784555','2026-10-28 01:03:18.784555',1)
+[TeaQL SQL][query][124us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:Inventory=query -> 1:REQUEST:Inventory= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:Inventory#1=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM inventory_data WHERE id = 1
+[TeaQL SQL][mutation][293us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:Inventory=mutation -> 1:ENTITY:Inventory= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:Inventory#2=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO inventory_data (id,commerce_platform,sku_code,available_quantity,reserved_quantity,warehouse_note,create_time,update_time,version) VALUES (2,1,'SKU-CONTROL',9,0,'Initial warehouse stock','2026-10-28 01:03:18.797886','2026-10-28 01:03:18.797886',1)
+[TeaQL SQL][query][116us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:Inventory=query -> 1:REQUEST:Inventory= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:Inventory#2=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM inventory_data WHERE id = 2
+[TeaQL MUTATION GOVERNANCE][MUTATION-POLICY-001] request=CustomerOrder.saveGraph execution=a78ed5e1-c839-436d-9854-41e48007567b policy=none approval=NOT_APPLICABLE
+[TeaQL SQL][mutation][346us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#1=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (1,1,1001,'ORD-STOCK-001','BUYER-A','USD',5000,'Stock reservation fixture order','2026-10-28 01:03:18.805269','2026-10-28 01:03:18.805269',1)
+[TeaQL SQL][query][133us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#1=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 1
+[TeaQL MUTATION GOVERNANCE][MUTATION-POLICY-001] request=OrderItem.saveGraph execution=a0fd86eb-4d57-4e7d-9487-2728e7d73b74 policy=none approval=NOT_APPLICABLE
+[TeaQL SQL][mutation][391us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#1=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (1,1,'SKU-WIDGET','SKU-WIDGET',4,1250,5000,'2026-10-28 01:03:18.812972','2026-10-28 01:03:18.812972',1)
+[TeaQL SQL][query][96us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#1=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 1
+[TeaQL SQL][mutation][352us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#2=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (2,1,1001,'ORD-STOCK-002','BUYER-A','USD',5000,'Stock reservation fixture order','2026-10-28 01:03:18.818216','2026-10-28 01:03:18.818216',1)
+[TeaQL SQL][query][108us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#2=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 2
+[TeaQL SQL][mutation][303us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#2=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (2,2,'SKU-WIDGET','SKU-WIDGET',4,1250,5000,'2026-10-28 01:03:18.823282','2026-10-28 01:03:18.823282',1)
+[TeaQL SQL][query][156us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#2=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 2
+[TeaQL SQL][mutation][462us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#3=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (3,1,1001,'ORD-STOCK-003','BUYER-A','USD',7500,'Stock reservation fixture order','2026-10-28 01:03:18.828256','2026-10-28 01:03:18.828256',1)
+[TeaQL SQL][query][150us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#3=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 3
+[TeaQL SQL][mutation][322us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#3=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (3,3,'SKU-WIDGET','SKU-WIDGET',6,1250,7500,'2026-10-28 01:03:18.833196','2026-10-28 01:03:18.833196',1)
+[TeaQL SQL][query][95us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#3=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 3
+[TeaQL SQL][mutation][398us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#4=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (4,1,1001,'ORD-STOCK-004','BUYER-A','USD',6250,'Stock reservation fixture order','2026-10-28 01:03:18.83762','2026-10-28 01:03:18.83762',1)
+[TeaQL SQL][query][137us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#4=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 4
+[TeaQL SQL][mutation][308us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#4=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (4,4,'SKU-WIDGET','SKU-WIDGET',5,1250,6250,'2026-10-28 01:03:18.842278','2026-10-28 01:03:18.842278',1)
+[TeaQL SQL][query][98us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#4=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 4
+[TeaQL SQL][mutation][321us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#5=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (5,1,1001,'ORD-STOCK-001','BUYER-B','USD',5000,'Stock reservation fixture order','2026-10-28 01:03:18.846157','2026-10-28 01:03:18.846157',1)
+[TeaQL SQL][query][96us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#5=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 5
+[TeaQL SQL][mutation][347us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#5=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (5,5,'SKU-WIDGET','SKU-WIDGET',4,1250,5000,'2026-10-28 01:03:18.850479','2026-10-28 01:03:18.850479',1)
+[TeaQL SQL][query][101us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#5=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 5
+[TeaQL SQL][mutation][336us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#6=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (6,1,1001,'ORD-STOCK-002','BUYER-B','USD',5000,'Stock reservation fixture order','2026-10-28 01:03:18.854293','2026-10-28 01:03:18.854293',1)
+[TeaQL SQL][query][107us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#6=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 6
+[TeaQL SQL][mutation][365us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#6=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (6,6,'SKU-WIDGET','SKU-WIDGET',4,1250,5000,'2026-10-28 01:03:18.858301','2026-10-28 01:03:18.858301',1)
+[TeaQL SQL][query][102us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#6=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 6
+[TeaQL SQL][mutation][398us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#7=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (7,1,1001,'ORD-STOCK-003','BUYER-B','USD',7500,'Stock reservation fixture order','2026-10-28 01:03:18.86235','2026-10-28 01:03:18.86235',1)
+[TeaQL SQL][query][138us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#7=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 7
+[TeaQL SQL][mutation][432us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#7=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (7,7,'SKU-WIDGET','SKU-WIDGET',6,1250,7500,'2026-10-28 01:03:18.86639','2026-10-28 01:03:18.86639',1)
+[TeaQL SQL][query][132us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#7=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 7
+[TeaQL SQL][mutation][375us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#8=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (8,1,1001,'ORD-STOCK-004','BUYER-B','USD',6250,'Stock reservation fixture order','2026-10-28 01:03:18.870516','2026-10-28 01:03:18.870516',1)
+[TeaQL SQL][query][140us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#8=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 8
+[TeaQL SQL][mutation][357us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#8=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (8,8,'SKU-WIDGET','SKU-WIDGET',5,1250,6250,'2026-10-28 01:03:18.875208','2026-10-28 01:03:18.875208',1)
+[TeaQL SQL][query][93us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#8=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 8
+[TeaQL SQL][mutation][249us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CommercePlatform=mutation -> 1:ENTITY:CommercePlatform= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CommercePlatform#2=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO commerce_platform_data (id,name,create_time,update_time,tenant_key,reservation_sequence,version) VALUES (2,'Tenant B','2026-10-28 01:03:18.878891','2026-10-28 01:03:18.878891','TENANT-B',0,1)
+[TeaQL SQL][query][89us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CommercePlatform=query -> 1:REQUEST:CommercePlatform= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CommercePlatform#2=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM commerce_platform_data WHERE id = 2
+[TeaQL SQL][mutation][247us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:Inventory=mutation -> 1:ENTITY:Inventory= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:Inventory#3=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO inventory_data (id,commerce_platform,sku_code,available_quantity,reserved_quantity,warehouse_note,create_time,update_time,version) VALUES (3,2,'SKU-WIDGET',11,0,'Initial warehouse stock','2026-10-28 01:03:18.881901','2026-10-28 01:03:18.881901',1)
+[TeaQL SQL][query][84us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:Inventory=query -> 1:REQUEST:Inventory= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:Inventory#3=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM inventory_data WHERE id = 3
+[TeaQL SQL][mutation][322us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:Inventory=mutation -> 1:ENTITY:Inventory= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:Inventory#4=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO inventory_data (id,commerce_platform,sku_code,available_quantity,reserved_quantity,warehouse_note,create_time,update_time,version) VALUES (4,2,'SKU-CONTROL',9,0,'Initial warehouse stock','2026-10-28 01:03:18.884931','2026-10-28 01:03:18.884931',1)
+[TeaQL SQL][query][98us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:Inventory=query -> 1:REQUEST:Inventory= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:Inventory#4=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM inventory_data WHERE id = 4
+[TeaQL SQL][mutation][306us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#9=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (9,2,1001,'ORD-STOCK-001','BUYER-A','USD',5000,'Stock reservation fixture order','2026-10-28 01:03:18.888197','2026-10-28 01:03:18.888197',1)
+[TeaQL SQL][query][111us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#9=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 9
+[TeaQL SQL][mutation][315us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#9=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (9,9,'SKU-WIDGET','SKU-WIDGET',4,1250,5000,'2026-10-28 01:03:18.89178','2026-10-28 01:03:18.89178',1)
+[TeaQL SQL][query][105us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#9=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 9
+[TeaQL SQL][mutation][260us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#10=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (10,2,1001,'ORD-STOCK-002','BUYER-A','USD',5000,'Stock reservation fixture order','2026-10-28 01:03:18.895547','2026-10-28 01:03:18.895547',1)
+[TeaQL SQL][query][367us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#10=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 10
+[TeaQL SQL][mutation][295us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#10=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (10,10,'SKU-WIDGET','SKU-WIDGET',4,1250,5000,'2026-10-28 01:03:18.899159','2026-10-28 01:03:18.899159',1)
+[TeaQL SQL][query][113us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#10=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 10
+[TeaQL SQL][mutation][278us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#11=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (11,2,1001,'ORD-STOCK-003','BUYER-A','USD',7500,'Stock reservation fixture order','2026-10-28 01:03:18.902481','2026-10-28 01:03:18.902481',1)
+[TeaQL SQL][query][132us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#11=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 11
+[TeaQL SQL][mutation][362us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#11=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (11,11,'SKU-WIDGET','SKU-WIDGET',6,1250,7500,'2026-10-28 01:03:18.906434','2026-10-28 01:03:18.906434',1)
+[TeaQL SQL][query][94us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#11=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 11
+[TeaQL SQL][mutation][306us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#12=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (12,2,1001,'ORD-STOCK-004','BUYER-A','USD',6250,'Stock reservation fixture order','2026-10-28 01:03:18.909909','2026-10-28 01:03:18.909909',1)
+[TeaQL SQL][query][88us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#12=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 12
+[TeaQL SQL][mutation][375us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#12=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (12,12,'SKU-WIDGET','SKU-WIDGET',5,1250,6250,'2026-10-28 01:03:18.913119','2026-10-28 01:03:18.913119',1)
+[TeaQL SQL][query][102us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#12=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 12
+[TeaQL SQL][mutation][350us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#13=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (13,2,1001,'ORD-STOCK-001','BUYER-B','USD',5000,'Stock reservation fixture order','2026-10-28 01:03:18.916715','2026-10-28 01:03:18.916715',1)
+[TeaQL SQL][query][99us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#13=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 13
+[TeaQL SQL][mutation][243us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#13=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (13,13,'SKU-WIDGET','SKU-WIDGET',4,1250,5000,'2026-10-28 01:03:18.920188','2026-10-28 01:03:18.920188',1)
+[TeaQL SQL][query][79us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#13=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 13
+[TeaQL SQL][mutation][245us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#14=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (14,2,1001,'ORD-STOCK-002','BUYER-B','USD',5000,'Stock reservation fixture order','2026-10-28 01:03:18.923011','2026-10-28 01:03:18.923011',1)
+[TeaQL SQL][query][76us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#14=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 14
+[TeaQL SQL][mutation][292us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#14=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (14,14,'SKU-WIDGET','SKU-WIDGET',4,1250,5000,'2026-10-28 01:03:18.925704','2026-10-28 01:03:18.925704',1)
+[TeaQL SQL][query][83us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#14=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 14
+[TeaQL SQL][mutation][331us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#15=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (15,2,1001,'ORD-STOCK-003','BUYER-B','USD',7500,'Stock reservation fixture order','2026-10-28 01:03:18.92892','2026-10-28 01:03:18.92892',1)
+[TeaQL SQL][query][95us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#15=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 15
+[TeaQL SQL][mutation][341us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#15=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (15,15,'SKU-WIDGET','SKU-WIDGET',6,1250,7500,'2026-10-28 01:03:18.932119','2026-10-28 01:03:18.932119',1)
+[TeaQL SQL][query][89us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#15=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 15
+[TeaQL SQL][mutation][359us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#16=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO customer_order_data (id,commerce_platform,order_status,order_number,buyer_reference,currency_code,total_minor,order_note,create_time,update_time,version) VALUES (16,2,1001,'ORD-STOCK-004','BUYER-B','USD',6250,'Stock reservation fixture order','2026-10-28 01:03:18.935547','2026-10-28 01:03:18.935547',1)
+[TeaQL SQL][query][99us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#16=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 16
+[TeaQL SQL][mutation][320us] 1 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:insert=] mutationLineage=[0:AUDIT_REASON:OrderItem#16=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+INSERT INTO order_item_data (id,customer_order,sku_code,product_name,quantity,unit_price_minor,line_total_minor,create_time,update_time,version) VALUES (16,16,'SKU-WIDGET','SKU-WIDGET',5,1250,6250,'2026-10-28 01:03:18.939277','2026-10-28 01:03:18.939277',1)
+[TeaQL SQL][query][95us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Seed stock reservation fixture purpose=runtime: read authoritative persisted mutation result auditReason=Seed stock reservation fixture traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#16=Seed stock reservation fixture]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 16
+ORDER_OK phase=seed

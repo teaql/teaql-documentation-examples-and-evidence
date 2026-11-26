@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-10-27",
+  "stage": "model-and-assist-reviewed",
+  "originalRequirement": "Use an Order business model for shared seven-runtime examples, with separate ecosystem-specific processing scenarios. Preserve School regression evidence and pending-release markers.",
+  "model": "model.xml",
+  "client": "cargo-teaql 2.0.14",
+  "services": "evidence/2026-10-27/services.log",
+  "componentVersions": "evidence/2026-10-27/version.log",
+  "evaluation": {
+    "status": "PASS_WITH_ACCEPTED_WARNING",
+    "errors": 0,
+    "warnings": 1,
+    "suggestions": 2,
+    "report": "evidence/2026-10-27/evaluation-3.log",
+    "command": "cargo-teaql evaluate --input static/examples/order/model.xml",
+    "acceptedWarnings": [
+      {
+        "rule": "KSML-BUSINESS-002",
+        "field": "customer_order.order_note",
+        "reason": "Keep string()? to declare explicit nullability for Value / SQL NULL / NotLoaded checks. Concrete nonempty, null and empty-string values are in fixture.json."
+      }
+    ],
+    "deferredSuggestions": [
+      "KSML-UI-001: status badge colors are outside the first native workflow.",
+      "KSML-UI-003: status progress is outside the first native workflow."
+    ],
+    "attempts": [
+      {
+        "log": "evidence/2026-10-27/evaluation-1.log",
+        "exitCode": 1,
+        "reason": "Sandbox DNS connection failure; no model evaluation occurred."
+      },
+      {
+        "log": "evidence/2026-10-27/evaluation-2.log",
+        "exitCode": 0,
+        "errors": 0,
+        "warnings": 5,
+        "suggestions": 2,
+        "inputNote": "Earlier draft with module keys order_management. Repaired four module keys to order-management. This earlier draft is not the final model fingerprint."
+      },
+      {
+        "log": "evidence/2026-10-27/evaluation-3.log",
+        "exitCode": 0,
+        "errors": 0,
+        "warnings": 1,
+        "suggestions": 2
+      }
+    ]
+  },
+  "assist": [
+    {
+      "runtime": "java",
+      "calls": [
+        {
+          "target": "java-assist-query/customer_order",
+          "command": "cargo-teaql java-assist-query/customer_order --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/java-query-customer_order.md"
+        },
+        {
+          "target": "java-assist-query/customer_order.order_note",
+          "command": "cargo-teaql java-assist-query/customer_order.order_note --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/java-query-customer_order.order_note.md"
+        },
+        {
+          "target": "java-assist-expression/customer_order",
+          "command": "cargo-teaql java-assist-expression/customer_order --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/java-expression-customer_order.md"
+        }
+      ]
+    },
+    {
+      "runtime": "rust",
+      "calls": [
+        {
+          "target": "rust-assist-query/customer_order",
+          "command": "cargo-teaql rust-assist-query/customer_order --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/rust-query-customer_order.md"
+        },
+        {
+          "target": "rust-assist-query/customer_order.order_note",
+          "command": "cargo-teaql rust-assist-query/customer_order.order_note --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/rust-query-customer_order.order_note.md"
+        },
+        {
+          "target": "rust-assist-expression/customer_order",
+          "command": "cargo-teaql rust-assist-expression/customer_order --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/rust-expression-customer_order.md"
+        }
+      ]
+    },
+    {
+      "runtime": "typescript",
+      "calls": [
+        {
+          "target": "typescript-assist-query/customer_order",
+          "command": "cargo-teaql typescript-assist-query/customer_order --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/typescript-query-customer_order.md"
+        },
+        {
+          "target": "typescript-assist-query/customer_order.order_note",
+          "command": "cargo-teaql typescript-assist-query/customer_order.order_note --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/typescript-query-customer_order.order_note.md"
+        },
+        {
+          "target": "typescript-assist-expression/customer_order",
+          "command": "cargo-teaql typescript-assist-expression/customer_order --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/typescript-expression-customer_order.md"
+        }
+      ]
+    },
+    {
+      "runtime": "python",
+      "calls": [
+        {
+          "target": "python-assist-query/customer_order",
+          "command": "cargo-teaql python-assist-query/customer_order --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/python-query-customer_order.md"
+        },
+        {
+          "target": "python-assist-query/customer_order.order_note",
+          "command": "cargo-teaql python-assist-query/customer_order.order_note --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/python-query-customer_order.order_note.md"
+        },
+        {
+          "target": "python-assist-expression/customer_order",
+          "command": "cargo-teaql python-assist-expression/customer_order --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/python-expression-customer_order.md"
+        }
+      ]
+    },
+    {
+      "runtime": "go",
+      "calls": [
+        {
+          "target": "golang-assist-query/customer_order",
+          "command": "cargo-teaql golang-assist-query/customer_order --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/golang-query-customer_order.md"
+        },
+        {
+          "target": "golang-assist-query/customer_order.order_note",
+          "command": "cargo-teaql golang-assist-query/customer_order.order_note --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/golang-query-customer_order.order_note.md"
+        },
+        {
+          "target": "golang-assist-expression/customer_order",
+          "command": "cargo-teaql golang-assist-expression/customer_order --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/golang-expression-customer_order.md"
+        }
+      ]
+    },
+    {
+      "runtime": "dotnet",
+      "calls": [
+        {
+          "target": "dotnet-assist-query/customer_order",
+          "command": "cargo-teaql dotnet-assist-query/customer_order --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/dotnet-query-customer_order.md"
+        },
+        {
+          "target": "dotnet-assist-query/customer_order.order_note",
+          "command": "cargo-teaql dotnet-assist-query/customer_order.order_note --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/dotnet-query-customer_order.order_note.md"
+        },
+        {
+          "target": "dotnet-assist-expression/customer_order",
+          "command": "cargo-teaql dotnet-assist-expression/customer_order --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/dotnet-expression-customer_order.md"
+        }
+      ]
+    },
+    {
+      "runtime": "swift",
+      "calls": [
+        {
+          "target": "swift-assist-query/customer_order",
+          "command": "cargo-teaql swift-assist-query/customer_order --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/swift-query-customer_order.md"
+        },
+        {
+          "target": "swift-assist-query/customer_order.order_note",
+          "command": "cargo-teaql swift-assist-query/customer_order.order_note --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/swift-query-customer_order.order_note.md"
+        },
+        {
+          "target": "swift-assist-expression/customer_order",
+          "command": "cargo-teaql swift-assist-expression/customer_order --input static/examples/order/model.xml",
+          "exitCode": 0,
+          "output": "evidence/2026-10-27/assist/swift-expression-customer_order.md"
+        }
+      ]
+    }
+  ],
+  "knownDiscoveryGaps": [
+    {
+      "id": "advertised-inference-scope-rejected",
+      "status": "open",
+      "advertisedBy": "evidence/2026-10-27/services.log",
+      "command": "cargo-teaql inference --input static/examples/order/model.xml",
+      "exitCode": 1,
+      "evidence": "evidence/2026-10-27/inference.log",
+      "observation": "The advertised inference target returns HTTP 400 Invalid or unsupported scope requested. No inference-derived business enforcement is claimed.",
+      "impact": "Does not invalidate evaluate or the captured scoped Assist. Business validation remains an application-owned acceptance requirement."
+    }
+  ],
+  "nativeExecution": {
+    "status": "not-run",
+    "passedRuntimes": 0,
+    "totalRuntimes": 7,
+    "generatedApplications": 0,
+    "compiledApplications": 0,
+    "databaseChecks": 0
+  },
+  "schoolBaseline": {
+    "receipt": "/examples/school/advanced/verification-transactions-2026-10-27.json",
+    "sha256": "9b4109b97ccdb8029e6650060b5148d382f68589d5fe0fa851eb698646cc8157",
+    "meaning": "Separate retained School evidence; none of its passes are transferred to Order."
+  },
+  "files": {
+    "AGENTS.md": "40527e27b526904a0a9debc9f80e8ec49894f26101833b65561122de33c9d883",
+    "evidence/2026-10-27/assist/dotnet-expression-customer_order.md": "5b0c949dfddaab55c5ecd33820433dd8b2cf4a3eddeac069deab5f993171321d",
+    "evidence/2026-10-27/assist/dotnet-query-customer_order.md": "91e95d2f8ae395dc62750996afbfbf25961cd5ba229ec576aa69c1d69619234a",
+    "evidence/2026-10-27/assist/dotnet-query-customer_order.order_note.md": "81c70daed66f313d452902cb3826b1f388f13a478a80a8d7ee1cfe0b2f088eb5",
+    "evidence/2026-10-27/assist/golang-expression-customer_order.md": "5ff0e7a4b1a416441a2386712d328602c6a7abd9473c9c160f6138177495bc95",
+    "evidence/2026-10-27/assist/golang-query-customer_order.md": "f1163e37d21cd628b9acc4ad9bf36b22b17855f6d9a0fd4c77584305271420d1",
+    "evidence/2026-10-27/assist/golang-query-customer_order.order_note.md": "d5e4f506e2d364b9c07818369be6f21041001418b39a90979b73939bb27ef7a6",
+    "evidence/2026-10-27/assist/java-expression-customer_order.md": "0d86702c92bbc5bd2305341ce9ee207fef0cb7e5b60cb60d833cb632317d3aa2",
+    "evidence/2026-10-27/assist/java-query-customer_order.md": "573068eb1f2757be87d1a12f8906b14492fe23c6a7d9a072e69ec5efa013372f",
+    "evidence/2026-10-27/assist/java-query-customer_order.order_note.md": "04774f306dcba12881507121d701bfd534b86a5fe53aa4ec1ad6007e45e626cb",
+    "evidence/2026-10-27/assist/python-expression-customer_order.md": "5eb9b6448715cc834b38dcdd9c559d59f16a71b318c79c455fdc280e240dd0eb",
+    "evidence/2026-10-27/assist/python-query-customer_order.md": "3a087fd2273532a71e2e9f225ea115b607b3aa559420893b2e6a784a49586d0b",
+    "evidence/2026-10-27/assist/python-query-customer_order.order_note.md": "e88daa85a138c3f0eeeb7c46209321424c3566f2d687ff83b177273aa46afd75",
+    "evidence/2026-10-27/assist/rust-expression-customer_order.md": "e640db8afba8855ab63a3bcce28dbbe8909f8fce644f8652ac5e034f67a03a30",
+    "evidence/2026-10-27/assist/rust-query-customer_order.md": "24d1096e997fff955c92928882224c882f7132b6538a8600a4ee71b1afcbd87b",
+    "evidence/2026-10-27/assist/rust-query-customer_order.order_note.md": "1adbfa85c785daada4effedb937f74b659e0ae786506efbf295a537d68a0a467",
+    "evidence/2026-10-27/assist/swift-expression-customer_order.md": "04c52a8e2d48fd1d20cfc9a36f96431a0eca077d9cf5588fa4e2fbe264f69d92",
+    "evidence/2026-10-27/assist/swift-query-customer_order.md": "ea6cf28a41edbaf30b6f13e28ada087d31049037e19a314880203e9444bafb77",
+    "evidence/2026-10-27/assist/swift-query-customer_order.order_note.md": "887f7f94c91b05067875ac9979c3a66ff7895f5f7118a3b076a923f6ace81a81",
+    "evidence/2026-10-27/assist/typescript-expression-customer_order.md": "93c6651ecaaa4a80cbd8d71a859a9d0af844430a54af49e625efe406d7a7aeb9",
+    "evidence/2026-10-27/assist/typescript-query-customer_order.md": "7c56ae5846348231af06083b7e96593cf4ff129424999758fdb6e9041068915d",
+    "evidence/2026-10-27/assist/typescript-query-customer_order.order_note.md": "c2e1b026d31d070e5ed1d351cfb8bbe58ae019fbe194d80e9e8f6987af448986",
+    "evidence/2026-10-27/client-version.log": "6c3907288560e18263c4c3ecd19e193f622b41aa37492c666e3f21f5f0cbf7f2",
+    "evidence/2026-10-27/evaluation-1.log": "93e0a5fd680294e9ef79268c23d3c87d2788aabd96d6dbf2f91725ddec0b1d4d",
+    "evidence/2026-10-27/evaluation-2.log": "a4ce67457f92af48e47d0342ec356f658c899fad2f7100294013de8db3b4e2e7",
+    "evidence/2026-10-27/evaluation-3.log": "bf9670cb5c68b9762a013d16c4aa032b50c12876cf7035533aa5b93726055471",
+    "evidence/2026-10-27/inference.log": "33a7c4c43171e84456adbd7d481d2fee9e55ebfc20f3bf5b45e07f504349bd25",
+    "evidence/2026-10-27/services.log": "07c91b1f9f1a9d056c8252d4e2ee917186be1383099f236f4eefb33791f68265",
+    "evidence/2026-10-27/version.log": "933976ea5550dcb09c712a0371dfaf601ed3746f2a05720054e3c89704c17390",
+    "expectations.json": "178cbb90fe28f013c976dab49a4d180e13e9adea72693c25f5dd77ccf638e461",
+    "fixture.json": "b0180ff77b66ad175309c4b02e18f4b84227ed624dd952b5edd0058eaf7ecf32",
+    "model.xml": "889a3da34df2edaf359ff169ec5dc8c146acbdd79297ed08cdeda3205e0397b4",
+    "scenario-catalog.json": "f5bb200dbfb74fcabc5961cdd10087255c0b1784bd69e2b40250fad072df310c"
+  },
+  "limits": [
+    "Model evaluation and Assist discovery only; no Order native execution or database evidence.",
+    "Candidate framework targets are advertised, not generated or integrated in this phase.",
+    "Integer USD cents and local SQLite only; no tax, discount, payment, inventory or multi-currency behavior.",
+    "Business arithmetic, state transitions and authorization are acceptance rules, not proven automatic model enforcement.",
+    "Historical Order examples use different models and dependencies and are not passes for this fixture."
+  ]
+}

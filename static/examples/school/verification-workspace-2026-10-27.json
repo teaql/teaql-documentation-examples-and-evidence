@@ -1,0 +1,2836 @@
+{
+  "date": "2026-10-27",
+  "platform": "macOS arm64",
+  "model": "model.xml",
+  "modelSha256": "e795ead6817660dc858a3ce04d458c9558dee4296f4d1787db9852262e359d8e",
+  "client": "cargo-teaql 2.0.14",
+  "generatorReportedVersion": "20261024.134351",
+  "evaluation": {
+    "errors": 0,
+    "warnings": 0,
+    "suggestions": 0,
+    "solids": 18
+  },
+  "kind": "School seven-runtime verification with explicit workspace qualification",
+  "status": "PASS",
+  "passedDatabaseRuntimes": 7,
+  "totalRuntimes": 7,
+  "passedPublishedRuntimes": 6,
+  "passedWorkspaceRuntimes": 1,
+  "scope": "Six existing published-runtime builds rerun on fresh databases; Go freshly generated, built and verified with explicitly selected workspace source. No published Go PASS is claimed.",
+  "publishedOnlyBaseline": {
+    "receipt": "verification-2026-10-27.json",
+    "sha256": "d26e3b073ad1a8663b3933a51c2680f5eedcb4fc3e9d1db14883923406e58a0e",
+    "passedDatabaseRuntimes": 6,
+    "goBuild": "FAIL",
+    "goDatabase": "NOT RUN"
+  },
+  "runtimes": [
+    {
+      "language": "java",
+      "resolvedRuntime": "1.555-RELEASE",
+      "generation": "PASS",
+      "build": "PASS",
+      "database": "PASS",
+      "qualification": "published-runtime",
+      "runtimeSource": {
+        "kind": "release"
+      },
+      "modelSha256": "e795ead6817660dc858a3ce04d458c9558dee4296f4d1787db9852262e359d8e",
+      "buildReused": true,
+      "databaseVerificationRerun": true,
+      "toolchain": "openjdk version \"21.0.6\" 2025-01-21 LTS\nOpenJDK Runtime Environment Corretto-21.0.6.7.1 (build 21.0.6+7-LTS)\nOpenJDK 64-Bit Server VM Corretto-21.0.6.7.1 (build 21.0.6+7-LTS, mixed mode, sharing)",
+      "applicationSources": {
+        "SchoolCheck.java": "c1ff688ba99346502f8e2958efb6fa17b5eb921617f8e9801f55a93109b613fc"
+      },
+      "manifests": {
+        "java-lib-core/lib/pom.xml": "a050c7e0d962f2d4eeac3ae8a959fcdfd7c79a159f2daea7aeb4970a8f2a4e8c",
+        "java-app-console/pom.xml": "b7e57bbee933d3c575bb5afaed8b72f88f55a6af63364faaa2df3d11f3880e00"
+      },
+      "phases": [
+        "bootstrap",
+        "bootstrap",
+        "create",
+        "read"
+      ],
+      "generatedFilesUnchanged": true,
+      "verificationSha256": "68dc9ea0b681913dfdb141939c24805a1bd8a3b00adbdd94e19ff69211e735da",
+      "buildSha256": "9a6135760dd4d55788765cd3960eb4de329b04d3072df575a1c9e37f24c0a017",
+      "finalRows": {
+        "constants": [
+          {
+            "code": "PRIMARY",
+            "display_order": 1,
+            "id": 1001,
+            "name": "Primary",
+            "platform": 1,
+            "version": 1
+          },
+          {
+            "code": "SECONDARY",
+            "display_order": 2,
+            "id": 1002,
+            "name": "Secondary",
+            "platform": 1,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "base_url": "https://campus.example.com",
+            "create_time": "2026-10-27 11:34:02.539958",
+            "id": 1,
+            "name": "Campus Learning Platform",
+            "update_time": "2026-10-27 11:34:02.539958",
+            "version": 1
+          }
+        ],
+        "schools": [
+          {
+            "active": 1,
+            "address": "12 River Road, Springfield",
+            "create_time": "2026-10-27 11:34:04.600678",
+            "established_date": "1995-09-01",
+            "id": 1,
+            "name": "Riverside Primary School",
+            "platform": 1,
+            "school_type": 1001,
+            "student_capacity": 800,
+            "update_time": "2026-10-27 11:34:04.600678",
+            "version": 1
+          }
+        ]
+      },
+      "snapshotSha256": [
+        "355b3d023e12c6e5d5876dd60082937e967eaa1d0e405b13d820a2e0d3ae02b9",
+        "355b3d023e12c6e5d5876dd60082937e967eaa1d0e405b13d820a2e0d3ae02b9",
+        "ef505ed6e1531e3461a5a347bd8067ea1eccd0675335f2c6b5a6a0d109ae73bd",
+        "ef505ed6e1531e3461a5a347bd8067ea1eccd0675335f2c6b5a6a0d109ae73bd"
+      ],
+      "snapshotHashEncoding": "UTF-8 JSON, sorted keys, no spaces",
+      "assertions": [
+        "explicit schema",
+        "one root and two exact constants",
+        "idempotent repeated bootstrap",
+        "audited create observed in runtime log",
+        "bounded Q query with comment and purpose",
+        "new-process readback",
+        "persisted business fields and foreign keys",
+        "unchanged rows and versions on restart",
+        "SQLite integrity",
+        "generated files unchanged"
+      ],
+      "commands": [
+        {
+          "label": "java-toolchain",
+          "executable": "java",
+          "args": [
+            "-version"
+          ],
+          "exitCode": 0,
+          "logSha256": "c78f6e09c33205fa801644eec5464974926671bf6ee8393db60b8fc3c76a5f03"
+        },
+        {
+          "label": "java-library",
+          "executable": "mvn",
+          "args": [
+            "-B",
+            "-Dmaven.repo.local=<dependency-cache>/maven-repository",
+            "install",
+            "-DskipTests"
+          ],
+          "exitCode": 0,
+          "logSha256": "f2053b38c28d6aa82258a5509e75c69373d8361cc3e564f43ce32f721187a7d9"
+        },
+        {
+          "label": "java-build",
+          "executable": "mvn",
+          "args": [
+            "-B",
+            "-Dmaven.repo.local=<dependency-cache>/maven-repository",
+            "package",
+            "-DskipTests"
+          ],
+          "exitCode": 0,
+          "logSha256": "470d839a35925ac2600b71d02618c583163ab4347d17aa8f5d05a2ffc0ac297e"
+        },
+        {
+          "label": "java-bootstrap",
+          "executable": "java",
+          "args": [
+            "-jar",
+            "target/school-management-service-0.0.1-SNAPSHOT.jar",
+            "--phase=bootstrap",
+            "--teaql.datasource.url=jdbc:sqlite:<published-evidence>/java/school-1793072041609.sqlite"
+          ],
+          "cwd": "<published-evidence>/java/java-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/java/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/java/school-1793072041609.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/java/school-1793072041609.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:01.613Z",
+          "finishedAt": "2026-10-27T03:34:02.638Z",
+          "exitCode": 0,
+          "logSha256": "2e139e33a694059f4c0f5746caf335051580049877656ab9c38369c42f6d79e0"
+        },
+        {
+          "label": "java-database-0",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/java/school-1793072041609.sqlite",
+            "0"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:02.638Z",
+          "finishedAt": "2026-10-27T03:34:02.714Z",
+          "exitCode": 0,
+          "logSha256": "1918878a15c4dd1c2bf4956b5daf4612c00bdac8c52f1b3356954354a61e0e2b"
+        },
+        {
+          "label": "java-bootstrap",
+          "executable": "java",
+          "args": [
+            "-jar",
+            "target/school-management-service-0.0.1-SNAPSHOT.jar",
+            "--phase=bootstrap",
+            "--teaql.datasource.url=jdbc:sqlite:<published-evidence>/java/school-1793072041609.sqlite"
+          ],
+          "cwd": "<published-evidence>/java/java-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/java/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/java/school-1793072041609.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/java/school-1793072041609.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:02.714Z",
+          "finishedAt": "2026-10-27T03:34:03.790Z",
+          "exitCode": 0,
+          "logSha256": "72341270b2859e6fb4bb009f1d98145b35250b35783327c14350bd0bb2827488"
+        },
+        {
+          "label": "java-database-1",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/java/school-1793072041609.sqlite",
+            "0"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:03.790Z",
+          "finishedAt": "2026-10-27T03:34:03.853Z",
+          "exitCode": 0,
+          "logSha256": "1918878a15c4dd1c2bf4956b5daf4612c00bdac8c52f1b3356954354a61e0e2b"
+        },
+        {
+          "label": "java-create",
+          "executable": "java",
+          "args": [
+            "-jar",
+            "target/school-management-service-0.0.1-SNAPSHOT.jar",
+            "--phase=create",
+            "--teaql.datasource.url=jdbc:sqlite:<published-evidence>/java/school-1793072041609.sqlite"
+          ],
+          "cwd": "<published-evidence>/java/java-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/java/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/java/school-1793072041609.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/java/school-1793072041609.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:03.853Z",
+          "finishedAt": "2026-10-27T03:34:04.670Z",
+          "exitCode": 0,
+          "logSha256": "94c2a60449eafd37625465ceb7ad6e96568051e2d378507ae6d6362c0e9217b4"
+        },
+        {
+          "label": "java-database-2",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/java/school-1793072041609.sqlite",
+            "1"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:04.670Z",
+          "finishedAt": "2026-10-27T03:34:04.733Z",
+          "exitCode": 0,
+          "logSha256": "94ad8908d5f0e7c6972de7630ae37ce1d4097dfd319fcb49242ee9b2ab28bc84"
+        },
+        {
+          "label": "java-read",
+          "executable": "java",
+          "args": [
+            "-jar",
+            "target/school-management-service-0.0.1-SNAPSHOT.jar",
+            "--phase=read",
+            "--teaql.datasource.url=jdbc:sqlite:<published-evidence>/java/school-1793072041609.sqlite"
+          ],
+          "cwd": "<published-evidence>/java/java-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/java/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/java/school-1793072041609.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/java/school-1793072041609.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:04.734Z",
+          "finishedAt": "2026-10-27T03:34:05.666Z",
+          "exitCode": 0,
+          "logSha256": "1389538843209f3f34ea5ad0a0ec7946ee3fd23279191f318061674d9d0f4231"
+        },
+        {
+          "label": "java-database-3",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/java/school-1793072041609.sqlite",
+            "1"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:05.666Z",
+          "finishedAt": "2026-10-27T03:34:05.723Z",
+          "exitCode": 0,
+          "logSha256": "94ad8908d5f0e7c6972de7630ae37ce1d4097dfd319fcb49242ee9b2ab28bc84"
+        }
+      ]
+    },
+    {
+      "language": "rust",
+      "resolvedRuntime": "5.0.7",
+      "generation": "PASS",
+      "build": "PASS",
+      "database": "PASS",
+      "qualification": "published-runtime",
+      "runtimeSource": {
+        "kind": "release"
+      },
+      "modelSha256": "e795ead6817660dc858a3ce04d458c9558dee4296f4d1787db9852262e359d8e",
+      "buildReused": true,
+      "databaseVerificationRerun": true,
+      "toolchain": "rustc 1.99.0-nightly (84b36a78a 2026-08-06)",
+      "applicationSources": {
+        "main.rs": "cbb57a3d1bc20a1af57fb04b7038bea421c7bae196cdc3f4f3b48c5b0c677720"
+      },
+      "manifests": {
+        "rust-lib-core/lib/Cargo.toml": "7a6e5a267bed94db2f4bd7b4d388a893459ccb56323bc838589f9d2a2cfda3ed",
+        "rust-app-console/Cargo.toml": "52efa830c7f825f8aea7b6d5451cca7c6bcbb0f33386caa248a8adb271b83901",
+        "rust-app-console/Cargo.lock": "30d65432e575e3382f5579bce4380b2285cf4ab544c3583262e93e8b3fc79cb3"
+      },
+      "phases": [
+        "bootstrap",
+        "bootstrap",
+        "create",
+        "read"
+      ],
+      "generatedFilesUnchanged": true,
+      "verificationSha256": "943cfd2751ee43b4cdc3974965b5b0b83cd216266740c2bf044c40a0847f619f",
+      "buildSha256": "50aca6184b85f63faa7643e6eb00e0017fdca38afb5c947b3a54a5a793755610",
+      "finalRows": {
+        "constants": [
+          {
+            "code": "PRIMARY",
+            "display_order": 1,
+            "id": 1001,
+            "name": "Primary",
+            "platform": 1,
+            "version": 1
+          },
+          {
+            "code": "SECONDARY",
+            "display_order": 2,
+            "id": 1002,
+            "name": "Secondary",
+            "platform": 1,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "base_url": "https://campus.example.com",
+            "create_time": 1793072045774,
+            "id": 1,
+            "name": "Campus Learning Platform",
+            "update_time": 1793072045774,
+            "version": 1
+          }
+        ],
+        "schools": [
+          {
+            "active": 1,
+            "address": "12 River Road, Springfield",
+            "create_time": 1793072045914,
+            "established_date": "1995-09-01",
+            "id": 1,
+            "name": "Riverside Primary School",
+            "platform": 1,
+            "school_type": 1001,
+            "student_capacity": 800,
+            "update_time": 1793072045914,
+            "version": 1
+          }
+        ]
+      },
+      "snapshotSha256": [
+        "7df5e38169016e4ff01fa3cb49bcc6c4ae892775a0185bc956c911e303b0e001",
+        "7df5e38169016e4ff01fa3cb49bcc6c4ae892775a0185bc956c911e303b0e001",
+        "7ce581ff8b94c77c18b8f37acf8a1d215d9a4e40ad229e6df5af56e368dcc0dd",
+        "7ce581ff8b94c77c18b8f37acf8a1d215d9a4e40ad229e6df5af56e368dcc0dd"
+      ],
+      "snapshotHashEncoding": "UTF-8 JSON, sorted keys, no spaces",
+      "assertions": [
+        "explicit schema",
+        "one root and two exact constants",
+        "idempotent repeated bootstrap",
+        "audited create observed in runtime log",
+        "bounded Q query with comment and purpose",
+        "new-process readback",
+        "persisted business fields and foreign keys",
+        "unchanged rows and versions on restart",
+        "SQLite integrity",
+        "generated files unchanged"
+      ],
+      "commands": [
+        {
+          "label": "rust-toolchain",
+          "executable": "rustc",
+          "args": [
+            "--version"
+          ],
+          "exitCode": 0,
+          "logSha256": "4819a46a4eda35ec1a78e5fb753ad2515d2256c58612faa21097b2c0b52cae7b"
+        },
+        {
+          "label": "rust-build",
+          "executable": "cargo",
+          "args": [
+            "build"
+          ],
+          "exitCode": 0,
+          "logSha256": "b5e6ef1bbe5076478057bcb272d54229e859dd84bf2db234d867b996c5716d1e"
+        },
+        {
+          "label": "rust-bootstrap",
+          "executable": "<published-evidence>/rust/target/debug/school-management-service-core-workspace",
+          "args": [
+            "bootstrap"
+          ],
+          "cwd": "<published-evidence>/rust/rust-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/rust/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/rust/school-1793072045737.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "sqlite://<published-evidence>/rust/school-1793072045737.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:05.737Z",
+          "finishedAt": "2026-10-27T03:34:05.782Z",
+          "exitCode": 0,
+          "logSha256": "a6042dfae7f5300dcfd847a1b5342fe6b5d4025b557230dd329b5ee4388d3b16"
+        },
+        {
+          "label": "rust-database-0",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/rust/school-1793072045737.sqlite",
+            "0"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:05.782Z",
+          "finishedAt": "2026-10-27T03:34:05.840Z",
+          "exitCode": 0,
+          "logSha256": "e11b1d5f6a0e14942d9e9c85e18978d17f1b07c93ea606f2723cad0c8db90bba"
+        },
+        {
+          "label": "rust-bootstrap",
+          "executable": "<published-evidence>/rust/target/debug/school-management-service-core-workspace",
+          "args": [
+            "bootstrap"
+          ],
+          "cwd": "<published-evidence>/rust/rust-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/rust/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/rust/school-1793072045737.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "sqlite://<published-evidence>/rust/school-1793072045737.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:05.840Z",
+          "finishedAt": "2026-10-27T03:34:05.849Z",
+          "exitCode": 0,
+          "logSha256": "1ed58e124e7874e5c5d0349ce7ef4411fd9c55fb9ca38c8b73cb54a002405afa"
+        },
+        {
+          "label": "rust-database-1",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/rust/school-1793072045737.sqlite",
+            "0"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:05.849Z",
+          "finishedAt": "2026-10-27T03:34:05.905Z",
+          "exitCode": 0,
+          "logSha256": "e11b1d5f6a0e14942d9e9c85e18978d17f1b07c93ea606f2723cad0c8db90bba"
+        },
+        {
+          "label": "rust-create",
+          "executable": "<published-evidence>/rust/target/debug/school-management-service-core-workspace",
+          "args": [
+            "create"
+          ],
+          "cwd": "<published-evidence>/rust/rust-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/rust/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/rust/school-1793072045737.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "sqlite://<published-evidence>/rust/school-1793072045737.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:05.905Z",
+          "finishedAt": "2026-10-27T03:34:05.917Z",
+          "exitCode": 0,
+          "logSha256": "9b8e895e884227fbdfef58edae3131ae0d476e20e62fa1bd6216f50158485533"
+        },
+        {
+          "label": "rust-database-2",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/rust/school-1793072045737.sqlite",
+            "1"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:05.918Z",
+          "finishedAt": "2026-10-27T03:34:05.972Z",
+          "exitCode": 0,
+          "logSha256": "989f65e752fd1bada8f6ec0752e5e6c23ebd6b1474f4355e8717c8c27e259069"
+        },
+        {
+          "label": "rust-read",
+          "executable": "<published-evidence>/rust/target/debug/school-management-service-core-workspace",
+          "args": [
+            "read"
+          ],
+          "cwd": "<published-evidence>/rust/rust-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/rust/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/rust/school-1793072045737.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "sqlite://<published-evidence>/rust/school-1793072045737.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:05.973Z",
+          "finishedAt": "2026-10-27T03:34:05.982Z",
+          "exitCode": 0,
+          "logSha256": "1352fd2cf3245c4cf29d2e779e45c9fc3561494cc9e5f0b9cba3a64e3888edae"
+        },
+        {
+          "label": "rust-database-3",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/rust/school-1793072045737.sqlite",
+            "1"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:05.982Z",
+          "finishedAt": "2026-10-27T03:34:06.040Z",
+          "exitCode": 0,
+          "logSha256": "989f65e752fd1bada8f6ec0752e5e6c23ebd6b1474f4355e8717c8c27e259069"
+        }
+      ]
+    },
+    {
+      "language": "typescript",
+      "resolvedRuntime": "0.3.1",
+      "generation": "PASS",
+      "build": "PASS",
+      "database": "PASS",
+      "qualification": "published-runtime",
+      "runtimeSource": {
+        "kind": "release"
+      },
+      "modelSha256": "e795ead6817660dc858a3ce04d458c9558dee4296f4d1787db9852262e359d8e",
+      "buildReused": true,
+      "databaseVerificationRerun": true,
+      "toolchain": "v22.23.4",
+      "applicationSources": {
+        "main.ts": "92afb0ee4fed936adbed59e942e66170ef409f66af44db889f9daac563ef0345"
+      },
+      "manifests": {
+        "typescript-app-console/package.json": "635b1e6aebbf137ab7cac5b53de2d9a71324bb021ab2d185946e34fa1433ae95",
+        "typescript-app-console/package-lock.json": "687325ed810de83bc5d0e9e62ba8566d39bb5845093e49c626ff10cb99cc0125"
+      },
+      "phases": [
+        "bootstrap",
+        "bootstrap",
+        "create",
+        "read"
+      ],
+      "generatedFilesUnchanged": true,
+      "verificationSha256": "3712d54962c6c35a6e0b3802314c01d548f286ddfce98195309a6f956b9ccc83",
+      "buildSha256": "543d152b31c0e8aa51c9e515aca2722724c147535c39e6e6cf5d6e2510b6684b",
+      "finalRows": {
+        "constants": [
+          {
+            "code": "PRIMARY",
+            "display_order": 1,
+            "id": 1001,
+            "name": "Primary",
+            "platform": 1,
+            "version": 1
+          },
+          {
+            "code": "SECONDARY",
+            "display_order": 2,
+            "id": 1002,
+            "name": "Secondary",
+            "platform": 1,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "base_url": "https://campus.example.com",
+            "create_time": 1793072047369,
+            "id": 1,
+            "name": "Campus Learning Platform",
+            "update_time": 1793072047369,
+            "version": 1
+          }
+        ],
+        "schools": [
+          {
+            "active": 1,
+            "address": "12 River Road, Springfield",
+            "create_time": 1793072049767,
+            "established_date": "1995-09-01",
+            "id": 1,
+            "name": "Riverside Primary School",
+            "platform": 1,
+            "school_type": 1001,
+            "student_capacity": 800,
+            "update_time": 1793072049767,
+            "version": 1
+          }
+        ]
+      },
+      "snapshotSha256": [
+        "1c9f3be01e76258907453346886450161129a9dcd25225ea997280ce36e6b593",
+        "1c9f3be01e76258907453346886450161129a9dcd25225ea997280ce36e6b593",
+        "fd6e9adef1739bcb75ffc8b7904bd1984a369df3e337857fadb42e00dfddd1f1",
+        "fd6e9adef1739bcb75ffc8b7904bd1984a369df3e337857fadb42e00dfddd1f1"
+      ],
+      "snapshotHashEncoding": "UTF-8 JSON, sorted keys, no spaces",
+      "assertions": [
+        "explicit schema",
+        "one root and two exact constants",
+        "idempotent repeated bootstrap",
+        "audited create observed in runtime log",
+        "bounded Q query with comment and purpose",
+        "new-process readback",
+        "persisted business fields and foreign keys",
+        "unchanged rows and versions on restart",
+        "SQLite integrity",
+        "generated files unchanged"
+      ],
+      "commands": [
+        {
+          "label": "typescript-toolchain",
+          "executable": "node",
+          "args": [
+            "--version"
+          ],
+          "exitCode": 0,
+          "logSha256": "2266957ed9a639bd7264d714bfa798a961510bf2e50695c668ab8fc0c3f4e906"
+        },
+        {
+          "label": "typescript-install",
+          "executable": "npm",
+          "args": [
+            "install",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exitCode": 0,
+          "logSha256": "cef444446da3fe36faebb982baaac1fdb704fd2362f5bb96866abe4b26cb3958"
+        },
+        {
+          "label": "typescript-build",
+          "executable": "npm",
+          "args": [
+            "run",
+            "build"
+          ],
+          "exitCode": 0,
+          "logSha256": "5313c4d1e9c2d60e3aee2676f1f7b5b0dabfd296cc4401fd960608d5210dd29b"
+        },
+        {
+          "label": "typescript-bootstrap",
+          "executable": "node",
+          "args": [
+            "-r",
+            "ts-node/register",
+            "src/main.ts",
+            "bootstrap"
+          ],
+          "cwd": "<published-evidence>/typescript/typescript-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/typescript/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/typescript/school-1793072046050.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/typescript/school-1793072046050.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:06.050Z",
+          "finishedAt": "2026-10-27T03:34:07.401Z",
+          "exitCode": 0,
+          "logSha256": "bece5be839ed02a0154d7f444fc6464263f3b6d1e00489c7ac36d837ab46d664"
+        },
+        {
+          "label": "typescript-database-0",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/typescript/school-1793072046050.sqlite",
+            "0"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:07.401Z",
+          "finishedAt": "2026-10-27T03:34:07.464Z",
+          "exitCode": 0,
+          "logSha256": "73e7ed6b6ff004d2925e99aa3501c11d8baf400c8c332aebfaea77c67cd633e0"
+        },
+        {
+          "label": "typescript-bootstrap",
+          "executable": "node",
+          "args": [
+            "-r",
+            "ts-node/register",
+            "src/main.ts",
+            "bootstrap"
+          ],
+          "cwd": "<published-evidence>/typescript/typescript-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/typescript/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/typescript/school-1793072046050.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/typescript/school-1793072046050.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:07.465Z",
+          "finishedAt": "2026-10-27T03:34:08.597Z",
+          "exitCode": 0,
+          "logSha256": "5345516a68455b40869ba8e7ac42e9057b04fddefe310bfeb9a167a09c540699"
+        },
+        {
+          "label": "typescript-database-1",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/typescript/school-1793072046050.sqlite",
+            "0"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:08.598Z",
+          "finishedAt": "2026-10-27T03:34:08.658Z",
+          "exitCode": 0,
+          "logSha256": "73e7ed6b6ff004d2925e99aa3501c11d8baf400c8c332aebfaea77c67cd633e0"
+        },
+        {
+          "label": "typescript-create",
+          "executable": "node",
+          "args": [
+            "-r",
+            "ts-node/register",
+            "src/main.ts",
+            "create"
+          ],
+          "cwd": "<published-evidence>/typescript/typescript-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/typescript/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/typescript/school-1793072046050.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/typescript/school-1793072046050.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:08.659Z",
+          "finishedAt": "2026-10-27T03:34:09.786Z",
+          "exitCode": 0,
+          "logSha256": "6f761859943e8c64ac1039c83a58886b529a8b1a72908ca77bf73bcc387db67a"
+        },
+        {
+          "label": "typescript-database-2",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/typescript/school-1793072046050.sqlite",
+            "1"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:09.786Z",
+          "finishedAt": "2026-10-27T03:34:09.847Z",
+          "exitCode": 0,
+          "logSha256": "b76ce8834aa77fe085fd4b354e9063ff1768b476e1c314a9b58eccc5d84b1102"
+        },
+        {
+          "label": "typescript-read",
+          "executable": "node",
+          "args": [
+            "-r",
+            "ts-node/register",
+            "src/main.ts",
+            "read"
+          ],
+          "cwd": "<published-evidence>/typescript/typescript-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/typescript/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/typescript/school-1793072046050.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/typescript/school-1793072046050.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:09.848Z",
+          "finishedAt": "2026-10-27T03:34:10.958Z",
+          "exitCode": 0,
+          "logSha256": "fa69580763a10a5867402d1edc8e857d927d8d4853c8c3693ee8921f47514cd3"
+        },
+        {
+          "label": "typescript-database-3",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/typescript/school-1793072046050.sqlite",
+            "1"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:10.958Z",
+          "finishedAt": "2026-10-27T03:34:11.017Z",
+          "exitCode": 0,
+          "logSha256": "b76ce8834aa77fe085fd4b354e9063ff1768b476e1c314a9b58eccc5d84b1102"
+        }
+      ]
+    },
+    {
+      "language": "python",
+      "resolvedRuntime": "0.3.1",
+      "generation": "PASS",
+      "build": "PASS",
+      "database": "PASS",
+      "qualification": "published-runtime",
+      "runtimeSource": {
+        "kind": "release"
+      },
+      "modelSha256": "e795ead6817660dc858a3ce04d458c9558dee4296f4d1787db9852262e359d8e",
+      "buildReused": true,
+      "databaseVerificationRerun": true,
+      "toolchain": "Python 3.15.0",
+      "applicationSources": {
+        "main.py": "1a96e6c9c7cfa704d49a345dd3eaa5940f1c750f3c863203e2e8041270b14fd8"
+      },
+      "manifests": {
+        "python-app-console/pyproject.toml": "8f836836029df3b1eb15ae0a249c514e3df42e513d182b5b02af38d1c0505c1e"
+      },
+      "phases": [
+        "bootstrap",
+        "bootstrap",
+        "create",
+        "read"
+      ],
+      "generatedFilesUnchanged": true,
+      "verificationSha256": "fdf5217e3032c336a6df34b7d0b296bc4d2082690b77423c16c46a38dbb8590e",
+      "buildSha256": "1832d92519035f1fbb0afabb4500cd2da4e7df6ee787241dea534f706f264647",
+      "finalRows": {
+        "constants": [
+          {
+            "code": "PRIMARY",
+            "display_order": 1,
+            "id": 1001,
+            "name": "Primary",
+            "platform": 1,
+            "version": 1
+          },
+          {
+            "code": "SECONDARY",
+            "display_order": 2,
+            "id": 1002,
+            "name": "Secondary",
+            "platform": 1,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "base_url": "https://campus.example.com",
+            "create_time": "1793072051232",
+            "id": 1,
+            "name": "Campus Learning Platform",
+            "update_time": "1793072051232",
+            "version": 1
+          }
+        ],
+        "schools": [
+          {
+            "active": 1,
+            "address": "12 River Road, Springfield",
+            "create_time": "1793072051693",
+            "established_date": "1995-09-01",
+            "id": 1,
+            "name": "Riverside Primary School",
+            "platform": 1,
+            "school_type": 1001,
+            "student_capacity": 800,
+            "update_time": "1793072051693",
+            "version": 1
+          }
+        ]
+      },
+      "snapshotSha256": [
+        "0ba93cee8c476ceed8b76d1fa2fff34c4f6305f50ee6e1091a7485e334f1554e",
+        "0ba93cee8c476ceed8b76d1fa2fff34c4f6305f50ee6e1091a7485e334f1554e",
+        "304cd7122aa6a2291e0b652b9253043817f9d65e7cb1158e35a4f7bb3f5d862d",
+        "304cd7122aa6a2291e0b652b9253043817f9d65e7cb1158e35a4f7bb3f5d862d"
+      ],
+      "snapshotHashEncoding": "UTF-8 JSON, sorted keys, no spaces",
+      "assertions": [
+        "explicit schema",
+        "one root and two exact constants",
+        "idempotent repeated bootstrap",
+        "audited create observed in runtime log",
+        "bounded Q query with comment and purpose",
+        "new-process readback",
+        "persisted business fields and foreign keys",
+        "unchanged rows and versions on restart",
+        "SQLite integrity",
+        "generated files unchanged"
+      ],
+      "commands": [
+        {
+          "label": "python-toolchain",
+          "executable": "python3",
+          "args": [
+            "--version"
+          ],
+          "exitCode": 0,
+          "logSha256": "8d4f04b10a8a6c0cf7aec26d237d8a830221b19fee177b0c39f0362e65d9fba6"
+        },
+        {
+          "label": "python-venv",
+          "executable": "python3",
+          "args": [
+            "-m",
+            "venv",
+            ".venv"
+          ],
+          "exitCode": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "python-install",
+          "executable": "python",
+          "args": [
+            "-m",
+            "pip",
+            "install",
+            "."
+          ],
+          "exitCode": 0,
+          "logSha256": "604faffb67e7a845bd99f0ccfeaafa3aa26ecf61c45e518d86e64acfa48ea9ca"
+        },
+        {
+          "label": "python-build",
+          "executable": "python",
+          "args": [
+            "-m",
+            "compileall",
+            "-q",
+            "app"
+          ],
+          "exitCode": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "python-resolved-dependencies",
+          "executable": "python",
+          "args": [
+            "-m",
+            "pip",
+            "freeze"
+          ],
+          "exitCode": 0,
+          "logSha256": "779f38cc22372d2d0db78479e7f0675835ef440521c616819f6fa9f9ddb5f95c"
+        },
+        {
+          "label": "python-bootstrap",
+          "executable": "<published-evidence>/python/python-app-console/.venv/bin/python",
+          "args": [
+            "-m",
+            "app.main",
+            "bootstrap"
+          ],
+          "cwd": "<published-evidence>/python/python-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/python/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/python/school-1793072051020.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/python/school-1793072051020.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:11.021Z",
+          "finishedAt": "2026-10-27T03:34:11.265Z",
+          "exitCode": 0,
+          "logSha256": "54500adf126da2c9adca0b10acc89f7549e115820725d5313a69a753b39f691f"
+        },
+        {
+          "label": "python-database-0",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/python/school-1793072051020.sqlite",
+            "0"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:11.265Z",
+          "finishedAt": "2026-10-27T03:34:11.325Z",
+          "exitCode": 0,
+          "logSha256": "518f513025a8f0198013df5255a0030e69004f14ab8504a01305eb25ceabf76b"
+        },
+        {
+          "label": "python-bootstrap",
+          "executable": "<published-evidence>/python/python-app-console/.venv/bin/python",
+          "args": [
+            "-m",
+            "app.main",
+            "bootstrap"
+          ],
+          "cwd": "<published-evidence>/python/python-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/python/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/python/school-1793072051020.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/python/school-1793072051020.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:11.325Z",
+          "finishedAt": "2026-10-27T03:34:11.486Z",
+          "exitCode": 0,
+          "logSha256": "e8b8ee253cc81dbdb7365ea363bf59bc79e2cc95ea67f0852e880ab31592e249"
+        },
+        {
+          "label": "python-database-1",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/python/school-1793072051020.sqlite",
+            "0"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:11.487Z",
+          "finishedAt": "2026-10-27T03:34:11.545Z",
+          "exitCode": 0,
+          "logSha256": "518f513025a8f0198013df5255a0030e69004f14ab8504a01305eb25ceabf76b"
+        },
+        {
+          "label": "python-create",
+          "executable": "<published-evidence>/python/python-app-console/.venv/bin/python",
+          "args": [
+            "-m",
+            "app.main",
+            "create"
+          ],
+          "cwd": "<published-evidence>/python/python-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/python/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/python/school-1793072051020.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/python/school-1793072051020.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:11.545Z",
+          "finishedAt": "2026-10-27T03:34:11.714Z",
+          "exitCode": 0,
+          "logSha256": "0034fb26c341c44f6181ce60e54f3a7ab85cba47c2033cea7ae08165aefce58c"
+        },
+        {
+          "label": "python-database-2",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/python/school-1793072051020.sqlite",
+            "1"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:11.714Z",
+          "finishedAt": "2026-10-27T03:34:11.771Z",
+          "exitCode": 0,
+          "logSha256": "cde8d579d3e22ce6023e38242dd8d67f0928379d6e509e6d3fd7e5dca6d66b4f"
+        },
+        {
+          "label": "python-read",
+          "executable": "<published-evidence>/python/python-app-console/.venv/bin/python",
+          "args": [
+            "-m",
+            "app.main",
+            "read"
+          ],
+          "cwd": "<published-evidence>/python/python-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/python/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/python/school-1793072051020.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/python/school-1793072051020.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:11.771Z",
+          "finishedAt": "2026-10-27T03:34:11.932Z",
+          "exitCode": 0,
+          "logSha256": "4d16502c05d7a572aaff28c6f63764488070aeea761fe358987ef84aaa54f7dc"
+        },
+        {
+          "label": "python-database-3",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/python/school-1793072051020.sqlite",
+            "1"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:11.932Z",
+          "finishedAt": "2026-10-27T03:34:11.991Z",
+          "exitCode": 0,
+          "logSha256": "cde8d579d3e22ce6023e38242dd8d67f0928379d6e509e6d3fd7e5dca6d66b4f"
+        }
+      ]
+    },
+    {
+      "language": "go",
+      "resolvedRuntime": "aed59b7babb30008e22a95f1234785d57f1797d2",
+      "generation": "PASS",
+      "build": "PASS",
+      "database": "PASS",
+      "qualification": "workspace-pending-release",
+      "runtimeSource": {
+        "kind": "workspace",
+        "path": "<go-runtime-checkout>",
+        "commit": "aed59b7babb30008e22a95f1234785d57f1797d2",
+        "dirty": false,
+        "sourceSha256": "f3177cab6c79babd7905f11adc4bf072424b0a7fe79a455239d6699a5fae7f6e"
+      },
+      "modelSha256": "e795ead6817660dc858a3ce04d458c9558dee4296f4d1787db9852262e359d8e",
+      "buildReused": false,
+      "databaseVerificationRerun": true,
+      "toolchain": "go version go1.26.1 darwin/arm64",
+      "applicationSources": {
+        "main.go": "d50ddd6f11bbf82f8b8314af9ff398970c522ce199e9dfa117f9f52a5d5f9e27"
+      },
+      "manifests": {
+        "golang-lib-core/go.mod": "1b5948ccfe805ec67c473ceb426dacf61e5493c48c0ab3e3252eb46ba1a352ff",
+        "golang-app-console/go.mod": "1da755a0674ea81ae68f1ef37ed456435ff9487b2ec562b6c45a0d33b3cf8a53",
+        "golang-app-console/go.sum": "9005cc0e1b957d6b4e779cb19f5c55caee63ce85f2f4378a54f9ba4cd832d7bc"
+      },
+      "phases": [
+        "bootstrap",
+        "bootstrap",
+        "create",
+        "read"
+      ],
+      "generatedFilesUnchanged": true,
+      "verificationSha256": "f0dd6aeaea6aa67bedcddfeb0324efbd21e2eca74e4774a7fe6fda977d1100b0",
+      "buildSha256": "23f920406c93e4f4c70df2e3c101557b101254dbd0977b562007902e3441d3df",
+      "finalRows": {
+        "constants": [
+          {
+            "code": "PRIMARY",
+            "display_order": 1,
+            "id": 1001,
+            "name": "Primary",
+            "platform": 1,
+            "version": 1
+          },
+          {
+            "code": "SECONDARY",
+            "display_order": 2,
+            "id": 1002,
+            "name": "Secondary",
+            "platform": 1,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "base_url": "https://campus.example.com",
+            "create_time": 1793071960864,
+            "id": 1,
+            "name": "Campus Learning Platform",
+            "update_time": 1793071960864,
+            "version": 1
+          }
+        ],
+        "schools": [
+          {
+            "active": 1,
+            "address": "12 River Road, Springfield",
+            "create_time": 1793071961020,
+            "established_date": "1995-09-01",
+            "id": 1,
+            "name": "Riverside Primary School",
+            "platform": 1,
+            "school_type": 1001,
+            "student_capacity": 800,
+            "update_time": 1793071961020,
+            "version": 1
+          }
+        ]
+      },
+      "snapshotSha256": [
+        "1df74e9c2b2eb3f702a9dd08a32a6abdb5048de82f43853efd90140f2f127b83",
+        "1df74e9c2b2eb3f702a9dd08a32a6abdb5048de82f43853efd90140f2f127b83",
+        "17bf8ffb704b385c6b51dc362287a9e76bcbe8e1acaeac603008575ab9333c3c",
+        "17bf8ffb704b385c6b51dc362287a9e76bcbe8e1acaeac603008575ab9333c3c"
+      ],
+      "snapshotHashEncoding": "UTF-8 JSON, sorted keys, no spaces",
+      "assertions": [
+        "explicit schema",
+        "one root and two exact constants",
+        "idempotent repeated bootstrap",
+        "audited create observed in runtime log",
+        "bounded Q query with comment and purpose",
+        "new-process readback",
+        "persisted business fields and foreign keys",
+        "unchanged rows and versions on restart",
+        "SQLite integrity",
+        "generated files unchanged"
+      ],
+      "commands": [
+        {
+          "label": "client",
+          "executable": "<toolchains>/bin/cargo-teaql",
+          "args": [
+            "--version"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:10.408Z",
+          "finishedAt": "2026-10-27T03:32:10.420Z",
+          "exitCode": 0,
+          "logSha256": "6c3907288560e18263c4c3ecd19e193f622b41aa37492c666e3f21f5f0cbf7f2"
+        },
+        {
+          "label": "services",
+          "executable": "<toolchains>/bin/cargo-teaql",
+          "args": [
+            "services"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:10.420Z",
+          "finishedAt": "2026-10-27T03:32:11.497Z",
+          "exitCode": 0,
+          "logSha256": "07c91b1f9f1a9d056c8252d4e2ee917186be1383099f236f4eefb33791f68265"
+        },
+        {
+          "label": "provenance",
+          "executable": "python3",
+          "args": [
+            "/tmp/teaql-school-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+            "stamp",
+            "--input",
+            "<go-evidence>/model.xml"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:11.498Z",
+          "finishedAt": "2026-10-27T03:32:11.650Z",
+          "exitCode": 0,
+          "logSha256": "f5c3522c4892631433fff29f595aca36118bf96dff8c3bc309f7cea028b27f32"
+        },
+        {
+          "label": "evaluate",
+          "executable": "<toolchains>/bin/cargo-teaql",
+          "args": [
+            "evaluate",
+            "--input",
+            "<go-evidence>/model.xml"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:11.651Z",
+          "finishedAt": "2026-10-27T03:32:14.751Z",
+          "exitCode": 0,
+          "logSha256": "f400ee6f919b1d0987c0b5196492b9caf697c0a1fe6624fa04c6471c7c3d3249"
+        },
+        {
+          "label": "provenance",
+          "executable": "python3",
+          "args": [
+            "/tmp/teaql-school-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+            "stamp",
+            "--input",
+            "<go-evidence>/model.xml"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:16.214Z",
+          "finishedAt": "2026-10-27T03:32:16.326Z",
+          "exitCode": 0,
+          "logSha256": "f5c3522c4892631433fff29f595aca36118bf96dff8c3bc309f7cea028b27f32"
+        },
+        {
+          "label": "generate-golang-lib-core",
+          "executable": "<toolchains>/bin/cargo-teaql",
+          "args": [
+            "golang-lib-core",
+            "--input",
+            "<go-evidence>/model.xml",
+            "--output",
+            "<go-evidence>/golang/golang-lib-core"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:16.327Z",
+          "finishedAt": "2026-10-27T03:32:19.691Z",
+          "exitCode": 0,
+          "logSha256": "1867b18a7ff1d5d036fc35105a8af92827ea8c9800a3779c937b9f8d97af8f01"
+        },
+        {
+          "label": "provenance",
+          "executable": "python3",
+          "args": [
+            "/tmp/teaql-school-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+            "stamp",
+            "--input",
+            "<go-evidence>/model.xml"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:19.691Z",
+          "finishedAt": "2026-10-27T03:32:19.807Z",
+          "exitCode": 0,
+          "logSha256": "f5c3522c4892631433fff29f595aca36118bf96dff8c3bc309f7cea028b27f32"
+        },
+        {
+          "label": "generate-golang-app-console",
+          "executable": "<toolchains>/bin/cargo-teaql",
+          "args": [
+            "golang-app-console",
+            "--input",
+            "<go-evidence>/model.xml",
+            "--output",
+            "<go-evidence>/golang/golang-app-console"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:19.808Z",
+          "finishedAt": "2026-10-27T03:32:22.466Z",
+          "exitCode": 0,
+          "logSha256": "47ba4be5445e931c5e88913faa8c9c9afa33fa4f20e23d6c53a7b269395d87a3"
+        },
+        {
+          "label": "provenance",
+          "executable": "python3",
+          "args": [
+            "/tmp/teaql-school-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+            "stamp",
+            "--input",
+            "<go-evidence>/model.xml"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:22.470Z",
+          "finishedAt": "2026-10-27T03:32:22.591Z",
+          "exitCode": 0,
+          "logSha256": "f5c3522c4892631433fff29f595aca36118bf96dff8c3bc309f7cea028b27f32"
+        },
+        {
+          "label": "assist-golang-ensure-schema",
+          "executable": "<toolchains>/bin/cargo-teaql",
+          "args": [
+            "golang-assist-ensure-schema",
+            "--input",
+            "<go-evidence>/model.xml"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:22.591Z",
+          "finishedAt": "2026-10-27T03:32:25.355Z",
+          "exitCode": 0,
+          "logSha256": "157e193900a6ba93a8650b52b13fe91a291ce1979475623dea931374ee696196"
+        },
+        {
+          "label": "provenance",
+          "executable": "python3",
+          "args": [
+            "/tmp/teaql-school-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+            "stamp",
+            "--input",
+            "<go-evidence>/model.xml"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:25.357Z",
+          "finishedAt": "2026-10-27T03:32:25.478Z",
+          "exitCode": 0,
+          "logSha256": "f5c3522c4892631433fff29f595aca36118bf96dff8c3bc309f7cea028b27f32"
+        },
+        {
+          "label": "assist-golang-runtime-custom",
+          "executable": "<toolchains>/bin/cargo-teaql",
+          "args": [
+            "golang-assist-runtime-custom",
+            "--input",
+            "<go-evidence>/model.xml"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:25.479Z",
+          "finishedAt": "2026-10-27T03:32:26.556Z",
+          "exitCode": 0,
+          "logSha256": "32b6c748a07796731128135d239b710dab29ab4c7f44e1c73b8cfa7fe1ed9386"
+        },
+        {
+          "label": "provenance",
+          "executable": "python3",
+          "args": [
+            "/tmp/teaql-school-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+            "stamp",
+            "--input",
+            "<go-evidence>/model.xml"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:26.557Z",
+          "finishedAt": "2026-10-27T03:32:26.672Z",
+          "exitCode": 0,
+          "logSha256": "f5c3522c4892631433fff29f595aca36118bf96dff8c3bc309f7cea028b27f32"
+        },
+        {
+          "label": "assist-golang-create-school",
+          "executable": "<toolchains>/bin/cargo-teaql",
+          "args": [
+            "golang-assist-create/school",
+            "--input",
+            "<go-evidence>/model.xml"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:26.673Z",
+          "finishedAt": "2026-10-27T03:32:27.781Z",
+          "exitCode": 0,
+          "logSha256": "81b67ab216eb869c22a69c6cff9996a7bc09f9b466aec54313f849b06ee9da3e"
+        },
+        {
+          "label": "provenance",
+          "executable": "python3",
+          "args": [
+            "/tmp/teaql-school-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+            "stamp",
+            "--input",
+            "<go-evidence>/model.xml"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:27.782Z",
+          "finishedAt": "2026-10-27T03:32:27.899Z",
+          "exitCode": 0,
+          "logSha256": "f5c3522c4892631433fff29f595aca36118bf96dff8c3bc309f7cea028b27f32"
+        },
+        {
+          "label": "assist-golang-query-school",
+          "executable": "<toolchains>/bin/cargo-teaql",
+          "args": [
+            "golang-assist-query/school",
+            "--input",
+            "<go-evidence>/model.xml"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:27.899Z",
+          "finishedAt": "2026-10-27T03:32:31.962Z",
+          "exitCode": 0,
+          "logSha256": "df8baabfb4268875c2d88ebc84ac16a5fa36bd6b3dbba7affa53b890cc2833c7"
+        },
+        {
+          "label": "provenance",
+          "executable": "python3",
+          "args": [
+            "/tmp/teaql-school-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+            "stamp",
+            "--input",
+            "<go-evidence>/model.xml"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:31.962Z",
+          "finishedAt": "2026-10-27T03:32:32.079Z",
+          "exitCode": 0,
+          "logSha256": "f5c3522c4892631433fff29f595aca36118bf96dff8c3bc309f7cea028b27f32"
+        },
+        {
+          "label": "assist-golang-query-school.name",
+          "executable": "<toolchains>/bin/cargo-teaql",
+          "args": [
+            "golang-assist-query/school.name",
+            "--input",
+            "<go-evidence>/model.xml"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:32.080Z",
+          "finishedAt": "2026-10-27T03:32:33.157Z",
+          "exitCode": 0,
+          "logSha256": "c31a8c942ac91e6d7efc083c725bd271e660da0bec3baab7a7843a53d736dbe2"
+        },
+        {
+          "label": "provenance",
+          "executable": "python3",
+          "args": [
+            "/tmp/teaql-school-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+            "stamp",
+            "--input",
+            "<go-evidence>/model.xml"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:33.158Z",
+          "finishedAt": "2026-10-27T03:32:33.270Z",
+          "exitCode": 0,
+          "logSha256": "f5c3522c4892631433fff29f595aca36118bf96dff8c3bc309f7cea028b27f32"
+        },
+        {
+          "label": "assist-golang-query-platform",
+          "executable": "<toolchains>/bin/cargo-teaql",
+          "args": [
+            "golang-assist-query/platform",
+            "--input",
+            "<go-evidence>/model.xml"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:33.271Z",
+          "finishedAt": "2026-10-27T03:32:34.365Z",
+          "exitCode": 0,
+          "logSha256": "9e68b718650eae0872d8481bb8b186936cd6b05a426ad067fba46f7ad85a27c5"
+        },
+        {
+          "label": "go-runtime-rev-parse",
+          "executable": "git",
+          "args": [
+            "-C",
+            "<go-runtime-checkout>",
+            "rev-parse",
+            "--show-toplevel"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:34.368Z",
+          "finishedAt": "2026-10-27T03:32:34.386Z",
+          "exitCode": 0,
+          "logSha256": "37ec5016e8afa4b89c99a01d50cd7c77b0ce86cca95da87903bdfc56724ff5b2"
+        },
+        {
+          "label": "go-runtime-rev-parse",
+          "executable": "git",
+          "args": [
+            "-C",
+            "<go-runtime-checkout>",
+            "rev-parse",
+            "HEAD"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:34.386Z",
+          "finishedAt": "2026-10-27T03:32:34.403Z",
+          "exitCode": 0,
+          "logSha256": "d574c801090fb799df071534c30153ed260619efb1af1b41650a891620cc75d7"
+        },
+        {
+          "label": "go-runtime-status",
+          "executable": "git",
+          "args": [
+            "-C",
+            "<go-runtime-checkout>",
+            "status",
+            "--porcelain"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:34.404Z",
+          "finishedAt": "2026-10-27T03:32:34.472Z",
+          "exitCode": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "go-runtime-ls-files",
+          "executable": "git",
+          "args": [
+            "-C",
+            "<go-runtime-checkout>",
+            "ls-files",
+            "-z",
+            "--cached",
+            "--others",
+            "--exclude-standard"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:34.472Z",
+          "finishedAt": "2026-10-27T03:32:34.492Z",
+          "exitCode": 0,
+          "logSha256": "b21e3b23b94e543ebf27f7de373ecef4c063607b0f958fdb0e0bdc9480efcf7b"
+        },
+        {
+          "label": "go-workspace-init",
+          "executable": "go",
+          "args": [
+            "work",
+            "init",
+            "<go-runtime-checkout>",
+            "<go-evidence>/golang/golang-app-console",
+            "<go-evidence>/golang/golang-lib-core"
+          ],
+          "cwd": "<go-evidence>/golang/runtime-workspace-vUKDJB",
+          "environment": {
+            "GOWORK": "off"
+          },
+          "startedAt": "2026-10-27T03:32:34.517Z",
+          "finishedAt": "2026-10-27T03:32:34.549Z",
+          "exitCode": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "go-toolchain",
+          "executable": "go",
+          "args": [
+            "version"
+          ],
+          "cwd": "<go-evidence>/golang/golang-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<go-evidence>/golang/target",
+            "GOWORK": "<go-evidence>/golang/runtime-workspace-vUKDJB/go.work",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<go-evidence>/nuget-packages"
+          },
+          "startedAt": "2026-10-27T03:32:34.550Z",
+          "finishedAt": "2026-10-27T03:32:34.558Z",
+          "exitCode": 0,
+          "logSha256": "f8a6d01388733770328170efc30f53fe843ffc421b46755597094b3a7de9e54c"
+        },
+        {
+          "label": "go-resolve",
+          "executable": "go",
+          "args": [
+            "mod",
+            "tidy"
+          ],
+          "cwd": "<go-evidence>/golang/golang-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<go-evidence>/golang/target",
+            "GOWORK": "<go-evidence>/golang/runtime-workspace-vUKDJB/go.work",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<go-evidence>/nuget-packages"
+          },
+          "startedAt": "2026-10-27T03:32:34.558Z",
+          "finishedAt": "2026-10-27T03:32:34.605Z",
+          "exitCode": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "go-build",
+          "executable": "go",
+          "args": [
+            "build",
+            "-o",
+            "<go-evidence>/golang/school",
+            "./src"
+          ],
+          "cwd": "<go-evidence>/golang/golang-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<go-evidence>/golang/target",
+            "GOWORK": "<go-evidence>/golang/runtime-workspace-vUKDJB/go.work",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<go-evidence>/nuget-packages"
+          },
+          "startedAt": "2026-10-27T03:32:34.606Z",
+          "finishedAt": "2026-10-27T03:32:40.078Z",
+          "exitCode": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "go-resolved-dependencies",
+          "executable": "go",
+          "args": [
+            "list",
+            "-m",
+            "-json",
+            "github.com/teaql/teaql-golang"
+          ],
+          "cwd": "<go-evidence>/golang/golang-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<go-evidence>/golang/target",
+            "GOWORK": "<go-evidence>/golang/runtime-workspace-vUKDJB/go.work",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<go-evidence>/nuget-packages"
+          },
+          "startedAt": "2026-10-27T03:32:40.079Z",
+          "finishedAt": "2026-10-27T03:32:40.087Z",
+          "exitCode": 0,
+          "logSha256": "9cc757f2f2b648df90323d856d6f2e8d862105112e72c0fe7a9933f6b7b2cfd5"
+        },
+        {
+          "label": "go-runtime-rev-parse",
+          "executable": "git",
+          "args": [
+            "-C",
+            "<go-runtime-checkout>",
+            "rev-parse",
+            "--show-toplevel"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:40.088Z",
+          "finishedAt": "2026-10-27T03:32:40.104Z",
+          "exitCode": 0,
+          "logSha256": "37ec5016e8afa4b89c99a01d50cd7c77b0ce86cca95da87903bdfc56724ff5b2"
+        },
+        {
+          "label": "go-runtime-rev-parse",
+          "executable": "git",
+          "args": [
+            "-C",
+            "<go-runtime-checkout>",
+            "rev-parse",
+            "HEAD"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:40.104Z",
+          "finishedAt": "2026-10-27T03:32:40.121Z",
+          "exitCode": 0,
+          "logSha256": "d574c801090fb799df071534c30153ed260619efb1af1b41650a891620cc75d7"
+        },
+        {
+          "label": "go-runtime-status",
+          "executable": "git",
+          "args": [
+            "-C",
+            "<go-runtime-checkout>",
+            "status",
+            "--porcelain"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:40.121Z",
+          "finishedAt": "2026-10-27T03:32:40.144Z",
+          "exitCode": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "go-runtime-ls-files",
+          "executable": "git",
+          "args": [
+            "-C",
+            "<go-runtime-checkout>",
+            "ls-files",
+            "-z",
+            "--cached",
+            "--others",
+            "--exclude-standard"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:40.145Z",
+          "finishedAt": "2026-10-27T03:32:40.164Z",
+          "exitCode": 0,
+          "logSha256": "b21e3b23b94e543ebf27f7de373ecef4c063607b0f958fdb0e0bdc9480efcf7b"
+        },
+        {
+          "label": "go-runtime-rev-parse",
+          "executable": "git",
+          "args": [
+            "-C",
+            "<go-runtime-checkout>",
+            "rev-parse",
+            "--show-toplevel"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:40.193Z",
+          "finishedAt": "2026-10-27T03:32:40.210Z",
+          "exitCode": 0,
+          "logSha256": "37ec5016e8afa4b89c99a01d50cd7c77b0ce86cca95da87903bdfc56724ff5b2"
+        },
+        {
+          "label": "go-runtime-rev-parse",
+          "executable": "git",
+          "args": [
+            "-C",
+            "<go-runtime-checkout>",
+            "rev-parse",
+            "HEAD"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:40.210Z",
+          "finishedAt": "2026-10-27T03:32:40.226Z",
+          "exitCode": 0,
+          "logSha256": "d574c801090fb799df071534c30153ed260619efb1af1b41650a891620cc75d7"
+        },
+        {
+          "label": "go-runtime-status",
+          "executable": "git",
+          "args": [
+            "-C",
+            "<go-runtime-checkout>",
+            "status",
+            "--porcelain"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:40.226Z",
+          "finishedAt": "2026-10-27T03:32:40.248Z",
+          "exitCode": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "go-runtime-ls-files",
+          "executable": "git",
+          "args": [
+            "-C",
+            "<go-runtime-checkout>",
+            "ls-files",
+            "-z",
+            "--cached",
+            "--others",
+            "--exclude-standard"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:40.249Z",
+          "finishedAt": "2026-10-27T03:32:40.268Z",
+          "exitCode": 0,
+          "logSha256": "b21e3b23b94e543ebf27f7de373ecef4c063607b0f958fdb0e0bdc9480efcf7b"
+        },
+        {
+          "label": "go-bootstrap",
+          "executable": "<go-evidence>/golang/school",
+          "args": [
+            "bootstrap"
+          ],
+          "cwd": "<go-evidence>/golang/golang-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<go-evidence>/golang/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<go-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<go-evidence>/golang/school-1793071960290.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<go-evidence>/golang/school-1793071960290.sqlite"
+          },
+          "startedAt": "2026-10-27T03:32:40.291Z",
+          "finishedAt": "2026-10-27T03:32:40.869Z",
+          "exitCode": 0,
+          "logSha256": "e17ea9a120df1b746f8d1b8d0430ecc7f0a8250eceff2d74d0961ce11bd72cb0"
+        },
+        {
+          "label": "go-database-0",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<go-evidence>/golang/school-1793071960290.sqlite",
+            "0"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:40.869Z",
+          "finishedAt": "2026-10-27T03:32:40.945Z",
+          "exitCode": 0,
+          "logSha256": "9fc398dc7ba8962e871dff92428b9e426dc1cdd3adfba7db3d4711432a6d4c47"
+        },
+        {
+          "label": "go-bootstrap",
+          "executable": "<go-evidence>/golang/school",
+          "args": [
+            "bootstrap"
+          ],
+          "cwd": "<go-evidence>/golang/golang-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<go-evidence>/golang/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<go-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<go-evidence>/golang/school-1793071960290.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<go-evidence>/golang/school-1793071960290.sqlite"
+          },
+          "startedAt": "2026-10-27T03:32:40.945Z",
+          "finishedAt": "2026-10-27T03:32:40.953Z",
+          "exitCode": 0,
+          "logSha256": "b79337361f4136f7e7f334f2e60d3092e3aa857f9d2d43a1363b550c9b4f0bdb"
+        },
+        {
+          "label": "go-database-1",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<go-evidence>/golang/school-1793071960290.sqlite",
+            "0"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:40.953Z",
+          "finishedAt": "2026-10-27T03:32:41.012Z",
+          "exitCode": 0,
+          "logSha256": "9fc398dc7ba8962e871dff92428b9e426dc1cdd3adfba7db3d4711432a6d4c47"
+        },
+        {
+          "label": "go-create",
+          "executable": "<go-evidence>/golang/school",
+          "args": [
+            "create"
+          ],
+          "cwd": "<go-evidence>/golang/golang-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<go-evidence>/golang/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<go-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<go-evidence>/golang/school-1793071960290.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<go-evidence>/golang/school-1793071960290.sqlite"
+          },
+          "startedAt": "2026-10-27T03:32:41.013Z",
+          "finishedAt": "2026-10-27T03:32:41.022Z",
+          "exitCode": 0,
+          "logSha256": "1344ad8102a9e596796ddad06c7bb3e409c342d177b73529f601be5f2bda3cb8"
+        },
+        {
+          "label": "go-database-2",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<go-evidence>/golang/school-1793071960290.sqlite",
+            "1"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:41.022Z",
+          "finishedAt": "2026-10-27T03:32:41.081Z",
+          "exitCode": 0,
+          "logSha256": "9d9b8c9ecf6624936aa862f135a2d4c1a7db27b9b520b4e4dda2afa922bdf237"
+        },
+        {
+          "label": "go-read",
+          "executable": "<go-evidence>/golang/school",
+          "args": [
+            "read"
+          ],
+          "cwd": "<go-evidence>/golang/golang-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<go-evidence>/golang/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<go-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<go-evidence>/golang/school-1793071960290.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<go-evidence>/golang/school-1793071960290.sqlite"
+          },
+          "startedAt": "2026-10-27T03:32:41.081Z",
+          "finishedAt": "2026-10-27T03:32:41.089Z",
+          "exitCode": 0,
+          "logSha256": "7f9e845a5e76d6e236eeef13d38bfb76b9013f3ac2b61e0a9a1ede7949ffd437"
+        },
+        {
+          "label": "go-database-3",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<go-evidence>/golang/school-1793071960290.sqlite",
+            "1"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:41.090Z",
+          "finishedAt": "2026-10-27T03:32:41.148Z",
+          "exitCode": 0,
+          "logSha256": "9d9b8c9ecf6624936aa862f135a2d4c1a7db27b9b520b4e4dda2afa922bdf237"
+        },
+        {
+          "label": "go-runtime-rev-parse",
+          "executable": "git",
+          "args": [
+            "-C",
+            "<go-runtime-checkout>",
+            "rev-parse",
+            "--show-toplevel"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:41.149Z",
+          "finishedAt": "2026-10-27T03:32:41.165Z",
+          "exitCode": 0,
+          "logSha256": "37ec5016e8afa4b89c99a01d50cd7c77b0ce86cca95da87903bdfc56724ff5b2"
+        },
+        {
+          "label": "go-runtime-rev-parse",
+          "executable": "git",
+          "args": [
+            "-C",
+            "<go-runtime-checkout>",
+            "rev-parse",
+            "HEAD"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:41.166Z",
+          "finishedAt": "2026-10-27T03:32:41.183Z",
+          "exitCode": 0,
+          "logSha256": "d574c801090fb799df071534c30153ed260619efb1af1b41650a891620cc75d7"
+        },
+        {
+          "label": "go-runtime-status",
+          "executable": "git",
+          "args": [
+            "-C",
+            "<go-runtime-checkout>",
+            "status",
+            "--porcelain"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:41.183Z",
+          "finishedAt": "2026-10-27T03:32:41.204Z",
+          "exitCode": 0,
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "go-runtime-ls-files",
+          "executable": "git",
+          "args": [
+            "-C",
+            "<go-runtime-checkout>",
+            "ls-files",
+            "-z",
+            "--cached",
+            "--others",
+            "--exclude-standard"
+          ],
+          "cwd": "<go-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:32:41.205Z",
+          "finishedAt": "2026-10-27T03:32:41.228Z",
+          "exitCode": 0,
+          "logSha256": "b21e3b23b94e543ebf27f7de373ecef4c063607b0f958fdb0e0bdc9480efcf7b"
+        }
+      ],
+      "runtimeResolution": {
+        "Path": "github.com/teaql/teaql-golang",
+        "Main": true,
+        "Dir": "<go-runtime-checkout>",
+        "GoMod": "<go-runtime-checkout>/go.mod",
+        "GoVersion": "1.18"
+      },
+      "releasePending": {
+        "publishedVersion": "v0.3.1",
+        "publishedBuild": "FAIL",
+        "publishedDatabase": "NOT RUN",
+        "missingAPIs": [
+          "UserContext.GenerateInternalId",
+          "UserContext.EnsureInternalIdFloor"
+        ],
+        "sourceFixCommit": "eaac5c0dcbd7ccbbb65264c00cd1d9068ef5e34c",
+        "removeAfter": "Rerun the default School command without --go-runtime against the newly released generator/runtime pair and pass the complete SQLite gate."
+      }
+    },
+    {
+      "language": "dotnet",
+      "resolvedRuntime": "0.3.1",
+      "generation": "PASS",
+      "build": "PASS",
+      "database": "PASS",
+      "qualification": "published-runtime",
+      "runtimeSource": {
+        "kind": "release"
+      },
+      "modelSha256": "e795ead6817660dc858a3ce04d458c9558dee4296f4d1787db9852262e359d8e",
+      "buildReused": true,
+      "databaseVerificationRerun": true,
+      "toolchain": "8.0.427",
+      "applicationSources": {
+        "Program.cs": "8f23a22b6b1ba04060ccf15b3e9945450152049b1b7c4fd67ed9d9920534def3"
+      },
+      "manifests": {
+        "dotnet-app-console/school-management-service-console.csproj": "217446dca3cae69ba86062b198369049409db28917400425842ee070a2104d5d",
+        "dotnet-app-console/obj/project.assets.json": "1e7b7665af9511e0a7d58db743c0c0bc2f1e4ffabbfee00f070d27ac05fdb71b"
+      },
+      "phases": [
+        "bootstrap",
+        "bootstrap",
+        "create",
+        "read"
+      ],
+      "generatedFilesUnchanged": true,
+      "verificationSha256": "7827724b2eb710120d18a9b29d241d4a8388b87dcc46385be1e8ef46f014843c",
+      "buildSha256": "8a53e60d85ea1f9e24c10c2f9967eb87052ebefa06a39edc98b05267b1e9bb8e",
+      "finalRows": {
+        "constants": [
+          {
+            "code": "PRIMARY",
+            "display_order": 1,
+            "id": 1001,
+            "name": "Primary",
+            "platform": 1,
+            "version": 1
+          },
+          {
+            "code": "SECONDARY",
+            "display_order": 2,
+            "id": 1002,
+            "name": "Secondary",
+            "platform": 1,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "base_url": "https://campus.example.com",
+            "create_time": 1793072052229,
+            "id": 1,
+            "name": "Campus Learning Platform",
+            "update_time": 1793072052229,
+            "version": 1
+          }
+        ],
+        "schools": [
+          {
+            "active": 1,
+            "address": "12 River Road, Springfield",
+            "create_time": 1793072052689,
+            "established_date": "1995-09-01",
+            "id": 1,
+            "name": "Riverside Primary School",
+            "platform": 1,
+            "school_type": 1001,
+            "student_capacity": 800,
+            "update_time": 1793072052689,
+            "version": 1
+          }
+        ]
+      },
+      "snapshotSha256": [
+        "d637d4055c70dc569402817dff765df2fa243f2bc9a46efedc7aac59fb9f72fa",
+        "d637d4055c70dc569402817dff765df2fa243f2bc9a46efedc7aac59fb9f72fa",
+        "14ddc969f1cc7b6d779b085bbb02578c25727ecc30d4597c774643eac7b55e9c",
+        "14ddc969f1cc7b6d779b085bbb02578c25727ecc30d4597c774643eac7b55e9c"
+      ],
+      "snapshotHashEncoding": "UTF-8 JSON, sorted keys, no spaces",
+      "assertions": [
+        "explicit schema",
+        "one root and two exact constants",
+        "idempotent repeated bootstrap",
+        "audited create observed in runtime log",
+        "bounded Q query with comment and purpose",
+        "new-process readback",
+        "persisted business fields and foreign keys",
+        "unchanged rows and versions on restart",
+        "SQLite integrity",
+        "generated files unchanged"
+      ],
+      "commands": [
+        {
+          "label": "dotnet-toolchain",
+          "executable": "dotnet",
+          "args": [
+            "--version"
+          ],
+          "exitCode": 0,
+          "logSha256": "b806cbbdfcdc91968c65662d7eb51fc98c88681f012432aeb816faa71687d069"
+        },
+        {
+          "label": "dotnet-build",
+          "executable": "dotnet",
+          "args": [
+            "build",
+            "-p:UseSharedCompilation=false"
+          ],
+          "exitCode": 0,
+          "logSha256": "24386bcc2e266a1bd4325fc6ceada1a1e2346f13620a2271ef27c4296fd2dade"
+        },
+        {
+          "label": "dotnet-bootstrap",
+          "executable": "<toolchains>/dotnet/dotnet",
+          "args": [
+            "bin/Debug/net8.0/school-management-service-console.dll",
+            "bootstrap"
+          ],
+          "cwd": "<published-evidence>/dotnet/dotnet-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/dotnet/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/dotnet/school-1793072051996.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/dotnet/school-1793072051996.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:11.997Z",
+          "finishedAt": "2026-10-27T03:34:12.275Z",
+          "exitCode": 0,
+          "logSha256": "261c9af058848d8c857286267e70a8a56da91de6af8d4e36787292b8883fa491"
+        },
+        {
+          "label": "dotnet-database-0",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/dotnet/school-1793072051996.sqlite",
+            "0"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:12.276Z",
+          "finishedAt": "2026-10-27T03:34:12.336Z",
+          "exitCode": 0,
+          "logSha256": "4faae87b14a64c4e642c109a975d303084136d21af8002a7010e11a74b6edd2f"
+        },
+        {
+          "label": "dotnet-bootstrap",
+          "executable": "<toolchains>/dotnet/dotnet",
+          "args": [
+            "bin/Debug/net8.0/school-management-service-console.dll",
+            "bootstrap"
+          ],
+          "cwd": "<published-evidence>/dotnet/dotnet-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/dotnet/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/dotnet/school-1793072051996.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/dotnet/school-1793072051996.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:12.337Z",
+          "finishedAt": "2026-10-27T03:34:12.487Z",
+          "exitCode": 0,
+          "logSha256": "7f23b484da307744f8d976e43cc3d4a1278f32cdfb69021ba31797ec7e8f5bdb"
+        },
+        {
+          "label": "dotnet-database-1",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/dotnet/school-1793072051996.sqlite",
+            "0"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:12.487Z",
+          "finishedAt": "2026-10-27T03:34:12.548Z",
+          "exitCode": 0,
+          "logSha256": "4faae87b14a64c4e642c109a975d303084136d21af8002a7010e11a74b6edd2f"
+        },
+        {
+          "label": "dotnet-create",
+          "executable": "<toolchains>/dotnet/dotnet",
+          "args": [
+            "bin/Debug/net8.0/school-management-service-console.dll",
+            "create"
+          ],
+          "cwd": "<published-evidence>/dotnet/dotnet-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/dotnet/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/dotnet/school-1793072051996.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/dotnet/school-1793072051996.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:12.549Z",
+          "finishedAt": "2026-10-27T03:34:12.726Z",
+          "exitCode": 0,
+          "logSha256": "7d601b92a0fbc6124006857a2a9b352a68d5fc993234be753545cd9aafe19991"
+        },
+        {
+          "label": "dotnet-database-2",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/dotnet/school-1793072051996.sqlite",
+            "1"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:12.727Z",
+          "finishedAt": "2026-10-27T03:34:12.787Z",
+          "exitCode": 0,
+          "logSha256": "847c7bed77fa5683c58ce8c7d1c3b60d8f23617e793e17373daa904787cf995e"
+        },
+        {
+          "label": "dotnet-read",
+          "executable": "<toolchains>/dotnet/dotnet",
+          "args": [
+            "bin/Debug/net8.0/school-management-service-console.dll",
+            "read"
+          ],
+          "cwd": "<published-evidence>/dotnet/dotnet-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/dotnet/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/dotnet/school-1793072051996.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/dotnet/school-1793072051996.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:12.788Z",
+          "finishedAt": "2026-10-27T03:34:12.937Z",
+          "exitCode": 0,
+          "logSha256": "0b995c335fa914333981af7059594479eabba212a253e9294d5c5d50f245acf0"
+        },
+        {
+          "label": "dotnet-database-3",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/dotnet/school-1793072051996.sqlite",
+            "1"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:12.938Z",
+          "finishedAt": "2026-10-27T03:34:12.995Z",
+          "exitCode": 0,
+          "logSha256": "847c7bed77fa5683c58ce8c7d1c3b60d8f23617e793e17373daa904787cf995e"
+        }
+      ]
+    },
+    {
+      "language": "swift",
+      "resolvedRuntime": "0.3.1",
+      "generation": "PASS",
+      "build": "PASS",
+      "database": "PASS",
+      "qualification": "published-runtime",
+      "runtimeSource": {
+        "kind": "release"
+      },
+      "modelSha256": "e795ead6817660dc858a3ce04d458c9558dee4296f4d1787db9852262e359d8e",
+      "buildReused": true,
+      "databaseVerificationRerun": true,
+      "toolchain": "swift-driver version: 1.148.6 Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0",
+      "applicationSources": {
+        "main.swift": "9acd2cbb83e215f622a7559889f5307fd60dd7882e59b8afedb10fb946d02312"
+      },
+      "manifests": {
+        "swift-app-console/Package.swift": "00c76c2506e3e799e0ec9aa35631385c7295017f0229e20766aa9602b456df5a",
+        "swift-app-console/Package.resolved": "875dfa2582fb733722d45198d8ab17cad7786096f9e3bf66a675bed07bba207c"
+      },
+      "phases": [
+        "bootstrap",
+        "bootstrap",
+        "create",
+        "read"
+      ],
+      "generatedFilesUnchanged": true,
+      "verificationSha256": "21d78927ffc645c6dae588ff4078694d9be0b165605088e28f779ab58651d410",
+      "buildSha256": "ed63591c8702029c36d9f431a2496b4d06640f28d7d108f7a83933eafb3854a2",
+      "finalRows": {
+        "constants": [
+          {
+            "code": "PRIMARY",
+            "display_order": 1,
+            "id": 1001,
+            "name": "Primary",
+            "platform": 1,
+            "version": 1
+          },
+          {
+            "code": "SECONDARY",
+            "display_order": 2,
+            "id": 1002,
+            "name": "Secondary",
+            "platform": 1,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "base_url": "https://campus.example.com",
+            "create_time": 1793072053029,
+            "id": 1,
+            "name": "Campus Learning Platform",
+            "update_time": 1793072053029,
+            "version": 1
+          }
+        ],
+        "schools": [
+          {
+            "active": 1,
+            "address": "12 River Road, Springfield",
+            "create_time": 1793072053199,
+            "established_date": "1995-09-01T00:00:00Z",
+            "id": 1,
+            "name": "Riverside Primary School",
+            "platform": 1,
+            "school_type": 1001,
+            "student_capacity": 800,
+            "update_time": 1793072053199,
+            "version": 1
+          }
+        ]
+      },
+      "snapshotSha256": [
+        "58dc8120d3b187218c4e381826a0eb206a0e7d1030d55ae9717b0e4f2b57baf7",
+        "58dc8120d3b187218c4e381826a0eb206a0e7d1030d55ae9717b0e4f2b57baf7",
+        "f1d9436b664a3f17e0f0282bde58fa2d1eb825353452d597cb0b6571f59bf36a",
+        "f1d9436b664a3f17e0f0282bde58fa2d1eb825353452d597cb0b6571f59bf36a"
+      ],
+      "snapshotHashEncoding": "UTF-8 JSON, sorted keys, no spaces",
+      "assertions": [
+        "explicit schema",
+        "one root and two exact constants",
+        "idempotent repeated bootstrap",
+        "audited create observed in runtime log",
+        "bounded Q query with comment and purpose",
+        "new-process readback",
+        "persisted business fields and foreign keys",
+        "unchanged rows and versions on restart",
+        "SQLite integrity",
+        "generated files unchanged"
+      ],
+      "commands": [
+        {
+          "label": "swift-toolchain",
+          "executable": "swift",
+          "args": [
+            "--version"
+          ],
+          "exitCode": 0,
+          "logSha256": "5fa4b669e41b23b9ad0760253d062493487f93cf5d8ad8c44f0d4fd635137499"
+        },
+        {
+          "label": "swift-build",
+          "executable": "swift",
+          "args": [
+            "build"
+          ],
+          "exitCode": 0,
+          "logSha256": "0c2f36f1a03c5189310f95ab174379be8187349724db63a23d6ac010460fc296"
+        },
+        {
+          "label": "swift-bootstrap",
+          "executable": "<published-evidence>/swift/swift-app-console/.build/debug/TeaQLConsole",
+          "args": [
+            "bootstrap"
+          ],
+          "cwd": "<published-evidence>/swift/swift-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/swift/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/swift/school-1793072053000.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/swift/school-1793072053000.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:13.000Z",
+          "finishedAt": "2026-10-27T03:34:13.044Z",
+          "exitCode": 0,
+          "logSha256": "ab401f5b544e55272331711a1f2b3e91563a47ffde51615060c01765299a2d38"
+        },
+        {
+          "label": "swift-database-0",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/swift/school-1793072053000.sqlite",
+            "0"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:13.044Z",
+          "finishedAt": "2026-10-27T03:34:13.104Z",
+          "exitCode": 0,
+          "logSha256": "586fb69ebbecdedbc116cf42edbc9ac0488d14b6960a3956328a8ac4a4aa23d2"
+        },
+        {
+          "label": "swift-bootstrap",
+          "executable": "<published-evidence>/swift/swift-app-console/.build/debug/TeaQLConsole",
+          "args": [
+            "bootstrap"
+          ],
+          "cwd": "<published-evidence>/swift/swift-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/swift/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/swift/school-1793072053000.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/swift/school-1793072053000.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:13.104Z",
+          "finishedAt": "2026-10-27T03:34:13.122Z",
+          "exitCode": 0,
+          "logSha256": "910d92913d7112f0449ab5040aa4e9b8d4d95afca97c9b8f5b17f7b9f469f852"
+        },
+        {
+          "label": "swift-database-1",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/swift/school-1793072053000.sqlite",
+            "0"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:13.122Z",
+          "finishedAt": "2026-10-27T03:34:13.181Z",
+          "exitCode": 0,
+          "logSha256": "586fb69ebbecdedbc116cf42edbc9ac0488d14b6960a3956328a8ac4a4aa23d2"
+        },
+        {
+          "label": "swift-create",
+          "executable": "<published-evidence>/swift/swift-app-console/.build/debug/TeaQLConsole",
+          "args": [
+            "create"
+          ],
+          "cwd": "<published-evidence>/swift/swift-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/swift/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/swift/school-1793072053000.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/swift/school-1793072053000.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:13.182Z",
+          "finishedAt": "2026-10-27T03:34:13.207Z",
+          "exitCode": 0,
+          "logSha256": "758bd9962dcd3d8ce16af5528f278976a0da45ac3c47869bc55be68393677ddf"
+        },
+        {
+          "label": "swift-database-2",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/swift/school-1793072053000.sqlite",
+            "1"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:13.208Z",
+          "finishedAt": "2026-10-27T03:34:13.267Z",
+          "exitCode": 0,
+          "logSha256": "1942bfbfa0c85b209d83d98606e162bb4363f94324fdd9f0f6c95b061efdea04"
+        },
+        {
+          "label": "swift-read",
+          "executable": "<published-evidence>/swift/swift-app-console/.build/debug/TeaQLConsole",
+          "args": [
+            "read"
+          ],
+          "cwd": "<published-evidence>/swift/swift-app-console",
+          "environment": {
+            "CARGO_TARGET_DIR": "<published-evidence>/swift/target",
+            "GOWORK": "off",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "PYTHONOPTIMIZE": "",
+            "TEAQL_SQL_LOG": "_full",
+            "TEAQL_LOG_ENDPOINT": "stdout",
+            "NUGET_PACKAGES": "<published-evidence>/nuget-packages",
+            "SCHOOL_DATABASE": "<published-evidence>/swift/school-1793072053000.sqlite",
+            "SCHOOL_MANAGEMENT_SERVICE_CORE_DATABASE_URL": "<published-evidence>/swift/school-1793072053000.sqlite"
+          },
+          "startedAt": "2026-10-27T03:34:13.268Z",
+          "finishedAt": "2026-10-27T03:34:13.287Z",
+          "exitCode": 0,
+          "logSha256": "735204b76520bbf97007198df91b064b22f7bfdf147f6af7fd281fb70da400f2"
+        },
+        {
+          "label": "swift-database-3",
+          "executable": "python3",
+          "args": [
+            "<site-checkout>/static/examples/school/check_database.py",
+            "<published-evidence>/swift/school-1793072053000.sqlite",
+            "1"
+          ],
+          "cwd": "<published-evidence>",
+          "environment": {},
+          "startedAt": "2026-10-27T03:34:13.287Z",
+          "finishedAt": "2026-10-27T03:34:13.347Z",
+          "exitCode": 0,
+          "logSha256": "1942bfbfa0c85b209d83d98606e162bb4363f94324fdd9f0f6c95b061efdea04"
+        }
+      ]
+    }
+  ],
+  "goWorkspaceRegression": {
+    "status": "PASS",
+    "generatedFilesUnchanged": true,
+    "loggingModes": [
+      "on",
+      "off"
+    ],
+    "roundsPerMode": 2,
+    "commit": "aed59b7babb30008e22a95f1234785d57f1797d2",
+    "commands": [
+      {
+        "label": "runtime-race-tests",
+        "args": [
+          "go",
+          "test",
+          "-race",
+          "./runtime",
+          "-count=1"
+        ],
+        "cwd": "<go-runtime-checkout>",
+        "environment": {},
+        "exitCode": 0,
+        "logSha256": "dd45a6f00f4a25414c4954c2dc4d71067eda4ab79e8f609852a5b797132556b4"
+      },
+      {
+        "label": "workspace-school-on-1",
+        "args": [
+          "go",
+          "test",
+          "-race",
+          "-run",
+          "^TestGeneratedBootstrapTrace$",
+          "-count=1",
+          "-v"
+        ],
+        "cwd": "<go-runtime-checkout>/examples/school-management",
+        "environment": {
+          "TEAQL_SCHOOL_BOOTSTRAP_DB": "<workspace-contract-evidence>/on.sqlite",
+          "TEAQL_SCHOOL_BOOTSTRAP_LOGGING": "on"
+        },
+        "exitCode": 0,
+        "logSha256": "e459c766784b7f6f42b7a31a90e7d7e6a00478c64c1ba6189cfb46b0a211c8b1"
+      },
+      {
+        "label": "workspace-school-on-2",
+        "args": [
+          "go",
+          "test",
+          "-race",
+          "-run",
+          "^TestGeneratedBootstrapTrace$",
+          "-count=1",
+          "-v"
+        ],
+        "cwd": "<go-runtime-checkout>/examples/school-management",
+        "environment": {
+          "TEAQL_SCHOOL_BOOTSTRAP_DB": "<workspace-contract-evidence>/on.sqlite",
+          "TEAQL_SCHOOL_BOOTSTRAP_LOGGING": "on"
+        },
+        "exitCode": 0,
+        "logSha256": "a63bce697de0e8c47417d606d38cb27579fe9e49cd6ef5590054e35941c995ea"
+      },
+      {
+        "label": "workspace-school-off-1",
+        "args": [
+          "go",
+          "test",
+          "-race",
+          "-run",
+          "^TestGeneratedBootstrapTrace$",
+          "-count=1",
+          "-v"
+        ],
+        "cwd": "<go-runtime-checkout>/examples/school-management",
+        "environment": {
+          "TEAQL_SCHOOL_BOOTSTRAP_DB": "<workspace-contract-evidence>/off.sqlite",
+          "TEAQL_SCHOOL_BOOTSTRAP_LOGGING": "off"
+        },
+        "exitCode": 0,
+        "logSha256": "89e668307b3222bc016fc654ac34e5e6ae0dd96885222b1bfe3df0fa51fbd0f4"
+      },
+      {
+        "label": "workspace-school-off-2",
+        "args": [
+          "go",
+          "test",
+          "-race",
+          "-run",
+          "^TestGeneratedBootstrapTrace$",
+          "-count=1",
+          "-v"
+        ],
+        "cwd": "<go-runtime-checkout>/examples/school-management",
+        "environment": {
+          "TEAQL_SCHOOL_BOOTSTRAP_DB": "<workspace-contract-evidence>/off.sqlite",
+          "TEAQL_SCHOOL_BOOTSTRAP_LOGGING": "off"
+        },
+        "exitCode": 0,
+        "logSha256": "49dfd45f48bf10c88cc387427f78a437ab43daeaddf3088d1daabdae1963aa4d"
+      }
+    ],
+    "owningExampleAllTests": {
+      "status": "PASS",
+      "command": "GOWORK=off go -C <go-runtime-checkout>/examples/school-management test ./... -count=1 -v",
+      "logSha256": "29ae56c6330d6f2dab385201b4dc0df9846b1e29e7019fb58e63ce648dbe645b"
+    },
+    "targetedIDTests": {
+      "status": "PASS",
+      "command": "GOWORK=off go -C <go-runtime-checkout> test ./runtime -run 'Test(TypedInternalID|AtomicInternalID)' -count=1 -v",
+      "logSha256": "020e29e8f821a68e64a1bb3a7f5dcc968953b3c9fa625d07d6b0d76879f8a914"
+    }
+  }
+}

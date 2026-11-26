@@ -1,0 +1,137 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+================================================================================
+🚀 TEAQL Holographic Trace Log
+
+[Architecture Manifesto]
+In the era of AI-assisted programming and microservices, the cost of locating data issues far exceeds the I/O cost of writing logs.
+This ordinary log is enabled by default for SQL execution traces and Audit data mutations. SQL parameters are expanded after privacy projection: known ordinary values remain visible, protected values are marked masked, and unknown values remain hidden. MASKED SQL is diagnostic only, NOT REPLAYABLE; unsafe statements show an explicit omission reason.
+
+[Prevent Token Exhaustion: Zero-Code Focused Debugging]
+When debugging with AI, massive amounts of irrelevant logs can consume expensive tokens and cause context truncation.
+Please use the following zero-code environment variables to filter the noise and feed your AI only the core traces:
+👉 Focus on specific tables:  Set TEAQL_SQL_LOG_TABLES=orders,users (Only emits related SQL)
+👉 Focus on specific modules: Set TEAQL_TOOL_LOG_FOCUS=http,file (Only emits specific tool traces)
+👉 Adjust output levels:      Set TEAQL_AUDIT_LOG=_summary or TEAQL_SQL_LOG=_silent to reduce noise
+
+[Production Best Practices (Observability)]
+When deploying to production, do NOT turn off tracing. Instead, "route" your logs to a professional collector:
+👉 Route to stdout (for K8s):   Set TEAQL_LOG_ENDPOINT=stdout
+👉 Sensitive SQL debugging in a protected sink: Set TEAQL_SQL_DEBUG_ENDPOINT=/protected/path/sql-debug.log and TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS=I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK. Each record is labeled DEBUG PLAINTEXT / EXPLICIT OPT-IN; credentials and unknown bindings remain hidden.
+👉 Raw audit values only with dual opt-in: Set TEAQL_AUDIT_LOG=_full_with_payload and TEAQL_AUDIT_DEBUG_ENDPOINT=/protected/path/audit-debug.log
+👉 Output as structured JSON:   Set TEAQL_LOG_FORMAT=json (for ELK/Datadog)
+
+[Extreme Performance Testing: Disable Logs]
+If you are strictly conducting extreme performance testing, you must explicitly sign the following declaration in your environment variables to bypass tracing:
+👉 Set TEAQL_TRACE_MODE=off
+👉 Set TEAQL_TRACE_OFF_ACK=__i_agree_to_disable_runtime_trace_only_for_extreme_performance_testing
+================================================================================
+
+[2026-10-27 13:32:37.161]-[AUDIT]-Entity [CommercePlatform:Unknown] SchemaVerified fields=[field_count, table_name]
+[2026-10-27 13:32:37.161]-[AUDIT]-Entity [CustomerOrder:Unknown] SchemaVerified fields=[field_count, table_name]
+[2026-10-27 13:32:37.161]-[AUDIT]-Entity [OrderItem:Unknown] SchemaVerified fields=[field_count, table_name]
+[2026-10-27 13:32:37.162]-[AUDIT]-Entity [OrderStatus:Unknown] SchemaVerified fields=[field_count, table_name]
+[2026-10-27 13:32:37.162]-[   74µs]-[DEBUG]-SqlLogEntry - [0:Operation:CommercePlatform=query -> 1:Request:CommercePlatform= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("what: locate generated Domain Root") purpose=Some("why: idempotent runtime bootstrap") auditReason=None traceChain=[0:Purpose:CommercePlatform=why: idempotent runtime bootstrap -> 1:Comment:CommercePlatform=what: locate generated Domain Root]
+          SQL: -- TeaQL SAFE
+SELECT id, version, name, create_time, update_time FROM commerce_platform_data WHERE ((version > 0) AND (id = 1)) LIMIT 10000
+[2026-10-27 13:32:37.162]-[   50µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderStatus=query -> 1:Request:OrderStatus= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("what: locate generated constant") purpose=Some("why: idempotent runtime bootstrap") auditReason=None traceChain=[0:Purpose:OrderStatus=why: idempotent runtime bootstrap -> 1:Comment:OrderStatus=what: locate generated constant]
+          SQL: -- TeaQL SAFE
+SELECT id, version, name, code, display_order, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version > 0) AND (id = 1001)) LIMIT 10000
+[2026-10-27 13:32:37.162]-[   20µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderStatus=query -> 1:Request:OrderStatus= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("what: locate generated constant") purpose=Some("why: idempotent runtime bootstrap") auditReason=None traceChain=[0:Purpose:OrderStatus=why: idempotent runtime bootstrap -> 1:Comment:OrderStatus=what: locate generated constant]
+          SQL: -- TeaQL SAFE
+SELECT id, version, name, code, display_order, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version > 0) AND (id = 1002)) LIMIT 10000
+[2026-10-27 13:32:37.163]-[   20µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderStatus=query -> 1:Request:OrderStatus= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("what: locate generated constant") purpose=Some("why: idempotent runtime bootstrap") auditReason=None traceChain=[0:Purpose:OrderStatus=why: idempotent runtime bootstrap -> 1:Comment:OrderStatus=what: locate generated constant]
+          SQL: -- TeaQL SAFE
+SELECT id, version, name, code, display_order, commerce_platform AS commerce_platform_id FROM order_status_data WHERE ((version > 0) AND (id = 1003)) LIMIT 10000
+[TeaQL][MUTATION-POLICY-001] request=CustomerOrder.saveGraph source=GeneratedDefault approval=NotApplicable
+[2026-10-27 13:32:37.165]-[  177µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=mutation -> 1:Entity:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:insert=] - [1 rows affected] outcome=success comment=Some("Seed the Order workflow fixture") purpose=None auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+INSERT INTO customer_order_data (id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform, order_status) VALUES (1, 'ORD-2026-1001', 'BUYER-A', 'USD', 3850, 'Leave at reception', 1793107957163, 1793107957163, 1, 1, 1001)
+[2026-10-27 13:32:37.165]-[   55µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("verify the persisted mutation result") auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 1)
+[2026-10-27 13:32:37.165]-[   52µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Seed the Order workflow fixture") traceChain=[0:Purpose:CustomerOrder=runtime: load state for an audited graph mutation -> 1:Comment:CustomerOrder=Seed the Order workflow fixture]
+          SQL: -- TeaQL SAFE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 1) LIMIT 10000
+[2026-10-27 13:32:37.165]-[AUDIT]-Entity [CustomerOrder:U64(1)] Created (Trace: 0:AuditReason:CustomerOrder=Seed the Order workflow fixture) fields=[buyer_reference, commerce_platform_id, create_time, currency_code, id, order_note, order_number, order_status_id, total_minor, update_time, version]
+[TeaQL][MUTATION-POLICY-001] request=OrderItem.saveGraph source=GeneratedDefault approval=NotApplicable
+[2026-10-27 13:32:37.167]-[  170µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=mutation -> 1:Entity:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:insert=] - [1 rows affected] outcome=success comment=Some("Seed the Order workflow fixture") purpose=None auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (1, 'SKU-NOTEBOOK', 'Notebook', 2, 1250, 2500, 1793107957166, 1793107957166, 1, 1)
+[2026-10-27 13:32:37.167]-[   46µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=query -> 1:Request:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("verify the persisted mutation result") auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 1)
+[2026-10-27 13:32:37.167]-[   44µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=query -> 1:Request:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Seed the Order workflow fixture") traceChain=[0:Purpose:OrderItem=runtime: load state for an audited graph mutation -> 1:Comment:OrderItem=Seed the Order workflow fixture]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 1) LIMIT 10000
+[2026-10-27 13:32:37.168]-[AUDIT]-Entity [OrderItem:U64(1)] Created (Trace: 0:AuditReason:OrderItem=Seed the Order workflow fixture) fields=[create_time, customer_order_id, id, line_total_minor, product_name, quantity, sku_code, unit_price_minor, update_time, version]
+[2026-10-27 13:32:37.169]-[  164µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=mutation -> 1:Entity:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:insert=] - [1 rows affected] outcome=success comment=Some("Seed the Order workflow fixture") purpose=None auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (2, 'SKU-PEN', 'Pen', 3, 450, 1350, 1793107957168, 1793107957168, 1, 1)
+[2026-10-27 13:32:37.169]-[   17µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=query -> 1:Request:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("verify the persisted mutation result") auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 2)
+[2026-10-27 13:32:37.169]-[   13µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=query -> 1:Request:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Seed the Order workflow fixture") traceChain=[0:Purpose:OrderItem=runtime: load state for an audited graph mutation -> 1:Comment:OrderItem=Seed the Order workflow fixture]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 2) LIMIT 10000
+[2026-10-27 13:32:37.170]-[AUDIT]-Entity [OrderItem:U64(2)] Created (Trace: 0:AuditReason:OrderItem=Seed the Order workflow fixture) fields=[create_time, customer_order_id, id, line_total_minor, product_name, quantity, sku_code, unit_price_minor, update_time, version]
+[2026-10-27 13:32:37.171]-[  272µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=mutation -> 1:Entity:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:insert=] - [1 rows affected] outcome=success comment=Some("Seed the Order workflow fixture") purpose=None auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+INSERT INTO customer_order_data (id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform, order_status) VALUES (2, 'ORD-2026-1002', 'BUYER-A', 'USD', 3850, NULL, 1793107957170, 1793107957170, 1, 1, 1001)
+[2026-10-27 13:32:37.171]-[   37µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("verify the persisted mutation result") auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 2)
+[2026-10-27 13:32:37.171]-[   15µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Seed the Order workflow fixture") traceChain=[0:Purpose:CustomerOrder=runtime: load state for an audited graph mutation -> 1:Comment:CustomerOrder=Seed the Order workflow fixture]
+          SQL: -- TeaQL SAFE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 2) LIMIT 10000
+[2026-10-27 13:32:37.172]-[AUDIT]-Entity [CustomerOrder:U64(2)] Created (Trace: 0:AuditReason:CustomerOrder=Seed the Order workflow fixture) fields=[buyer_reference, commerce_platform_id, create_time, currency_code, id, order_note, order_number, order_status_id, total_minor, update_time, version]
+[2026-10-27 13:32:37.173]-[  149µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=mutation -> 1:Entity:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:insert=] - [1 rows affected] outcome=success comment=Some("Seed the Order workflow fixture") purpose=None auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (3, 'SKU-NOTEBOOK', 'Notebook', 2, 1250, 2500, 1793107957172, 1793107957172, 1, 2)
+[2026-10-27 13:32:37.173]-[   21µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=query -> 1:Request:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("verify the persisted mutation result") auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 3)
+[2026-10-27 13:32:37.173]-[   14µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=query -> 1:Request:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Seed the Order workflow fixture") traceChain=[0:Purpose:OrderItem=runtime: load state for an audited graph mutation -> 1:Comment:OrderItem=Seed the Order workflow fixture]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 3) LIMIT 10000
+[2026-10-27 13:32:37.174]-[AUDIT]-Entity [OrderItem:U64(3)] Created (Trace: 0:AuditReason:OrderItem=Seed the Order workflow fixture) fields=[create_time, customer_order_id, id, line_total_minor, product_name, quantity, sku_code, unit_price_minor, update_time, version]
+[2026-10-27 13:32:37.175]-[  159µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=mutation -> 1:Entity:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:insert=] - [1 rows affected] outcome=success comment=Some("Seed the Order workflow fixture") purpose=None auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (4, 'SKU-PEN', 'Pen', 3, 450, 1350, 1793107957174, 1793107957174, 1, 2)
+[2026-10-27 13:32:37.175]-[   12µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=query -> 1:Request:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("verify the persisted mutation result") auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 4)
+[2026-10-27 13:32:37.175]-[   11µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=query -> 1:Request:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Seed the Order workflow fixture") traceChain=[0:Purpose:OrderItem=runtime: load state for an audited graph mutation -> 1:Comment:OrderItem=Seed the Order workflow fixture]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 4) LIMIT 10000
+[2026-10-27 13:32:37.175]-[AUDIT]-Entity [OrderItem:U64(4)] Created (Trace: 0:AuditReason:OrderItem=Seed the Order workflow fixture) fields=[create_time, customer_order_id, id, line_total_minor, product_name, quantity, sku_code, unit_price_minor, update_time, version]
+[2026-10-27 13:32:37.177]-[  226µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=mutation -> 1:Entity:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:insert=] - [1 rows affected] outcome=success comment=Some("Seed the Order workflow fixture") purpose=None auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+INSERT INTO customer_order_data (id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform, order_status) VALUES (3, 'ORD-2026-1003', 'BUYER-A', 'USD', 3850, '', 1793107957176, 1793107957176, 1, 1, 1001)
+[2026-10-27 13:32:37.177]-[   19µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("verify the persisted mutation result") auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 3)
+[2026-10-27 13:32:37.177]-[   15µs]-[DEBUG]-SqlLogEntry - [0:Operation:CustomerOrder=query -> 1:Request:CustomerOrder= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Seed the Order workflow fixture") traceChain=[0:Purpose:CustomerOrder=runtime: load state for an audited graph mutation -> 1:Comment:CustomerOrder=Seed the Order workflow fixture]
+          SQL: -- TeaQL SAFE
+SELECT id, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, commerce_platform AS commerce_platform_id, order_status AS order_status_id FROM customer_order_data WHERE (id = 3) LIMIT 10000
+[2026-10-27 13:32:37.177]-[AUDIT]-Entity [CustomerOrder:U64(3)] Created (Trace: 0:AuditReason:CustomerOrder=Seed the Order workflow fixture) fields=[buyer_reference, commerce_platform_id, create_time, currency_code, id, order_note, order_number, order_status_id, total_minor, update_time, version]
+[2026-10-27 13:32:37.179]-[  169µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=mutation -> 1:Entity:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:insert=] - [1 rows affected] outcome=success comment=Some("Seed the Order workflow fixture") purpose=None auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (5, 'SKU-NOTEBOOK', 'Notebook', 2, 1250, 2500, 1793107957178, 1793107957178, 1, 3)
+[2026-10-27 13:32:37.179]-[   18µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=query -> 1:Request:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("verify the persisted mutation result") auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 5)
+[2026-10-27 13:32:37.179]-[   13µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=query -> 1:Request:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Seed the Order workflow fixture") traceChain=[0:Purpose:OrderItem=runtime: load state for an audited graph mutation -> 1:Comment:OrderItem=Seed the Order workflow fixture]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 5) LIMIT 10000
+[2026-10-27 13:32:37.179]-[AUDIT]-Entity [OrderItem:U64(5)] Created (Trace: 0:AuditReason:OrderItem=Seed the Order workflow fixture) fields=[create_time, customer_order_id, id, line_total_minor, product_name, quantity, sku_code, unit_price_minor, update_time, version]
+[2026-10-27 13:32:37.180]-[  153µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=mutation -> 1:Entity:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:insert=] - [1 rows affected] outcome=success comment=Some("Seed the Order workflow fixture") purpose=None auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+INSERT INTO order_item_data (id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order) VALUES (6, 'SKU-PEN', 'Pen', 3, 450, 1350, 1793107957180, 1793107957180, 1, 3)
+[2026-10-27 13:32:37.180]-[   13µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=query -> 1:Request:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("verify the persisted mutation result") auditReason=Some("Seed the Order workflow fixture") traceChain=[]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 6)
+[2026-10-27 13:32:37.180]-[   12µs]-[DEBUG]-SqlLogEntry - [0:Operation:OrderItem=query -> 1:Request:OrderItem= -> 2:Provider:sqlite= -> 3:Sql:select=] - [1 rows returned] outcome=success comment=Some("Seed the Order workflow fixture") purpose=Some("runtime: load state for an audited graph mutation") auditReason=Some("Seed the Order workflow fixture") traceChain=[0:Purpose:OrderItem=runtime: load state for an audited graph mutation -> 1:Comment:OrderItem=Seed the Order workflow fixture]
+          SQL: -- TeaQL SAFE
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order AS customer_order_id FROM order_item_data WHERE (id = 6) LIMIT 10000
+[2026-10-27 13:32:37.181]-[AUDIT]-Entity [OrderItem:U64(6)] Created (Trace: 0:AuditReason:OrderItem=Seed the Order workflow fixture) fields=[create_time, customer_order_id, id, line_total_minor, product_name, quantity, sku_code, unit_price_minor, update_time, version]
+ORDER_OK phase=seed

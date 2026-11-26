@@ -1,0 +1,1966 @@
+{
+  "status": "PASS",
+  "provider": "SQLite",
+  "suite": "order",
+  "passed": 8,
+  "total": 8,
+  "database": "order-1793097342353.sqlite",
+  "cases": {
+    "draft-graph": {
+      "status": "PASS",
+      "result": [
+        {
+          "orderNumber": "ORD-2026-1001",
+          "totalMinor": 3850,
+          "note": "Leave at reception",
+          "version": 1,
+          "items": [
+            {
+              "sku": "SKU-NOTEBOOK",
+              "productName": "Notebook",
+              "quantity": 2,
+              "unitPriceMinor": 1250,
+              "lineTotalMinor": 2500,
+              "version": 1
+            },
+            {
+              "sku": "SKU-PEN",
+              "productName": "Pen",
+              "quantity": 3,
+              "unitPriceMinor": 450,
+              "lineTotalMinor": 1350,
+              "version": 1
+            }
+          ]
+        },
+        {
+          "orderNumber": "ORD-2026-1002",
+          "totalMinor": 3850,
+          "note": null,
+          "version": 1,
+          "items": [
+            {
+              "sku": "SKU-NOTEBOOK",
+              "productName": "Notebook",
+              "quantity": 2,
+              "unitPriceMinor": 1250,
+              "lineTotalMinor": 2500,
+              "version": 1
+            },
+            {
+              "sku": "SKU-PEN",
+              "productName": "Pen",
+              "quantity": 3,
+              "unitPriceMinor": 450,
+              "lineTotalMinor": 1350,
+              "version": 1
+            }
+          ]
+        },
+        {
+          "orderNumber": "ORD-2026-1003",
+          "totalMinor": 3850,
+          "note": "",
+          "version": 1,
+          "items": [
+            {
+              "sku": "SKU-NOTEBOOK",
+              "productName": "Notebook",
+              "quantity": 2,
+              "unitPriceMinor": 1250,
+              "lineTotalMinor": 2500,
+              "version": 1
+            },
+            {
+              "sku": "SKU-PEN",
+              "productName": "Pen",
+              "quantity": 3,
+              "unitPriceMinor": 450,
+              "lineTotalMinor": 1350,
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    "note-value": {
+      "status": "PASS",
+      "result": {
+        "value": "Leave at reception",
+        "fallback": "Leave at reception"
+      }
+    },
+    "note-null": {
+      "status": "PASS",
+      "result": {
+        "value": null,
+        "fallback": "No note"
+      }
+    },
+    "note-not-loaded": {
+      "status": "PASS",
+      "result": {
+        "eval": {
+          "type": "TeaQLNotLoadedException",
+          "message": "TeaQLNotLoadedError: root=CustomerOrder(id=1) access_path=OrderNote break_point=OrderNote suggested_fix=SelectOrderNote(...) human_message=访问 CustomerOrder(id=1).OrderNote 时缺少预加载"
+        },
+        "fallback": {
+          "type": "TeaQLNotLoadedException",
+          "message": "TeaQLNotLoadedError: root=CustomerOrder(id=1) access_path=OrderNote break_point=OrderNote suggested_fix=SelectOrderNote(...) human_message=访问 CustomerOrder(id=1).OrderNote 时缺少预加载"
+        }
+      }
+    },
+    "note-empty": {
+      "status": "PASS",
+      "result": {
+        "value": "",
+        "fallback": ""
+      }
+    },
+    "draft-edit": {
+      "status": "PASS",
+      "result": [
+        {
+          "orderNumber": "ORD-2026-1001",
+          "totalMinor": 5100,
+          "note": "Leave at reception",
+          "version": 2,
+          "items": [
+            {
+              "sku": "SKU-NOTEBOOK",
+              "productName": "Notebook",
+              "quantity": 3,
+              "unitPriceMinor": 1250,
+              "lineTotalMinor": 3750,
+              "version": 2
+            },
+            {
+              "sku": "SKU-PEN",
+              "productName": "Pen",
+              "quantity": 3,
+              "unitPriceMinor": 450,
+              "lineTotalMinor": 1350,
+              "version": 1
+            }
+          ]
+        },
+        {
+          "orderNumber": "ORD-2026-1002",
+          "totalMinor": 3850,
+          "note": null,
+          "version": 1,
+          "items": [
+            {
+              "sku": "SKU-NOTEBOOK",
+              "productName": "Notebook",
+              "quantity": 2,
+              "unitPriceMinor": 1250,
+              "lineTotalMinor": 2500,
+              "version": 1
+            },
+            {
+              "sku": "SKU-PEN",
+              "productName": "Pen",
+              "quantity": 3,
+              "unitPriceMinor": 450,
+              "lineTotalMinor": 1350,
+              "version": 1
+            }
+          ]
+        },
+        {
+          "orderNumber": "ORD-2026-1003",
+          "totalMinor": 3850,
+          "note": "",
+          "version": 1,
+          "items": [
+            {
+              "sku": "SKU-NOTEBOOK",
+              "productName": "Notebook",
+              "quantity": 2,
+              "unitPriceMinor": 1250,
+              "lineTotalMinor": 2500,
+              "version": 1
+            },
+            {
+              "sku": "SKU-PEN",
+              "productName": "Pen",
+              "quantity": 3,
+              "unitPriceMinor": 450,
+              "lineTotalMinor": 1350,
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    "invalid-quantity": {
+      "status": "PASS",
+      "result": [
+        {
+          "quantity": 0,
+          "rejected": true,
+          "reason": "Quantity must be an integer in [1, 100] (Parameter 'quantity')"
+        },
+        {
+          "quantity": -1,
+          "rejected": true,
+          "reason": "Quantity must be an integer in [1, 100] (Parameter 'quantity')"
+        },
+        {
+          "quantity": 1.5,
+          "rejected": true,
+          "reason": "Quantity must be an integer in [1, 100] (Parameter 'quantity')"
+        },
+        {
+          "quantity": 101,
+          "rejected": true,
+          "reason": "Quantity must be an integer in [1, 100] (Parameter 'quantity')"
+        }
+      ]
+    },
+    "restart-readback": {
+      "status": "PASS",
+      "result": [
+        {
+          "orderNumber": "ORD-2026-1001",
+          "totalMinor": 5100,
+          "note": "Leave at reception",
+          "version": 2,
+          "items": [
+            {
+              "sku": "SKU-NOTEBOOK",
+              "productName": "Notebook",
+              "quantity": 3,
+              "unitPriceMinor": 1250,
+              "lineTotalMinor": 3750,
+              "version": 2
+            },
+            {
+              "sku": "SKU-PEN",
+              "productName": "Pen",
+              "quantity": 3,
+              "unitPriceMinor": 450,
+              "lineTotalMinor": 1350,
+              "version": 1
+            }
+          ]
+        },
+        {
+          "orderNumber": "ORD-2026-1002",
+          "totalMinor": 3850,
+          "note": null,
+          "version": 1,
+          "items": [
+            {
+              "sku": "SKU-NOTEBOOK",
+              "productName": "Notebook",
+              "quantity": 2,
+              "unitPriceMinor": 1250,
+              "lineTotalMinor": 2500,
+              "version": 1
+            },
+            {
+              "sku": "SKU-PEN",
+              "productName": "Pen",
+              "quantity": 3,
+              "unitPriceMinor": 450,
+              "lineTotalMinor": 1350,
+              "version": 1
+            }
+          ]
+        },
+        {
+          "orderNumber": "ORD-2026-1003",
+          "totalMinor": 3850,
+          "note": "",
+          "version": 1,
+          "items": [
+            {
+              "sku": "SKU-NOTEBOOK",
+              "productName": "Notebook",
+              "quantity": 2,
+              "unitPriceMinor": 1250,
+              "lineTotalMinor": 2500,
+              "version": 1
+            },
+            {
+              "sku": "SKU-PEN",
+              "productName": "Pen",
+              "quantity": 3,
+              "unitPriceMinor": 450,
+              "lineTotalMinor": 1350,
+              "version": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rollbackControl": {
+    "status": "PASS",
+    "result": {
+      "rejected": true,
+      "reason": "System.InvalidOperationException: Mutation provider did not return authoritative persisted state for OrderItem\n   at Generated.Models.OrderItem.TeaqlSaveWithinGraphAsync(UserContext context, GraphMutationSession graph, MutationTraceScope parentScope) in /Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/dotnet-app-console/Models/OrderItem.cs:line 307\n   at Generated.Models.CustomerOrder.TeaqlSaveWithinGraphAsync(UserContext context, GraphMutationSession graph, MutationTraceScope parentScope) in /Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/dotnet-app-console/Models/CustomerOrder.cs:line 393\n   at Generated.Models.CustomerOrder.<>c__DisplayClass83_0.<<SaveAsync>b__0>d.MoveNext() in /Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/dotnet-app-console/Models/CustomerOrder.cs:line 236\n--- End of stack trace from previous location ---\n   at TeaQL.Runtime.UserContext.ExecuteGraphSaveCoreAsync[T](MutationIntent intent, Func`2 work)\n   at TeaQL.Runtime.UserContext.ExecuteGraphSaveCoreAsync[T](MutationIntent intent, Func`2 work)\n   at TeaQL.Runtime.RuntimeTelemetryExtensions.ObserveAsync[T](IRuntimeTelemetry telemetry, RuntimeOperation operation, Func`1 work, Func`2 completion)\n   at TeaQL.Runtime.UserContext.ExecuteGraphSaveAsync[T](String comment, Func`2 work)\n   at Generated.Models.CustomerOrder.SaveAsync(UserContext context) in /Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/dotnet-app-console/Models/CustomerOrder.cs:line 230\n   at Program.<<Main>$>g__Edit|0_4(UserContext context, Double quantity, Boolean rollback) in /Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/dotnet-app-console/Program.cs:line 61\n   at Program.<Main>$(String[] args) in /Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/dotnet/dotnet-app-console/Program.cs:line 117"
+    },
+    "database": "rollback-1793097345229.sqlite"
+  },
+  "checkpoints": [
+    {
+      "phase": "bootstrap",
+      "database": "order-1793097342353.sqlite",
+      "snapshot": {
+        "items": [],
+        "orders": [],
+        "roots": [
+          {
+            "create_time": 1793097344657,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793097344657,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "bootstrap",
+      "database": "order-1793097342353.sqlite",
+      "snapshot": {
+        "items": [],
+        "orders": [],
+        "roots": [
+          {
+            "create_time": 1793097344657,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793097344657,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "seed",
+      "database": "order-1793097342353.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793097345149,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345149,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345154,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345154,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345157,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345157,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345158,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345158,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345160,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345160,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345161,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345161,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345122,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345122,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345156,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345156,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345159,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345159,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793097344657,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793097344657,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "rollback-probe",
+      "database": "rollback-1793097345229.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793097345149,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 2500,
+            "product_name": "Notebook (concurrent winner)",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345452,
+            "version": 2
+          },
+          {
+            "create_time": 1793097345154,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345154,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345157,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345157,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345158,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345158,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345160,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345160,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345161,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345161,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345122,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345122,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345156,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345156,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345159,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345159,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793097344657,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793097344657,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "seed",
+      "database": "order-1793097342353.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793097345149,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345149,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345154,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345154,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345157,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345157,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345158,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345158,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345160,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345160,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345161,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345161,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345122,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345122,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345156,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345156,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345159,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345159,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793097344657,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793097344657,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "seed",
+      "database": "order-1793097342353.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793097345149,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345149,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345154,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345154,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345157,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345157,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345158,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345158,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345160,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345160,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345161,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345161,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345122,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345122,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345156,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345156,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345159,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345159,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793097344657,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793097344657,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "seed",
+      "database": "order-1793097342353.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793097345149,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345149,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345154,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345154,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345157,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345157,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345158,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345158,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345160,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345160,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345161,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345161,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345122,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345122,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345156,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345156,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345159,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345159,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793097344657,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793097344657,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "seed",
+      "database": "order-1793097342353.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793097345149,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345149,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345154,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345154,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345157,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345157,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345158,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345158,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345160,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345160,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345161,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345161,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345122,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345122,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345156,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345156,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345159,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345159,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793097344657,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793097344657,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "seed",
+      "database": "order-1793097342353.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793097345149,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345149,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345154,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345154,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345157,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345157,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345158,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345158,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345160,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345160,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345161,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345161,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345122,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345122,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345156,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345156,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345159,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345159,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793097344657,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793097344657,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "seed",
+      "database": "order-1793097342353.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793097345149,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345149,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345154,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345154,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345157,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345157,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345158,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345158,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345160,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345160,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345161,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345161,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345122,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345122,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345156,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345156,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345159,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345159,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793097344657,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793097344657,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "edited",
+      "database": "order-1793097342353.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793097345149,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 3750,
+            "product_name": "Notebook",
+            "quantity": 3,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097347070,
+            "version": 2
+          },
+          {
+            "create_time": 1793097345154,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345154,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345157,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345157,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345158,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345158,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345160,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345160,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345161,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345161,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345122,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 5100,
+            "update_time": 1793097347070,
+            "version": 2
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345156,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345156,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345159,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345159,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793097344657,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793097344657,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "phase": "edited",
+      "database": "order-1793097342353.sqlite",
+      "snapshot": {
+        "items": [
+          {
+            "create_time": 1793097345149,
+            "customer_order": 1,
+            "id": 1,
+            "line_total_minor": 3750,
+            "product_name": "Notebook",
+            "quantity": 3,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097347070,
+            "version": 2
+          },
+          {
+            "create_time": 1793097345154,
+            "customer_order": 1,
+            "id": 2,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345154,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345157,
+            "customer_order": 2,
+            "id": 3,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345157,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345158,
+            "customer_order": 2,
+            "id": 4,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345158,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345160,
+            "customer_order": 3,
+            "id": 5,
+            "line_total_minor": 2500,
+            "product_name": "Notebook",
+            "quantity": 2,
+            "sku_code": "SKU-NOTEBOOK",
+            "unit_price_minor": 1250,
+            "update_time": 1793097345160,
+            "version": 1
+          },
+          {
+            "create_time": 1793097345161,
+            "customer_order": 3,
+            "id": 6,
+            "line_total_minor": 1350,
+            "product_name": "Pen",
+            "quantity": 3,
+            "sku_code": "SKU-PEN",
+            "unit_price_minor": 450,
+            "update_time": 1793097345161,
+            "version": 1
+          }
+        ],
+        "orders": [
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345122,
+            "currency_code": "USD",
+            "id": 1,
+            "order_note": "Leave at reception",
+            "order_number": "ORD-2026-1001",
+            "order_status": 1001,
+            "total_minor": 5100,
+            "update_time": 1793097347070,
+            "version": 2
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345156,
+            "currency_code": "USD",
+            "id": 2,
+            "order_note": null,
+            "order_number": "ORD-2026-1002",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345156,
+            "version": 1
+          },
+          {
+            "buyer_reference": "BUYER-A",
+            "commerce_platform": 1,
+            "create_time": 1793097345159,
+            "currency_code": "USD",
+            "id": 3,
+            "order_note": "",
+            "order_number": "ORD-2026-1003",
+            "order_status": 1001,
+            "total_minor": 3850,
+            "update_time": 1793097345159,
+            "version": 1
+          }
+        ],
+        "roots": [
+          {
+            "create_time": 1793097344657,
+            "id": 1,
+            "name": "Example Order Platform",
+            "update_time": 1793097344657,
+            "version": 1
+          }
+        ],
+        "statuses": [
+          {
+            "code": "DRAFT",
+            "commerce_platform": 1,
+            "display_order": 1,
+            "id": 1001,
+            "name": "Draft",
+            "version": 1
+          },
+          {
+            "code": "CONFIRMED",
+            "commerce_platform": 1,
+            "display_order": 2,
+            "id": 1002,
+            "name": "Confirmed",
+            "version": 1
+          },
+          {
+            "code": "CANCELLED",
+            "commerce_platform": 1,
+            "display_order": 3,
+            "id": 1003,
+            "name": "Cancelled",
+            "version": 1
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "generatedFiles": {
+    "status": "PASS",
+    "applicationGuideSha256": "8b4b584004647ee952a04b1915a3485fb6f927c29e8f9a1278c4e364669db90a",
+    "guideRepairs": []
+  },
+  "runtimeSource": {
+    "kind": "release"
+  },
+  "qualification": "published-runtime"
+}

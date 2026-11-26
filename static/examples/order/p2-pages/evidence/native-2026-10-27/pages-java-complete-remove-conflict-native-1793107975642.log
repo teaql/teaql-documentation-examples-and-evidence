@@ -1,0 +1,54 @@
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Oct 27, 2026 9:32:57 PM io.teaql.runtime.TelemetryStartup notice
+INFO: TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+[TeaQL SQL][query][3238us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated Domain Root purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:CommercePlatform=why: idempotent runtime bootstrap -> 1:COMMENT:CommercePlatform=what: locate generated Domain Root] tracePath=[0:OPERATION:CommercePlatform=query -> 1:REQUEST:CommercePlatform= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, name, create_time, update_time, version FROM commerce_platform_data WHERE (version > 0) AND (id = 1) LIMIT 1000 OFFSET 0
+[TeaQL SQL][query][725us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated constant purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:OrderStatus=why: idempotent runtime bootstrap -> 1:COMMENT:OrderStatus=what: locate generated constant] tracePath=[0:OPERATION:OrderStatus=query -> 1:REQUEST:OrderStatus= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT commerce_platform, id, name, code, display_order, version FROM order_status_data WHERE (version > 0) AND (id = 1001) LIMIT 1000 OFFSET 0
+[TeaQL SQL][query][208us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated constant purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:OrderStatus=why: idempotent runtime bootstrap -> 1:COMMENT:OrderStatus=what: locate generated constant] tracePath=[0:OPERATION:OrderStatus=query -> 1:REQUEST:OrderStatus= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT commerce_platform, id, name, code, display_order, version FROM order_status_data WHERE (version > 0) AND (id = 1002) LIMIT 1000 OFFSET 0
+[TeaQL SQL][query][174us] 1 rows returned outcome=success batchOutcome=not_applicable comment=what: locate generated constant purpose=why: idempotent runtime bootstrap auditReason= traceChain=[0:PURPOSE:OrderStatus=why: idempotent runtime bootstrap -> 1:COMMENT:OrderStatus=what: locate generated constant] tracePath=[0:OPERATION:OrderStatus=query -> 1:REQUEST:OrderStatus= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT commerce_platform, id, name, code, display_order, version FROM order_status_data WHERE (version > 0) AND (id = 1003) LIMIT 1000 OFFSET 0
+TeaQL schema ensured explicitly.
+TeaQL Console Application Started!
+[TeaQL SQL][query][432us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Load full draft order and complete bounded items purpose=Validate and edit one draft order auditReason= traceChain=[0:PURPOSE:CustomerOrder=Validate and edit one draft order -> 1:COMMENT:CustomerOrder=Load full draft order and complete bounded items] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, commerce_platform, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version, order_status FROM customer_order_data WHERE (version > 0) AND (order_number = 'ORD-2026-1001') LIMIT 2 OFFSET 0
+[TeaQL SQL][query][263us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Load full draft order and complete bounded items purpose=Validate and edit one draft order auditReason= traceChain=[0:PURPOSE:CustomerOrder=Validate and edit one draft order -> 1:COMMENT:CustomerOrder=Load full draft order and complete bounded items -> 2:COMMENT:CustomerOrder=selectOrderStatusWith(...) -> 3:COMMENT:OrderStatus=load OrderStatus] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:RELATION:order_status=CustomerOrder.order_status -> 3:PROVIDER:sqlite= -> 4:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT commerce_platform, id, name, code, display_order, version FROM order_status_data WHERE (version > 0) AND (id = 1001) LIMIT 1 OFFSET 0
+[TeaQL SQL][query][425us] 2 rows returned outcome=success batchOutcome=not_applicable comment=Load full draft order and complete bounded items purpose=Validate and edit one draft order auditReason= traceChain=[0:PURPOSE:CustomerOrder=Validate and edit one draft order -> 1:COMMENT:CustomerOrder=Load full draft order and complete bounded items -> 2:COMMENT:CustomerOrder=selectOrderItemListWith(...) -> 3:COMMENT:OrderItem=load OrderItem] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:RELATION:order_item_list=CustomerOrder.order_item_list -> 3:PROVIDER:sqlite= -> 4:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version, customer_order FROM order_item_data WHERE (version > 0) AND (customer_order = 1) ORDER BY sku_code ASC, id ASC LIMIT 101 OFFSET 0
+[TeaQL SQL][query][342us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Load independent deletion competitor purpose=Test rollback when explicit deletion is stale auditReason= traceChain=[0:PURPOSE:OrderItem=Test rollback when explicit deletion is stale -> 1:COMMENT:OrderItem=Load independent deletion competitor] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, customer_order, sku_code, product_name, quantity, unit_price_minor, line_total_minor, create_time, update_time, version FROM order_item_data WHERE (version > 0) AND (id = 2) LIMIT 2 OFFSET 0
+[TeaQL MUTATION GOVERNANCE][MUTATION-POLICY-001] request=OrderItem.saveGraph execution=0c22218b-db3b-4818-9c20-77abce4619f1 policy=none approval=NOT_APPLICABLE
+[TeaQL SQL][mutation][2721us] 1 rows affected outcome=success batchOutcome=not_applicable comment= purpose= auditReason=Advance Order item before stale deletion probe traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:update=] mutationLineage=[0:AUDIT_REASON:OrderItem#2=Advance Order item before stale deletion probe]
+SQL: -- TeaQL PLAIN
+UPDATE order_item_data SET update_time = '2026-10-27 21:32:57.325195' , product_name = 'Pen (concurrent winner)' , version = 2 WHERE id = 2 AND version = 1
+[TeaQL SQL][query][156us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Advance Order item before stale deletion probe purpose=runtime: read authoritative persisted mutation result auditReason=Advance Order item before stale deletion probe traceChain=[] tracePath=[0:OPERATION:OrderItem=query -> 1:REQUEST:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:OrderItem#2=Advance Order item before stale deletion probe]
+SQL: -- TeaQL PLAIN
+SELECT * FROM order_item_data WHERE id = 2
+[TeaQL SQL][query][333us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Reload complete order scalars without child mutations purpose=Write total before explicit deletion in one provider transaction auditReason= traceChain=[0:PURPOSE:CustomerOrder=Write total before explicit deletion in one provider transaction -> 1:COMMENT:CustomerOrder=Reload complete order scalars without child mutations] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[]
+SQL: -- TeaQL PLAIN
+SELECT id, commerce_platform, order_status, order_number, buyer_reference, currency_code, total_minor, order_note, create_time, update_time, version FROM customer_order_data WHERE (version > 0) AND (order_number = 'ORD-2026-1001') LIMIT 2 OFFSET 0
+ORDER_REMOVAL_ATTEMPT
+[TeaQL MUTATION GOVERNANCE][MUTATION-POLICY-001] request=CustomerOrder.saveGraph execution=0ff917c2-9d6f-4675-9a00-ddc73b48e102 policy=none approval=NOT_APPLICABLE
+[TeaQL SQL][mutation][341us] 1 rows affected outcome=success batchOutcome=not_applicable comment= purpose= auditReason=Remove Order line and recompute total atomically traceChain=[] tracePath=[0:OPERATION:CustomerOrder=mutation -> 1:ENTITY:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:update=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#1=Remove Order line and recompute total atomically]
+SQL: -- TeaQL PLAIN
+UPDATE customer_order_data SET update_time = '2026-10-27 21:32:57.352399' , total_minor = 2500 , version = 2 WHERE id = 1 AND version = 1
+[TeaQL SQL][query][117us] 1 rows returned outcome=success batchOutcome=not_applicable comment=Remove Order line and recompute total atomically purpose=runtime: read authoritative persisted mutation result auditReason=Remove Order line and recompute total atomically traceChain=[] tracePath=[0:OPERATION:CustomerOrder=query -> 1:REQUEST:CustomerOrder= -> 2:PROVIDER:sqlite= -> 3:SQL:select=] mutationLineage=[0:AUDIT_REASON:CustomerOrder#1=Remove Order line and recompute total atomically]
+SQL: -- TeaQL PLAIN
+SELECT * FROM customer_order_data WHERE id = 1
+[TeaQL SQL][mutation][2026us] 0 rows affected outcome=success batchOutcome=success comment= purpose= auditReason=Remove Order line and recompute total atomically traceChain=[] tracePath=[0:OPERATION:OrderItem=mutation -> 1:ENTITY:OrderItem= -> 2:PROVIDER:sqlite= -> 3:SQL:delete=] mutationLineage=[0:AUDIT_REASON:OrderItem#2=Remove Order line and recompute total atomically]
+SQL: -- TeaQL PLAIN
+UPDATE order_item_data SET version = -2 WHERE id = 2 AND version = 1
+ORDER_CASE {"case":"remove-conflict","value":{"rejected":true,"reason":"io.teaql.core.ConcurrentModifyException"}}
+ORDER_OK phase=remove-conflict

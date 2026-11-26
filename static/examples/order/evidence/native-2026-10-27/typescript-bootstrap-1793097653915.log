@@ -1,0 +1,19 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+[TeaQL SQL][select][0us] 0 rows returned outcome=success
+comment=what: locate generated Domain Root purpose=why: idempotent runtime bootstrap auditReason= tracePath=[{"kind":"operation","name":"CommercePlatform","detail":"query","level":0},{"kind":"request","name":"CommercePlatform","detail":"","level":1},{"kind":"provider","name":"sqlite","detail":"","level":2},{"kind":"sql","name":"select","detail":"","level":3}] traceChain=[{"kind":"purpose","name":"CommercePlatform","detail":"why: idempotent runtime bootstrap"},{"kind":"comment","name":"CommercePlatform","detail":"what: locate generated Domain Root"}] mutationLineage=[]
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT "id" AS "id", "version" AS "version", "name" AS "name", "create_time" AS "createTime", "update_time" AS "updateTime" FROM "commerce_platform_data" WHERE (("version" >= 1) AND ("id" = '1')) LIMIT 10000
+RequestIntentError: REQUEST_COMMENT_REQUIRED: mutation request requires a non-blank comment; supply it at the request entry point
+    at requireText (/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console/node_modules/teaql-ts/src/core/request-intent.ts:79:11)
+    at new MutationIntent (/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console/node_modules/teaql-ts/src/core/request-intent.ts:104:21)
+    at new GraphMutationSession (/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console/node_modules/teaql-ts/src/core/request-intent.ts:314:20)
+    at SQLiteTeaQLClient.executeGraphSave (/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console/node_modules/teaql-ts/src/sql/core.ts:699:19)
+    at CommercePlatform.save (/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console/src/generated/models/CommercePlatform.ts:102:24)
+    at Object.ensureGeneratedBootstrap [as ensure] (/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console/src/generated-bootstrap.ts:12:79)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async SQLiteTeaQLClient.[teaql.context.schema-capability] (/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console/node_modules/teaql-ts/src/sql/core.ts:624:11)
+    at async main (/Users/Philip/githome/teaql-io-site/artifacts/order/2026-10-27/typescript/typescript-app-console/src/main.ts:63:75) {
+  code: 'REQUEST_COMMENT_REQUIRED',
+  field: 'comment',
+  requestKind: 'mutation'
+}

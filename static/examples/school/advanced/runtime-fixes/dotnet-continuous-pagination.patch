@@ -1,0 +1,282 @@
+diff --git a/src/TeaQL.Core/SelectQuery.cs b/src/TeaQL.Core/SelectQuery.cs
+index babcefa..e0a7bd8 100644
+--- a/src/TeaQL.Core/SelectQuery.cs
++++ b/src/TeaQL.Core/SelectQuery.cs
+@@ -70,6 +70,8 @@ public record AggregationCacheOptions(bool EnabledValue, ulong CacheExpiredMilli
+ 
+ public record StreamConfig(int ChunkSize = 1000);
+ 
++public sealed record ContinuousPageFetchOptions(string Namespace, int TtlSeconds);
++
+ public sealed record IdSetPaginationOptions(string Namespace, int TtlSeconds, ulong MaxIds);
+ 
+ /// <summary>Stable generated-code representation which is normalized into the typed expression AST.</summary>
+@@ -136,6 +138,8 @@ public record SelectQuery
+     public List<SelectQuery> ChildEnhancements { get; set; } = new();
+     public StreamConfig? StreamConfig { get; set; }
+     [JsonIgnore]
++    public ContinuousPageFetchOptions? ContinuousPageFetch { get; set; }
++    [JsonIgnore]
+     public IdSetPaginationOptions? IdSetPagination { get; set; }
+     [JsonIgnore]
+     public ulong? TopNProbeThreshold { get; set; }
+@@ -427,9 +431,14 @@ public record SelectQuery
+     public SelectQuery OptimizePaginationWithIdSet(string namespaceName, int ttlSeconds, int maxIds) =>
+         OptimizePaginationWithIdSet(namespaceName, ttlSeconds, checked((ulong)maxIds));
+ 
+-    public SelectQuery OptimizeForContinuousPageFetch() => OptimizePaginationWithIdSet();
+-    public SelectQuery OptimizeForContinuousPageFetchWith(string namespaceName, int ttlSeconds) =>
+-        OptimizePaginationWithIdSet(namespaceName, ttlSeconds, 3_000_000);
++    public SelectQuery OptimizeForContinuousPageFetch() => OptimizeForContinuousPageFetchWith("default", 600);
++    public SelectQuery OptimizeForContinuousPageFetchWith(string namespaceName, int ttlSeconds)
++    {
++        if (string.IsNullOrWhiteSpace(namespaceName)) throw new ArgumentException("Continuous-page namespace must not be empty", nameof(namespaceName));
++        if (ttlSeconds <= 0) throw new ArgumentOutOfRangeException(nameof(ttlSeconds));
++        ContinuousPageFetch = new ContinuousPageFetchOptions(namespaceName, ttlSeconds);
++        return this;
++    }
+ 
+     public SelectQuery TopNProbeParentThreshold(ulong threshold)
+     {
+@@ -460,7 +469,7 @@ public record SelectQuery
+         count.OrderByItems.Clear(); count.GroupByItems.Clear(); count.AggregateItems.Clear();
+         count.RawProjections.Clear(); count.DynamicProperties.Clear();
+         count.ChildEnhancements.Clear(); count.ObjectGroupBys.Clear(); count.Facets.Clear();
+-        count.Slice = null; count.IdSetPagination = null; count.PartitionBy = null;
++        count.Slice = null; count.IdSetPagination = null; count.ContinuousPageFetch = null; count.PartitionBy = null;
+         count.StreamConfig = null; count.AggregationCache = null;
+         count.AggregateItems.Add(Core.Aggregate.Count(RequestConstants.COUNT_ALIAS));
+         return count;
+diff --git a/src/TeaQL.Runtime/RuntimeDataService.cs b/src/TeaQL.Runtime/RuntimeDataService.cs
+index 8b9378f..8883b18 100644
+--- a/src/TeaQL.Runtime/RuntimeDataService.cs
++++ b/src/TeaQL.Runtime/RuntimeDataService.cs
+@@ -80,7 +80,9 @@ public sealed class RuntimeDataService : IStreamQueryExecutor
+         if (source.IdSetPagination != null)
+         {
+             rows = await QueryBranchAsync(request.WithQuery(source));
+-            total = context.IdSetCountAccuracy == "EXACT" ? checked((long)context.IdSetCount) : await CountAsync();
++            var plan = context.IdSetPlan; var accuracy = context.IdSetCountAccuracy; var observedCount = context.IdSetCount;
++            total = accuracy == "EXACT" ? checked((long)observedCount) : await CountAsync();
++            context.ObserveIdSet(plan, accuracy, observedCount);
+         }
+         else
+         {
+@@ -148,7 +150,7 @@ public sealed class RuntimeDataService : IStreamQueryExecutor
+         if (source.IdSetPagination == null)
+         {
+             _context.ObserveIdSet("ID_SET_DISABLED");
+-            return await ObserveProviderQueryAsync(CopyRequest(request, source)).ConfigureAwait(false);
++            return await ExecuteContinuousPageAsync(request, source).ConfigureAwait(false);
+         }
+         if (source.Slice?.Limit is not ulong limit || limit == 0 || source.PartitionBy != null ||
+             source.AggregateItems.Count != 0 || source.GroupByItems.Count != 0 || source.RawSqlText != null)
+@@ -241,6 +243,52 @@ public sealed class RuntimeDataService : IStreamQueryExecutor
+         return result;
+     }
+ 
++    private async Task<QueryResult> ExecuteContinuousPageAsync(QueryRequest request, SelectQuery source)
++    {
++        var options = source.ContinuousPageFetch;
++        if (options == null)
++        {
++            _context.ObserveContinuousPage("DISABLED");
++            return await ObserveProviderQueryAsync(CopyRequest(request, source)).ConfigureAwait(false);
++        }
++        if (source.Slice?.Limit is not ulong size || size == 0 || source.AggregateItems.Count != 0 ||
++            source.GroupByItems.Count != 0 || source.PartitionBy != null || source.RawSqlText != null ||
++            source.OrderByItems.Count != 1 || source.OrderByItems[0].Field != "id" || source.OrderByItems[0].ExprValue != null)
++        {
++            _context.ObserveContinuousPage("OFFSET_FALLBACK:UNSUPPORTED_QUERY_SHAPE");
++            return await ObserveProviderQueryAsync(CopyRequest(request, source)).ConfigureAwait(false);
++        }
++        var offset = source.Slice.Offset;
++        var key = IdSetQueryKey(source, options.Namespace) + ":continuous:" + size;
++        var execution = source.CloneForExecution();
++        _context.ObserveContinuousPage(offset == 0 ? "OFFSET_FALLBACK:FIRST_PAGE" : "OFFSET_FALLBACK:CACHE_MISS");
++        var storeAvailable = true;
++        if (offset != 0)
++        {
++            try
++            {
++                var cursor = _context.ContinuousPageCursorStore.Get(key, offset);
++                if (cursor != null && cursor.QueryKey == key && cursor.NextOffset == offset && cursor.ExpiresAt > DateTimeOffset.UtcNow)
++                {
++                    execution.Offset(0);
++                    execution.AndFilter(source.OrderByItems[0].Direction == SortDirection.Asc
++                        ? Expr.Gt("id", cursor.BoundaryId) : Expr.Lt("id", cursor.BoundaryId));
++                    _context.ObserveContinuousPage("CURSOR_SEEK");
++                }
++            }
++            catch { storeAvailable = false; _context.ObserveContinuousPage("OFFSET_FALLBACK:STORE_UNAVAILABLE"); }
++        }
++        var result = await ObserveProviderQueryAsync(CopyRequest(request, execution)).ConfigureAwait(false);
++        if (storeAvailable && (ulong)result.Rows.Count == size && result.Rows.Count != 0 &&
++            result.Rows[^1].TryGetValue("id", out var boundary))
++        {
++            try { _context.ContinuousPageCursorStore.Put(new ContinuousPageCursor(key, offset + size,
++                (boundary.TryU64() ?? throw new InvalidOperationException("Missing boundary ID")), DateTimeOffset.UtcNow.AddSeconds(options.TtlSeconds))); }
++            catch { _context.ObserveContinuousPage("OFFSET_FALLBACK:STORE_UNAVAILABLE"); }
++        }
++        return result;
++    }
++
+     private QueryRequest CopyRequest(QueryRequest source, SelectQuery query)
+     {
+         var copy = source.WithQuery(query);
+diff --git a/src/TeaQL.Runtime/UserContext.cs b/src/TeaQL.Runtime/UserContext.cs
+index e53858e..bde75c8 100644
+--- a/src/TeaQL.Runtime/UserContext.cs
++++ b/src/TeaQL.Runtime/UserContext.cs
+@@ -67,6 +67,14 @@ public class UserContext
+     public IBusinessIdKeyProvider? BusinessIdKeyProvider { get; private set; }
+     public IBusinessIdService? BusinessIdService { get; private set; }
+     internal IInternalIdAllocator? InternalIdAllocator { get; private set; }
++    public IContinuousPageCursorStore ContinuousPageCursorStore { get; private set; } = new InMemoryContinuousPageCursorStore();
++    public string ContinuousPagePlan { get; private set; } = "DISABLED";
++    public UserContext WithContinuousPageCursorStore(IContinuousPageCursorStore store)
++    {
++        ContinuousPageCursorStore = store ?? throw new ArgumentNullException(nameof(store));
++        return this;
++    }
++    internal void ObserveContinuousPage(string plan) => ContinuousPagePlan = plan;
+     public string IdSetPlan { get; private set; } = "ID_SET_DISABLED";
+     public ulong IdSetCount { get; private set; }
+     public string IdSetCountAccuracy { get; private set; } = "UNKNOWN";
+diff --git a/src/TeaQL.Runtime/ContinuousPageCursorStore.cs b/src/TeaQL.Runtime/ContinuousPageCursorStore.cs
+new file mode 100644
+index 0000000..0771d40
+--- /dev/null
++++ b/src/TeaQL.Runtime/ContinuousPageCursorStore.cs
+@@ -0,0 +1,42 @@
++using System;
++using System.Collections.Generic;
++using System.Linq;
++namespace TeaQL.Runtime;
++
++public sealed record ContinuousPageCursor(string QueryKey, ulong NextOffset, ulong BoundaryId, DateTimeOffset ExpiresAt);
++public interface IContinuousPageCursorStore
++{
++    ContinuousPageCursor? Get(string queryKey, ulong offset);
++    void Put(ContinuousPageCursor cursor);
++}
++public sealed class InMemoryContinuousPageCursorStore : IContinuousPageCursorStore
++{
++    private readonly object _gate = new();
++    private readonly Dictionary<(string, ulong), ContinuousPageCursor> _cursors = new();
++    private readonly int _maxEntries;
++    public InMemoryContinuousPageCursorStore(int maxEntries = 128)
++    {
++        if (maxEntries < 1) throw new ArgumentOutOfRangeException(nameof(maxEntries));
++        _maxEntries = maxEntries;
++    }
++    public ContinuousPageCursor? Get(string queryKey, ulong offset)
++    {
++        lock (_gate)
++        {
++            if (!_cursors.TryGetValue((queryKey, offset), out var value)) return null;
++            if (value.ExpiresAt > DateTimeOffset.UtcNow) return value;
++            _cursors.Remove((queryKey, offset)); return null;
++        }
++    }
++    public void Put(ContinuousPageCursor cursor)
++    {
++        lock (_gate)
++        {
++            foreach (var key in _cursors.Where(p => p.Value.ExpiresAt <= DateTimeOffset.UtcNow).Select(p => p.Key).ToArray()) _cursors.Remove(key);
++            var identity = (cursor.QueryKey, cursor.NextOffset);
++            if (!_cursors.ContainsKey(identity) && _cursors.Count >= _maxEntries)
++                _cursors.Remove(_cursors.MinBy(p => p.Value.ExpiresAt).Key);
++            _cursors[identity] = cursor;
++        }
++    }
++}
+diff --git a/src/TeaQL.Runtime.Tests/ContinuousPaginationTests.cs b/src/TeaQL.Runtime.Tests/ContinuousPaginationTests.cs
+new file mode 100644
+index 0000000..d1d3be8
+--- /dev/null
++++ b/src/TeaQL.Runtime.Tests/ContinuousPaginationTests.cs
+@@ -0,0 +1,83 @@
++using TeaQL.Core;
++using TeaQL.DataService;
++namespace TeaQL.Runtime.Tests;
++
++public class ContinuousPaginationTests
++{
++    private static QueryRequest Request(int offset, bool descending = false, string name = "schools")
++    {
++        var q = new SelectQuery("School").Projects(new[]{"id", "version"}).Page((ulong)offset, 2)
++            .OptimizeForContinuousPageFetchWith(name, 60);
++        if (descending) q.OrderDesc("id"); else q.OrderAsc("id");
++        return new QueryRequest(q, new QueryIntent("Browse Schools", "Check continuous pagination"));
++    }
++    [Theory]
++    [InlineData(false)]
++    [InlineData(true)]
++    public async Task SeparateCursorPlanPreservesBoundaries(bool descending)
++    {
++        var provider = new Capture();
++        var context = new UserContext().WithDataService(provider);
++        var service = context.RequireResource<IDataService>();
++        var first = Request(0, descending); var second = Request(2, descending);
++        Assert.Null(first.Query.IdSetPagination);
++        await service.QueryAsync(first);
++        Assert.Equal("OFFSET_FALLBACK:FIRST_PAGE", context.ContinuousPagePlan);
++        await service.QueryAsync(second);
++        Assert.Equal("CURSOR_SEEK", context.ContinuousPagePlan);
++        Assert.Equal(0UL, provider.Queries[1].Slice!.Offset);
++        Assert.Equal(2UL, second.Query.Slice!.Offset);
++        Assert.Contains(descending ? "Lt" : "Gt", provider.Queries[1].FilterCondition!.ToString());
++        Assert.Equal("ID_SET_DISABLED", context.IdSetPlan);
++    }
++    [Fact]
++    public async Task CacheMissRecoversAndNamespaceIsolates()
++    {
++        var context = new UserContext().WithDataService(new Capture());
++        var service = context.RequireResource<IDataService>();
++        await service.QueryAsync(Request(2));
++        Assert.Equal("OFFSET_FALLBACK:CACHE_MISS", context.ContinuousPagePlan);
++        await service.QueryAsync(Request(4));
++        Assert.Equal("CURSOR_SEEK", context.ContinuousPagePlan);
++        await service.QueryAsync(Request(4, name: "other"));
++        Assert.Equal("OFFSET_FALLBACK:CACHE_MISS", context.ContinuousPagePlan);
++    }
++    [Fact]
++    public async Task StoreFailureAndUnsupportedSortAreVisibleFallbacks()
++    {
++        var context = new UserContext().WithContinuousPageCursorStore(new Broken()).WithDataService(new Capture());
++        var service = context.RequireResource<IDataService>();
++        Assert.Equal(2, (await service.QueryAsync(Request(2))).Rows.Count);
++        Assert.Equal("OFFSET_FALLBACK:STORE_UNAVAILABLE", context.ContinuousPagePlan);
++        var request = Request(2); request.Query.OrderAsc("name");
++        Assert.Equal(2, (await service.QueryAsync(request)).Rows.Count);
++        Assert.Equal("OFFSET_FALLBACK:UNSUPPORTED_QUERY_SHAPE", context.ContinuousPagePlan);
++    }
++    [Fact]
++    public void CursorStoreExpiresAndEvicts()
++    {
++        var store = new InMemoryContinuousPageCursorStore(1);
++        store.Put(new("a", 2, 2, DateTimeOffset.UtcNow.AddMinutes(-1)));
++        Assert.Null(store.Get("a", 2));
++        store.Put(new("a", 2, 2, DateTimeOffset.UtcNow.AddMinutes(1)));
++        store.Put(new("b", 2, 2, DateTimeOffset.UtcNow.AddMinutes(2)));
++        Assert.Null(store.Get("a", 2)); Assert.NotNull(store.Get("b", 2));
++    }
++    private sealed class Broken : IContinuousPageCursorStore
++    {
++        public ContinuousPageCursor? Get(string key, ulong offset) => throw new IOException("unavailable");
++        public void Put(ContinuousPageCursor cursor) => throw new IOException("unavailable");
++    }
++    private sealed class Capture : IDataService
++    {
++        public List<SelectQuery> Queries { get; } = new();
++        public DataServiceCapabilities Capabilities => new() { Query = true };
++        public Task<MutationResult> MutateAsync(MutationRequest request) => throw new NotSupportedException();
++        public Task<QueryResult> QueryAsync(QueryRequest request)
++        {
++            Queries.Add(request.Query.CloneForExecution());
++            return Task.FromResult(new QueryResult { Rows = new ulong[] { 1, 2 }.Select(id => new TeaQL.Core.Record {
++                ["id"] = new Value.U64Value(id), ["version"] = new Value.I64Value(1) }).ToList() });
++        }
++    }
++}

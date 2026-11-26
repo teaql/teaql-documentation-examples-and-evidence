@@ -1,0 +1,12 @@
+TeaQL telemetry: supported, disabled. Enable full masked diagnostics with TEAQL_TELEMETRY_ENABLED=true TEAQL_TELEMETRY_SERVICE_NAME=<application-name> TEAQL_TELEMETRY_OTLP_ENDPOINT=<collector-url>
+ORDER_ISOLATION_BEGIN
+[TeaQL SQL][query][48us] 1 rows returned outcome=success comment="Resolve tenant from trusted server session" purpose="Bind the authorized Order scope" auditReason="" traceChain=[purpose:Tenant Commerce Platform=Bind the authorized Order scope comment:Tenant Commerce Platform=Resolve tenant from trusted server session] tracePath=[operation:Tenant Commerce Platform=query request:Tenant Commerce Platform= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT id, name, create_time, update_time, tenant_key, version FROM commerce_platform_data WHERE ((version >= 1) AND (tenant_key = 'TENANT-A')) LIMIT 2
+[TeaQL SQL][query][40us] 1 rows returned outcome=success comment="Summarize only authorized Orders" purpose="Enforce tenant and buyer scope on aggregates" auditReason="" traceChain=[purpose:Customer Order=Enforce tenant and buyer scope on aggregates comment:Customer Order=Summarize only authorized Orders] tracePath=[operation:Customer Order=query request:Customer Order= provider:sqlite= sql:select=] mutationLineage=[]
+SQL omission reason: 
+Debug SQL: -- TeaQL MASKED; NOT REPLAYABLE
+SELECT COUNT(id) AS count, SUM(total_minor) AS amount FROM customer_order_data WHERE ((version >= 1) AND (commerce_platform = 1) AND (buyer_reference = 'BUYER-B')) LIMIT 1
+ORDER_ISOLATION_RESULT {"actor":"ACTOR-B","amount":7700,"buyer":"BUYER-B","code":"OK","count":2,"tenant":"TENANT-A"}
+ORDER_OK phase=request

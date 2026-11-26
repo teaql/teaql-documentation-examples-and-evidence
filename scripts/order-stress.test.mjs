@@ -1,0 +1,41 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import {spawnSync} from 'node:child_process';import {gunzipSync} from 'node:zlib';
+import {stressReceiptPath,validateStressRun,validateStressReceipt,stressEvidenceReaders} from './order-stress-contract.mjs';import {checkStressMetrics,checkStressSnapshot,stressCatalog} from './order-stress.mjs';
+const root=path.resolve(import.meta.dirname,'..'),receipt=JSON.parse(fs.readFileSync(path.join(root,stressReceiptPath))),item=receipt.runtimes.java,run=item.verification,options=stressEvidenceReaders(root,receipt,'java'),seed=run.checkpoints[1].snapshot;
+const validate=copy=>validateStressRun(item.build,copy,options,'java');
+test('replays 7 native soak cells, 13,951 requests, 77 snapshots, 49 lock probes and every historical receipt',()=>validateStressReceipt(receipt,root));
+test('smoke and shortened duration cannot replace formal sustained load',()=>{for(const mutate of [r=>r.profile='smoke',r=>r.durationMs=119999,r=>r.workload.operations=24,r=>r.workload.workers=1]){const bad=structuredClone(run);mutate(bad);assert.throws(()=>validate(bad));}});
+test('missing operations, native errors or a busy failure disguised as an optimistic conflict are rejected',()=>{
+ for(const mutate of [r=>r.ledger.pop(),r=>r.ledger.find(e=>e.outcome==='CANCELLED').outcome='COMMITTED',r=>r.ledger.find(e=>e.outcome==='PROVIDER_FAILED').error='synthetic exception',r=>r.ledger.find(e=>e.outcome==='CONFLICT').error='database locked version conflict']){const bad=structuredClone(run);mutate(bad);assert.throws(()=>validate(bad));}
+});
+test('positive held-transaction calibration proves gauges detect a lease and active request',()=>{checkStressMetrics(run.calibration,{held:true,language:'java'});for(const field of ['activeTransactions','activeTasks','leasedConnections']){const bad=structuredClone(run.calibration);bad[field]=0;assert.throws(()=>checkStressMetrics(bad,{held:true,language:'java'}));}});
+test('native tasks, transaction handles and leased connections must be released at each idle sample',()=>{
+ const clean=run.samples.find(s=>s.phase==='warmup-baseline').metrics;for(const mutate of [m=>m.activeTransactions=1,m=>m.activeTasks=1,m=>m.finishedTasks--,m=>m.leasedConnections=1,m=>m.waitingConnections=1,m=>m.executorQueued=1,m=>m.executorActive=1,m=>m.fd=0]){const bad=structuredClone(clean);mutate(bad);assert.throws(()=>checkStressMetrics(bad,{language:'java'}));}
+ const warm={fd:10,goroutines:2,threads:1,activeResources:['PipeWrap']},base={activeTransactions:0,activeTasks:0,startedTasks:1,finishedTasks:1,fd:10};for(const metrics of [{...base,fd:19},{...base,goroutines:5},{...base,threads:4},{...base,activeResources:Array(4).fill('PipeWrap')}])assert.throws(()=>checkStressMetrics(metrics,{warm}));
+});
+test('shutdown needs the actual native close and executor termination or actor release',()=>{
+ for(const language of ['java','go','rust','typescript','python','dotnet','swift']){const cell=receipt.runtimes[language].verification,sample=cell.samples.find(s=>s.phase==='closed');checkStressMetrics(sample.metrics,{closed:true,language});const bad=structuredClone(sample.metrics);bad.openConnections=1;assert.throws(()=>checkStressMetrics(bad,{closed:true,language}));}
+ const closed=run.samples.find(s=>s.phase==='closed').metrics;for(const field of ['providerClosed','executorTerminated']){const bad={...closed,[field]:false};assert.throws(()=>checkStressMetrics(bad,{closed:true,language:'java'}));}
+});
+test('failed tokens, partial item writes, unrelated tenants and timestamps cannot leak into durable storage',()=>{
+ const drained=run.checkpoints.find(c=>c.phase==='drained').snapshot,ledger=run.ledger.filter(e=>e.phase!=='recovery');checkStressSnapshot(seed,drained,ledger);
+ for(const mutate of [s=>s.orders[0].order_note='STRESS-PROVIDER-LEAK',s=>s.items[0].product_name='half-written',s=>s.inventory[0].available_quantity--,s=>s.roots[0].reservation_sequence++,s=>s.orders.find(o=>o.commerce_platform===seed.roots[1].id).update_time='dirty',s=>s.items[0].create_time='dirty']){const bad=structuredClone(drained);mutate(bad);assert.throws(()=>checkStressSnapshot(seed,bad,ledger));}
+});
+test('commit ledger requires exact consecutive versions and an atomic Order/item pair',()=>{
+ const actual=run.checkpoints.at(-1).snapshot;for(const mutate of [l=>l.push(structuredClone(l.find(e=>e.outcome==='COMMITTED'))),l=>l.find(e=>e.outcome==='COMMITTED').originalItemVersion++,l=>l.find(e=>e.outcome==='COMMITTED').originalOrderVersion++,l=>l.findLast(e=>e.outcome==='COMMITTED').token='invented-winner']){const bad=structuredClone(run.ledger);mutate(bad);assert.throws(()=>checkStressSnapshot(seed,actual,bad));}
+});
+test('retained worker protocol cannot be substituted by counters or process exit',()=>{
+ const missing={...options,readFile:file=>file.endsWith('/held.json')?Buffer.from(JSON.stringify({...run.calibration,activeTransactions:0})):options.readFile(file)};assert.throws(()=>validateStressRun(item.build,run,missing,'java'));
+ for(const mutate of [r=>r.workers[1].ready.pid=r.workers[0].ready.pid,r=>r.samples=r.samples.filter(s=>s.phase!=='cooldown'),r=>r.probes.find(p=>p.phase==='drained').writeLock='held',r=>r.cohort[0].originalOrderVersion++]){const bad=structuredClone(run);mutate(bad);assert.throws(()=>validate(bad));}
+});
+test('retains exact lifecycle runtime packages, pending releases and local discovery boundaries',()=>{
+ const previous=JSON.parse(fs.readFileSync(path.join(root,receipt.previousBaseline.path)));for(const language of Object.keys(receipt.runtimes)){assert.deepEqual(receipt.runtimes[language].build.runtimeSource,previous.runtimes[language].build.runtimeSource);assert.equal(receipt.runtimes[language].verification.qualification,previous.runtimes[language].verification.qualification);}
+ for(const mutate of [r=>r.onlineModelTransmission=true,r=>r.freshGeneration=true,r=>r.freshOnlineEvaluation=true,r=>r.runtimes.java.verification.qualification='published-runtime',r=>r.previousBaseline.sha256='0'.repeat(64)]){const bad=structuredClone(receipt);mutate(bad);assert.throws(()=>validateStressReceipt(bad,root));}
+});
+test('every retained final SQLite database reruns the independent read-only oracle without modifying bytes',()=>{
+ const folder=fs.mkdtempSync(path.join(os.tmpdir(),'order-stress-oracle-'));try{for(const language of Object.keys(receipt.runtimes)){const database=path.join(folder,language+'.sqlite'),bytes=gunzipSync(fs.readFileSync(path.join(root,receipt.databaseFiles[language])));fs.writeFileSync(database,bytes);const result=spawnSync('python3',[path.join(root,'static/examples/order/p2-stress/check_database.py'),database,'check'],{encoding:'utf8'});assert.equal(result.status,0,result.stderr);assert.deepEqual(JSON.parse(result.stdout),receipt.runtimes[language].verification.checkpoints.at(-1).snapshot);assert.deepEqual(fs.readFileSync(database),bytes);}
+ const db=path.join(folder,'java.sqlite');const edit=spawnSync('python3',['-c','import sqlite3,sys;c=sqlite3.connect(sys.argv[1]);c.execute("UPDATE inventory_data SET available_quantity=-1");c.commit();c.close()',db]);assert.equal(edit.status,0);const bytes=fs.readFileSync(db),dirty=spawnSync('python3',[path.join(root,'static/examples/order/p2-stress/check_database.py'),db,'check']);assert.notEqual(dirty.status,0);assert.deepEqual(fs.readFileSync(db),bytes);
+ }finally{fs.rmSync(folder,{recursive:true,force:true});}
+});
+test('seven-language documentation links the stress sources and preserves School and lifecycle evidence',()=>{
+ const doc=fs.readFileSync(path.join(root,'docs/core/getting-started/order-workflow.md'),'utf8');assert(doc.includes('{#sustained-concurrency}'));assert(doc.includes('13,951'));assert(doc.includes('absence of\nall heap/RSS leaks'));assert(doc.includes('1/1 soak PASS'));for(const language of Object.keys(receipt.runtimes)){const text=fs.readFileSync(path.join(root,'docs/languages',language,'scenarios.md'),'utf8');assert(text.includes('/examples/order/p2-stress/native/'+language+'/'));assert(text.includes('/examples/order/p2-faults/'));assert(text.includes('/examples/school/advanced/'));assert(text.includes('RELEASE PENDING'));}assert.equal(stressCatalog.primingOperationsPerWorker,3);
+});
