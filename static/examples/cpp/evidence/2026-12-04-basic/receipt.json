@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "Linux x86_64 published C++ 0.2.0 basic School/Order consumers; independent from seven-runtime campaigns",
+  "models": {
+    "school": {
+      "modelSha256": "1e4f73479df0e52d97388188ecf048ef9b120fb269e369ca2bffae8a23ceda77",
+      "sourceSha256": "421eb69896f0e09403c43f6bee7e65fbc0621bd09e790b8e3130a7880269e16b",
+      "businessModelSha256": "14468b7d5bb0a6286bfff43825f96fdd78034bfcdab399dff30c2231e4c760a5",
+      "businessModelMatchesRetainedFixture": true
+    },
+    "order": {
+      "modelSha256": "3a853b6b1fd726edfe6bd34843ad0bd6441255a4e728a7a01c01aac039f24c5f",
+      "sourceSha256": "47ce0dde45ed983f02bc666d29e1a9036b6c03f6af585eb3a0644670b7645ba5",
+      "businessModelSha256": "3c20e105b97d789326de2af4385cb8504dd54eb00611175bbd531e42f6e1bbea",
+      "businessModelMatchesRetainedFixture": true
+    }
+  },
+  "commands": {
+    "evaluation": "cargo teaql --input <model-directory> --endpoint-prefix https://api.teaql.io/latest/ evaluate",
+    "generation": "cargo teaql --input <model-directory> --endpoint-prefix https://api.teaql.io/latest/ cpp-app-console --output <workspace>",
+    "dependencies": "conan install <workspace> -r teaql --build=never -pr:h <workspace>/profiles/linux-x86_64-clang23-debug -pr:b <workspace>/profiles/linux-x86_64-clang23-debug -of <workspace>/build/conan --format=json",
+    "configure": "cmake -S <workspace> -B <workspace>/build -G Ninja -DCMAKE_TOOLCHAIN_FILE=conan/conan_toolchain.cmake -DCMAKE_BUILD_TYPE=Debug -DTEAQL_RUNTIME_MODE=release",
+    "build": "cmake --build <workspace>/build --parallel 2",
+    "business": "<workspace>/build/cpp_app_console/teaql_console seed|readback <file-database>",
+    "database": "python3 [-O] check_database.py --model school|order --database <file-database> [--compare <before.json>]"
+  },
+  "checks": {
+    "school": [
+      "root/constants and repeated schema ensure",
+      "five fixture rows and sum 3300",
+      "audited real address edit",
+      "typed optimistic conflict",
+      "soft deletion and recovery",
+      "offset page and exact total",
+      "empty page total",
+      "NotLoaded projection",
+      "blank intent rejection",
+      "separate process readback and unchanged SQL snapshot",
+      "three corruptions rejected in ordinary and optimized Python"
+    ],
+    "order": [
+      "three orders and six initial children",
+      "value/NULL/empty/NotLoaded notes",
+      "per-parent Top-N across three parents",
+      "explicit graph child removal and root total/status update",
+      "typed optimistic conflict",
+      "offset and empty pages with exact totals",
+      "separate process readback and unchanged SQL snapshot",
+      "three corruptions rejected in ordinary and optimized Python"
+    ]
+  },
+  "limitations": [
+    "Not the complete advanced School oracle or Order query/isolation suite",
+    "No other OS/provider/ABI qualification",
+    "No new seven-runtime or eight-runtime combined PASS",
+    "No website deployment or runtime publication"
+  ],
+  "files": {
+    "generator-services.md": "f58da9076017131a2554666faaeed4ad670c77c5123377c082132cccceed47cf",
+    "generator-version.md": "8f9e41affb8e4df3381b5471363f7ca938dd8e0f1b08c30a25e55a45f2190394",
+    "order-business-build-v3.log": "4919ae53397094a6dc07248704713f98b85bdbddcb4484df9b395662576f5f78",
+    "order-business-build.log": "b1498c1f77fdb20486e095d6fe845a7fdba94b9c44f6c6d899f7cbe6ab94588d",
+    "order-checker-corruption.log": "5a3fa4df62e04dc1e783b7d268a1a2fe0c78edfd7b726b4a183813825c18c4cf",
+    "order-evaluation.md": "a3492d21987eaa324e244534604ee4ef75135260cf628c04d1888fa973df9fc1",
+    "order-generation.md": "ea4fb3947a800a541c4bf203148aea1335b2fd72b4ed76b4e609cf48547ce4d6",
+    "order-readback-v3.log": "1b1da74054455478e3728fe1ce0418a7cecad602892fe9dc8b4be495d51d3104",
+    "order-runtime_selection.json": "18d0fe11ac41e802035fff6f53b89cf5c2d6851b68ab9d0888534cc676dc049c",
+    "order-seed-v3.log": "7163cb839a38f07fbb97c08c4ce380aaf4d2f833c5beb5d3d8d79bd782c7c511",
+    "order-v3-database-after.json": "dc7f720eed61595f73454a6def46366a395a1082a99ac90dc00f6024a0564ee2",
+    "order-v3-database-before.json": "dc7f720eed61595f73454a6def46366a395a1082a99ac90dc00f6024a0564ee2",
+    "school-business-build-v4.log": "4919ae53397094a6dc07248704713f98b85bdbddcb4484df9b395662576f5f78",
+    "school-checker-corruption.log": "8c01f88e2a6c62dad188e7e6651226d75b2c3e4bd22854d61ec3fb656959820d",
+    "school-database-after.json": "4d0524c1fec9dc2ff2cb47d21c0c460f4e7f8ee5b9f580d4f1243975bac918a2",
+    "school-database-before.json": "4d0524c1fec9dc2ff2cb47d21c0c460f4e7f8ee5b9f580d4f1243975bac918a2",
+    "school-evaluation.md": "5f05c7e49612c1936da41ef0d221b81cfc9e0b85516a367f9a46b38253802dd7",
+    "school-generation.md": "a67bc318b7e6e80efcff6fd8fe03e52aadf94d496f26882ec930ba3f41c0333f",
+    "school-readback-v4.log": "b3fc41013e3ae15c27284d089ddd5768a1551f53ea952fe29caf890786f1785d",
+    "school-runtime_selection.json": "18d0fe11ac41e802035fff6f53b89cf5c2d6851b68ab9d0888534cc676dc049c",
+    "school-seed-blank-exception.log": "24b7696a265d6b22f0f47f7f6658c28b51f7261c9cc8f221262baeee3263db71",
+    "school-seed-failed-id-assumption.log": "549d410aee053c4e10fb5e49c83bf8eec88929bb05e2eb6dbfe7804c4db1b84a",
+    "school-seed-v4.log": "3e68b3f5569c983a0cf0ce965ac81f4a17da6b2703d61d68284f80e445233340",
+    "sources.lock.json": "90c419798807dceef9c2e10500dd2893df61dcdef8ba69f2f7f0f60f3cf9e91d",
+    "toolchain-download-cleanup.json": "2a7bb7ac2e381190c66a156af044e005d9cd106663d22748b81dcea366bbf526"
+  }
+}

@@ -25,6 +25,10 @@ against this immutable source pin; this support snapshot is a retained baseline.
 - `static/examples/secure-order-editing`: protected document editing example.
 - `static/examples/blob-attachments`: governed attachment example.
 - `static/examples/context-engineering`: compact retained evidence.
+- `static/examples/cpp`: a separate C++ 0.2.0 Linux/SQLite School and Order
+  published-package consumer cohort, handwritten applications and independent
+  database checks. Its dated basic receipt does not extend the seven-runtime
+  receipts or certify the full advanced suites.
 
 Keep existing per-example README and AGENTS instructions, dependency pins, license
 notices and release qualifications. This extraction introduces no new blanket
