@@ -1,0 +1,23 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/static/examples/order/check_database.py", line 27, in <module>
+    assert [(s["id"], s["name"], s["code"], s["display_order"], s["commerce_platform"], s["version"]) for s in statuses] == [
+AssertionError
+
+
+1 !== 0
+
+    at file:///home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-queries/verify.mjs:33:91
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.20.0

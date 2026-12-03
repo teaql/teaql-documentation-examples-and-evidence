@@ -1,0 +1,23 @@
+[1/2] Building CXX object cpp_app_console/CMakeFiles/teaql_order_queries.dir/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/queries/main.cpp.o
+FAILED: [code=1] cpp_app_console/CMakeFiles/teaql_order_queries.dir/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/queries/main.cpp.o 
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/llvm-23.1.3/bin/clang++  -I/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/workspace/cpp_lib_core/lib/include -isystem /home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/conan-release/p/teaql1a721e9f388ff/p/include -isystem /home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/conan-release/p/sqlit92c0e21f0e23b/p/include -m64 -stdlib=libstdc++ -g -std=c++20 -MD -MT cpp_app_console/CMakeFiles/teaql_order_queries.dir/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/queries/main.cpp.o -MF cpp_app_console/CMakeFiles/teaql_order_queries.dir/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/queries/main.cpp.o.d -o cpp_app_console/CMakeFiles/teaql_order_queries.dir/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/queries/main.cpp.o -c /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/queries/main.cpp
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/queries/main.cpp:115:24: error: no member named 'empty' in 'teaql::SmartList<order_workflow_service::CustomerOrder>'
+  115 |         if(complete&&p.empty()){ended=true;break;}
+      |                      ~ ^
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/queries/main.cpp:141:72: error: no matching member function for call to 'make'
+  141 |     auto& delegate=uc.make<teaql::InMemoryIdSetStore>();auto& store=uc.make<ObservedIds>(delegate);uc.set_id_set_store(uc,store);
+      |                                                                     ~~~^~~~~~~~~~~~~~~~~
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/conan-release/p/teaql1a721e9f388ff/p/include/teaql/runtime/detail/context/declarations.hpp:336:8: note: candidate template ignored: constraints not satisfied [with T = ObservedIds, Args = <teaql::InMemoryIdSetStore &>]
+  336 |     T& make(Args&&... args) const {
+      |        ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/conan-release/p/teaql1a721e9f388ff/p/include/teaql/runtime/detail/context/declarations.hpp:335:15: note: because 'ObservedIds' does not satisfy 'ArenaObject'
+  335 |     template <ArenaObject T, class... Args>
+      |               ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/conan-release/p/teaql1a721e9f388ff/p/include/teaql/runtime/detail/context/declarations.hpp:98:23: note: because 'std::uses_allocator_v<ObservedIds, std::pmr::polymorphic_allocator<ObservedIds>>' evaluated to false
+   98 | concept ArenaObject = std::uses_allocator_v<T, std::pmr::polymorphic_allocator<T>> ||
+      |                       ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/conan-release/p/teaql1a721e9f388ff/p/include/teaql/runtime/detail/context/declarations.hpp:99:23: note: and 'std::is_trivially_destructible_v<ObservedIds>' evaluated to false
+   99 |                       std::is_trivially_destructible_v<T>;
+      |                       ^
+2 errors generated.
+ninja: build stopped: subcommand failed.

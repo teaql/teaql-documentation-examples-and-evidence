@@ -1,0 +1,311 @@
+[
+  {
+    "name": "evaluate-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "evaluate",
+    "args": [
+      "cargo-teaql",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml",
+      "evaluate"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "version",
+    "args": [
+      "cargo-teaql",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "version"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-customer_order-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-customer_order",
+    "args": [
+      "cargo-teaql",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml",
+      "cpp-assist-query/customer_order"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "list-page-customer_order-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "list-page-customer_order",
+    "args": [
+      "cargo-teaql",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml",
+      "cpp-assist-list-page/customer_order"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "expression-customer_order-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "expression-customer_order",
+    "args": [
+      "cargo-teaql",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml",
+      "cpp-assist-expression/customer_order"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-order_status-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-order_status",
+    "args": [
+      "cargo-teaql",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml",
+      "cpp-assist-query/order_status"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-order_item-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-order_item",
+    "args": [
+      "cargo-teaql",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml",
+      "cpp-assist-query/order_item"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-customer_order.buyer_reference-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-customer_order.buyer_reference",
+    "args": [
+      "cargo-teaql",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml",
+      "cpp-assist-query/customer_order.buyer_reference"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-customer_order.currency_code-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-customer_order.currency_code",
+    "args": [
+      "cargo-teaql",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml",
+      "cpp-assist-query/customer_order.currency_code"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-customer_order.total_minor-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-customer_order.total_minor",
+    "args": [
+      "cargo-teaql",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml",
+      "cpp-assist-query/customer_order.total_minor"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-customer_order.order_status-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-customer_order.order_status",
+    "args": [
+      "cargo-teaql",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml",
+      "cpp-assist-query/customer_order.order_status"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-customer_order.order_item_list-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-customer_order.order_item_list",
+    "args": [
+      "cargo-teaql",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml",
+      "cpp-assist-query/customer_order.order_item_list"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-order_status.customer_order_list-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-order_status.customer_order_list",
+    "args": [
+      "cargo-teaql",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml",
+      "cpp-assist-query/order_status.customer_order_list"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-order_item.sku_code-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "query-order_item.sku_code",
+    "args": [
+      "cargo-teaql",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml",
+      "cpp-assist-query/order_item.sku_code"
+    ],
+    "exitCode": 0
+  }
+]

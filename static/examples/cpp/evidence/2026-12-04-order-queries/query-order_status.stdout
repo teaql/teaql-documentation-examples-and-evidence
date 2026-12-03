@@ -1,0 +1,36 @@
+model input: /home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml
+using https://api.teaql.io/latest/cpp-assist-query/order_status
+# order_status: query
+
+Fetch a specific `order_status` using its generated query, then execute with the same UserContext that created it. Initialize the trusted runtime and schema first.
+
+```cpp
+#include <order_workflow_service.hpp>
+#include <cstdint>
+
+namespace order_workflow_service::assist_workflows::order_status {
+inline const ::teaql::SmartList<OrderStatus>& queryById(
+    ::teaql::UserContext& user_context, std::uint64_t id) {
+    auto Q = user_context.queries<query_factory>();
+    auto request = Q.orderStatusesMinimal()
+        .withIdIs(id)
+        .comment("what: look up the requested order_status ID")
+        .purpose("why: show the caller the authorized order_status");
+    return require_value(request.executeForList(user_context).wait());
+}
+}
+```
+
+Read projected values before the owning UserContext closes. See [E reads](expression.md) and [List Page](list_page.md) for field access and paging.
+
+## Model fields
+
+[`commerce_platform`](fields/commerce_platform.md), [`id`](fields/id.md), [`name`](fields/name.md), [`code`](fields/code.md), [`display_order`](fields/display_order.md), [`version`](fields/version.md), [`customer_order_list`](fields/customer_order_list.md)
+
+See the [model index](../../ASSIST.md) for relation selection, grouping, roll-ups, facets and Context ownership.
+
+## Field-specific Query Assist
+
+Use `cpp-assist-query/<entity>.<field>` with one of the model fields.
+
+code, commerce_platform, customer_order_list, display_order, id, name, version

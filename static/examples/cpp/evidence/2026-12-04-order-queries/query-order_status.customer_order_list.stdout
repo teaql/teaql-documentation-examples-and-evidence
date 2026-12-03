@@ -1,0 +1,38 @@
+model input: /home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models/main.xml
+using https://api.teaql.io/latest/cpp-assist-query/order_status.customer_order_list
+# Field Assist: order_status.customer_order_list
+
+Use the exact generated names below. SDK setters are not a client-writable allow-list. Do not accept internal IDs, versions, Context-root assignments or readonly/generated server fields from untrusted input. Choose writable business fields explicitly. Load complete scalar state before modifying a persisted entity. E reads preserve NULL and NotLoaded without SQL.
+
+- Model relation evaluation: `evalCustomerOrderList()`; query view handle: `customerOrderListHandle()`.
+- Reverse relation: `customerOrderList()` returns SmartList<CustomerOrder>&; query `selectCustomerOrderList()`, `selectCustomerOrderListWith(CustomerOrderRequest<P>)`, `withCustomerOrderList(CustomerOrderRequest<P>)`; expression `getCustomerOrderList()`.
+
+Presence: `haveCustomerOrders()`, `haveNoCustomerOrders()`. Matching: `withCustomerOrderListMatching(child)`, `withoutCustomerOrderListMatching(child)`.
+
+Count: `countCustomerOrders()`, `countCustomerOrdersAs(alias)`, `countCustomerOrdersWith(alias, child)`. Statistics/details: `statsFromCustomerOrders(child)`, `statsFromCustomerOrdersAs(alias, child)`, `groupByCustomerOrdersWithDetails(child)`.
+
+Field statistic: `sumTotalMinorOfCustomerOrders()`, `sumTotalMinorOfCustomerOrdersAs(alias, child)`.
+
+Field statistic: `minTotalMinorOfCustomerOrders()`, `minTotalMinorOfCustomerOrdersAs(alias, child)`.
+
+Field statistic: `maxTotalMinorOfCustomerOrders()`, `maxTotalMinorOfCustomerOrdersAs(alias, child)`.
+
+Field statistic: `avgTotalMinorOfCustomerOrders()`, `avgTotalMinorOfCustomerOrdersAs(alias, child)`.
+
+Field statistic: `standardDeviationTotalMinorOfCustomerOrders()`, `standardDeviationTotalMinorOfCustomerOrdersAs(alias, child)`.
+
+Field statistic: `squareRootOfPopulationStandardDeviationTotalMinorOfCustomerOrders()`, `squareRootOfPopulationStandardDeviationTotalMinorOfCustomerOrdersAs(alias, child)`.
+
+Field statistic: `sampleVarianceTotalMinorOfCustomerOrders()`, `sampleVarianceTotalMinorOfCustomerOrdersAs(alias, child)`.
+
+Field statistic: `samplePopulationVarianceTotalMinorOfCustomerOrders()`, `samplePopulationVarianceTotalMinorOfCustomerOrdersAs(alias, child)`.
+
+Field statistic: `minCreateTimeOfCustomerOrders()`, `minCreateTimeOfCustomerOrdersAs(alias, child)`.
+
+Field statistic: `maxCreateTimeOfCustomerOrders()`, `maxCreateTimeOfCustomerOrdersAs(alias, child)`.
+
+Field statistic: `minUpdateTimeOfCustomerOrders()`, `minUpdateTimeOfCustomerOrdersAs(alias, child)`.
+
+Field statistic: `maxUpdateTimeOfCustomerOrders()`, `maxUpdateTimeOfCustomerOrdersAs(alias, child)`.
+
+[Model/action index](../../../ASSIST.md)

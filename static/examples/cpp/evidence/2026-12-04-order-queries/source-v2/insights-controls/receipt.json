@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "databaseSha256": "10580db432a8e5d7b7d345aaf9ffee706673bba2b791eacacaeb025e5dc09db1",
+  "controls": [
+    {
+      "name": "root-name",
+      "sql": "UPDATE commerce_platform_data SET name='Corrupted root' WHERE id=1",
+      "optimized": false,
+      "exitCode": 1,
+      "copySha256": "b9dc94f693755d650afea8949b24c7e356469317f5e8e24d16ff9fa0e4284968"
+    },
+    {
+      "name": "root-name",
+      "sql": "UPDATE commerce_platform_data SET name='Corrupted root' WHERE id=1",
+      "optimized": true,
+      "exitCode": 1,
+      "copySha256": "b9dc94f693755d650afea8949b24c7e356469317f5e8e24d16ff9fa0e4284968"
+    },
+    {
+      "name": "order-version",
+      "sql": "UPDATE customer_order_data SET version=2 WHERE id=1",
+      "optimized": false,
+      "exitCode": 1,
+      "copySha256": "e83e6bc930394421c026a3653c352029d28536e4e87fd6f2f5c62c9d83a55ab0"
+    },
+    {
+      "name": "order-version",
+      "sql": "UPDATE customer_order_data SET version=2 WHERE id=1",
+      "optimized": true,
+      "exitCode": 1,
+      "copySha256": "e83e6bc930394421c026a3653c352029d28536e4e87fd6f2f5c62c9d83a55ab0"
+    },
+    {
+      "name": "buyer",
+      "sql": "UPDATE customer_order_data SET buyer_reference='BUYER-FORGED' WHERE id=1",
+      "optimized": false,
+      "exitCode": 1,
+      "copySha256": "6dff6ec5cfa9a5859a4fc877338ae9adc86835edf4752be7d26c420802680a07"
+    },
+    {
+      "name": "buyer",
+      "sql": "UPDATE customer_order_data SET buyer_reference='BUYER-FORGED' WHERE id=1",
+      "optimized": true,
+      "exitCode": 1,
+      "copySha256": "6dff6ec5cfa9a5859a4fc877338ae9adc86835edf4752be7d26c420802680a07"
+    },
+    {
+      "name": "null-note",
+      "sql": "UPDATE customer_order_data SET order_note='Changed NULL' WHERE order_note IS NULL",
+      "optimized": false,
+      "exitCode": 1,
+      "copySha256": "f171b89989b45e4f36da6d75cc14e2c7a458765a754b3aa364fd50be163a95b0"
+    },
+    {
+      "name": "null-note",
+      "sql": "UPDATE customer_order_data SET order_note='Changed NULL' WHERE order_note IS NULL",
+      "optimized": true,
+      "exitCode": 1,
+      "copySha256": "f171b89989b45e4f36da6d75cc14e2c7a458765a754b3aa364fd50be163a95b0"
+    },
+    {
+      "name": "line-price",
+      "sql": "UPDATE order_item_data SET unit_price_minor=unit_price_minor+1 WHERE id=1",
+      "optimized": false,
+      "exitCode": 1,
+      "copySha256": "fc849efb568ec8c513d7ef73d61eed0dcda031d59b71ffad82fb2d287f9c0d59"
+    },
+    {
+      "name": "line-price",
+      "sql": "UPDATE order_item_data SET unit_price_minor=unit_price_minor+1 WHERE id=1",
+      "optimized": true,
+      "exitCode": 1,
+      "copySha256": "fc849efb568ec8c513d7ef73d61eed0dcda031d59b71ffad82fb2d287f9c0d59"
+    },
+    {
+      "name": "parent",
+      "sql": "UPDATE order_item_data SET customer_order=999999 WHERE id=1",
+      "optimized": false,
+      "exitCode": 1,
+      "copySha256": "00c8d88c0c26c07ffd4234ef9e8232b4fdb0037e730141bf2b16c7fc1d4356b6"
+    },
+    {
+      "name": "parent",
+      "sql": "UPDATE order_item_data SET customer_order=999999 WHERE id=1",
+      "optimized": true,
+      "exitCode": 1,
+      "copySha256": "00c8d88c0c26c07ffd4234ef9e8232b4fdb0037e730141bf2b16c7fc1d4356b6"
+    },
+    {
+      "name": "total",
+      "sql": "UPDATE customer_order_data SET total_minor=total_minor+1 WHERE id=1",
+      "optimized": false,
+      "exitCode": 1,
+      "copySha256": "6c1992cf5b9f6cd6ee9c9d2edbe292a834f7b3509c27c447c87622797e316378"
+    },
+    {
+      "name": "total",
+      "sql": "UPDATE customer_order_data SET total_minor=total_minor+1 WHERE id=1",
+      "optimized": true,
+      "exitCode": 1,
+      "copySha256": "6c1992cf5b9f6cd6ee9c9d2edbe292a834f7b3509c27c447c87622797e316378"
+    },
+    {
+      "name": "id-floor",
+      "sql": "UPDATE teaql_id_space SET current_level=current_level+1 WHERE type_name='customer_order'",
+      "optimized": false,
+      "exitCode": 1,
+      "copySha256": "a63b2138b2da7f0083b2be3d3e762345eceaab10783d070fd9079502d4402442"
+    },
+    {
+      "name": "id-floor",
+      "sql": "UPDATE teaql_id_space SET current_level=current_level+1 WHERE type_name='customer_order'",
+      "optimized": true,
+      "exitCode": 1,
+      "copySha256": "a63b2138b2da7f0083b2be3d3e762345eceaab10783d070fd9079502d4402442"
+    }
+  ]
+}

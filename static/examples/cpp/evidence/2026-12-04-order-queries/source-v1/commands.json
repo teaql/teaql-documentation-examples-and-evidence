@@ -1,0 +1,38 @@
+[
+  {
+    "name": "pages-seed",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/workspace/build-queries-source/cpp_app_console/teaql_order_queries",
+      "seed",
+      "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-queries/source-v1/pages.sqlite",
+      "/home/philip/workspace/align-teaql-cpp/static/examples/order/p2-pages/fixture.json"
+    ],
+    "environment": {
+      "TEAQL_LOG_ENDPOINT": "stdout",
+      "TEAQL_LOG_FORMAT": "json"
+    },
+    "exitCode": 0,
+    "signal": null,
+    "terminated": false,
+    "start": "2026-12-03T21:11:12.030Z",
+    "log": "source-v1/pages-seed.log",
+    "sha256": "bf26d5c6afa860f2eef889c4cc9ce2c1eda16bbd9ae487e47a051c741496d360"
+  },
+  {
+    "name": "pages-seed-sql",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/static/examples/order/check_database.py",
+      "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-queries/source-v1/pages.sqlite",
+      "seed",
+      "/home/philip/workspace/align-teaql-cpp/static/examples/order/p2-pages/fixture.json"
+    ],
+    "environment": {},
+    "exitCode": 1,
+    "signal": null,
+    "terminated": false,
+    "start": "2026-12-03T21:11:12.671Z",
+    "log": "source-v1/pages-seed-sql.log",
+    "sha256": "905425f8de543f3ff9413dcc5192fef0107d513404e4579d839fc8e812adf065"
+  }
+]
