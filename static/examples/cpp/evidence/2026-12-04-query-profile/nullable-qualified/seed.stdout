@@ -1,0 +1,165 @@
+PASS usage: teaql_scalar_types seed|readback|scalars-seed|scalars-readback FIXTURE DATABASE_PATH
+PASS known scalar phase
+{"event":"runtime.start","level":"INFO","log_name":"teaql","message":"TeaQL runtime started","runtime":"cpp","timestamp":"2026-12-03T23:55:07.358Z"}
+{"category":"AUDIT","entity":"ScalarTypeProbe","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"28"},{"field":"table_name","masked":false,"truncated":false,"value":"scalar_type_probe_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.363Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.364Z","trace_id":null}
+{"category":"AUDIT","entity":"ScalarTypeProbe","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"28"},{"field":"table_name","masked":false,"truncated":false,"value":"scalar_type_probe_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.365Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.365Z","trace_id":null}
+{"category":"AUDIT","entity":"ScalarSubtype","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"2"},{"field":"table_name","masked":false,"truncated":false,"value":"scalar_subtype_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.365Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.365Z","trace_id":null}
+{"category":"AUDIT","entity":"ScalarSubtype","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"2"},{"field":"table_name","masked":false,"truncated":false,"value":"scalar_subtype_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.365Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.365Z","trace_id":null}
+{"category":"AUDIT","entity":"TypePlatform","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"3"},{"field":"table_name","masked":false,"truncated":false,"value":"type_platform_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.365Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.365Z","trace_id":null}
+{"category":"AUDIT","entity":"TypePlatform","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"3"},{"field":"table_name","masked":false,"truncated":false,"value":"type_platform_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.366Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.366Z","trace_id":null}
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"what: locate generated Domain Root","elapsed_us":120,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"why: idempotent runtime bootstrap","result_count":0,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name FROM type_platform_data WHERE ((version > 0) AND (id = 1)) LIMIT 10000","timestamp":"2026-12-03T23:55:07.372Z","trace_chain":[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"TypePlatform"},{"detail":"what: locate generated Domain Root","kind":"Comment","name":"TypePlatform"}],"trace_path":[{"detail":"query","kind":"Operation","name":"TypePlatform"},{"detail":"","kind":"Request","name":"TypePlatform"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.372Z"}
+{"affected_rows":1,"audit_reason":"create generated Domain Root TypePlatform","category":"SQL","comment":"create generated Domain Root TypePlatform","elapsed_us":110,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":null,"result_count":null,"runtime":"cpp","sql":"-- TeaQL SAFE\nINSERT INTO type_platform_data (id, name, version) VALUES (1, 'Scalar Type Conformance', 1)","timestamp":"2026-12-03T23:55:07.377Z","trace_chain":[],"trace_path":[{"detail":"mutation","kind":"Operation","name":"TypePlatform"},{"detail":"","kind":"Entity","name":"TypePlatform"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"insert"}]}
+{"affected_rows":null,"audit_reason":"create generated Domain Root TypePlatform","category":"SQL","comment":"create generated Domain Root TypePlatform","elapsed_us":88,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"verify the persisted mutation result","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, name, version FROM type_platform_data WHERE (id = 1)","timestamp":"2026-12-03T23:55:07.377Z","trace_chain":[],"trace_path":[{"detail":"query","kind":"Operation","name":"TypePlatform"},{"detail":"","kind":"Request","name":"TypePlatform"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"affected_rows":null,"audit_reason":"create generated Domain Root TypePlatform","category":"SQL","comment":"create generated Domain Root TypePlatform","elapsed_us":88,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"runtime: load state for an audited graph mutation","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, name, version FROM type_platform_data WHERE (id = 1) LIMIT 10000","timestamp":"2026-12-03T23:55:07.378Z","trace_chain":[{"detail":"runtime: load state for an audited graph mutation","kind":"Purpose","name":"TypePlatform"},{"detail":"create generated Domain Root TypePlatform","kind":"Comment","name":"TypePlatform"}],"trace_path":[{"detail":"query","kind":"Operation","name":"TypePlatform"},{"detail":"","kind":"Request","name":"TypePlatform"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"AUDIT","entity":"TypePlatform","entity_id":1,"event":"audit.event","fields":[{"field":"id","masked":false,"truncated":false,"value":"1"},{"field":"name","masked":false,"truncated":false,"value":"Scalar Type Conformance"},{"field":"version","masked":false,"truncated":false,"value":"1"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.381Z","trace_chain":[{"detail":"create generated Domain Root TypePlatform","kind":"AuditReason","name":"TypePlatform"}]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.381Z","trace_id":null}
+PASS explicit synthetic fixture parses
+WIRE id-zero accepted=1
+PASS id-zero
+WIRE id-u64-max accepted=1
+PASS id-u64-max
+WIRE id-u64-overflow accepted=0 code=WIRE_INVALID_TYPE
+PASS id-u64-overflow
+WIRE id-safe-number accepted=1
+PASS id-safe-number
+WIRE id-unsafe-number accepted=0 code=WIRE_INVALID_TYPE
+PASS id-unsafe-number
+WIRE id-negative accepted=0 code=WIRE_INVALID_TYPE
+PASS id-negative
+WIRE id-leading-zero accepted=0 code=WIRE_INVALID_TYPE
+PASS id-leading-zero
+WIRE version-i64-min accepted=1
+PASS version-i64-min
+WIRE version-i64-max accepted=1
+PASS version-i64-max
+WIRE version-overflow accepted=0 code=WIRE_INVALID_TYPE
+PASS version-overflow
+WIRE integer-min accepted=1
+PASS integer-min
+WIRE integer-max accepted=1
+PASS integer-max
+WIRE integer-underflow accepted=0 code=WIRE_INVALID_TYPE
+PASS integer-underflow
+WIRE integer-overflow accepted=0 code=WIRE_INVALID_TYPE
+PASS integer-overflow
+WIRE integer-string accepted=0 code=WIRE_INVALID_TYPE
+PASS integer-string
+WIRE integer-fraction accepted=0 code=WIRE_INVALID_TYPE
+PASS integer-fraction
+WIRE long-max-string accepted=1
+PASS long-max-string
+WIRE long-min-string accepted=1
+PASS long-min-string
+WIRE long-unsafe-number accepted=0 code=WIRE_INVALID_TYPE
+PASS long-unsafe-number
+WIRE long-overflow accepted=0 code=WIRE_INVALID_TYPE
+PASS long-overflow
+WIRE bool-true accepted=1
+PASS bool-true
+WIRE bool-number accepted=0 code=WIRE_INVALID_TYPE
+PASS bool-number
+WIRE bool-string accepted=0 code=WIRE_INVALID_TYPE
+PASS bool-string
+WIRE decimal-exact accepted=1
+PASS decimal-exact
+WIRE decimal-coefficient-max accepted=1
+PASS decimal-coefficient-max
+WIRE decimal-coefficient-overflow accepted=0 code=WIRE_INVALID_TYPE
+PASS decimal-coefficient-overflow
+WIRE decimal-29-scale accepted=0 code=WIRE_INVALID_TYPE
+PASS decimal-29-scale
+WIRE decimal-json-number accepted=0 code=WIRE_INVALID_TYPE
+PASS decimal-json-number
+WIRE decimal-exponent-string accepted=0 code=WIRE_INVALID_TYPE
+PASS decimal-exponent-string
+WIRE float-exact accepted=1
+PASS float-exact
+WIRE float-overflow accepted=0 code=WIRE_INVALID_TYPE
+PASS float-overflow
+WIRE double-large accepted=1
+PASS double-large
+WIRE double-string accepted=0 code=WIRE_INVALID_TYPE
+PASS double-string
+WIRE date-leap accepted=1
+PASS date-leap
+WIRE date-invalid accepted=0 code=WIRE_INVALID_TYPE
+PASS date-invalid
+WIRE date-unpadded accepted=0 code=WIRE_INVALID_TYPE
+PASS date-unpadded
+WIRE time-nanos accepted=1
+PASS time-nanos
+WIRE time-range accepted=0 code=WIRE_INVALID_TYPE
+PASS time-range
+WIRE datetime-offset accepted=1
+PASS datetime-offset
+WIRE datetime-no-zone accepted=0 code=WIRE_INVALID_TYPE
+PASS datetime-no-zone
+WIRE datetime-submillis accepted=0 code=WIRE_TEMPORAL_PRECISION
+PASS datetime-submillis
+WIRE optional-null accepted=1
+PASS optional-null
+WIRE optional-empty accepted=1
+PASS optional-empty
+WIRE required-null accepted=0 code=WIRE_INVALID_TYPE
+PASS required-null
+WIRE optional-long-null accepted=1
+PASS optional-long-null
+WIRE json-nested accepted=1
+PASS json-nested
+WIRE json-null accepted=1
+PASS json-null
+WIRE unknown-field accepted=0 code=WIRE_UNKNOWN_FIELD
+PASS unknown-field
+WIRE duplicate-field accepted=0 code=WIRE_FIELD_COLLISION
+PASS duplicate-field
+WIRE nonfinite-json accepted=0 code=WIRE_INVALID_JSON
+PASS nonfinite-json
+PASS complete scalar payload decodes
+PASS complete scalar payload encodes
+PASS complete scalar JSON roundtrip preserves exact values and NULL
+ROUNDTRIP {"largeText":"line one\nline two","optionalBoolean":false,"optionalDate":null,"optionalDatetime":null,"optionalDecimal":null,"optionalDouble":null,"optionalFloat":-0.5,"optionalInteger":null,"optionalJson":null,"optionalLong":"-9223372036854775808","optionalString":null,"optionalTime":null,"requiredBoolean":true,"requiredDate":"2024-02-29","requiredDatetime":"2024-02-29T23:59:59.123Z","requiredDecimal":"12345678901234567890.12345678","requiredDouble":1.125,"requiredFloat":1.25,"requiredInteger":2147483647,"requiredJson":{"items":[true,null,3],"message":"类型 🌱"},"requiredLong":"9223372036854775807","requiredString":"TeaQL 类型 🌱","requiredTime":"23:59:59.123456789"}
+PASS Decimal retains exact coefficient and scale
+PASS time string retains nanosecond precision
+PASS signed Long extremes remain exact native values
+PASS omitted nullable Long remains NotLoaded
+PASS explicit writable-field source decodes
+{"affected_rows":1,"audit_reason":"Create synthetic scalar fixture through the explicit writable-field allow-list","category":"SQL","comment":"Create synthetic scalar fixture through the explicit writable-field allow-list","elapsed_us":315,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":null,"result_count":null,"runtime":"cpp","sql":"-- TeaQL SAFE\nINSERT INTO scalar_type_probe_data (id, required_string, optional_string, large_text, required_boolean, optional_boolean, required_integer, optional_integer, required_long, optional_long, required_decimal, optional_decimal, required_float, optional_float, required_double, optional_double, required_date, optional_date, required_time, optional_time, required_datetime, optional_datetime, create_time, update_time, required_json, optional_json, version, type_platform) VALUES (1, 'TeaQL 类型 🌱', NULL, 'line one\nline two', TRUE, FALSE, 2147483647, NULL, 9223372036854775807, -9223372036854775808, 12345678901234567890.12345678, NULL, 1.25, -0.5, 1.125, NULL, '2024-02-29', NULL, '23:59:59.123456789', NULL, 1709251199123, NULL, 1796342107394, 1796342107394, '{\"items\":[true,null,3],\"message\":\"类型 🌱\"}', NULL, 1, 1)","timestamp":"2026-12-03T23:55:07.404Z","trace_chain":[],"trace_path":[{"detail":"mutation","kind":"Operation","name":"ScalarTypeProbe"},{"detail":"","kind":"Entity","name":"ScalarTypeProbe"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"insert"}]}
+{"affected_rows":null,"audit_reason":"Create synthetic scalar fixture through the explicit writable-field allow-list","category":"SQL","comment":"Create synthetic scalar fixture through the explicit writable-field allow-list","elapsed_us":273,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"verify the persisted mutation result","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, required_string, optional_string, large_text, required_boolean, optional_boolean, required_integer, optional_integer, required_long, optional_long, required_decimal, optional_decimal, required_float, optional_float, required_double, optional_double, required_date, optional_date, required_time, optional_time, required_datetime, optional_datetime, create_time, update_time, required_json, optional_json, version, type_platform AS type_platform_id, CASE WHEN EXISTS (SELECT 1 FROM scalar_subtype_data AS __teaql_subtype WHERE __teaql_subtype.id = scalar_type_probe_data.id) THEN 'ScalarSubtype' ELSE 'ScalarTypeProbe' END AS _type_ FROM scalar_type_probe_data WHERE (id = 1)","timestamp":"2026-12-03T23:55:07.405Z","trace_chain":[],"trace_path":[{"detail":"query","kind":"Operation","name":"ScalarTypeProbe"},{"detail":"","kind":"Request","name":"ScalarTypeProbe"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"affected_rows":null,"audit_reason":"Create synthetic scalar fixture through the explicit writable-field allow-list","category":"SQL","comment":"Create synthetic scalar fixture through the explicit writable-field allow-list","elapsed_us":261,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"runtime: load state for an audited graph mutation","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, required_string, optional_string, large_text, required_boolean, optional_boolean, required_integer, optional_integer, required_long, optional_long, required_decimal, optional_decimal, required_float, optional_float, required_double, optional_double, required_date, optional_date, required_time, optional_time, required_datetime, optional_datetime, create_time, update_time, required_json, optional_json, version, type_platform AS type_platform_id, CASE WHEN EXISTS (SELECT 1 FROM scalar_subtype_data AS __teaql_subtype WHERE __teaql_subtype.id = scalar_type_probe_data.id) THEN 'ScalarSubtype' ELSE 'ScalarTypeProbe' END AS _type_ FROM scalar_type_probe_data WHERE (id = 1) LIMIT 10000","timestamp":"2026-12-03T23:55:07.407Z","trace_chain":[{"detail":"runtime: load state for an audited graph mutation","kind":"Purpose","name":"ScalarTypeProbe"},{"detail":"Create synthetic scalar fixture through the explicit writable-field allow-list","kind":"Comment","name":"ScalarTypeProbe"}],"trace_path":[{"detail":"query","kind":"Operation","name":"ScalarTypeProbe"},{"detail":"","kind":"Request","name":"ScalarTypeProbe"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"AUDIT","entity":"ScalarTypeProbe","entity_id":1,"event":"audit.event","fields":[{"field":"create_time","masked":false,"truncated":false,"value":"Timestamp(Timestamp(1796342107394))"},{"field":"id","masked":false,"truncated":false,"value":"1"},{"field":"large_text","masked":false,"truncated":false,"value":"line one\nline two"},{"field":"optional_boolean","masked":false,"truncated":false,"value":"Bool(false)"},{"field":"optional_date","masked":false,"truncated":false,"value":"Null"},{"field":"optional_datetime","masked":false,"truncated":false,"value":"Null"},{"field":"optional_decimal","masked":false,"truncated":false,"value":"Null"},{"field":"optional_double","masked":false,"truncated":false,"value":"Null"},{"field":"optional_float","masked":false,"truncated":false,"value":"F64(-0.5)"},{"field":"optional_integer","masked":false,"truncated":false,"value":"Null"},{"field":"optional_json","masked":false,"truncated":false,"value":"Null"},{"field":"optional_long","masked":false,"truncated":false,"value":"-9223372036854775808"},{"field":"optional_string","masked":false,"truncated":false,"value":"Null"},{"field":"optional_time","masked":false,"truncated":false,"value":"Null"},{"field":"required_boolean","masked":false,"truncated":false,"value":"Bool(true)"},{"field":"required_date","masked":false,"truncated":false,"value":"Date(2024-02-29)"},{"field":"required_datetime","masked":false,"truncated":false,"value":"Timestamp(Timestamp(1709251199123))"},{"field":"required_decimal","masked":false,"truncated":false,"value":"Decimal(12345678901234567890.12345678)"},{"field":"required_double","masked":false,"truncated":false,"value":"F64(1.125)"},{"field":"required_float","masked":false,"truncated":false,"value":"F64(1.25)"},{"field":"required_integer","masked":false,"truncated":false,"value":"2147483647"},{"field":"required_json","masked":false,"truncated":false,"value":"Json(Object {\"items\": Array [Bool(true), Null, Number(3)], \"message\": String(\"类型 🌱\")})"},{"field":"required_long","masked":false,"truncated":false,"value":"9223372036854775807"},{"field":"required_string","masked":false,"truncated":false,"value":"TeaQL 类型 🌱"},{"field":"required_time","masked":false,"truncated":false,"value":"23:59:59.123456789"},{"field":"type_platform","masked":false,"truncated":false,"value":"1"},{"field":"update_time","masked":false,"truncated":false,"value":"Timestamp(Timestamp(1796342107394))"},{"field":"version","masked":false,"truncated":false,"value":"1"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.412Z","trace_chain":[{"detail":"Create synthetic scalar fixture through the explicit writable-field allow-list","kind":"AuditReason","name":"ScalarTypeProbe"}]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.412Z","trace_id":null}
+{"category":"MUTATION","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.413Z"}
+PASS audited scalar create returns authoritative version one
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"Read the complete synthetic scalar fixture","elapsed_us":306,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Verify exact persisted scalar values in a separate process","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, required_string, optional_string, large_text, required_boolean, optional_boolean, required_integer, optional_integer, required_long, optional_long, required_decimal, optional_decimal, required_float, optional_float, required_double, optional_double, required_date, optional_date, required_time, optional_time, required_datetime, optional_datetime, create_time, update_time, required_json, optional_json, type_platform AS type_platform_id, CASE WHEN EXISTS (SELECT 1 FROM scalar_subtype_data AS __teaql_subtype WHERE __teaql_subtype.id = scalar_type_probe_data.id) THEN 'ScalarSubtype' ELSE 'ScalarTypeProbe' END AS _type_ FROM scalar_type_probe_data WHERE (version > 0) ORDER BY id ASC LIMIT 2","timestamp":"2026-12-03T23:55:07.415Z","trace_chain":[{"detail":"Verify exact persisted scalar values in a separate process","kind":"Purpose","name":"ScalarTypeProbe"},{"detail":"Read the complete synthetic scalar fixture","kind":"Comment","name":"ScalarTypeProbe"}],"trace_path":[{"detail":"query","kind":"Operation","name":"ScalarTypeProbe"},{"detail":"","kind":"Request","name":"ScalarTypeProbe"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.416Z"}
+PASS one persisted scalar probe
+PASS SQLite readback retains exact Decimal text value
+PASS SQLite readback retains time nanoseconds
+PASS SQLite readback retains signed Long extremes
+PASS persisted scalar record encodes with generated metadata
+PERSISTED {"_type_":"ScalarTypeProbe","createTime":"2026-12-03T23:55:07.394Z","id":"1","largeText":"line one\nline two","optionalBoolean":false,"optionalDate":null,"optionalDatetime":null,"optionalDecimal":null,"optionalDouble":null,"optionalFloat":-0.5,"optionalInteger":null,"optionalJson":null,"optionalLong":"-9223372036854775808","optionalString":null,"optionalTime":null,"requiredBoolean":true,"requiredDate":"2024-02-29","requiredDatetime":"2024-02-29T23:59:59.123Z","requiredDecimal":"12345678901234567890.12345678","requiredDouble":1.125,"requiredFloat":1.25,"requiredInteger":2147483647,"requiredJson":{"items":[true,null,3],"message":"类型 🌱"},"requiredLong":"9223372036854775807","requiredString":"TeaQL 类型 🌱","requiredTime":"23:59:59.123456789","typePlatform":"1","updateTime":"2026-12-03T23:55:07.394Z","version":"1"}
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"Probe SQLite identity parameter bounds without changing business state","elapsed_us":200,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Distinguish full-width wire representation from the provider signed binding range","result_count":0,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, required_string, optional_string, large_text, required_boolean, optional_boolean, required_integer, optional_integer, required_long, optional_long, required_decimal, optional_decimal, required_float, optional_float, required_double, optional_double, required_date, optional_date, required_time, optional_time, required_datetime, optional_datetime, create_time, update_time, required_json, optional_json, type_platform AS type_platform_id, CASE WHEN EXISTS (SELECT 1 FROM scalar_subtype_data AS __teaql_subtype WHERE __teaql_subtype.id = scalar_type_probe_data.id) THEN 'ScalarSubtype' ELSE 'ScalarTypeProbe' END AS _type_ FROM scalar_type_probe_data WHERE ((version > 0) AND (id = 9223372036854775807)) LIMIT 1","timestamp":"2026-12-03T23:55:07.419Z","trace_chain":[{"detail":"Distinguish full-width wire representation from the provider signed binding range","kind":"Purpose","name":"ScalarTypeProbe"},{"detail":"Probe SQLite identity parameter bounds without changing business state","kind":"Comment","name":"ScalarTypeProbe"}],"trace_path":[{"detail":"query","kind":"Operation","name":"ScalarTypeProbe"},{"detail":"","kind":"Request","name":"ScalarTypeProbe"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:07.419Z"}
+PASS SQLite accepts the signed maximum identity parameter
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"Probe SQLite identity parameter bounds without changing business state","elapsed_us":41,"event":"sql.failure","level":"ERROR","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"failure","purpose":"Distinguish full-width wire representation from the provider signed binding range","result_count":null,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, required_string, optional_string, large_text, required_boolean, optional_boolean, required_integer, optional_integer, required_long, optional_long, required_decimal, optional_decimal, required_float, optional_float, required_double, optional_double, required_date, optional_date, required_time, optional_time, required_datetime, optional_datetime, create_time, update_time, required_json, optional_json, type_platform AS type_platform_id, CASE WHEN EXISTS (SELECT 1 FROM scalar_subtype_data AS __teaql_subtype WHERE __teaql_subtype.id = scalar_type_probe_data.id) THEN 'ScalarSubtype' ELSE 'ScalarTypeProbe' END AS _type_ FROM scalar_type_probe_data WHERE ((version > 0) AND (id = 9223372036854775808)) LIMIT 1","timestamp":"2026-12-03T23:55:07.421Z","trace_chain":[{"detail":"Distinguish full-width wire representation from the provider signed binding range","kind":"Purpose","name":"ScalarTypeProbe"},{"detail":"Probe SQLite identity parameter bounds without changing business state","kind":"Comment","name":"ScalarTypeProbe"}],"trace_path":[{"detail":"query","kind":"Operation","name":"ScalarTypeProbe"},{"detail":"","kind":"Request","name":"ScalarTypeProbe"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","error_code":"internal","event":"operation.failure","level":"ERROR","log_name":"teaql","message":"TeaQL operation failure","outcome":"failure","runtime":"cpp","timestamp":"2026-12-03T23:55:07.422Z"}
+IDENTITY_BIND_ERROR graph write error: Transport error: rusqlite bind error: u64 value 9223372036854775808 exceeds i64 range
+PASS oversized identity retains the data-service Runtime category
+PASS generated Q preserves the nested Graph envelope for oversized identity
+PASS oversized SQLite identity retains the provider bind cause
+IDENTITY_BIND_REJECT 9223372036854775808 graph write error: Transport error: rusqlite bind error: u64 value 9223372036854775808 exceeds i64 range
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"Probe SQLite identity parameter bounds without changing business state","elapsed_us":40,"event":"sql.failure","level":"ERROR","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"failure","purpose":"Distinguish full-width wire representation from the provider signed binding range","result_count":null,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, required_string, optional_string, large_text, required_boolean, optional_boolean, required_integer, optional_integer, required_long, optional_long, required_decimal, optional_decimal, required_float, optional_float, required_double, optional_double, required_date, optional_date, required_time, optional_time, required_datetime, optional_datetime, create_time, update_time, required_json, optional_json, type_platform AS type_platform_id, CASE WHEN EXISTS (SELECT 1 FROM scalar_subtype_data AS __teaql_subtype WHERE __teaql_subtype.id = scalar_type_probe_data.id) THEN 'ScalarSubtype' ELSE 'ScalarTypeProbe' END AS _type_ FROM scalar_type_probe_data WHERE ((version > 0) AND (id = 18446744073709551615)) LIMIT 1","timestamp":"2026-12-03T23:55:07.424Z","trace_chain":[{"detail":"Distinguish full-width wire representation from the provider signed binding range","kind":"Purpose","name":"ScalarTypeProbe"},{"detail":"Probe SQLite identity parameter bounds without changing business state","kind":"Comment","name":"ScalarTypeProbe"}],"trace_path":[{"detail":"query","kind":"Operation","name":"ScalarTypeProbe"},{"detail":"","kind":"Request","name":"ScalarTypeProbe"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","error_code":"internal","event":"operation.failure","level":"ERROR","log_name":"teaql","message":"TeaQL operation failure","outcome":"failure","runtime":"cpp","timestamp":"2026-12-03T23:55:07.424Z"}
+IDENTITY_BIND_ERROR graph write error: Transport error: rusqlite bind error: u64 value 18446744073709551615 exceeds i64 range
+PASS oversized identity retains the data-service Runtime category
+PASS generated Q preserves the nested Graph envelope for oversized identity
+PASS oversized SQLite identity retains the provider bind cause
+IDENTITY_BIND_REJECT 18446744073709551615 graph write error: Transport error: rusqlite bind error: u64 value 18446744073709551615 exceeds i64 range
+SCALAR_CPP_TYPES_OK scalars-seed

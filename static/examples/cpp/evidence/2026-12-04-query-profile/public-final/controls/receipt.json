@@ -1,0 +1,346 @@
+{
+  "status": "PASS",
+  "negativeChecks": 24,
+  "databaseSha256": "97025ae53a24204fb890f88b0af2aa23508299d079e7ea8b4b5678a879af441c",
+  "controls": {
+    "name": "UPDATE school_data SET name='Changed Academy' WHERE id=1",
+    "capacity": "UPDATE school_data SET student_capacity=101 WHERE id=1",
+    "active": "UPDATE school_data SET active=0 WHERE id=1",
+    "date": "UPDATE school_data SET established_date='2020-01-02' WHERE id=1",
+    "root-reference": "UPDATE school_data SET platform=2 WHERE id=1",
+    "type-reference": "UPDATE school_data SET school_type=1002 WHERE id=1",
+    "version": "UPDATE school_data SET version=2 WHERE id=1",
+    "creation-time": "UPDATE school_data SET create_time=0 WHERE id=1",
+    "update-time": "UPDATE school_data SET update_time=create_time+1 WHERE id=1",
+    "root-url": "UPDATE platform_data SET base_url='https://changed.example.com' WHERE id=1",
+    "constant-decimal": "UPDATE school_type_data SET display_order='9' WHERE id=1001",
+    "id-floor": "UPDATE teaql_id_space SET current_level=4 WHERE type_name='school'"
+  },
+  "executions": [
+    {
+      "name": "positive",
+      "optimized": false,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/query-profile.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 0,
+      "databaseSha256": "97025ae53a24204fb890f88b0af2aa23508299d079e7ea8b4b5678a879af441c"
+    },
+    {
+      "name": "positive",
+      "optimized": true,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/query-profile.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 0,
+      "databaseSha256": "97025ae53a24204fb890f88b0af2aa23508299d079e7ea8b4b5678a879af441c"
+    },
+    {
+      "name": "name",
+      "optimized": false,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/name.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "37d45eedba79fbfd615784b5f09bd9da2fd292688fce149d9692228f3fdf2879"
+    },
+    {
+      "name": "name",
+      "optimized": true,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/name.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "37d45eedba79fbfd615784b5f09bd9da2fd292688fce149d9692228f3fdf2879"
+    },
+    {
+      "name": "capacity",
+      "optimized": false,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/capacity.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "7a4e911f7c1cc2ee83895f640d5aa7b02c7ee72d971c917f2260001b16405828"
+    },
+    {
+      "name": "capacity",
+      "optimized": true,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/capacity.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "7a4e911f7c1cc2ee83895f640d5aa7b02c7ee72d971c917f2260001b16405828"
+    },
+    {
+      "name": "active",
+      "optimized": false,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/active.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "9f5fcc96303be2111ad4d667e8d0440d63fa0f70ef85ba5ac803995e832bb4d7"
+    },
+    {
+      "name": "active",
+      "optimized": true,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/active.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "9f5fcc96303be2111ad4d667e8d0440d63fa0f70ef85ba5ac803995e832bb4d7"
+    },
+    {
+      "name": "date",
+      "optimized": false,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/date.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "4ea5fcecafc619242a793dfafd547b5a60f6c1d0596acd8c81a580f5a23c119c"
+    },
+    {
+      "name": "date",
+      "optimized": true,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/date.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "4ea5fcecafc619242a793dfafd547b5a60f6c1d0596acd8c81a580f5a23c119c"
+    },
+    {
+      "name": "root-reference",
+      "optimized": false,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/root-reference.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "75dae76716808e45e4f2774b71f8ab407097d0103258797ed0986204b25d9bb5"
+    },
+    {
+      "name": "root-reference",
+      "optimized": true,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/root-reference.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "75dae76716808e45e4f2774b71f8ab407097d0103258797ed0986204b25d9bb5"
+    },
+    {
+      "name": "type-reference",
+      "optimized": false,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/type-reference.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "665490d1f980a008fc5c953541c073efc1779901df063f6873aefaad2e62c21d"
+    },
+    {
+      "name": "type-reference",
+      "optimized": true,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/type-reference.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "665490d1f980a008fc5c953541c073efc1779901df063f6873aefaad2e62c21d"
+    },
+    {
+      "name": "version",
+      "optimized": false,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/version.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "a9412026938b537d77e436a32812ac6b18ba09b27dd33f821bd533b82afdc25d"
+    },
+    {
+      "name": "version",
+      "optimized": true,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/version.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "a9412026938b537d77e436a32812ac6b18ba09b27dd33f821bd533b82afdc25d"
+    },
+    {
+      "name": "creation-time",
+      "optimized": false,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/creation-time.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "eee5cd58fb9310c735846f48b4bb3ccc18d7f239031f6f520b554fb3ae64396a"
+    },
+    {
+      "name": "creation-time",
+      "optimized": true,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/creation-time.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "eee5cd58fb9310c735846f48b4bb3ccc18d7f239031f6f520b554fb3ae64396a"
+    },
+    {
+      "name": "update-time",
+      "optimized": false,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/update-time.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "27883a9af94c3aeb331f2bfda662091a3bf296d95f86add685962281de11c7d6"
+    },
+    {
+      "name": "update-time",
+      "optimized": true,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/update-time.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "27883a9af94c3aeb331f2bfda662091a3bf296d95f86add685962281de11c7d6"
+    },
+    {
+      "name": "root-url",
+      "optimized": false,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/root-url.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "d41cf6b29b2f67d0d5c3b73f7ed13d8e7ff27519b5731fa0cb66368bcc8f3a83"
+    },
+    {
+      "name": "root-url",
+      "optimized": true,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/root-url.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "d41cf6b29b2f67d0d5c3b73f7ed13d8e7ff27519b5731fa0cb66368bcc8f3a83"
+    },
+    {
+      "name": "constant-decimal",
+      "optimized": false,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/constant-decimal.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "c9533f090017b26f42306c8732704a246dc2d28c910395c31493ab7ba72fc815"
+    },
+    {
+      "name": "constant-decimal",
+      "optimized": true,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/constant-decimal.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "c9533f090017b26f42306c8732704a246dc2d28c910395c31493ab7ba72fc815"
+    },
+    {
+      "name": "id-floor",
+      "optimized": false,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/id-floor.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "c3a35cc415544ce8f41f87f7edd3f1e7b22cdb32b0ac48c43dbc8a17af5b63ae"
+    },
+    {
+      "name": "id-floor",
+      "optimized": true,
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/public-final/controls/id-floor.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/fixture.json"
+      ],
+      "exitCode": 1,
+      "databaseSha256": "c3a35cc415544ce8f41f87f7edd3f1e7b22cdb32b0ac48c43dbc8a17af5b63ae"
+    }
+  ]
+}

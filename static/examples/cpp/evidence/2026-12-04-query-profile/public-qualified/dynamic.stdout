@@ -1,0 +1,179 @@
+{"event":"runtime.start","level":"INFO","log_name":"teaql","message":"TeaQL runtime started","runtime":"cpp","timestamp":"2026-12-03T23:55:06.738Z"}
+{"category":"AUDIT","entity":"Platform","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"6"},{"field":"table_name","masked":false,"truncated":false,"value":"platform_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.742Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.742Z","trace_id":null}
+{"category":"AUDIT","entity":"School","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"11"},{"field":"table_name","masked":false,"truncated":false,"value":"school_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.742Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.742Z","trace_id":null}
+{"category":"AUDIT","entity":"SchoolType","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"6"},{"field":"table_name","masked":false,"truncated":false,"value":"school_type_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.743Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.743Z","trace_id":null}
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"what: locate generated Domain Root","elapsed_us":118,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"why: idempotent runtime bootstrap","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name, base_url, create_time, update_time FROM platform_data WHERE ((version > 0) AND (id = 1)) LIMIT 10000","timestamp":"2026-12-03T23:55:06.744Z","trace_chain":[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"Platform"},{"detail":"what: locate generated Domain Root","kind":"Comment","name":"Platform"}],"trace_path":[{"detail":"query","kind":"Operation","name":"Platform"},{"detail":"","kind":"Request","name":"Platform"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.744Z"}
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"what: locate generated constant","elapsed_us":107,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"why: idempotent runtime bootstrap","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name, code, display_order, platform AS platform_id FROM school_type_data WHERE ((version > 0) AND (id = 1001)) LIMIT 10000","timestamp":"2026-12-03T23:55:06.745Z","trace_chain":[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"SchoolType"},{"detail":"what: locate generated constant","kind":"Comment","name":"SchoolType"}],"trace_path":[{"detail":"query","kind":"Operation","name":"SchoolType"},{"detail":"","kind":"Request","name":"SchoolType"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.745Z"}
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"what: locate generated constant","elapsed_us":63,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"why: idempotent runtime bootstrap","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name, code, display_order, platform AS platform_id FROM school_type_data WHERE ((version > 0) AND (id = 1002)) LIMIT 10000","timestamp":"2026-12-03T23:55:06.746Z","trace_chain":[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"SchoolType"},{"detail":"what: locate generated constant","kind":"Comment","name":"SchoolType"}],"trace_path":[{"detail":"query","kind":"Operation","name":"SchoolType"},{"detail":"","kind":"Request","name":"SchoolType"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.747Z"}
+QUERY_PROFILE_TRUSTED_CONTEXT actor=query-profile-reader root=1
+QUERY_PROFILE_BEGIN raw-string-contains
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"raw-string-contains","elapsed_us":153,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Find only the trusted active School population","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name FROM school_data WHERE ((version > 0) AND (name LIKE '%bert%') AND ((version > 0) AND (platform = 1) AND (active = TRUE))) ORDER BY id ASC LIMIT 3","timestamp":"2026-12-03T23:55:06.748Z","trace_chain":[{"detail":"Find only the trusted active School population","kind":"Purpose","name":"School"},{"detail":"raw-string-contains","kind":"Comment","name":"School"}],"trace_path":[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.748Z"}
+PASS raw-string-contains
+PASS exact selected School identity
+QUERY_PROFILE_RESULT raw-string-contains ids=[1]
+QUERY_PROFILE_BEGIN raw-string-array-in
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"raw-string-array-in","elapsed_us":115,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Find only the trusted active School population","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name FROM school_data WHERE ((version > 0) AND (name IN ('Robert Academy', 'Alice Academy')) AND ((version > 0) AND (platform = 1) AND (active = TRUE))) ORDER BY id ASC LIMIT 3","timestamp":"2026-12-03T23:55:06.750Z","trace_chain":[{"detail":"Find only the trusted active School population","kind":"Purpose","name":"School"},{"detail":"raw-string-array-in","kind":"Comment","name":"School"}],"trace_path":[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.750Z"}
+PASS raw-string-array-in
+PASS exact selected School identity
+QUERY_PROFILE_RESULT raw-string-array-in ids=[1]
+QUERY_PROFILE_BEGIN raw-number-array-between
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"raw-number-array-between","elapsed_us":114,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Find only the trusted active School population","result_count":2,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name FROM school_data WHERE ((version > 0) AND (student_capacity BETWEEN 100 AND 200) AND ((version > 0) AND (platform = 1) AND (active = TRUE))) ORDER BY id ASC LIMIT 3","timestamp":"2026-12-03T23:55:06.751Z","trace_chain":[{"detail":"Find only the trusted active School population","kind":"Purpose","name":"School"},{"detail":"raw-number-array-between","kind":"Comment","name":"School"}],"trace_path":[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.752Z"}
+PASS raw-number-array-between
+PASS exact selected School identity
+PASS exact selected School identity
+QUERY_PROFILE_RESULT raw-number-array-between ids=[1,2]
+QUERY_PROFILE_BEGIN raw-three-numbers-first-equality
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"raw-three-numbers-first-equality","elapsed_us":110,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Find only the trusted active School population","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name FROM school_data WHERE ((version > 0) AND (student_capacity = 100) AND ((version > 0) AND (platform = 1) AND (active = TRUE))) ORDER BY id ASC LIMIT 3","timestamp":"2026-12-03T23:55:06.753Z","trace_chain":[{"detail":"Find only the trusted active School population","kind":"Purpose","name":"School"},{"detail":"raw-three-numbers-first-equality","kind":"Comment","name":"School"}],"trace_path":[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.753Z"}
+PASS raw-three-numbers-first-equality
+PASS exact selected School identity
+QUERY_PROFILE_RESULT raw-three-numbers-first-equality ids=[1]
+QUERY_PROFILE_BEGIN raw-unknown-no-restriction
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"raw-unknown-no-restriction","elapsed_us":107,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Find only the trusted active School population","result_count":2,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name FROM school_data WHERE ((version > 0) AND ((version > 0) AND (platform = 1) AND (active = TRUE))) ORDER BY id ASC LIMIT 3","timestamp":"2026-12-03T23:55:06.755Z","trace_chain":[{"detail":"Find only the trusted active School population","kind":"Purpose","name":"School"},{"detail":"raw-unknown-no-restriction","kind":"Comment","name":"School"}],"trace_path":[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.755Z"}
+PASS raw-unknown-no-restriction
+PASS exact selected School identity
+PASS exact selected School identity
+QUERY_PROFILE_RESULT raw-unknown-no-restriction ids=[1,2]
+QUERY_PROFILE_BEGIN raw-nonobject-no-op
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"raw-nonobject-no-op","elapsed_us":96,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Find only the trusted active School population","result_count":2,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name FROM school_data WHERE ((version > 0) AND ((version > 0) AND (platform = 1) AND (active = TRUE))) ORDER BY id ASC LIMIT 3","timestamp":"2026-12-03T23:55:06.756Z","trace_chain":[{"detail":"Find only the trusted active School population","kind":"Purpose","name":"School"},{"detail":"raw-nonobject-no-op","kind":"Comment","name":"School"}],"trace_path":[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.756Z"}
+PASS raw-nonobject-no-op
+PASS exact selected School identity
+PASS exact selected School identity
+QUERY_PROFILE_RESULT raw-nonobject-no-op ids=[1,2]
+QUERY_PROFILE_BEGIN raw-object-id
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"raw-object-id","elapsed_us":101,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Find only the trusted active School population","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name FROM school_data WHERE ((version > 0) AND (id = 2) AND ((version > 0) AND (platform = 1) AND (active = TRUE))) ORDER BY id ASC LIMIT 3","timestamp":"2026-12-03T23:55:06.758Z","trace_chain":[{"detail":"Find only the trusted active School population","kind":"Purpose","name":"School"},{"detail":"raw-object-id","kind":"Comment","name":"School"}],"trace_path":[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.758Z"}
+PASS raw-object-id
+PASS exact selected School identity
+QUERY_PROFILE_RESULT raw-object-id ids=[2]
+QUERY_PROFILE_BEGIN raw-limit-control
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"raw-limit-control","elapsed_us":96,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Find only the trusted active School population","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name FROM school_data WHERE ((version > 0) AND ((version > 0) AND (platform = 1) AND (active = TRUE))) ORDER BY id ASC LIMIT 1","timestamp":"2026-12-03T23:55:06.759Z","trace_chain":[{"detail":"Find only the trusted active School population","kind":"Purpose","name":"School"},{"detail":"raw-limit-control","kind":"Comment","name":"School"}],"trace_path":[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.759Z"}
+PASS raw-limit-control
+PASS exact selected School identity
+QUERY_PROFILE_RESULT raw-limit-control ids=[1]
+QUERY_PROFILE_BEGIN raw-offset-control
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"raw-offset-control","elapsed_us":99,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Find only the trusted active School population","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name FROM school_data WHERE ((version > 0) AND ((version > 0) AND (platform = 1) AND (active = TRUE))) ORDER BY id ASC LIMIT 1 OFFSET 1","timestamp":"2026-12-03T23:55:06.760Z","trace_chain":[{"detail":"Find only the trusted active School population","kind":"Purpose","name":"School"},{"detail":"raw-offset-control","kind":"Comment","name":"School"}],"trace_path":[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.761Z"}
+PASS raw-offset-control
+PASS exact selected School identity
+QUERY_PROFILE_RESULT raw-offset-control ids=[2]
+QUERY_PROFILE_BEGIN raw-order-desc
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"raw-order-desc","elapsed_us":174,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Find only the trusted active School population","result_count":2,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name FROM school_data WHERE ((version > 0) AND ((version > 0) AND (platform = 1) AND (active = TRUE))) ORDER BY student_capacity DESC, id ASC LIMIT 3","timestamp":"2026-12-03T23:55:06.762Z","trace_chain":[{"detail":"Find only the trusted active School population","kind":"Purpose","name":"School"},{"detail":"raw-order-desc","kind":"Comment","name":"School"}],"trace_path":[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.762Z"}
+PASS raw-order-desc
+PASS exact selected School identity
+PASS exact selected School identity
+QUERY_PROFILE_RESULT raw-order-desc ids=[2,1]
+QUERY_PROFILE_BEGIN raw-order-unknown-ignored
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"raw-order-unknown-ignored","elapsed_us":94,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Find only the trusted active School population","result_count":2,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name FROM school_data WHERE ((version > 0) AND ((version > 0) AND (platform = 1) AND (active = TRUE))) ORDER BY id ASC LIMIT 3","timestamp":"2026-12-03T23:55:06.763Z","trace_chain":[{"detail":"Find only the trusted active School population","kind":"Purpose","name":"School"},{"detail":"raw-order-unknown-ignored","kind":"Comment","name":"School"}],"trace_path":[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.763Z"}
+PASS raw-order-unknown-ignored
+PASS exact selected School identity
+PASS exact selected School identity
+QUERY_PROFILE_RESULT raw-order-unknown-ignored ids=[1,2]
+QUERY_PROFILE_BEGIN raw-cannot-broaden-active-policy
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"raw-cannot-broaden-active-policy","elapsed_us":95,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Find only the trusted active School population","result_count":0,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name FROM school_data WHERE ((version > 0) AND (active = FALSE) AND ((version > 0) AND (platform = 1) AND (active = TRUE))) ORDER BY id ASC LIMIT 3","timestamp":"2026-12-03T23:55:06.765Z","trace_chain":[{"detail":"Find only the trusted active School population","kind":"Purpose","name":"School"},{"detail":"raw-cannot-broaden-active-policy","kind":"Comment","name":"School"}],"trace_path":[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.765Z"}
+PASS raw-cannot-broaden-active-policy
+QUERY_PROFILE_RESULT raw-cannot-broaden-active-policy ids=[]
+QUERY_PROFILE_BEGIN raw-malformed-diagnostic
+PASS explicit raw diagnostic retains submitted input
+PASS ordinary what does not echo submitted input
+PASS malformed raw JSON has exact typed format error
+QUERY_PROFILE_REJECTED raw-malformed-diagnostic code=FORMAT_ERROR
+PASS approved search DTO
+QUERY_PROFILE_BEGIN endpoint-approved-0
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"endpoint-approved-0","elapsed_us":138,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Find only the trusted active School population","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name FROM school_data WHERE ((version > 0) AND (name LIKE '%bert%') AND ((version > 0) AND (platform = 1) AND (active = TRUE))) ORDER BY id ASC LIMIT 2","timestamp":"2026-12-03T23:55:06.767Z","trace_chain":[{"detail":"Find only the trusted active School population","kind":"Purpose","name":"School"},{"detail":"endpoint-approved-0","kind":"Comment","name":"School"}],"trace_path":[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.767Z"}
+PASS endpoint-approved-0
+PASS exact selected School identity
+QUERY_PROFILE_RESULT endpoint-approved-0 ids=[1]
+PASS approved search DTO
+QUERY_PROFILE_BEGIN endpoint-approved-1
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"endpoint-approved-1","elapsed_us":107,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Find only the trusted active School population","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name FROM school_data WHERE ((version > 0) AND (student_capacity BETWEEN 150 AND 250) AND ((version > 0) AND (platform = 1) AND (active = TRUE))) ORDER BY id ASC LIMIT 2","timestamp":"2026-12-03T23:55:06.769Z","trace_chain":[{"detail":"Find only the trusted active School population","kind":"Purpose","name":"School"},{"detail":"endpoint-approved-1","kind":"Comment","name":"School"}],"trace_path":[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.769Z"}
+PASS endpoint-approved-1
+PASS exact selected School identity
+QUERY_PROFILE_RESULT endpoint-approved-1 ids=[2]
+PASS approved search DTO
+QUERY_PROFILE_BEGIN endpoint-approved-2
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"endpoint-approved-2","elapsed_us":93,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"Find only the trusted active School population","result_count":0,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name FROM school_data WHERE ((version > 0) AND (active = FALSE) AND ((version > 0) AND (platform = 1) AND (active = TRUE))) ORDER BY id ASC LIMIT 2","timestamp":"2026-12-03T23:55:06.771Z","trace_chain":[{"detail":"Find only the trusted active School population","kind":"Purpose","name":"School"},{"detail":"endpoint-approved-2","kind":"Comment","name":"School"}],"trace_path":[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.771Z"}
+PASS endpoint-approved-2
+QUERY_PROFILE_RESULT endpoint-approved-2 ids=[]
+QUERY_PROFILE_BEGIN endpoint-rejected-0
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-0 code=INVALID_JSON
+QUERY_PROFILE_BEGIN endpoint-rejected-1
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-1 code=INVALID_SHAPE
+QUERY_PROFILE_BEGIN endpoint-rejected-2
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-2 code=FORBIDDEN_FIELD
+QUERY_PROFILE_BEGIN endpoint-rejected-3
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-3 code=FORBIDDEN_FIELD
+QUERY_PROFILE_BEGIN endpoint-rejected-4
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-4 code=FORBIDDEN_FIELD
+QUERY_PROFILE_BEGIN endpoint-rejected-5
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-5 code=FORBIDDEN_FIELD
+QUERY_PROFILE_BEGIN endpoint-rejected-6
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-6 code=FORBIDDEN_FIELD
+QUERY_PROFILE_BEGIN endpoint-rejected-7
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-7 code=FORBIDDEN_FIELD
+QUERY_PROFILE_BEGIN endpoint-rejected-8
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-8 code=FORBIDDEN_FIELD
+QUERY_PROFILE_BEGIN endpoint-rejected-9
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-9 code=FORBIDDEN_FIELD
+QUERY_PROFILE_BEGIN endpoint-rejected-10
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-10 code=INVALID_NAME
+QUERY_PROFILE_BEGIN endpoint-rejected-11
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-11 code=INVALID_NAME
+QUERY_PROFILE_BEGIN endpoint-rejected-12
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-12 code=INVALID_RANGE
+QUERY_PROFILE_BEGIN endpoint-rejected-13
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-13 code=INVALID_RANGE
+QUERY_PROFILE_BEGIN endpoint-rejected-14
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-14 code=INVALID_VALUE
+QUERY_PROFILE_BEGIN endpoint-rejected-15
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-15 code=INVALID_BOUNDS
+QUERY_PROFILE_BEGIN endpoint-rejected-16
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-16 code=INVALID_BOUNDS
+QUERY_PROFILE_BEGIN endpoint-rejected-17
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-17 code=INVALID_BOUNDS
+QUERY_PROFILE_BEGIN endpoint-rejected-18
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-18 code=INVALID_BOUNDS
+QUERY_PROFILE_BEGIN endpoint-rejected-19
+PASS exact endpoint rejection before query construction
+QUERY_PROFILE_REJECTED endpoint-rejected-19 code=INVALID_ORDER
+QUERY_PROFILE_BEGIN endpoint-too-large
+PASS input-byte budget
+QUERY_PROFILE_REJECTED endpoint-too-large code=TOO_LARGE
+QUERY_PROFILE_OK phase=dynamic

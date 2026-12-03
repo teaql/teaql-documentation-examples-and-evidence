@@ -1,0 +1,48 @@
+[
+  {
+    "name": "cpp-assist-stream-school-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "cpp-assist-stream-school",
+    "args": [
+      "cargo-teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/models/main.xml",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-assist-stream/school"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "cpp-assist-list-page-school-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "cpp-assist-list-page-school",
+    "args": [
+      "cargo-teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/models/main.xml",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-assist-list-page/school"
+    ],
+    "exitCode": 0
+  }
+]

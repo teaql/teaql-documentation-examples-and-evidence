@@ -1,0 +1,123 @@
+2026-12-03T23:33:29.286Z [TeaQL][teaql][INFO] runtime.start runtime=cpp
+  TeaQL runtime started
+2026-12-03T23:33:29.290Z [TeaQL][teaql][INFO] audit.event runtime=cpp
+  TeaQL audit event
+  category="AUDIT"
+  entity="Platform"
+  entity_id=null
+  fields=[{"field":"field_count","masked":false,"truncated":false,"value":"6"},{"field":"table_name","masked":false,"truncated":false,"value":"platform_data"}]
+  outcome="success"
+  trace_chain=[]
+2026-12-03T23:33:29.290Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="AUDIT"
+  error_code=null
+  outcome="success"
+  trace_id=null
+2026-12-03T23:33:29.291Z [TeaQL][teaql][INFO] audit.event runtime=cpp
+  TeaQL audit event
+  category="AUDIT"
+  entity="School"
+  entity_id=null
+  fields=[{"field":"field_count","masked":false,"truncated":false,"value":"11"},{"field":"table_name","masked":false,"truncated":false,"value":"school_data"}]
+  outcome="success"
+  trace_chain=[]
+2026-12-03T23:33:29.291Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="AUDIT"
+  error_code=null
+  outcome="success"
+  trace_id=null
+2026-12-03T23:33:29.291Z [TeaQL][teaql][INFO] audit.event runtime=cpp
+  TeaQL audit event
+  category="AUDIT"
+  entity="SchoolType"
+  entity_id=null
+  fields=[{"field":"field_count","masked":false,"truncated":false,"value":"6"},{"field":"table_name","masked":false,"truncated":false,"value":"school_type_data"}]
+  outcome="success"
+  trace_chain=[]
+2026-12-03T23:33:29.291Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="AUDIT"
+  error_code=null
+  outcome="success"
+  trace_id=null
+2026-12-03T23:33:29.292Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="what: locate generated Domain Root"
+  elapsed_us=121
+  omission_reason=null
+  outcome="success"
+  purpose="why: idempotent runtime bootstrap"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT id, version, name, base_url, create_time, update_time FROM platform_data WHERE ((version > 0) AND (id = 1)) LIMIT 10000
+  trace_chain=[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"Platform"},{"detail":"what: locate generated Domain Root","kind":"Comment","name":"Platform"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"Platform"},{"detail":"","kind":"Request","name":"Platform"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-03T23:33:29.293Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="QUERY"
+  outcome="success"
+2026-12-03T23:33:29.294Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="what: locate generated constant"
+  elapsed_us=155
+  omission_reason=null
+  outcome="success"
+  purpose="why: idempotent runtime bootstrap"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT id, version, name, code, display_order, platform AS platform_id FROM school_type_data WHERE ((version > 0) AND (id = 1001)) LIMIT 10000
+  trace_chain=[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"SchoolType"},{"detail":"what: locate generated constant","kind":"Comment","name":"SchoolType"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"SchoolType"},{"detail":"","kind":"Request","name":"SchoolType"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-03T23:33:29.294Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="QUERY"
+  outcome="success"
+2026-12-03T23:33:29.295Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="what: locate generated constant"
+  elapsed_us=65
+  omission_reason=null
+  outcome="success"
+  purpose="why: idempotent runtime bootstrap"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT id, version, name, code, display_order, platform AS platform_id FROM school_type_data WHERE ((version > 0) AND (id = 1002)) LIMIT 10000
+  trace_chain=[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"SchoolType"},{"detail":"what: locate generated constant","kind":"Comment","name":"SchoolType"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"SchoolType"},{"detail":"","kind":"Request","name":"SchoolType"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-03T23:33:29.295Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="QUERY"
+  outcome="success"
+QUERY_PROFILE_TRUSTED_CONTEXT actor=query-profile-reader root=1
+QUERY_PROFILE_BEGIN normalized-core-envelope
+PASS core envelope retains valid siblings and drops whole incompatible clauses
+PASS stable dynamic warning code
+PASS stable dynamic warning code
+PASS stable dynamic warning code
+PASS stable dynamic warning code
+PASS structured warning retains path and omits supplied value
+PASS invalid core envelope remains fatal without partial warnings
+PASS invalid core envelope remains fatal without partial warnings
+PASS invalid core envelope remains fatal without partial warnings
+PASS invalid core envelope remains fatal without partial warnings
+PASS invalid core envelope remains fatal without partial warnings
+PASS invalid core envelope remains fatal without partial warnings
+QUERY_PROFILE_RESULT normalized-core-envelope warnings=4 fatalControls=6
+QUERY_PROFILE_BEGIN normalized-default-log-privacy
+PASS returned core warning keeps the untrusted path for repair
+QUERY_PROFILE_RESULT normalized-default-log-privacy returnedPath=true
+QUERY_PROFILE_OK phase=normalized

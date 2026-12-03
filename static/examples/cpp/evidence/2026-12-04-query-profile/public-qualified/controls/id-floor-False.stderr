@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py", line 80, in <module>
+    print(json.dumps(snapshot(database, json.loads(fixture.read_text())), sort_keys=True))
+                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py", line 69, in snapshot
+    require(state['idFloors'] == [dict(type_name=name, current_level=floor) for name, floor in
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 sorted({'platform': 1, 'school_type': 1002, 'school': 3}.items())],
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'exact per-entity ID floors')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_database.py", line 12, in require
+    raise RuntimeError(message)
+RuntimeError: exact per-entity ID floors

@@ -1,0 +1,117 @@
+[
+  {
+    "name": "evaluate-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/nullable-query/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "evaluate",
+    "args": [
+      "cargo-teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/nullable-query/models/main.xml",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "evaluate"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "cpp-assist-query-scalar_type_probe-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/nullable-query/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "cpp-assist-query-scalar_type_probe",
+    "args": [
+      "cargo-teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/nullable-query/models/main.xml",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-assist-query/scalar_type_probe"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "cpp-assist-write-scalar_type_probe-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/nullable-query/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "cpp-assist-write-scalar_type_probe",
+    "args": [
+      "cargo-teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/nullable-query/models/main.xml",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-assist-write/scalar_type_probe"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "cpp-assist-query-scalar_type_probe.optional_boolean-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/nullable-query/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "cpp-assist-query-scalar_type_probe.optional_boolean",
+    "args": [
+      "cargo-teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/nullable-query/models/main.xml",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-assist-query/scalar_type_probe.optional_boolean"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "cpp-assist-query-scalar_type_probe.optional_string-provenance",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/nullable-query/models/main.xml"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "cpp-assist-query-scalar_type_probe.optional_string",
+    "args": [
+      "cargo-teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/nullable-query/models/main.xml",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-assist-query/scalar_type_probe.optional_string"
+    ],
+    "exitCode": 0
+  }
+]

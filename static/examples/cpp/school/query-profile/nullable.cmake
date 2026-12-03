@@ -1,0 +1,2 @@
+add_executable(teaql_nullable_queries "${CMAKE_CURRENT_LIST_DIR}/nullable.cpp")
+target_link_libraries(teaql_nullable_queries PRIVATE scalar_type_conformance_service)

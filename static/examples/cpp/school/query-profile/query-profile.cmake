@@ -1,0 +1,2 @@
+add_executable(teaql_school_query_profile "${CMAKE_CURRENT_LIST_DIR}/main.cpp")
+target_link_libraries(teaql_school_query_profile PRIVATE school_management_service)

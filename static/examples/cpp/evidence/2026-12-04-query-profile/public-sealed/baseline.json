@@ -1,0 +1,85 @@
+{
+  "platforms": [
+    {
+      "id": 1,
+      "name": "Campus Learning Platform",
+      "base_url": "https://campus.example.com",
+      "create_time": 1796342017541,
+      "update_time": 1796342017541,
+      "version": 1
+    }
+  ],
+  "types": [
+    {
+      "id": 1001,
+      "name": "Primary",
+      "code": "PRIMARY",
+      "display_order": "1",
+      "version": 1,
+      "platform": 1
+    },
+    {
+      "id": 1002,
+      "name": "Secondary",
+      "code": "SECONDARY",
+      "display_order": "2",
+      "version": 1,
+      "platform": 1
+    }
+  ],
+  "schools": [
+    {
+      "id": 1,
+      "name": "Robert Academy",
+      "address": "12 River Road, Springfield",
+      "established_date": "2020-01-01",
+      "student_capacity": 100,
+      "active": 1,
+      "create_time": 1796342017679,
+      "update_time": 1796342017679,
+      "version": 1,
+      "platform": 1,
+      "school_type": 1001
+    },
+    {
+      "id": 2,
+      "name": "Rupert Academy",
+      "address": "12 River Road, Springfield",
+      "established_date": "2020-01-01",
+      "student_capacity": 200,
+      "active": 1,
+      "create_time": 1796342017710,
+      "update_time": 1796342017710,
+      "version": 1,
+      "platform": 1,
+      "school_type": 1001
+    },
+    {
+      "id": 3,
+      "name": "Alice Academy",
+      "address": "12 River Road, Springfield",
+      "established_date": "2020-01-01",
+      "student_capacity": 300,
+      "active": 0,
+      "create_time": 1796342017735,
+      "update_time": 1796342017735,
+      "version": 1,
+      "platform": 1,
+      "school_type": 1001
+    }
+  ],
+  "idFloors": [
+    {
+      "type_name": "platform",
+      "current_level": 1
+    },
+    {
+      "type_name": "school",
+      "current_level": 3
+    },
+    {
+      "type_name": "school_type",
+      "current_level": 1002
+    }
+  ]
+}

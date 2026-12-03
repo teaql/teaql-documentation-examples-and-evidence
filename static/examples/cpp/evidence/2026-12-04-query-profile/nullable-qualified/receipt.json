@@ -1,0 +1,358 @@
+{
+  "status": "PASS",
+  "phases": [
+    {
+      "phase": "observe",
+      "state": "initial",
+      "beforeSha256": "4443efcf50d9449c9bbdf4ebd295a25ca0c95c595bcdb6a366620d0c610411bb",
+      "afterSha256": "4443efcf50d9449c9bbdf4ebd295a25ca0c95c595bcdb6a366620d0c610411bb",
+      "status": "PASS"
+    },
+    {
+      "phase": "to-null",
+      "state": "null",
+      "beforeSha256": "4443efcf50d9449c9bbdf4ebd295a25ca0c95c595bcdb6a366620d0c610411bb",
+      "afterSha256": "1a946982a4f9bd405e1942221ea6856276d3690b1c4071546d992fe0a5774190",
+      "status": "PASS"
+    },
+    {
+      "phase": "read-null",
+      "state": "null",
+      "beforeSha256": "1a946982a4f9bd405e1942221ea6856276d3690b1c4071546d992fe0a5774190",
+      "afterSha256": "1a946982a4f9bd405e1942221ea6856276d3690b1c4071546d992fe0a5774190",
+      "status": "PASS"
+    },
+    {
+      "phase": "to-known",
+      "state": "known",
+      "beforeSha256": "1a946982a4f9bd405e1942221ea6856276d3690b1c4071546d992fe0a5774190",
+      "afterSha256": "4fa7c3bd87ffa640538140acbd9a8aadc3ad9cc317bfa217683241724d45b422",
+      "status": "PASS"
+    },
+    {
+      "phase": "read-known",
+      "state": "known",
+      "beforeSha256": "4fa7c3bd87ffa640538140acbd9a8aadc3ad9cc317bfa217683241724d45b422",
+      "afterSha256": "4fa7c3bd87ffa640538140acbd9a8aadc3ad9cc317bfa217683241724d45b422",
+      "status": "PASS"
+    }
+  ],
+  "commands": [
+    {
+      "name": "seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/type-probe/complete/workspace/build/cpp_app_console/teaql_scalar_types",
+        "scalars-seed",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/types/fixture.json",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/nullable.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "c5fd0bbb58dc3203126b359a1bf13cd2e42aed0694ae079c6c7e295bce4269bc",
+      "stderrSha256": "819da5995752179385a6115433c6c38959f1b8ad96cbc435e48e4b7fc6831e20"
+    },
+    {
+      "name": "observe",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/type-probe/complete/workspace/build/cpp_app_console/teaql_nullable_queries",
+        "observe",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/nullable.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "231db49f22acd9dc75dccec10af392d50de9b23f56a2d48bef35e06e40e3a2a9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "observe-sql-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_nullable.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/nullable.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/baseline.json",
+        "initial"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "d5c9f2bf263fca6b57f3ce07d77c32c630c2c2e7a442c0b851e6f23b37123acc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "observe-sql-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_nullable.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/nullable.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/baseline.json",
+        "initial"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "d5c9f2bf263fca6b57f3ce07d77c32c630c2c2e7a442c0b851e6f23b37123acc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "to-null",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/type-probe/complete/workspace/build/cpp_app_console/teaql_nullable_queries",
+        "to-null",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/nullable.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "146890947ddcd64022298adb4c5b02446c110062d8e5717ed49271f058d43141",
+      "stderrSha256": "89c4a1122f0912ec2e62fa03d1d49359a6e8c8c14ab85098d136a6e477dec103"
+    },
+    {
+      "name": "to-null-sql-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_nullable.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/nullable.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/baseline.json",
+        "null"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "d57e25b4e9c3a8d489daec40351ed3507d7271e0c6025839b2c7ba292c807f28",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "to-null-sql-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_nullable.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/nullable.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/baseline.json",
+        "null"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "d57e25b4e9c3a8d489daec40351ed3507d7271e0c6025839b2c7ba292c807f28",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "read-null",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/type-probe/complete/workspace/build/cpp_app_console/teaql_nullable_queries",
+        "read-null",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/nullable.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "5b94d8bcabd918751dc94f99360ad5963fdb7b89e766d11b98ef491a32233845",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "read-null-sql-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_nullable.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/nullable.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/baseline.json",
+        "null"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "d57e25b4e9c3a8d489daec40351ed3507d7271e0c6025839b2c7ba292c807f28",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "read-null-sql-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_nullable.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/nullable.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/baseline.json",
+        "null"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "d57e25b4e9c3a8d489daec40351ed3507d7271e0c6025839b2c7ba292c807f28",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "to-known",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/type-probe/complete/workspace/build/cpp_app_console/teaql_nullable_queries",
+        "to-known",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/nullable.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "02c32300ce59c5adf3b6a79581eaeb78cbb564a513cd6303e6a8e1ab6ca45614",
+      "stderrSha256": "89c4a1122f0912ec2e62fa03d1d49359a6e8c8c14ab85098d136a6e477dec103"
+    },
+    {
+      "name": "to-known-sql-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_nullable.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/nullable.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/baseline.json",
+        "known"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "a61cbc711a1a7a8b88922e85a3a1f05e0159ffb5a969996e8ae2deef859f7c2d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "to-known-sql-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_nullable.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/nullable.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/baseline.json",
+        "known"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "a61cbc711a1a7a8b88922e85a3a1f05e0159ffb5a969996e8ae2deef859f7c2d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "read-known",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/type-probe/complete/workspace/build/cpp_app_console/teaql_nullable_queries",
+        "read-known",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/nullable.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "abaa66dedf2398d2055293366c5fccc577bbc2c74bc9e6cd341b820eb28bd156",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "read-known-sql-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_nullable.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/nullable.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/baseline.json",
+        "known"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "a61cbc711a1a7a8b88922e85a3a1f05e0159ffb5a969996e8ae2deef859f7c2d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "read-known-sql-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/query-profile/check_nullable.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/nullable.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/query-contract/nullable-qualified/baseline.json",
+        "known"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "a61cbc711a1a7a8b88922e85a3a1f05e0159ffb5a969996e8ae2deef859f7c2d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "negativeSqlControls": 16,
+  "controlRecords": [
+    {
+      "name": "boolean",
+      "optimized": false,
+      "exitCode": 1,
+      "stderrSha256": "47ea6b5de71c57837bd38b61970406b8dd42eb6f9e96d543361f0f785aeed20c"
+    },
+    {
+      "name": "boolean",
+      "optimized": true,
+      "exitCode": 1,
+      "stderrSha256": "47ea6b5de71c57837bd38b61970406b8dd42eb6f9e96d543361f0f785aeed20c"
+    },
+    {
+      "name": "string",
+      "optimized": false,
+      "exitCode": 1,
+      "stderrSha256": "47ea6b5de71c57837bd38b61970406b8dd42eb6f9e96d543361f0f785aeed20c"
+    },
+    {
+      "name": "string",
+      "optimized": true,
+      "exitCode": 1,
+      "stderrSha256": "47ea6b5de71c57837bd38b61970406b8dd42eb6f9e96d543361f0f785aeed20c"
+    },
+    {
+      "name": "version",
+      "optimized": false,
+      "exitCode": 1,
+      "stderrSha256": "47ea6b5de71c57837bd38b61970406b8dd42eb6f9e96d543361f0f785aeed20c"
+    },
+    {
+      "name": "version",
+      "optimized": true,
+      "exitCode": 1,
+      "stderrSha256": "47ea6b5de71c57837bd38b61970406b8dd42eb6f9e96d543361f0f785aeed20c"
+    },
+    {
+      "name": "root",
+      "optimized": false,
+      "exitCode": 1,
+      "stderrSha256": "9df87c1f8ac82229ea22afe5084621cdd4fe8661f2b19a9948e91ef6db7e2892"
+    },
+    {
+      "name": "root",
+      "optimized": true,
+      "exitCode": 1,
+      "stderrSha256": "9df87c1f8ac82229ea22afe5084621cdd4fe8661f2b19a9948e91ef6db7e2892"
+    },
+    {
+      "name": "required",
+      "optimized": false,
+      "exitCode": 1,
+      "stderrSha256": "47ea6b5de71c57837bd38b61970406b8dd42eb6f9e96d543361f0f785aeed20c"
+    },
+    {
+      "name": "required",
+      "optimized": true,
+      "exitCode": 1,
+      "stderrSha256": "47ea6b5de71c57837bd38b61970406b8dd42eb6f9e96d543361f0f785aeed20c"
+    },
+    {
+      "name": "unrelated",
+      "optimized": false,
+      "exitCode": 1,
+      "stderrSha256": "47ea6b5de71c57837bd38b61970406b8dd42eb6f9e96d543361f0f785aeed20c"
+    },
+    {
+      "name": "unrelated",
+      "optimized": true,
+      "exitCode": 1,
+      "stderrSha256": "47ea6b5de71c57837bd38b61970406b8dd42eb6f9e96d543361f0f785aeed20c"
+    },
+    {
+      "name": "id-floor",
+      "optimized": false,
+      "exitCode": 1,
+      "stderrSha256": "47ea6b5de71c57837bd38b61970406b8dd42eb6f9e96d543361f0f785aeed20c"
+    },
+    {
+      "name": "id-floor",
+      "optimized": true,
+      "exitCode": 1,
+      "stderrSha256": "47ea6b5de71c57837bd38b61970406b8dd42eb6f9e96d543361f0f785aeed20c"
+    },
+    {
+      "name": "missing-row",
+      "optimized": false,
+      "exitCode": 1,
+      "stderrSha256": "4463246e5821af6fc2160b08aae47beff7c8b6bb3ed83b16d30a6a8e9e7d5adc"
+    },
+    {
+      "name": "missing-row",
+      "optimized": true,
+      "exitCode": 1,
+      "stderrSha256": "4463246e5821af6fc2160b08aae47beff7c8b6bb3ed83b16d30a6a8e9e7d5adc"
+    }
+  ],
+  "binarySha256": "39f59f9fba69c5f798944e7f2c2a6306b396ab175b3b4a6bb64ac0ff3eee92d2",
+  "seedBinarySha256": "f88098bfaddca69ad1f1b965ce3b8e90ef5d5f8480de39ae9565ae6f58a03337",
+  "sourceSha256": "4ab4a44f2b3fd276d668925f092936825b37810436a8f93ec63847bf1928f2fb",
+  "fixtureSha256": "ebe12e87c8460448f4438e72ab6bd66bbe6c8c1621522ea489bc2d93bc02416c",
+  "runtimeSelection": {
+    "mode": "release",
+    "package_directory": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/cmake/teaql_cpp",
+    "runtime_version": "0.2.0"
+  },
+  "verifierSha256": "57fc9840b71ef7544a89f4116bd404c1e6ea2153c755170ec32bb6c2c2a398d1",
+  "checkerSha256": "b11ec579f5e0878cea1a5b632b2037c7b045805629ef9bcd077817526be84f7e",
+  "limits": [
+    "Nullable query slice uses the complete scalar model; not a renewed full inheritance qualification",
+    "Controlled audited fixture edits do not qualify public-package mutation authorization"
+  ]
+}

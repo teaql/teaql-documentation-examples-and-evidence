@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "labels": {
+    "typed": [
+      "typed-eq",
+      "typed-not-eq",
+      "typed-set",
+      "typed-not-set",
+      "typed-comparison",
+      "typed-between",
+      "typed-contains",
+      "typed-not-contains",
+      "typed-starts",
+      "typed-not-starts",
+      "typed-ends",
+      "typed-not-ends",
+      "typed-known",
+      "typed-unknown",
+      "typed-boolean-true",
+      "typed-boolean-false-narrows-policy",
+      "typed-date-inclusive",
+      "typed-constant-relation",
+      "typed-quoted-input",
+      "expression-states",
+      "conditional-forward-detail",
+      "first-count-exists-stream",
+      "blank-comment",
+      "blank-purpose"
+    ],
+    "dynamic": [
+      "raw-string-contains",
+      "raw-string-array-in",
+      "raw-number-array-between",
+      "raw-three-numbers-first-equality",
+      "raw-unknown-no-restriction",
+      "raw-nonobject-no-op",
+      "raw-object-id",
+      "raw-limit-control",
+      "raw-offset-control",
+      "raw-order-desc",
+      "raw-order-unknown-ignored",
+      "raw-cannot-broaden-active-policy",
+      "raw-malformed-diagnostic",
+      "endpoint-approved-0",
+      "endpoint-approved-1",
+      "endpoint-approved-2",
+      "endpoint-rejected-0",
+      "endpoint-rejected-1",
+      "endpoint-rejected-2",
+      "endpoint-rejected-3",
+      "endpoint-rejected-4",
+      "endpoint-rejected-5",
+      "endpoint-rejected-6",
+      "endpoint-rejected-7",
+      "endpoint-rejected-8",
+      "endpoint-rejected-9",
+      "endpoint-rejected-10",
+      "endpoint-rejected-11",
+      "endpoint-rejected-12",
+      "endpoint-rejected-13",
+      "endpoint-rejected-14",
+      "endpoint-rejected-15",
+      "endpoint-rejected-16",
+      "endpoint-rejected-17",
+      "endpoint-rejected-18",
+      "endpoint-rejected-19",
+      "endpoint-too-large"
+    ],
+    "normalized": [
+      "normalized-core-envelope",
+      "normalized-default-log-privacy"
+    ]
+  },
+  "independentSql": {
+    "typed-eq": {
+      "where": "name = ?",
+      "params": [
+        "Robert Academy"
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-not-eq": {
+      "where": "name != ?",
+      "params": [
+        "Robert Academy"
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-set": {
+      "where": "name IN (?,?)",
+      "params": [
+        "Robert Academy",
+        "Alice Academy"
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-not-set": {
+      "where": "name NOT IN (?,?)",
+      "params": [
+        "Robert Academy",
+        "Alice Academy"
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-comparison": {
+      "where": "student_capacity > ?",
+      "params": [
+        100
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-between": {
+      "where": "student_capacity BETWEEN ? AND ?",
+      "params": [
+        100,
+        200
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-contains": {
+      "where": "instr(name,?) > 0",
+      "params": [
+        "bert"
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-not-contains": {
+      "where": "instr(name,?) = 0",
+      "params": [
+        "bert"
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-starts": {
+      "where": "substr(name,1,3) = ?",
+      "params": [
+        "Rob"
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-not-starts": {
+      "where": "substr(name,1,3) != ?",
+      "params": [
+        "Rob"
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-ends": {
+      "where": "substr(name,-7) = ?",
+      "params": [
+        "Academy"
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-not-ends": {
+      "where": "substr(name,-7) != ?",
+      "params": [
+        "Academy"
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-known": {
+      "where": "address IS NOT NULL",
+      "params": [],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-unknown": {
+      "where": "address IS NULL",
+      "params": [],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-boolean-true": {
+      "where": "active = 1",
+      "params": [],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-boolean-false-narrows-policy": {
+      "where": "active = 0",
+      "params": [],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-date-inclusive": {
+      "where": "established_date BETWEEN ? AND ?",
+      "params": [
+        "2020-01-01",
+        "2020-01-01"
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-constant-relation": {
+      "where": "school_type = 1001",
+      "params": [],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "typed-quoted-input": {
+      "where": "instr(name,?) > 0",
+      "params": [
+        "Robert' OR 1=1--"
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "raw-string-contains": {
+      "where": "instr(name,?) > 0",
+      "params": [
+        "bert"
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "raw-string-array-in": {
+      "where": "name IN (?,?)",
+      "params": [
+        "Robert Academy",
+        "Alice Academy"
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "raw-number-array-between": {
+      "where": "student_capacity BETWEEN ? AND ?",
+      "params": [
+        100,
+        200
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "raw-three-numbers-first-equality": {
+      "where": "student_capacity = ?",
+      "params": [
+        100
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "raw-unknown-no-restriction": {
+      "where": "1",
+      "params": [],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "raw-nonobject-no-op": {
+      "where": "1",
+      "params": [],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "raw-object-id": {
+      "where": "id = ?",
+      "params": [
+        2
+      ],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "raw-limit-control": {
+      "where": "1",
+      "params": [],
+      "limit": 1,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "raw-offset-control": {
+      "where": "1",
+      "params": [],
+      "limit": 1,
+      "offset": 1,
+      "order": "id ASC"
+    },
+    "raw-order-desc": {
+      "where": "1",
+      "params": [],
+      "limit": 3,
+      "offset": 0,
+      "order": "student_capacity DESC,id ASC"
+    },
+    "raw-order-unknown-ignored": {
+      "where": "1",
+      "params": [],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "raw-cannot-broaden-active-policy": {
+      "where": "active = 0",
+      "params": [],
+      "limit": 3,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "endpoint-approved-0": {
+      "where": "instr(name,?) > 0",
+      "params": [
+        "bert"
+      ],
+      "limit": 2,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "endpoint-approved-1": {
+      "where": "student_capacity BETWEEN ? AND ?",
+      "params": [
+        150,
+        250
+      ],
+      "limit": 2,
+      "offset": 0,
+      "order": "id ASC"
+    },
+    "endpoint-approved-2": {
+      "where": "active = 0",
+      "params": [],
+      "limit": 2,
+      "offset": 0,
+      "order": "id ASC"
+    }
+  },
+  "extraResults": {
+    "expression-states": "one=1 absent=0 emptyPage=0 total=2 count=2 sum=300",
+    "conditional-forward-detail": "roots=2 fk=1001 detail=NotLoaded",
+    "first-count-exists-stream": "first=2 count=2 exists=false stream=2 cancelled=true",
+    "normalized-core-envelope": "warnings=4 fatalControls=6",
+    "normalized-default-log-privacy": "returnedPath=true"
+  }
+}

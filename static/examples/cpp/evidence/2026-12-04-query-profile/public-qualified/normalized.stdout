@@ -1,0 +1,32 @@
+{"event":"runtime.start","level":"INFO","log_name":"teaql","message":"TeaQL runtime started","runtime":"cpp","timestamp":"2026-12-03T23:55:06.966Z"}
+{"category":"AUDIT","entity":"Platform","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"6"},{"field":"table_name","masked":false,"truncated":false,"value":"platform_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.972Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.972Z","trace_id":null}
+{"category":"AUDIT","entity":"School","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"11"},{"field":"table_name","masked":false,"truncated":false,"value":"school_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.973Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.973Z","trace_id":null}
+{"category":"AUDIT","entity":"SchoolType","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"6"},{"field":"table_name","masked":false,"truncated":false,"value":"school_type_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.973Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.973Z","trace_id":null}
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"what: locate generated Domain Root","elapsed_us":217,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"why: idempotent runtime bootstrap","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name, base_url, create_time, update_time FROM platform_data WHERE ((version > 0) AND (id = 1)) LIMIT 10000","timestamp":"2026-12-03T23:55:06.976Z","trace_chain":[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"Platform"},{"detail":"what: locate generated Domain Root","kind":"Comment","name":"Platform"}],"trace_path":[{"detail":"query","kind":"Operation","name":"Platform"},{"detail":"","kind":"Request","name":"Platform"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.976Z"}
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"what: locate generated constant","elapsed_us":174,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"why: idempotent runtime bootstrap","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name, code, display_order, platform AS platform_id FROM school_type_data WHERE ((version > 0) AND (id = 1001)) LIMIT 10000","timestamp":"2026-12-03T23:55:06.978Z","trace_chain":[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"SchoolType"},{"detail":"what: locate generated constant","kind":"Comment","name":"SchoolType"}],"trace_path":[{"detail":"query","kind":"Operation","name":"SchoolType"},{"detail":"","kind":"Request","name":"SchoolType"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.978Z"}
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"what: locate generated constant","elapsed_us":102,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"why: idempotent runtime bootstrap","result_count":1,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name, code, display_order, platform AS platform_id FROM school_type_data WHERE ((version > 0) AND (id = 1002)) LIMIT 10000","timestamp":"2026-12-03T23:55:06.980Z","trace_chain":[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"SchoolType"},{"detail":"what: locate generated constant","kind":"Comment","name":"SchoolType"}],"trace_path":[{"detail":"query","kind":"Operation","name":"SchoolType"},{"detail":"","kind":"Request","name":"SchoolType"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-03T23:55:06.980Z"}
+QUERY_PROFILE_TRUSTED_CONTEXT actor=query-profile-reader root=1
+QUERY_PROFILE_BEGIN normalized-core-envelope
+PASS core envelope retains valid siblings and drops whole incompatible clauses
+PASS stable dynamic warning code
+PASS stable dynamic warning code
+PASS stable dynamic warning code
+PASS stable dynamic warning code
+PASS structured warning retains path and omits supplied value
+PASS invalid core envelope remains fatal without partial warnings
+PASS invalid core envelope remains fatal without partial warnings
+PASS invalid core envelope remains fatal without partial warnings
+PASS invalid core envelope remains fatal without partial warnings
+PASS invalid core envelope remains fatal without partial warnings
+PASS invalid core envelope remains fatal without partial warnings
+QUERY_PROFILE_RESULT normalized-core-envelope warnings=4 fatalControls=6
+QUERY_PROFILE_BEGIN normalized-default-log-privacy
+PASS returned core warning keeps the untrusted path for repair
+QUERY_PROFILE_RESULT normalized-default-log-privacy returnedPath=true
+QUERY_PROFILE_OK phase=normalized
