@@ -1,0 +1,85 @@
+{
+  "scope": "Verbatim additional-source setup block and standalone checker layout from C++ Quick Start",
+  "commands": [
+    {
+      "label": "checker-standalone",
+      "arguments": [
+        "python3",
+        "check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/business.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/fixtures"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "corruption-standalone",
+      "arguments": [
+        "python3",
+        "-O",
+        "test_checker.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/business.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/fixtures"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "conan-metadata",
+      "arguments": [
+        "conan",
+        "install",
+        ".",
+        "-r",
+        "teaql",
+        "--build=never",
+        "-pr:h",
+        "profiles/linux-x86_64-clang23-debug",
+        "-pr:b",
+        "profiles/linux-x86_64-clang23-debug",
+        "-of",
+        "build/conan",
+        "--format=json"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "additional-source-setup",
+      "arguments": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "-c",
+        "mkdir \"$consumer/native-examples\"\nmkdir -p \"$consumer/native-examples/cpp/school/privacy\"\nfor file in advanced.cmake advanced.cpp configuration.cpp paging.cpp pagination_guide.hpp transactions.cpp i18n.cpp privacy/privacy.cpp privacy/model.xml; do\n  curl -fsSL \"$examples_url/school/$file\" -o \"$consumer/native-examples/cpp/school/$file\"\ndone\nfor file in check_privacy.py check_transactions.py; do\n  curl -fsSL \"$examples_url/$file\" -o \"$consumer/native-examples/cpp/$file\"\ndone\ncurl -fsSL \"$examples_url/evidence/2026-12-04-native/receipt.json\" -o \"$consumer/native-examples/receipt.json\"\npython3 - \"$consumer/native-examples\" <<'PYCODE'\nimport hashlib, json, pathlib, sys\nroot = pathlib.Path(sys.argv[1])\nqualified = json.loads((root / 'receipt.json').read_text())['sourceHashes']\nfor file in (root / 'cpp').rglob('*'):\n    if file.is_file():\n        name = str(file.relative_to(root / 'cpp'))\n        if hashlib.sha256(file.read_bytes()).hexdigest() != qualified[name]:\n            raise ValueError('Qualified source differs: ' + name)\nPYCODE\nprintf '\\ninclude(\"%s/native-examples/cpp/school/advanced.cmake\")\\n' \"$consumer\" \\\n  >> \"$consumer/workspace/cpp_app_console/CMakeLists.txt\"\ncmake -S \"$consumer/workspace\" -B \"$consumer/workspace/build\" -G Ninja \\\n  -DCMAKE_TOOLCHAIN_FILE=conan/conan_toolchain.cmake \\\n  -DCMAKE_BUILD_TYPE=Debug -DTEAQL_RUNTIME_MODE=release -DTEAQL_RUNTIME_SOURCE=\n"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "configuration-build",
+      "arguments": [
+        "cmake",
+        "--build",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace/build",
+        "--target",
+        "teaql_school_configuration",
+        "--parallel",
+        "2"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "configuration-logging",
+      "arguments": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace/build/cpp_app_console/teaql_school_configuration",
+        "logging"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

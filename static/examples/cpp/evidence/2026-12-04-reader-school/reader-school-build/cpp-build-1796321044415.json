@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "model": "school",
+  "status": "STAGE_PASS",
+  "scope": "C++ published-package Linux SQLite business consumer",
+  "runnerSha256": "9ef0f9c6a3e77218889c56d6f064eb0468f841215098bee3d951ae075d027261",
+  "startedAt": "2026-12-03T18:04:04.415Z",
+  "output": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build",
+  "cache": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school",
+  "conanHome": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/conan-release",
+  "database": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/school.sqlite",
+  "modelSha256": "1e4f73479df0e52d97388188ecf048ef9b120fb269e369ca2bffae8a23ceda77",
+  "sourceSha256": "421eb69896f0e09403c43f6bee7e65fbc0621bd09e790b8e3130a7880269e16b",
+  "checkerSha256": "de9d846dde3e86e563e2193aa8e924af9dae58e9ac4819824d665a6d81be592e",
+  "commands": [
+    {
+      "label": "client",
+      "executable": "cargo-teaql",
+      "args": [
+        "--version"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:04:04.475Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/01-client-1796321044415.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/01-client-1796321044415.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:04:04.479Z"
+    },
+    {
+      "label": "compiler",
+      "executable": "clang++",
+      "args": [
+        "--version"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:04:04.479Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/02-compiler-1796321044415.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/02-compiler-1796321044415.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:04:04.485Z"
+    },
+    {
+      "label": "cmake",
+      "executable": "cmake",
+      "args": [
+        "--version"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:04:04.485Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/03-cmake-1796321044415.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/03-cmake-1796321044415.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:04:04.488Z"
+    },
+    {
+      "label": "ninja",
+      "executable": "ninja",
+      "args": [
+        "--version"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:04:04.488Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/04-ninja-1796321044415.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/04-ninja-1796321044415.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:04:04.491Z"
+    },
+    {
+      "label": "conan",
+      "executable": "conan",
+      "args": [
+        "--version"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:04:04.491Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/05-conan-1796321044415.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/05-conan-1796321044415.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:04:04.676Z"
+    },
+    {
+      "label": "conan-remotes",
+      "executable": "conan",
+      "args": [
+        "remote",
+        "list",
+        "--format=json"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {
+        "CONAN_HOME": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/conan-release"
+      },
+      "startedAt": "2026-12-03T18:04:04.677Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/06-conan-remotes-1796321044415.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/06-conan-remotes-1796321044415.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:04:04.892Z"
+    },
+    {
+      "label": "conan-add-remote",
+      "executable": "conan",
+      "args": [
+        "remote",
+        "add",
+        "teaql",
+        "https://nexus.teaql.io/repository/conan-hosted/conan"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {
+        "CONAN_HOME": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/conan-release"
+      },
+      "startedAt": "2026-12-03T18:04:04.892Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/07-conan-add-remote-1796321044415.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/07-conan-add-remote-1796321044415.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:04:05.100Z"
+    },
+    {
+      "label": "conan-install",
+      "executable": "conan",
+      "args": [
+        "install",
+        ".",
+        "-r",
+        "teaql",
+        "--build=never",
+        "-pr:h",
+        "profiles/linux-x86_64-clang23-debug",
+        "-pr:b",
+        "profiles/linux-x86_64-clang23-debug",
+        "-of",
+        "build/conan",
+        "--format=json"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace",
+      "environment": {
+        "CONAN_HOME": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/conan-release"
+      },
+      "startedAt": "2026-12-03T18:04:05.100Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/08-conan-install-1796321044415.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/08-conan-install-1796321044415.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:04:23.702Z"
+    },
+    {
+      "label": "configure",
+      "executable": "cmake",
+      "args": [
+        "-S",
+        ".",
+        "-B",
+        "build",
+        "-G",
+        "Ninja",
+        "-DCMAKE_TOOLCHAIN_FILE=conan/conan_toolchain.cmake",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DTEAQL_RUNTIME_MODE=release"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace",
+      "environment": {},
+      "startedAt": "2026-12-03T18:04:23.703Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/09-configure-1796321044415.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/09-configure-1796321044415.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:04:23.973Z"
+    },
+    {
+      "label": "build",
+      "executable": "cmake",
+      "args": [
+        "--build",
+        "build",
+        "--parallel",
+        "2"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace",
+      "environment": {},
+      "startedAt": "2026-12-03T18:04:23.973Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/10-build-1796321044415.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/10-build-1796321044415.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:05:17.037Z"
+    },
+    {
+      "label": "starter-smoke",
+      "executable": "ctest",
+      "args": [
+        "--test-dir",
+        "build",
+        "--output-on-failure",
+        "--no-tests=error"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace",
+      "environment": {},
+      "startedAt": "2026-12-03T18:05:17.037Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/11-starter-smoke-1796321044415.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-build/11-starter-smoke-1796321044415.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:05:17.087Z"
+    }
+  ],
+  "cleanup": [],
+  "source": {
+    "kind": "hydrated immutable manifest",
+    "repository": "teaql/teaql-documentation-examples-and-evidence",
+    "commit": "2798dd8beb55b182331e6dc6f07e4d3430f9f8d9",
+    "manifestSha256": "d698a2661de3b5e290aa8e08e7c7ccdcd25912946322f49d5ba28b09a8571156"
+  },
+  "disk": {
+    "type": 61267,
+    "bsize": 4096,
+    "blocks": 245715567,
+    "bfree": 90326083,
+    "bavail": 77826000,
+    "files": 62480384,
+    "ffree": 54088557
+  },
+  "packages": [
+    {
+      "ref": "teaql-cpp/0.2.0#3ce55b9c977b276de153c2bff21a06fa",
+      "rrev": "3ce55b9c977b276de153c2bff21a06fa",
+      "package_id": "16047f709f7eae972ee947284295db7356e030a9",
+      "prev": "70f89c0e6314d9891ff322131cf0e38a",
+      "binary": "Download",
+      "remote": "teaql",
+      "settings": {
+        "os": "Linux",
+        "arch": "x86_64",
+        "compiler": "clang",
+        "compiler.cppstd": "20",
+        "compiler.libcxx": "libstdc++11",
+        "compiler.version": "23",
+        "build_type": "Debug"
+      }
+    },
+    {
+      "ref": "sqlite3/3.53.2#d20c5ad5f1ceb2c0f37c575ee47d51e6",
+      "rrev": "d20c5ad5f1ceb2c0f37c575ee47d51e6",
+      "package_id": "559fc8ddd98e69475ec7de66a7140feccb592016",
+      "prev": "d5ee8f31595abecc7328a6baaf6a203b",
+      "binary": "Download",
+      "remote": "teaql",
+      "settings": {
+        "os": "Linux",
+        "arch": "x86_64",
+        "compiler": "clang",
+        "compiler.version": "23",
+        "build_type": "Debug"
+      }
+    }
+  ],
+  "runtimeSelection": {
+    "mode": "release",
+    "package_directory": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/conan-release/p/teaql1a721e9f388ff/p/lib/cmake/teaql_cpp",
+    "runtime_version": "0.2.0"
+  },
+  "finishedAt": "2026-12-03T18:05:17.676Z"
+}

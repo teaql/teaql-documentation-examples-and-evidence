@@ -1,0 +1,22 @@
+{
+  "status": "MISSING_ASSIST recovered through compiler; producer repair pending",
+  "entity": "school",
+  "action": "runtime-custom",
+  "field": "name",
+  "missing": [
+    "Allocator-aware constructors for SchoolCheckerLogic and SchoolBehavior",
+    "SchoolChecker construction takes logic only after allocator injection, not user_context and logic",
+    "moduleWithBehaviorsAndCheckers returns a managed reference; auto by value is deleted",
+    "Query error envelope differs from direct RuntimeError of audited Save"
+  ],
+  "exactDiagnostics": [
+    "call to implicitly-deleted default constructor of domain::SchoolCheckerLogic",
+    "SchoolHooks must explicitly initialize base domain::SchoolBehavior which has no default constructor",
+    "call to deleted constructor of RuntimeModule",
+    "invalid operands to binary expression (Kind and teaql::RuntimeError::Kind)",
+    "candidate SchoolChecker(std::allocator_arg_t, Allocator a, const L& value)"
+  ],
+  "fullDiagnostics": "build-1.log",
+  "applicationWarning": "Clang -Wdangling-gsl identified a string_view over a temporary E.unwrap value; replaced by a Context-allocated String before trimming",
+  "discovery": "Existing entity/action/field Assist, runtime public headers and compiler diagnostics only; generated library not opened or edited"
+}

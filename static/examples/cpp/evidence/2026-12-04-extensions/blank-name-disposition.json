@@ -1,0 +1,7 @@
+{
+  "failure": "run-4.stdout / run-4.stderr; finalized blank name was persisted as ID 3, length 0, version 1",
+  "scope": "The original School example model does not declare this application-specific nonempty-after-trimming rule. The initial custom Check only observed callbacks.",
+  "repair": "Implement the intended application read-only Check with GeneratedCheckerLogic.minStringLength(name, canonical field name, 1, location, results). Preserve original generated maximum-length validation and exact Kind::Check assertions.",
+  "model": "Original evaluated School model unchanged; only handwritten custom business logic changes",
+  "remaining": "Compile and execute the finalized custom rule; do not count prior run as PASS"
+}

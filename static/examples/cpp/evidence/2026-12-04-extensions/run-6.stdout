@@ -1,0 +1,20 @@
+PASS module preserves a Checker for each modeled entity
+PASS module preserves a Checker for each modeled entity
+PASS module preserves a Checker for each modeled entity
+PASS clean extension database
+PASS custom Fix normalizes the stored School name
+HOOK_COUNTS fix=1 check=1 insert=0 audit=1
+PASS Fix, Check and application audit execute in the Save path
+PASS Behavior before_select executes through the native Q path
+PASS audited ledger batch does not invoke the legacy before_insert hook
+PASS Fix precedes read-only Check and validation precedes post-commit audit
+HOOK_SEQUENCE select>fix>check>select>audit>
+PASS custom logic preserves generated field validation
+PASS failed Check performs no provider insert or application audit
+PASS application Check rejects a finalized blank name after Context-owned trimming
+PASS failed finalized-name validation emits no business audit
+QUERY_ERROR graph write error: request policy error: Synthetic trusted read denial
+PASS generated Q preserves the published Graph envelope and exact policy denial
+PASS policy rejection happens before SQL execution
+PASS rejected operations leave exactly one stored School
+SCHOOL_CPP_EXTENSIONS_OK

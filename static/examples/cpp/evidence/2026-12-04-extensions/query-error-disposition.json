@@ -1,0 +1,16 @@
+{
+  "failures": [
+    "run-3.stdout",
+    "run-5.stdout"
+  ],
+  "initialExpectation": "Generated Q retains innermost RuntimeError::Kind::Policy",
+  "actual": "DataServiceError::Runtime containing RuntimeError::Kind::Graph; exact message request policy error: Synthetic trusted read denial",
+  "authority": {
+    "commit": "d0730d124d4f3a0970e137df7eea25c63730c033",
+    "file": "teaql_runtime/include/teaql/runtime/detail/query_results.hpp",
+    "function": "generated_query_error",
+    "comment": "The generated Rust runtime maps service failures into RuntimeError::Graph. Keep the C++ service-error carrier while preserving that application boundary."
+  },
+  "qualification": "Do not claim direct Policy discrimination from generated Q. Require the exact published Graph category/message, one trusted policy rejection callback, and no SQL execution; preserve all original failed expectations. Audited Save has a different direct RuntimeError boundary.",
+  "runtimeChange": "None; changing this wrapper would change an intentionally preserved reference contract"
+}

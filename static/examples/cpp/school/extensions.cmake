@@ -1,0 +1,2 @@
+add_executable(teaql_school_extensions "${CMAKE_CURRENT_LIST_DIR}/extensions.cpp")
+target_link_libraries(teaql_school_extensions PRIVATE school_management_service)

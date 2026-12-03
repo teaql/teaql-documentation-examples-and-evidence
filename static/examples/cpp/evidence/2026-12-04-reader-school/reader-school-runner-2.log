@@ -1,0 +1,21 @@
+
+> teaql-io-website@0.0.0 verify:cpp
+> node scripts/cpp-examples.mjs --model school --cache-dir .alignment/cache/reader-school --output artifacts/cpp-alignment/reader-school-2
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Generation needs a new consumer: /home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace
+    at runCppExamples (file:///home/philip/workspace/align-teaql-cpp/scripts/cpp-examples.mjs:145:7)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async file:///home/philip/workspace/align-teaql-cpp/scripts/cpp-examples.mjs:248:32 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.20.0

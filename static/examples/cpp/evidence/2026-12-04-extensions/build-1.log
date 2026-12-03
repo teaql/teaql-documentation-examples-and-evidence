@@ -1,0 +1,199 @@
+[1/2] Building CXX object cpp_app_console/CMakeFiles/teaql_school_extensions.dir/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp.o
+FAILED: [code=1] cpp_app_console/CMakeFiles/teaql_school_extensions.dir/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp.o 
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/llvm-23.1.3/bin/clang++  -I/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include -isystem /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/include -isystem /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/sqlit92c0e21f0e23b/p/include -m64 -stdlib=libstdc++ -g -std=c++20 -MD -MT cpp_app_console/CMakeFiles/teaql_school_extensions.dir/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp.o -MF cpp_app_console/CMakeFiles/teaql_school_extensions.dir/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp.o.d -o cpp_app_console/CMakeFiles/teaql_school_extensions.dir/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp.o -c /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp:33:5: error: call to implicitly-deleted default constructor of 'domain::SchoolCheckerLogic'
+   33 |     NameRules(std::allocator_arg_t, teaql::Allocator, Probe& probe) : probe(probe) {}
+      |     ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/checkers.hpp:74:28: note: default constructor of 'SchoolCheckerLogic' is implicitly deleted because base class 'GeneratedCheckerLogic' has no default constructor
+   74 | class SchoolCheckerLogic : public GeneratedCheckerLogic { public: using GeneratedCheckerLogic::GeneratedCheckerLogic; virtual void checkAndFixSchool(const UserContext&, School&, CheckObjectStatus, const ObjectLocation&, CheckResults&) const {} virtual std::span<const std::string_view> customContextFields() const { return {}; } virtual void fixSchool(const UserContext& user_context, School& entity, CheckObjectStatus status, const ObjectLocation& location, CheckResults& results) const { checkAndFixSchool(user_context, entity, status, location, results); } virtual void checkSchool(const UserContext&, const School&, CheckObjectStatus, const ObjectLocation&, CheckResults&) const {} }; 
+      |                            ^
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp:42:39: warning: object backing the pointer will be destroyed at the end of the full-expression [-Wdangling-gsl]
+   42 |         auto value = std::string_view(domain::E::school(entity).getName().unwrap());
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp:67:5: error: constructor for 'SchoolHooks' must explicitly initialize the base class 'domain::SchoolBehavior' which does not have a default constructor
+   67 |     SchoolHooks(std::allocator_arg_t, teaql::Allocator, Probe& probe) : probe(probe) {}
+      |     ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/checkers.hpp:118:7: note: 'school_management_service::SchoolBehavior' declared here
+  118 | class SchoolBehavior : public EntityDataServiceBehavior { public: using allocator_type = Allocator; SchoolBehavior(std::allocator_arg_t, Allocator) {} }; 
+      |       ^
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp:146:14: error: call to deleted constructor of 'RuntimeModule'
+  146 |         auto module = domain::moduleWithBehaviorsAndCheckers(user_context);
+      |              ^        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/include/teaql/runtime/module.hpp:47:5: note: 'RuntimeModule' has been explicitly marked deleted here
+   47 |     RuntimeModule(const RuntimeModule&) = delete;
+      |     ^
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp:202:54: error: invalid operands to binary expression ('Kind' and 'teaql::RuntimeError::Kind')
+  202 |         check(!forbidden && forbidden.error().kind() == teaql::RuntimeError::Kind::Policy,
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp:202:29: note: no implicit conversion for scoped enum; consider casting to underlying type
+  202 |         check(!forbidden && forbidden.error().kind() == teaql::RuntimeError::Kind::Policy,
+      |                             ^                      
+      |                             static_cast<int>(      )
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp:202:57: note: no implicit conversion for scoped enum; consider casting to underlying type
+  202 |         check(!forbidden && forbidden.error().kind() == teaql::RuntimeError::Kind::Policy,
+      |                                                         ^                          
+      |                                                         static_cast<int>(          )
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp:1:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/queries.hpp:3:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/models.hpp:3:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/support.hpp:5:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/chrono:61:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/sstream:42:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/istream:42:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/ios:46:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/ios_base.h:43:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/locale_classes.h:43:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/string:83:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/memory_resource.h:43:
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/uses_allocator_args.h:71:22: error: static assertion failed due to requirement 'is_constructible_v<school_management_service::SchoolChecker, teaql::UserContext &, NameRules &, const std::pmr::polymorphic_allocator<school_management_service::SchoolChecker> &>': construction with an allocator must be possible if uses_allocator is true
+   71 |               static_assert(is_constructible_v<_Tp, _Args..., const _Alloc&>,
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/uses_allocator_args.h:243:15: note: in instantiation of function template specialization 'std::uses_allocator_construction_args<school_management_service::SchoolChecker, std::pmr::polymorphic_allocator<school_management_service::SchoolChecker>, teaql::UserContext &, NameRules &>' requested here
+  243 |       }, std::uses_allocator_construction_args<_Tp>(__a,
+      |               ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/include/teaql/memory/arena.hpp:250:18: note: in instantiation of function template specialization 'std::uninitialized_construct_using_allocator<school_management_service::SchoolChecker, std::pmr::polymorphic_allocator<school_management_service::SchoolChecker>, teaql::UserContext &, NameRules &>' requested here
+  250 |             std::uninitialized_construct_using_allocator(
+      |                  ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/include/teaql/memory/arena.hpp:104:16: note: in instantiation of function template specialization 'teaql::Arena::construct<school_management_service::SchoolChecker, teaql::UserContext &, NameRules &>' requested here
+  104 |         return construct<T>(nullptr, std::forward<Args>(args)...);
+      |                ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/include/teaql/memory/arena.hpp:71:20: note: in instantiation of function template specialization 'teaql::Arena::make_payload<school_management_service::SchoolChecker, teaql::UserContext &, NameRules &>' requested here
+   71 |             return make_payload<T>(std::forward<Args>(args)...);
+      |                    ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/include/teaql/runtime/detail/context/declarations.hpp:337:59: note: in instantiation of function template specialization 'teaql::Arena::make<school_management_service::SchoolChecker, teaql::UserContext &, NameRules &>' requested here
+  337 |         return const_cast<detail::ContextArena&>(memory_).make<T>(std::forward<Args>(args)...);
+      |                                                           ^
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp:141:38: note: in instantiation of function template specialization 'teaql::UserContext::make<school_management_service::SchoolChecker, teaql::UserContext &, NameRules &>' requested here
+  141 |         auto& checker = user_context.make<domain::SchoolChecker>(user_context, logic);
+      |                                      ^
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp:1:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/queries.hpp:3:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/models.hpp:3:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/support.hpp:5:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/chrono:61:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/sstream:42:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/istream:42:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/ios:46:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/ios_base.h:43:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/locale_classes.h:43:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/string:83:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/memory_resource.h:43:
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/uses_allocator_args.h:71:22: error: no matching constructor for initialization of 'school_management_service::SchoolChecker'
+   71 |               static_assert(is_constructible_v<_Tp, _Args..., const _Alloc&>,
+      |                             ^~~~~~~~~~~~~~~~~~
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/checkers.hpp:78:69: note: candidate constructor template not viable: no known conversion from 'teaql::UserContext' to 'std::allocator_arg_t' for 1st argument
+   78 | template<class L> requires std::derived_from<L, SchoolCheckerLogic> SchoolChecker(std::allocator_arg_t, Allocator a, const L& value) : logic_(GeneratedFieldChecks::bind_logic<SchoolCheckerLogic>(a, value)) {} 
+      |                                                                     ^             ~~~~~~~~~~~~~~~~~~~~
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/checkers.hpp:79:1: note: candidate constructor not viable: no known conversion from 'teaql::UserContext' to 'std::allocator_arg_t' for 1st argument
+   79 | SchoolChecker(std::allocator_arg_t, Allocator a, const SchoolChecker& other) : logic_(std::allocator_arg, a, other.logic_) {} 
+      | ^             ~~~~~~~~~~~~~~~~~~~~
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/checkers.hpp:77:1: note: candidate constructor not viable: requires 2 arguments, but 3 were provided
+   77 | SchoolChecker(std::allocator_arg_t, Allocator a) : SchoolChecker(std::allocator_arg, a, detail::resource_arena(a.resource()).make<NoopSchoolChecker>()) {} 
+      | ^             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/checkers.hpp:76:7: note: candidate constructor (the implicit copy constructor) not viable: requires 1 argument, but 3 were provided
+   76 | class SchoolChecker final : public TypedChecker<School> { public: using allocator_type = Allocator; 
+      |       ^~~~~~~~~~~~~
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/checkers.hpp:76:7: note: candidate constructor (the implicit move constructor) not viable: requires 1 argument, but 3 were provided
+   76 | class SchoolChecker final : public TypedChecker<School> { public: using allocator_type = Allocator; 
+      |       ^~~~~~~~~~~~~
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/checkers.hpp:76:7: note: 'SchoolChecker' defined here
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp:1:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/queries.hpp:3:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/models.hpp:3:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/support.hpp:5:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/chrono:61:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/sstream:42:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/istream:42:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/ios:46:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/ios_base.h:43:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/locale_classes.h:43:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/string:83:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/memory_resource.h:43:
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/uses_allocator_args.h:242:9: error: no matching function for call to 'construct_at'
+  242 |         return std::construct_at(__p, std::forward<decltype(__xs)>(__xs)...);
+      |                ^~~~~~~~~~~~~~~~~
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/type_traits:2890:7: note: in instantiation of function template specialization 'std::uninitialized_construct_using_allocator(school_management_service::SchoolChecker *, const std::pmr::polymorphic_allocator<school_management_service::SchoolChecker> &, teaql::UserContext &, NameRules &)::(lambda)::operator()<teaql::UserContext &, NameRules &, const std::pmr::polymorphic_allocator<school_management_service::SchoolChecker> &>' requested here
+ 2890 |       std::declval<_Fn>()(std::declval<_Args>()...)
+      |       ^
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/type_traits:2901:29: note: while substituting deduced template arguments into function template '_S_test' [with _Fn = (lambda at /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/uses_allocator_args.h:241:25), _Args = (no value)]
+ 2901 |       using type = decltype(_S_test<_Functor, _ArgTypes...>(0));
+      |                             ^
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/type_traits:2907:14: note: in instantiation of template class 'std::__result_of_impl<false, false, (lambda at /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/uses_allocator_args.h:241:25), teaql::UserContext &, NameRules &, const std::pmr::polymorphic_allocator<school_management_service::SchoolChecker> &>' requested here
+ 2907 |     : public __result_of_impl<
+      |              ^
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/type_traits:3270:29: note: in instantiation of template class 'std::__invoke_result<(lambda at /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/uses_allocator_args.h:241:25), teaql::UserContext &, NameRules &, const std::pmr::polymorphic_allocator<school_management_service::SchoolChecker> &>' requested here
+ 3270 |                                __void_t<typename _Result::type>>
+      |                                                  ^
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/type_traits:191:30: note: during template argument deduction for class template partial specialization '__is_invocable_impl<_Result, _Ret, true, __void_t<typename _Result::type>>' [with _Result = std::__invoke_result<(lambda at /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/uses_allocator_args.h:241:25), teaql::UserContext &, NameRules &, const std::pmr::polymorphic_allocator<school_management_service::SchoolChecker> &>, _Ret = void]
+  191 |                                       __enable_if_t<bool(_Bn::value)>...>;
+      |                                                          ^
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/type_traits:191:30: note: (skipping 7 contexts in backtrace; use -ftemplate-backtrace-limit=0 to see all)
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/include/teaql/memory/arena.hpp:250:18: note: in instantiation of function template specialization 'std::uninitialized_construct_using_allocator<school_management_service::SchoolChecker, std::pmr::polymorphic_allocator<school_management_service::SchoolChecker>, teaql::UserContext &, NameRules &>' requested here
+  250 |             std::uninitialized_construct_using_allocator(
+      |                  ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/include/teaql/memory/arena.hpp:104:16: note: in instantiation of function template specialization 'teaql::Arena::construct<school_management_service::SchoolChecker, teaql::UserContext &, NameRules &>' requested here
+  104 |         return construct<T>(nullptr, std::forward<Args>(args)...);
+      |                ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/include/teaql/memory/arena.hpp:71:20: note: in instantiation of function template specialization 'teaql::Arena::make_payload<school_management_service::SchoolChecker, teaql::UserContext &, NameRules &>' requested here
+   71 |             return make_payload<T>(std::forward<Args>(args)...);
+      |                    ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/include/teaql/runtime/detail/context/declarations.hpp:337:59: note: in instantiation of function template specialization 'teaql::Arena::make<school_management_service::SchoolChecker, teaql::UserContext &, NameRules &>' requested here
+  337 |         return const_cast<detail::ContextArena&>(memory_).make<T>(std::forward<Args>(args)...);
+      |                                                           ^
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp:141:38: note: in instantiation of function template specialization 'teaql::UserContext::make<school_management_service::SchoolChecker, teaql::UserContext &, NameRules &>' requested here
+  141 |         auto& checker = user_context.make<domain::SchoolChecker>(user_context, logic);
+      |                                      ^
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/stl_construct.h:96:5: note: candidate template ignored: constraints not satisfied [with _Tp = school_management_service::SchoolChecker, _Args = <teaql::UserContext &, NameRules &, const std::pmr::polymorphic_allocator<school_management_service::SchoolChecker> &>]
+   96 |     construct_at(_Tp* __location, _Args&&... __args)
+      |     ^
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/stl_construct.h:94:37: note: because '::new ((void *)0) _Tp(std::declval<_Args>()...)' would be invalid: no matching constructor for initialization of 'school_management_service::SchoolChecker'
+   94 |       && requires { ::new((void*)0) _Tp(std::declval<_Args>()...); }
+      |                                     ^
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp:1:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service.hpp:2:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/queries.hpp:3:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/models.hpp:3:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/cpp_lib_core/lib/include/school_management_service/support.hpp:5:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/chrono:61:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/sstream:42:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/istream:42:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/ios:46:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/ios_base.h:43:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/locale_classes.h:43:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/string:83:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/memory_resource.h:43:
+In file included from /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/uses_allocator_args.h:41:
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/tuple:2978:14: error: no matching function for call to '__invoke'
+ 2978 |       return std::__invoke(std::forward<_Fn>(__f),
+      |              ^~~~~~~~~~~~~
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/tuple:2993:19: note: in instantiation of function template specialization 'std::__apply_impl<(lambda at /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/uses_allocator_args.h:241:25), std::tuple<teaql::UserContext &, NameRules &, const std::pmr::polymorphic_allocator<school_management_service::SchoolChecker> &>, 0UL, 1UL, 2UL>' requested here
+ 2993 |       return std::__apply_impl(std::forward<_Fn>(__f),
+      |                   ^
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/uses_allocator_args.h:241:19: note: in instantiation of function template specialization 'std::apply<(lambda at /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/uses_allocator_args.h:241:25), std::tuple<teaql::UserContext &, NameRules &, const std::pmr::polymorphic_allocator<school_management_service::SchoolChecker> &>>' requested here
+  241 |       return std::apply([&](auto&&... __xs) {
+      |                   ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/include/teaql/memory/arena.hpp:250:18: note: in instantiation of function template specialization 'std::uninitialized_construct_using_allocator<school_management_service::SchoolChecker, std::pmr::polymorphic_allocator<school_management_service::SchoolChecker>, teaql::UserContext &, NameRules &>' requested here
+  250 |             std::uninitialized_construct_using_allocator(
+      |                  ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/include/teaql/memory/arena.hpp:104:16: note: in instantiation of function template specialization 'teaql::Arena::construct<school_management_service::SchoolChecker, teaql::UserContext &, NameRules &>' requested here
+  104 |         return construct<T>(nullptr, std::forward<Args>(args)...);
+      |                ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/include/teaql/memory/arena.hpp:71:20: note: in instantiation of function template specialization 'teaql::Arena::make_payload<school_management_service::SchoolChecker, teaql::UserContext &, NameRules &>' requested here
+   71 |             return make_payload<T>(std::forward<Args>(args)...);
+      |                    ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/include/teaql/runtime/detail/context/declarations.hpp:337:59: note: in instantiation of function template specialization 'teaql::Arena::make<school_management_service::SchoolChecker, teaql::UserContext &, NameRules &>' requested here
+  337 |         return const_cast<detail::ContextArena&>(memory_).make<T>(std::forward<Args>(args)...);
+      |                                                           ^
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/extensions.cpp:141:38: note: in instantiation of function template specialization 'teaql::UserContext::make<school_management_service::SchoolChecker, teaql::UserContext &, NameRules &>' requested here
+  141 |         auto& checker = user_context.make<domain::SchoolChecker>(user_context, logic);
+      |                                      ^
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/invoke.h:92:5: note: candidate template ignored: substitution failure [with _Callable = (lambda at /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/uses_allocator_args.h:241:25), _Args = <teaql::UserContext &, NameRules &, const std::pmr::polymorphic_allocator<school_management_service::SchoolChecker> &>]: no type named 'type' in 'std::__invoke_result<(lambda at /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/gcc-16.2.0/lib/gcc/x86_64-conda-linux-gnu/16.2.0/../../../gcc/x86_64-conda-linux-gnu/16.2.0/include/c++/bits/uses_allocator_args.h:241:25), teaql::UserContext &, NameRules &, const std::pmr::polymorphic_allocator<school_management_service::SchoolChecker> &>'
+   91 |     constexpr typename __invoke_result<_Callable, _Args...>::type
+      |                                                              ~~~~
+   92 |     __invoke(_Callable&& __fn, _Args&&... __args)
+      |     ^
+1 warning and 8 errors generated.
+ninja: build stopped: subcommand failed.

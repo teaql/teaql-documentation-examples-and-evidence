@@ -1,0 +1,17 @@
+{
+  "failedAssertion": "Expected legacy before_insert callback during audited ledger Save",
+  "observed": "fix=1 check=1 insert=0 audit=3; two School schema events plus one business audit",
+  "publishedSource": {
+    "commit": "d0730d124d4f3a0970e137df7eea25c63730c033",
+    "singleInsert": "teaql_runtime/include/teaql/runtime/detail/data_service/entity_mutation.hpp:19 calls before_insert",
+    "ledgerBatch": "teaql_runtime/include/teaql/runtime/detail/data_service/ledger_execution.hpp:329 executes already-prepared batch inserts; no single-row before_insert",
+    "query": "teaql_runtime/src/data_service/relation.cpp:264 calls before_select"
+  },
+  "committedConformance": {
+    "commit": "5ea34d09aaeef30af5b51e320c0cd542b7b28d4d",
+    "path": "runtime/103-mutation/contracts/mutation-request-policy.md",
+    "scope": "Rust current-state section explicitly separates EntityDataService prepare hooks from already-prepared batches; no C++ admission is inferred"
+  },
+  "qualification": "Keep the failed expectation; record before_insert on ledger batch as unsupported interception boundary. Add positive before_select assertion on native Q and explicit zero-callback batch assertion. Do not claim legacy hook protects graph Save. Whole-plan writes require MutationPolicy and separate tests.",
+  "auditCounter": "Reset observation after schema readiness, retaining an exact once-only business audit assertion"
+}

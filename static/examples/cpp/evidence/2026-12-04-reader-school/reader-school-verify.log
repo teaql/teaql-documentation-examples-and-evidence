@@ -1,0 +1,292 @@
+
+> teaql-io-website@0.0.0 verify:cpp
+> node scripts/cpp-examples.mjs --model school --stage verify --cache-dir .alignment/cache/reader-school --output artifacts/cpp-alignment/reader-school-verify
+
+{
+  "schemaVersion": 1,
+  "model": "school",
+  "status": "PASS",
+  "scope": "C++ published-package Linux SQLite business consumer",
+  "runnerSha256": "9ef0f9c6a3e77218889c56d6f064eb0468f841215098bee3d951ae075d027261",
+  "startedAt": "2026-12-03T18:06:03.550Z",
+  "output": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify",
+  "cache": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school",
+  "conanHome": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/conan-release",
+  "database": {
+    "model": "school",
+    "status": "PASS",
+    "snapshotSha256": "8c3887e14b99cd2939111c450b6632381b41c2b8a02cf32c4dba0d1b3b2c7d77",
+    "tables": {
+      "platform_data": 1,
+      "school_data": 5,
+      "school_type_data": 2,
+      "teaql_id_space": 3
+    },
+    "idFloors": {
+      "platform": 1,
+      "school_type": 1002,
+      "school": 5
+    }
+  },
+  "modelSha256": "1e4f73479df0e52d97388188ecf048ef9b120fb269e369ca2bffae8a23ceda77",
+  "sourceSha256": "421eb69896f0e09403c43f6bee7e65fbc0621bd09e790b8e3130a7880269e16b",
+  "checkerSha256": "de9d846dde3e86e563e2193aa8e924af9dae58e9ac4819824d665a6d81be592e",
+  "commands": [
+    {
+      "label": "client",
+      "executable": "cargo-teaql",
+      "args": [
+        "--version"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:06:03.609Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/01-client-1796321163550.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/01-client-1796321163550.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:06:03.612Z"
+    },
+    {
+      "label": "compiler",
+      "executable": "clang++",
+      "args": [
+        "--version"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:06:03.613Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/02-compiler-1796321163550.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/02-compiler-1796321163550.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:06:03.619Z"
+    },
+    {
+      "label": "cmake",
+      "executable": "cmake",
+      "args": [
+        "--version"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:06:03.619Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/03-cmake-1796321163550.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/03-cmake-1796321163550.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:06:03.622Z"
+    },
+    {
+      "label": "ninja",
+      "executable": "ninja",
+      "args": [
+        "--version"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:06:03.622Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/04-ninja-1796321163550.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/04-ninja-1796321163550.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:06:03.624Z"
+    },
+    {
+      "label": "conan",
+      "executable": "conan",
+      "args": [
+        "--version"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:06:03.625Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/05-conan-1796321163550.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/05-conan-1796321163550.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:06:03.819Z"
+    },
+    {
+      "label": "seed",
+      "executable": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace/build/cpp_app_console/teaql_console",
+      "args": [
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/school.sqlite"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify",
+      "environment": {},
+      "startedAt": "2026-12-03T18:06:04.219Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/06-seed-1796321163550.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/06-seed-1796321163550.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:06:04.419Z"
+    },
+    {
+      "label": "database-before",
+      "executable": "python3",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/school.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:06:04.419Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/07-database-before-1796321163550.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/07-database-before-1796321163550.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:06:04.446Z"
+    },
+    {
+      "label": "readback",
+      "executable": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace/build/cpp_app_console/teaql_console",
+      "args": [
+        "readback",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/school.sqlite"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify",
+      "environment": {},
+      "startedAt": "2026-12-03T18:06:04.446Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/08-readback-1796321163550.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/08-readback-1796321163550.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:06:04.479Z"
+    },
+    {
+      "label": "database-after",
+      "executable": "python3",
+      "args": [
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/school.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples",
+        "--compare",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/database-before.json"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:06:04.479Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/09-database-after-1796321163550.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/09-database-after-1796321163550.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:06:04.613Z"
+    },
+    {
+      "label": "corruption",
+      "executable": "python3",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/test_checker.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/school.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:06:04.615Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/10-corruption-1796321163550.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/10-corruption-1796321163550.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:06:04.663Z"
+    },
+    {
+      "label": "corruption-optimized",
+      "executable": "python3",
+      "args": [
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/test_checker.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/school.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:06:04.663Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/11-corruption-optimized-1796321163550.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/reader-school-verify/11-corruption-optimized-1796321163550.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:06:04.843Z"
+    }
+  ],
+  "cleanup": [
+    {
+      "path": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace/build",
+      "reason": "Task-owned consumer build reclaimed after child exit"
+    }
+  ],
+  "source": {
+    "kind": "hydrated immutable manifest",
+    "repository": "teaql/teaql-documentation-examples-and-evidence",
+    "commit": "2798dd8beb55b182331e6dc6f07e4d3430f9f8d9",
+    "manifestSha256": "d698a2661de3b5e290aa8e08e7c7ccdcd25912946322f49d5ba28b09a8571156"
+  },
+  "disk": {
+    "type": 61267,
+    "bsize": 4096,
+    "blocks": 245715567,
+    "bfree": 90069119,
+    "bavail": 77569036,
+    "files": 62480384,
+    "ffree": 54088047
+  },
+  "packages": [
+    {
+      "ref": "teaql-cpp/0.2.0#3ce55b9c977b276de153c2bff21a06fa",
+      "rrev": "3ce55b9c977b276de153c2bff21a06fa",
+      "package_id": "16047f709f7eae972ee947284295db7356e030a9",
+      "prev": "70f89c0e6314d9891ff322131cf0e38a",
+      "binary": "Download",
+      "remote": "teaql",
+      "settings": {
+        "os": "Linux",
+        "arch": "x86_64",
+        "compiler": "clang",
+        "compiler.cppstd": "20",
+        "compiler.libcxx": "libstdc++11",
+        "compiler.version": "23",
+        "build_type": "Debug"
+      }
+    },
+    {
+      "ref": "sqlite3/3.53.2#d20c5ad5f1ceb2c0f37c575ee47d51e6",
+      "rrev": "d20c5ad5f1ceb2c0f37c575ee47d51e6",
+      "package_id": "559fc8ddd98e69475ec7de66a7140feccb592016",
+      "prev": "d5ee8f31595abecc7328a6baaf6a203b",
+      "binary": "Download",
+      "remote": "teaql",
+      "settings": {
+        "os": "Linux",
+        "arch": "x86_64",
+        "compiler": "clang",
+        "compiler.version": "23",
+        "build_type": "Debug"
+      }
+    }
+  ],
+  "runtimeSelection": {
+    "mode": "release",
+    "package_directory": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/conan-release/p/teaql1a721e9f388ff/p/lib/cmake/teaql_cpp",
+    "runtime_version": "0.2.0"
+  },
+  "finishedAt": "2026-12-03T18:06:04.911Z"
+}

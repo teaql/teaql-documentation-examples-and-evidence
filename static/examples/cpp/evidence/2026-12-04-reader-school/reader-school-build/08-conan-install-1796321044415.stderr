@@ -1,0 +1,80 @@
+
+======== Input profiles ========
+Profile host:
+[settings]
+arch=x86_64
+build_type=Debug
+compiler=clang
+compiler.cppstd=20
+compiler.libcxx=libstdc++11
+compiler.version=23
+os=Linux
+[conf]
+tools.build:compiler_executables={'c': 'clang', 'cpp': 'clang++'}
+tools.build:jobs=6
+tools.cmake.cmaketoolchain:generator=Ninja
+
+Profile build:
+[settings]
+arch=x86_64
+build_type=Debug
+compiler=clang
+compiler.cppstd=20
+compiler.libcxx=libstdc++11
+compiler.version=23
+os=Linux
+[conf]
+tools.build:compiler_executables={'c': 'clang', 'cpp': 'clang++'}
+tools.build:jobs=6
+tools.cmake.cmaketoolchain:generator=Ninja
+
+
+======== Computing dependency graph ========
+teaql-cpp/0.2.0: Not found in local cache, looking in remotes...
+teaql-cpp/0.2.0: Checking remote: teaql
+Connecting to remote 'teaql' anonymously
+teaql-cpp/0.2.0: Downloaded recipe revision 3ce55b9c977b276de153c2bff21a06fa
+sqlite3/3.53.2: Not found in local cache, looking in remotes...
+sqlite3/3.53.2: Checking remote: teaql
+sqlite3/3.53.2: Downloaded recipe revision d20c5ad5f1ceb2c0f37c575ee47d51e6
+Graph root
+    conanfile.txt: /home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace/conanfile.txt
+Requirements
+    sqlite3/3.53.2#d20c5ad5f1ceb2c0f37c575ee47d51e6 - Downloaded (teaql)
+    teaql-cpp/0.2.0#3ce55b9c977b276de153c2bff21a06fa - Downloaded (teaql)
+
+======== Computing necessary packages ========
+Requirements
+    sqlite3/3.53.2#d20c5ad5f1ceb2c0f37c575ee47d51e6:559fc8ddd98e69475ec7de66a7140feccb592016#d5ee8f31595abecc7328a6baaf6a203b - Download (teaql)
+    teaql-cpp/0.2.0#3ce55b9c977b276de153c2bff21a06fa:16047f709f7eae972ee947284295db7356e030a9#70f89c0e6314d9891ff322131cf0e38a - Download (teaql)
+
+======== Installing packages ========
+
+-------- Downloading 2 packages --------
+Downloading binary packages in 2 parallel threads
+sqlite3/3.53.2: Retrieving package 559fc8ddd98e69475ec7de66a7140feccb592016 from remote 'teaql'
+teaql-cpp/0.2.0: Retrieving package 16047f709f7eae972ee947284295db7356e030a9 from remote 'teaql'
+teaql-cpp/0.2.0: Downloading 61.7MB conan_package.tgz
+sqlite3/3.53.2: Package installed 559fc8ddd98e69475ec7de66a7140feccb592016
+sqlite3/3.53.2: Downloaded package revision d5ee8f31595abecc7328a6baaf6a203b
+teaql-cpp/0.2.0: Downloaded 52.8MB 85% conan_package.tgz
+teaql-cpp/0.2.0: Decompressing 61.7MB conan_package.tgz
+teaql-cpp/0.2.0: Package installed 16047f709f7eae972ee947284295db7356e030a9
+teaql-cpp/0.2.0: Downloaded package revision 70f89c0e6314d9891ff322131cf0e38a
+
+======== Finalizing install (deploy, generators) ========
+>>> Generate step for conanfile.txt
+Generators folder: /home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace/build/conan
+Generator 'CMakeDeps' calling 'generate()'
+Generator 'CMakeToolchain' calling 'generate()'
+CMakeToolchain generated: conan_toolchain.cmake
+CMakeToolchain: Preset 'conan-debug' added to CMakePresets.json.
+    (cmake>=3.23) cmake --preset conan-debug
+    (cmake<3.23) cmake <path> -G Ninja
+                 -DCMAKE_TOOLCHAIN_FILE=<output_folder>/conan_toolchain.cmake 
+                 -DCMAKE_POLICY_DEFAULT_CMP0091=NEW -DCMAKE_BUILD_TYPE=Debug
+CMakeToolchain generated: /home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace/build/conan/CMakePresets.json
+CMakeToolchain generated: /home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace/CMakeUserPresets.json
+Generating aggregated env files
+Generated aggregated env files: ['conanbuild.sh', 'conanbuild.ps1', 'conanrun.sh', 'conanrun.ps1']
+Install finished successfully
