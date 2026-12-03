@@ -1,0 +1,9 @@
+PASS real POSIX pipe created
+PASS pending work sees the live native handle
+PASS native-handle operation remains pending
+PASS pending cancellation runs while its native handle is still live
+PASS Context close performs one successful native close syscall
+PASS operating system confirms the read descriptor is closed
+PASS Context shutdown preserves the separately owned writer
+PASS owner destruction repeats neither cancellation nor native close
+SCHOOL_CPP_NATIVE_RESOURCE_OK

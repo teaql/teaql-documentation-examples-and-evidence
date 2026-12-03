@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "scope": "Verbatim complete source-download/hash/build block plus seed/query and independent SQL from C++ advanced School guide",
+  "sourceSnapshot": "2e5857fccb0b23b04b28b8e43e301ea0f60a40b1",
+  "commands": [
+    {
+      "name": "conan-metadata",
+      "args": [
+        "conan",
+        "install",
+        ".",
+        "-r",
+        "teaql",
+        "--build=never",
+        "-pr:h",
+        "profiles/linux-x86_64-clang23-debug",
+        "-pr:b",
+        "profiles/linux-x86_64-clang23-debug",
+        "-of",
+        "build/conan",
+        "--format=json"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace",
+      "exitCode": 0
+    },
+    {
+      "name": "literal-setup",
+      "args": [
+        "bash",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-reader-guide/executed-setup-block.sh"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school",
+      "exitCode": 0
+    },
+    {
+      "name": "seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace/build/cpp_app_console/teaql_school_oracle",
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/advanced-school.sqlite"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace",
+      "exitCode": 0
+    },
+    {
+      "name": "query",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace/build/cpp_app_console/teaql_school_oracle",
+        "query",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/advanced-school.sqlite"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace",
+      "exitCode": 0
+    },
+    {
+      "name": "independent-sql",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/school-oracle-source/cpp/check_school_oracle.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/advanced-school.sqlite",
+        "query",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/school-oracle-source/school/advanced/fixture.json"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace",
+      "exitCode": 0
+    }
+  ],
+  "binarySha256": "5ce4798c1662a6ed2c696cbd308c40521bfa5e7fcf56ea616b16318120119ca0",
+  "setupBlockSha256": "7322bb6773e6ef5d768d8c587785a148c5ed7a66a9da5326fe79c6345dfe3070",
+  "runtimeSelection": {
+    "mode": "release",
+    "package_directory": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/conan-release/p/teaql1a721e9f388ff/p/lib/cmake/teaql_cpp",
+    "runtime_version": "0.2.0"
+  },
+  "files": {
+    "commands.json": "4390a4429a531b9f190d3f14b0eb91054adc1b98f7ea98fa3a1bc2e13e5b8ae5",
+    "conan-metadata.stderr": "b90c1c1f9dd53934c2b983a39fd64008fd853d48a78f8d39aaa26b01ba8f855c",
+    "conan-metadata.stdout": "5ee5419b9829036d2c758174071bd22a038a2dc74b2dcdc55c7ca301b0389720",
+    "executed-setup-block.sh": "7322bb6773e6ef5d768d8c587785a148c5ed7a66a9da5326fe79c6345dfe3070",
+    "independent-sql.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-sql.stdout": "774dcdbab285558c22e35f29bb0f53351a3ae69a7bc479ca9dcd34bdb30652b7",
+    "launcher.log": "1fb378e1d206d4352e2a7918c46606e1ce847d6d44e7ed1b1c1a534da6dc58b0",
+    "literal-setup.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "literal-setup.stdout": "b47b638f1922c2600101a660f51271edc538f6d18f6fdbaf6057e24f0dbebc14",
+    "query.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "query.stdout": "0cce614f6e10c07a9b5d6a39d4c177945a3b7764c834d3ff4153d9b5eb57437d",
+    "resource-registration.json": "0a11aa57dcda390cbd525ca5439c487596f66e56065b136a2127bb39c6ada8f7",
+    "run.py": "f86afbf45f69af12d37ee5ef3d283420b81cc54882192adc20dffac1ad7de3c0",
+    "runtime.log": "0f6c61f98298f788f1e3fb2368f1386cc3203995b776a43afe9591bf62561df3",
+    "sdk-unchanged.json": "a5c6e1ba2e6cea98e773f7c38cf44530f774bfe99f70d9b9462b1bef32b949d4",
+    "seed.stderr": "ee43f5f6f3d9edfb1a5c3dd4dd90f344742240cee7e2bc8366142fe40f2461c6",
+    "seed.stdout": "5e095712d4ed5b3406d4d9561dbaf69dd6b14a3ff4e68092d86d9fc6a50af32d"
+  },
+  "schemaVersion": 1
+}

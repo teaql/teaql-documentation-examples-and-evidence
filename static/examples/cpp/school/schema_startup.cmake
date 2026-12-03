@@ -1,0 +1,2 @@
+add_executable(teaql_school_schema_startup "${CMAKE_CURRENT_LIST_DIR}/schema_startup.cpp")
+target_link_libraries(teaql_school_schema_startup PRIVATE school_management_service)

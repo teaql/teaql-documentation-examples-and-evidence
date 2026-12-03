@@ -1,0 +1,2 @@
+add_executable(teaql_school_native_resource "${CMAKE_CURRENT_LIST_DIR}/native_resource.cpp")
+target_link_libraries(teaql_school_native_resource PRIVATE school_management_service)

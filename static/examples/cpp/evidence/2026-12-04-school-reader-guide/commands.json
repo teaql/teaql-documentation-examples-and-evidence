@@ -1,0 +1,63 @@
+[
+  {
+    "name": "conan-metadata",
+    "args": [
+      "conan",
+      "install",
+      ".",
+      "-r",
+      "teaql",
+      "--build=never",
+      "-pr:h",
+      "profiles/linux-x86_64-clang23-debug",
+      "-pr:b",
+      "profiles/linux-x86_64-clang23-debug",
+      "-of",
+      "build/conan",
+      "--format=json"
+    ],
+    "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace",
+    "exitCode": 0
+  },
+  {
+    "name": "literal-setup",
+    "args": [
+      "bash",
+      "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-reader-guide/executed-setup-block.sh"
+    ],
+    "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school",
+    "exitCode": 0
+  },
+  {
+    "name": "seed",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace/build/cpp_app_console/teaql_school_oracle",
+      "seed",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/advanced-school.sqlite"
+    ],
+    "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace",
+    "exitCode": 0
+  },
+  {
+    "name": "query",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace/build/cpp_app_console/teaql_school_oracle",
+      "query",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/advanced-school.sqlite"
+    ],
+    "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace",
+    "exitCode": 0
+  },
+  {
+    "name": "independent-sql",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/school-oracle-source/cpp/check_school_oracle.py",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/advanced-school.sqlite",
+      "query",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/school-oracle-source/school/advanced/fixture.json"
+    ],
+    "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/workspace",
+    "exitCode": 0
+  }
+]
