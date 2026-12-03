@@ -30,6 +30,14 @@ against this immutable source pin; this support snapshot is a retained baseline.
   database checks. Its dated basic receipt does not extend the seven-runtime
   receipts or certify the full advanced suites.
 
+The separate [native Order isolation application](static/examples/cpp/order/isolation/README.md)
+uses the original v1.1 model, 45 request probes and cache switching. Its
+[dated evidence](static/examples/cpp/evidence/2026-12-04-order-isolation/receipt.json)
+retains public C++ 0.2.0 FAIL44/46 and clean installed source `2a0565a` PASS46/46,
+plus actual actor/root/cache and source-only atomic mutation guard controls.
+This does not rewrite the basic or seven-runtime qualification. Source-only
+fixes remain separate from published runtime/generator services.
+
 Keep existing per-example README and AGENTS instructions, dependency pins, license
 notices and release qualifications. This extraction introduces no new blanket
 license over source or dependencies with distinct existing terms.

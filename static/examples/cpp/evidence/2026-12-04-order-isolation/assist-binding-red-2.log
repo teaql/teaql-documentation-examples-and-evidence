@@ -1,0 +1,217 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Detecting the operating system and CPU architecture
+[INFO] ------------------------------------------------------------------------
+[INFO] os.detected.name: linux
+[INFO] os.detected.arch: x86_64
+[INFO] os.detected.bitness: 64
+[INFO] os.detected.version: 6.8
+[INFO] os.detected.version.major: 6
+[INFO] os.detected.version.minor: 8
+[INFO] os.detected.release: ubuntu
+[INFO] os.detected.release.version: 22.04
+[INFO] os.detected.release.like.ubuntu: true
+[INFO] os.detected.release.like.debian: true
+[INFO] os.detected.classifier: linux-x86_64
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] code-generator                                                     [pom]
+[INFO] codegen-core                                                       [jar]
+[INFO] generator                                                          [jar]
+[INFO] 
+[INFO] ----------------------< io.teaql:code-generator >-----------------------
+[INFO] Building code-generator 1.1.0                                      [1/3]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ code-generator ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] -----------------------< io.teaql:codegen-core >------------------------
+[INFO] Building codegen-core 1.1.0                                        [2/3]
+[INFO]   from model/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ codegen-core ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- protobuf:0.6.1:compile (default) @ codegen-core ---
+[INFO] Compiling 1 proto file(s) to /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-code-gen/model/target/generated-sources/protobuf/java
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ codegen-core ---
+[INFO] Copying 12 resources from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/proto to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ codegen-core ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 151 source files with javac [debug release 17] to target/classes
+[INFO] /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-code-gen/model/src/main/java/com/skynet/codegenerator/AbstractGenerator.java: Some input files use unchecked or unsafe operations.
+[INFO] /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-code-gen/model/src/main/java/com/skynet/codegenerator/AbstractGenerator.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- protobuf:0.6.1:test-compile (default) @ codegen-core ---
+[INFO] /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-code-gen/model/src/test/proto does not exist. Review the configuration or consider disabling the plugin.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ codegen-core ---
+[INFO] skip non existing resourceDirectory /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-code-gen/model/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ codegen-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 26 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ codegen-core ---
+[INFO] 
+[INFO] -------------------------< io.teaql:generator >-------------------------
+[INFO] Building generator 1.1.0                                           [3/3]
+[INFO]   from generator/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ generator ---
+[INFO] 
+[INFO] --- exec:3.1.0:exec (generate-version-info) @ generator ---
+[INFO] 
+[INFO] --- exec:3.1.0:exec (generate-git-commits) @ generator ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ generator ---
+[INFO] Copying 406 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ generator ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 247 source files with javac [debug release 17] to target/classes
+[INFO] /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-code-gen/generator/src/main/java/com/skynet/codegenerator/DomainGenerationService.java: /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-code-gen/generator/src/main/java/com/skynet/codegenerator/DomainGenerationService.java uses or overrides a deprecated API.
+[INFO] /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-code-gen/generator/src/main/java/com/skynet/codegenerator/DomainGenerationService.java: Recompile with -Xlint:deprecation for details.
+[INFO] /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-code-gen/generator/src/main/java/com/skynet/codegenerator/TemplatePreviewService.java: Some input files use unchecked or unsafe operations.
+[INFO] /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-code-gen/generator/src/main/java/com/skynet/codegenerator/TemplatePreviewService.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ generator ---
+[INFO] Copying 123 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ generator ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 332 source files with javac [debug release 17] to target/test-classes
+[INFO] /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-code-gen/generator/src/test/java/com/skynet/codegenerator/AssistPredicateVocabularyTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-code-gen/generator/src/test/java/com/skynet/codegenerator/AssistPredicateVocabularyTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ generator ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.skynet.codegenerator.cpp.CppAssistRoutesTest
+06:36:20.959 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-runtime-custom, modelFileName=main.xml, modelFileSize=166
+06:36:20.966 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.278 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-ensure-schema, modelFileName=main.xml, modelFileSize=166
+06:36:21.278 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.328 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-query/document, modelFileName=main.xml, modelFileSize=166
+06:36:21.329 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.423 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-debug, modelFileName=main.xml, modelFileSize=166
+06:36:21.423 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.462 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-tool-api, modelFileName=main.xml, modelFileSize=166
+06:36:21.462 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.495 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-query/document.name, modelFileName=main.xml, modelFileSize=166
+06:36:21.495 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.536 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-schema, modelFileName=main.xml, modelFileSize=166
+06:36:21.536 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.566 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-i18n, modelFileName=main.xml, modelFileSize=166
+06:36:21.566 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.596 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-expression/document, modelFileName=main.xml, modelFileSize=166
+06:36:21.597 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.641 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-write/document, modelFileName=main.xml, modelFileSize=166
+06:36:21.642 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.682 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-list-page/document, modelFileName=main.xml, modelFileSize=166
+06:36:21.682 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.720 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-stream/document, modelFileName=main.xml, modelFileSize=166
+06:36:21.721 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.759 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-runtime-custom, modelFileName=main.xml, modelFileSize=166
+06:36:21.759 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.794 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-create/document, modelFileName=main.xml, modelFileSize=166
+06:36:21.794 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.794 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-update/document, modelFileName=main.xml, modelFileSize=166
+06:36:21.795 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.795 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-delete/document, modelFileName=main.xml, modelFileSize=166
+06:36:21.795 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.796 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-query/document.id, modelFileName=main.xml, modelFileSize=166
+06:36:21.796 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.832 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-query/document.version, modelFileName=main.xml, modelFileSize=166
+06:36:21.832 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.865 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-query/document.tenant, modelFileName=main.xml, modelFileSize=166
+06:36:21.865 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.899 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-query/document.name, modelFileName=main.xml, modelFileSize=166
+06:36:21.899 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.930 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-query/document.id, modelFileName=main.xml, modelFileSize=166
+06:36:21.930 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.961 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-query/document, modelFileName=main.xml, modelFileSize=166
+06:36:21.961 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:21.990 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-write/document, modelFileName=main.xml, modelFileSize=166
+06:36:21.990 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+06:36:22.019 [main] INFO com.skynet.codegenerator.GenerateController - generate request received: scope=cpp-assist-list-page/document, modelFileName=main.xml, modelFileSize=166
+06:36:22.019 [main] INFO com.skynet.codegenerator.GenerateController - generate request entrance resolved: entranceFile=main.xml
+[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.373 s <<< FAILURE! -- in com.skynet.codegenerator.cpp.CppAssistRoutesTest
+[ERROR] com.skynet.codegenerator.cpp.CppAssistRoutesTest.currentRuntimeAssistBindsNativeIdentityAndQualifiesMutationGuard -- Time elapsed: 0.543 s <<< FAILURE!
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.skynet.codegenerator.cpp.CppAssistRoutesTest.currentRuntimeAssistBindsNativeIdentityAndQualifiesMutationGuard(CppAssistRoutesTest.java:93)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CppAssistRoutesTest.currentRuntimeAssistBindsNativeIdentityAndQualifiesMutationGuard:93
+[INFO] 
+[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for code-generator 1.1.0:
+[INFO] 
+[INFO] code-generator ..................................... SUCCESS [  0.237 s]
+[INFO] codegen-core ....................................... SUCCESS [  4.348 s]
+[INFO] generator .......................................... FAILURE [  8.549 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.481 s
+[INFO] Finished at: 2026-12-04T06:36:22+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project generator: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-code-gen/generator/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :generator

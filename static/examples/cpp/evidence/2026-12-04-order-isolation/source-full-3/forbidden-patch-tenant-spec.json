@@ -1,0 +1,13 @@
+{
+  "id": "forbidden-patch-tenant",
+  "session": "a",
+  "request": {
+    "op": "edit-note",
+    "orderId": 1,
+    "patch": {
+      "orderNote": "Allowed shape but extra field",
+      "tenant": "TENANT-B"
+    }
+  },
+  "code": "FORBIDDEN_FIELD"
+}

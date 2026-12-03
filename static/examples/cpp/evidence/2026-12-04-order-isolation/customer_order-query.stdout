@@ -1,0 +1,36 @@
+model input: /home/philip/workspace/align-teaql-cpp/.alignment/cache/order-isolation/models/main.xml
+using https://api.teaql.io/latest/cpp-assist-query/customer_order
+# customer_order: query
+
+Fetch a specific `customer_order` using its generated query, then execute with the same UserContext that created it. Initialize the trusted runtime and schema first.
+
+```cpp
+#include <order_workflow_service.hpp>
+#include <cstdint>
+
+namespace order_workflow_service::assist_workflows::customer_order {
+inline const ::teaql::SmartList<CustomerOrder>& queryById(
+    ::teaql::UserContext& user_context, std::uint64_t id) {
+    auto Q = user_context.queries<query_factory>();
+    auto request = Q.customerOrdersMinimal()
+        .withIdIs(id)
+        .comment("what: look up the requested customer_order ID")
+        .purpose("why: show the caller the authorized customer_order");
+    return require_value(request.executeForList(user_context).wait());
+}
+}
+```
+
+Read projected values before the owning UserContext closes. See [E reads](expression.md) and [List Page](list_page.md) for field access and paging.
+
+## Model fields
+
+[`id`](fields/id.md), [`commerce_platform`](fields/commerce_platform.md), [`order_status`](fields/order_status.md), [`order_number`](fields/order_number.md), [`buyer_reference`](fields/buyer_reference.md), [`currency_code`](fields/currency_code.md), [`total_minor`](fields/total_minor.md), [`order_note`](fields/order_note.md), [`create_time`](fields/create_time.md), [`update_time`](fields/update_time.md), [`version`](fields/version.md), [`order_item_list`](fields/order_item_list.md)
+
+See the [model index](../../ASSIST.md) for relation selection, grouping, roll-ups, facets and Context ownership.
+
+## Field-specific Query Assist
+
+Use `cpp-assist-query/<entity>.<field>` with one of the model fields.
+
+buyer_reference, commerce_platform, create_time, currency_code, id, order_item_list, order_note, order_number, order_status, total_minor, update_time, version

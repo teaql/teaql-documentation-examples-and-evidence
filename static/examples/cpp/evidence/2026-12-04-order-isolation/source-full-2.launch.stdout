@@ -1,0 +1,57 @@
+list-a PASS 
+list-b PASS 
+list-c PASS 
+list-d PASS 
+summary-a PASS 
+summary-b PASS 
+summary-c PASS 
+summary-d PASS 
+own-detail PASS 
+scoped-business-key PASS 
+own-item PASS 
+foreignBuyer-detail PASS 
+foreignBuyer-write PASS 
+foreignTenant-detail PASS 
+foreignTenant-write PASS 
+missing-order PASS 
+foreign-parent-item PASS 
+foreign-item PASS 
+foreign-item-write PASS 
+forged-tenant PASS 
+forged-buyer PASS 
+forged-actor PASS 
+forged-permissions PASS 
+forged-policy PASS 
+forged-userContext PASS 
+forbidden-patch-tenant PASS 
+forbidden-patch-buyer PASS 
+forbidden-patch-totalMinor PASS 
+forbidden-patch-orderStatus PASS 
+forbidden-patch-id PASS 
+forbidden-patch-version PASS 
+forbidden-patch-unknown PASS 
+unknown-filter PASS 
+bounds-zero PASS 
+bounds-over PASS 
+bounds-negative PASS 
+bounds-fractional PASS 
+bounds-null PASS 
+bounds-boolean PASS 
+bounds-string PASS 
+missing-session PASS 
+unknown-session PASS 
+readonly-write PASS 
+authorized-note-write FAIL original-result: {"event":"runtime.start","level":"INFO","log_name":"teaql","message":"TeaQL runtime started","runtime":"cpp","timestamp":"2026-12-03T22:28:36.537Z"}
+ORDER_ISOLATION_BEGIN
+{"affected_r | strict-native-SQL-context-audit: Expected values to be strictly equal:
+
+0 !== 1
+
+authorized-item-write FAIL original-result: {"event":"runtime.start","level":"INFO","log_name":"teaql","message":"TeaQL runtime started","runtime":"cpp","timestamp":"2026-12-03T22:28:36.602Z"}
+ORDER_ISOLATION_BEGIN
+{"affected_r | strict-native-SQL-context-audit: Expected values to be strictly equal:
+
+0 !== 1
+
+cache-switch PASS 
+ORDER_CPP_ISOLATION FAIL 44/46

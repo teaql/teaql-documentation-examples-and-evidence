@@ -1,0 +1,18 @@
+{
+  "id": "authorized-note-write",
+  "session": "a",
+  "request": {
+    "op": "edit-note",
+    "orderId": 1,
+    "patch": {
+      "orderNote": "Authorized delivery note"
+    }
+  },
+  "code": "OK",
+  "mutation": {
+    "table": "orders",
+    "id": 1,
+    "field": "order_note",
+    "value": "Authorized delivery note"
+  }
+}

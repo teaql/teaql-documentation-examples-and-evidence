@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py", line 132, in <module>
+    main()
+    ~~~~^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py", line 111, in main
+    seed(state, fixture)
+    ~~~~^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py", line 49, in seed
+    require(row['name'] == expected['name'] and row['tenant_key'] == expected['key'],
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'exact root names and tenant keys')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py", line 15, in require
+    raise RuntimeError(message)
+RuntimeError: exact root names and tenant keys

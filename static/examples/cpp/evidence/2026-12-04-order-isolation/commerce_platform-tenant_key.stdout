@@ -1,0 +1,33 @@
+model input: /home/philip/workspace/align-teaql-cpp/.alignment/cache/order-isolation/models/main.xml
+using https://api.teaql.io/latest/cpp-assist-query/commerce_platform.tenant_key
+# Field Assist: commerce_platform.tenant_key
+
+Use the exact generated names below. SDK setters are not a client-writable allow-list. Do not accept internal IDs, versions, Context-root assignments or readonly/generated server fields from untrusted input. Choose writable business fields explicitly. Load complete scalar state before modifying a persisted entity. E reads preserve NULL and NotLoaded without SQL.
+
+- Model: `tenantKey()` / `updateTenantKey(std::string_view)`; changed `changedTenantKey()`; evaluation `evalTenantKey()`; expression `getTenantKey()`.
+- Candidate filters: `withTenantKeyIsTenantA()` and `withTenantKeyIsNotTenantA()`; exact value `TENANT-A`.
+- Scalar predicates: `withTenantKeyIs`, `withTenantKeyIsNot`, `withTenantKeyGreaterThan`, `withTenantKeyGreaterThanOrEqualTo`, `withTenantKeyLessThan`, `withTenantKeyLessThanOrEqualTo`. Arguments: `std::string_view`.
+- Range/set/null predicates: `withTenantKeyBetween(lower, upper)`, `withTenantKeyIn(std::span<const String>)`, `withTenantKeyNotIn(std::span<const String>)`, `withTenantKeyIsNull()`, `withTenantKeyIsNotNull()`.
+- Projection/order/group: `selectTenantKey()`, `orderByTenantKeyAsc()`, `orderByTenantKeyDesc()`, `groupByTenantKey()`.
+- Group/count: `groupByTenantKey()`, `groupByTenantKeyAs(alias)`, `groupByTenantKeyWithFunction(alias, function)`, `countTenantKey()` and `countTenantKeyAs(alias)`.
+- Scalar aggregate: `sumTenantKey()` uses alias `"sum_tenant_key"`; `sumTenantKeyAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `avgTenantKey()` uses alias `"avg_tenant_key"`; `avgTenantKeyAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `minTenantKey()` uses alias `"min_tenant_key"`; `minTenantKeyAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `maxTenantKey()` uses alias `"max_tenant_key"`; `maxTenantKeyAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Text predicates: `withTenantKeyContaining(text)`, `withTenantKeyStartingWith(text)`, `withTenantKeyEndingWith(text)`.
+
+Null alias: `withTenantKeyIsKnown()` selects SQL non-NULL, not E load availability.
+
+Null alias: `withTenantKeyIsUnknown()` selects SQL NULL, not E load availability.
+
+A candidate predicate occupying a Null/Known name retains its literal candidate meaning; use the exact candidate entries above.
+
+Text predicate: `withTenantKeyNotContaining(value)`.
+
+Text predicate: `withTenantKeyNotStartingWith(value)`.
+
+Text predicate: `withTenantKeyNotEndingWith(value)`.
+
+Text predicate: `withTenantKeySoundingLike(value)`.
+
+[Model/action index](../../../ASSIST.md)

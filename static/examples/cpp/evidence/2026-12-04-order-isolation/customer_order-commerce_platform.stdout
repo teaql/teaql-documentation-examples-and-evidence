@@ -1,0 +1,24 @@
+model input: /home/philip/workspace/align-teaql-cpp/.alignment/cache/order-isolation/models/main.xml
+using https://api.teaql.io/latest/cpp-assist-query/customer_order.commerce_platform
+# Field Assist: customer_order.commerce_platform
+
+Use the exact generated names below. SDK setters are not a client-writable allow-list. Do not accept internal IDs, versions, Context-root assignments or readonly/generated server fields from untrusted input. Choose writable business fields explicitly. Load complete scalar state before modifying a persisted entity. E reads preserve NULL and NotLoaded without SQL.
+
+- Model: `commercePlatformId()` / `updateCommercePlatformId(const std::uint64_t&)`; changed `changedCommercePlatformId()`; evaluation `evalCommercePlatformId()`; expression `getCommercePlatformId()`.
+- Scalar predicates: `withCommercePlatformIs`, `withCommercePlatformIsNot`, `withCommercePlatformGreaterThan`, `withCommercePlatformGreaterThanOrEqualTo`, `withCommercePlatformLessThan`, `withCommercePlatformLessThanOrEqualTo`. Arguments: `const std::uint64_t&`.
+- Range/set/null predicates: `withCommercePlatformBetween(lower, upper)`, `withCommercePlatformIn(std::span<const std::uint64_t>)`, `withCommercePlatformNotIn(std::span<const std::uint64_t>)`, `withCommercePlatformIsNull()`, `withCommercePlatformIsNotNull()`.
+- Projection/order/group: `selectCommercePlatformId()`, `orderByCommercePlatformIdAsc()`, `orderByCommercePlatformIdDesc()`, `groupByCommercePlatform()`.
+- Group/count: `groupByCommercePlatform()`, `groupByCommercePlatformAs(alias)`, `groupByCommercePlatformWithFunction(alias, function)`, `countCommercePlatform()` and `countCommercePlatformAs(alias)`.
+- Forward relation: `commercePlatform()` returns const CommercePlatform*, `updateCommercePlatform(const CommercePlatform&)`; query `selectCommercePlatform()`, `selectCommercePlatformWith(CommercePlatformRequest<P>)`, `withCommercePlatform(CommercePlatformRequest<P>)`; expression `getCommercePlatform()`.
+
+Null alias: `withCommercePlatformIsKnown()` selects SQL non-NULL, not E load availability.
+
+Null alias: `withCommercePlatformIsUnknown()` selects SQL NULL, not E load availability.
+
+A candidate predicate occupying a Null/Known name retains its literal candidate meaning; use the exact candidate entries above.
+
+Relation evaluation: `evalCommercePlatform()`. Matching: `withCommercePlatformMatching(child)`, `withoutCommercePlatformMatching(child)`. Presence: `haveCommercePlatform()`, `haveNoCommercePlatform()`. Facets: `facetByCommercePlatformAs(name, child)`, `facetByCommercePlatformAsWithOptions(name, child, include_all_facets)`.
+
+Grouping/details: `groupByCommercePlatformWith(child)`, `groupByCommercePlatformWithDetails()`, `groupByCommercePlatformWithDetailsFrom(child)`. Roll-up: `rollUpToCommercePlatform()`, `rollUpToCommercePlatformWith(child)`.
+
+[Model/action index](../../../ASSIST.md)

@@ -1,0 +1,7 @@
+# Runtime actor/root binding documentation gap
+
+- Model: Order isolation v1.1.0; entities commerce_platform/customer_order/order_item; action trusted runtime assembly; fields tenant_key, commerce_platform, buyer_reference.
+- Current generated/runtime_custom and public entity/action/field Assist document named trusted resources and a default permissive RequestPolicy, but omit native UserContext.set_user_identifier/user_identifier and with_active_root/require_active_root. They also do not warn that setup binds bootstrap root before per-request tenant selection.
+- Required native public APIs were verified in the published runtime framework headers (teaql_runtime/include/teaql/runtime/detail/context/declarations.hpp), startup/root implementation (src/context/root.cpp) and retained runtime design documentation. These are public runtime framework files, not emitted domain-library implementation. The examined actor/root framework files are unchanged between release d0730d1 and the task branch.
+- Application API names remain entity/action/field Assist-derived. The policy captures the documented coreQuery snapshot and appends its trusted predicate with the public SelectQuery.and_filter API. Its constructor owns an explicit destination copy.
+- Actual public-package compilation and two-tenant seed/original independent SQL have passed. The full request/actor/cache/write qualification and a producer Assist correction still remain; this record does not claim them complete or the public service updated.

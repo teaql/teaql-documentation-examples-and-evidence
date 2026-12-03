@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "controls": [
+    "native-user-identifier-separates-identical-root-buyer-cache",
+    "native-actor-rebinding-rejected",
+    "missing-trusted-root",
+    "ambiguous-trusted-root"
+  ],
+  "originalDatabaseSha256": "7069b46b378a880a057c4751877109b6bac8489bc32840c6280b9ca3c7027a52",
+  "records": [
+    {
+      "name": "actor-only-cache",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-isolation/workspace/build/cpp_app_console/teaql_order_isolation",
+        "cache-actor",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-isolation/public-full-2/seed.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-isolation/public-extra-1/request.json"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "native-actor-mismatch",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-isolation/workspace/build/cpp_app_console/teaql_order_isolation",
+        "binding-negative",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-isolation/public-full-2/seed.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-isolation/public-extra-1/request.json"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "missing",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-isolation/workspace/build/cpp_app_console/teaql_order_isolation",
+        "request",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-isolation/public-extra-1/missing.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-isolation/public-extra-1/request.json",
+        "a"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "ambiguous",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-isolation/workspace/build/cpp_app_console/teaql_order_isolation",
+        "request",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-isolation/public-extra-1/ambiguous.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-isolation/public-extra-1/request.json",
+        "a"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

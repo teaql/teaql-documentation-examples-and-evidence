@@ -1,0 +1,632 @@
+{
+  "status": "PASS",
+  "sourceSha256": "bd7d1b5bfa568d3954e74e118c35d673baafbf7cd2d41a3e87ebf84541826396",
+  "negativeChecks": 46,
+  "controls": {
+    "root-tenant": "UPDATE commerce_platform_data SET tenant_key='TENANT-FORGED' WHERE id=2",
+    "root-name": "UPDATE commerce_platform_data SET name='Forged' WHERE id=1",
+    "root-version": "UPDATE commerce_platform_data SET version=1 WHERE id=1",
+    "root-time": "UPDATE commerce_platform_data SET update_time=create_time-1 WHERE id=2",
+    "constant-decimal": "UPDATE order_status_data SET display_order='99' WHERE id=1001",
+    "constant-root": "UPDATE order_status_data SET commerce_platform=2 WHERE id=1001",
+    "buyer": "UPDATE customer_order_data SET buyer_reference='BUYER-B' WHERE id=1",
+    "tenant": "UPDATE customer_order_data SET commerce_platform=2 WHERE id=1",
+    "number": "UPDATE customer_order_data SET order_number='ORD-FORGED' WHERE id=1",
+    "note": "UPDATE customer_order_data SET order_note='Forged' WHERE id=1",
+    "amount": "UPDATE customer_order_data SET total_minor=total_minor+1 WHERE id=1",
+    "currency": "UPDATE customer_order_data SET currency_code='EUR' WHERE id=1",
+    "status": "UPDATE customer_order_data SET order_status=1002 WHERE id=1",
+    "order-version": "UPDATE customer_order_data SET version=2 WHERE id=1",
+    "order-time": "UPDATE customer_order_data SET update_time=create_time+1 WHERE id=1",
+    "item-parent": "UPDATE order_item_data SET customer_order=2 WHERE id=1",
+    "item-name": "UPDATE order_item_data SET product_name='Forged' WHERE id=1",
+    "item-quantity": "UPDATE order_item_data SET quantity=quantity+1 WHERE id=1",
+    "item-price": "UPDATE order_item_data SET unit_price_minor=unit_price_minor+1 WHERE id=1",
+    "item-total": "UPDATE order_item_data SET line_total_minor=line_total_minor+1 WHERE id=1",
+    "item-version": "UPDATE order_item_data SET version=2 WHERE id=1",
+    "item-time": "UPDATE order_item_data SET update_time=create_time+1 WHERE id=1",
+    "id-floor": "UPDATE teaql_id_space SET current_level=current_level+1 WHERE type_name='order_item'"
+  },
+  "executions": [
+    {
+      "name": "positive",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-final/seed.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 0,
+      "databaseSha256": "bd7d1b5bfa568d3954e74e118c35d673baafbf7cd2d41a3e87ebf84541826396"
+    },
+    {
+      "name": "positive",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-final/seed.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 0,
+      "databaseSha256": "bd7d1b5bfa568d3954e74e118c35d673baafbf7cd2d41a3e87ebf84541826396"
+    },
+    {
+      "name": "root-tenant",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/root-tenant.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "2a6f441cf088240489501eda06656ef2d033019bae7e440b6af4c25b47bb040a"
+    },
+    {
+      "name": "root-tenant",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/root-tenant.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "2a6f441cf088240489501eda06656ef2d033019bae7e440b6af4c25b47bb040a"
+    },
+    {
+      "name": "root-name",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/root-name.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "2b3a46bf36203e5f036538c395acf6587636678c2e674dfa8545686ccb0d95ee"
+    },
+    {
+      "name": "root-name",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/root-name.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "2b3a46bf36203e5f036538c395acf6587636678c2e674dfa8545686ccb0d95ee"
+    },
+    {
+      "name": "root-version",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/root-version.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "18b5425a07a6e73cdf159ac520b2109118d85f62f4288394123a862e993073ef"
+    },
+    {
+      "name": "root-version",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/root-version.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "18b5425a07a6e73cdf159ac520b2109118d85f62f4288394123a862e993073ef"
+    },
+    {
+      "name": "root-time",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/root-time.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "089fb58c7945d05b9148c77469a6f38fc28b655f43c447a720adadc492647932"
+    },
+    {
+      "name": "root-time",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/root-time.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "089fb58c7945d05b9148c77469a6f38fc28b655f43c447a720adadc492647932"
+    },
+    {
+      "name": "constant-decimal",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/constant-decimal.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "8e1b0211d964ee6982b12a02be622e4e21ebbab6527b9cec406141fc8da83d67"
+    },
+    {
+      "name": "constant-decimal",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/constant-decimal.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "8e1b0211d964ee6982b12a02be622e4e21ebbab6527b9cec406141fc8da83d67"
+    },
+    {
+      "name": "constant-root",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/constant-root.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "e3468955d2d708dcca904d6566659e4d780ec1a15ceda52dc130cc77f40ba1db"
+    },
+    {
+      "name": "constant-root",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/constant-root.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "e3468955d2d708dcca904d6566659e4d780ec1a15ceda52dc130cc77f40ba1db"
+    },
+    {
+      "name": "buyer",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/buyer.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "1937021e39ddddc3925192f1722dd0f69bf5b6f85f794a66309697ae1415eebd"
+    },
+    {
+      "name": "buyer",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/buyer.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "1937021e39ddddc3925192f1722dd0f69bf5b6f85f794a66309697ae1415eebd"
+    },
+    {
+      "name": "tenant",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/tenant.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "4a1032da3e6fe8ed22e6f65522ccdc2b30ec857d144c73cb1a9d9a9ac5f0c845"
+    },
+    {
+      "name": "tenant",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/tenant.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "4a1032da3e6fe8ed22e6f65522ccdc2b30ec857d144c73cb1a9d9a9ac5f0c845"
+    },
+    {
+      "name": "number",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/number.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "f5773711ad85403bff8ced4348aeea788e9416f75176e63668794405316d1f5c"
+    },
+    {
+      "name": "number",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/number.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "f5773711ad85403bff8ced4348aeea788e9416f75176e63668794405316d1f5c"
+    },
+    {
+      "name": "note",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/note.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "2752787b2847b6c5555845b1b5896e72cd8c8bd3e0febbedaced166f2b48612a"
+    },
+    {
+      "name": "note",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/note.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "2752787b2847b6c5555845b1b5896e72cd8c8bd3e0febbedaced166f2b48612a"
+    },
+    {
+      "name": "amount",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/amount.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "b280749c0d3a2e775b9f1fd9a03146478dd198184a9e79712c9089ea24e20a81"
+    },
+    {
+      "name": "amount",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/amount.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "b280749c0d3a2e775b9f1fd9a03146478dd198184a9e79712c9089ea24e20a81"
+    },
+    {
+      "name": "currency",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/currency.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "1407e9b4d2622619f9a71dfff20df5d7d8de5df2996bf6cc6de2137143da0f86"
+    },
+    {
+      "name": "currency",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/currency.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "1407e9b4d2622619f9a71dfff20df5d7d8de5df2996bf6cc6de2137143da0f86"
+    },
+    {
+      "name": "status",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/status.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "7d8677332167e0ac42721c2b742dc428eb0b82c4b3cde76b271f15e917ec838e"
+    },
+    {
+      "name": "status",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/status.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "7d8677332167e0ac42721c2b742dc428eb0b82c4b3cde76b271f15e917ec838e"
+    },
+    {
+      "name": "order-version",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/order-version.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "19ae67acb691294ffe8979a2676c5c227136e3ceebb5b6c1bbf07794bda17544"
+    },
+    {
+      "name": "order-version",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/order-version.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "19ae67acb691294ffe8979a2676c5c227136e3ceebb5b6c1bbf07794bda17544"
+    },
+    {
+      "name": "order-time",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/order-time.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "064e85f8187e460a7c51bc8a77dca9c025f034e7493257269d6ec4938fa1cf3f"
+    },
+    {
+      "name": "order-time",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/order-time.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "064e85f8187e460a7c51bc8a77dca9c025f034e7493257269d6ec4938fa1cf3f"
+    },
+    {
+      "name": "item-parent",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/item-parent.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "2c48d3145fb122195b580a359692509059789760d8baf1978d899c6055410875"
+    },
+    {
+      "name": "item-parent",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/item-parent.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "2c48d3145fb122195b580a359692509059789760d8baf1978d899c6055410875"
+    },
+    {
+      "name": "item-name",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/item-name.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "17a731e5a21b2b15e595d28a320e0ec6ad4cfca06ed7752941d367d851ba979c"
+    },
+    {
+      "name": "item-name",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/item-name.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "17a731e5a21b2b15e595d28a320e0ec6ad4cfca06ed7752941d367d851ba979c"
+    },
+    {
+      "name": "item-quantity",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/item-quantity.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "40b7b885201d11fddcc5a9d2953006d96b22e0f4b7edf4b2357c1069478414de"
+    },
+    {
+      "name": "item-quantity",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/item-quantity.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "40b7b885201d11fddcc5a9d2953006d96b22e0f4b7edf4b2357c1069478414de"
+    },
+    {
+      "name": "item-price",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/item-price.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "fb9fcc3a7ca9744deb71e9f2ffecd67184c772873b4437f004ed61ce524eef20"
+    },
+    {
+      "name": "item-price",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/item-price.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "fb9fcc3a7ca9744deb71e9f2ffecd67184c772873b4437f004ed61ce524eef20"
+    },
+    {
+      "name": "item-total",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/item-total.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "dcb0399ce07a85910945f40bc3a45e417715523073e97a815747a0fa85b83eff"
+    },
+    {
+      "name": "item-total",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/item-total.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "dcb0399ce07a85910945f40bc3a45e417715523073e97a815747a0fa85b83eff"
+    },
+    {
+      "name": "item-version",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/item-version.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "6654400e164a81de9c4f87bba8d33dee23a16dbf7d102e4e3d8f542a1feb574c"
+    },
+    {
+      "name": "item-version",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/item-version.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "6654400e164a81de9c4f87bba8d33dee23a16dbf7d102e4e3d8f542a1feb574c"
+    },
+    {
+      "name": "item-time",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/item-time.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "da654b5d67d439003ffa1bca003f63f93289eedbc94b973a164402a7a7612273"
+    },
+    {
+      "name": "item-time",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/item-time.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "da654b5d67d439003ffa1bca003f63f93289eedbc94b973a164402a7a7612273"
+    },
+    {
+      "name": "id-floor",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/id-floor.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": false,
+      "exitCode": 1,
+      "databaseSha256": "25606c2de142df9b3a71e9ad3f2f6d793669ff5d7d9014bb626633b4503fe94d"
+    },
+    {
+      "name": "id-floor",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/order/isolation/check_database.py",
+        "artifacts/cpp-alignment/order-isolation/public-sql-controls-final/id-floor.sqlite",
+        "static/examples/order/p2-isolation/fixture.json"
+      ],
+      "optimized": true,
+      "exitCode": 1,
+      "databaseSha256": "25606c2de142df9b3a71e9ad3f2f6d793669ff5d7d9014bb626633b4503fe94d"
+    }
+  ]
+}
