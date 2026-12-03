@@ -1,0 +1,23 @@
+PASS usage: teaql_school_lifetimes DATABASE_PATH
+PASS source copy target exists
+PASS explicit destination model copy survives source close
+PASS destination scalar text remains owned and exact
+PASS destination nested selected relation survives source close
+PASS retained model encodes after source destruction
+PASS retained model JSON decodes in destination
+PASS retained nested relation roundtrips in destination
+PASS operation is genuinely pending before close
+PASS close cancels pending work and destroys the native resource once
+PASS pending callback detaches before native resource destruction
+PASS closed owner rejects managed reference resolution
+PASS owner destruction does not repeat native cancellation or cleanup
+SCHOOL_CPP_LIFETIMES_OK
+PASS real POSIX pipe created
+PASS pending work sees the live native handle
+PASS native-handle operation remains pending
+PASS pending cancellation runs while its native handle is still live
+PASS Context close performs one successful native close syscall
+PASS operating system confirms the read descriptor is closed
+PASS Context shutdown preserves the separately owned writer
+PASS owner destruction repeats neither cancellation nor native close
+SCHOOL_CPP_NATIVE_RESOURCE_OK

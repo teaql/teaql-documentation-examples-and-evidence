@@ -1,0 +1,63 @@
+
+======== Input profiles ========
+Profile host:
+[settings]
+arch=x86_64
+build_type=Debug
+compiler=clang
+compiler.cppstd=20
+compiler.libcxx=libstdc++11
+compiler.version=23
+os=Linux
+[conf]
+tools.build:compiler_executables={'c': 'clang', 'cpp': 'clang++'}
+tools.build:jobs=6
+tools.cmake.cmaketoolchain:generator=Ninja
+
+Profile build:
+[settings]
+arch=x86_64
+build_type=Debug
+compiler=clang
+compiler.cppstd=20
+compiler.libcxx=libstdc++11
+compiler.version=23
+os=Linux
+[conf]
+tools.build:compiler_executables={'c': 'clang', 'cpp': 'clang++'}
+tools.build:jobs=6
+tools.cmake.cmaketoolchain:generator=Ninja
+
+
+======== Computing dependency graph ========
+Graph root
+    conanfile.txt: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/conanfile.txt
+Requirements
+    sqlite3/3.53.2#d20c5ad5f1ceb2c0f37c575ee47d51e6 - Cache
+    teaql-cpp/0.2.0#3ce55b9c977b276de153c2bff21a06fa - Cache
+
+======== Computing necessary packages ========
+Requirements
+    sqlite3/3.53.2#d20c5ad5f1ceb2c0f37c575ee47d51e6:559fc8ddd98e69475ec7de66a7140feccb592016#d5ee8f31595abecc7328a6baaf6a203b - Cache
+    teaql-cpp/0.2.0#3ce55b9c977b276de153c2bff21a06fa:16047f709f7eae972ee947284295db7356e030a9#70f89c0e6314d9891ff322131cf0e38a - Cache
+
+======== Installing packages ========
+sqlite3/3.53.2: Already installed! (1 of 2)
+teaql-cpp/0.2.0: Already installed! (2 of 2)
+
+======== Finalizing install (deploy, generators) ========
+>>> Generate step for conanfile.txt
+Generators folder: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/conan
+Generator 'CMakeDeps' calling 'generate()'
+Generator 'CMakeToolchain' calling 'generate()'
+CMakeToolchain generated: conan_toolchain.cmake
+CMakeToolchain: Preset 'conan-debug' added to CMakePresets.json.
+    (cmake>=3.23) cmake --preset conan-debug
+    (cmake<3.23) cmake <path> -G Ninja
+                 -DCMAKE_TOOLCHAIN_FILE=<output_folder>/conan_toolchain.cmake 
+                 -DCMAKE_POLICY_DEFAULT_CMP0091=NEW -DCMAKE_BUILD_TYPE=Debug
+CMakeToolchain generated: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/conan/CMakePresets.json
+CMakeToolchain generated: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/CMakeUserPresets.json
+Generating aggregated env files
+Generated aggregated env files: ['conanbuild.sh', 'conanbuild.ps1', 'conanrun.sh', 'conanrun.ps1']
+Install finished successfully

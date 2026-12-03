@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/types/check_database.py", line 70, in <module>
+    print(json.dumps(inspect(args.database, args.fixture), sort_keys=True, ensure_ascii=False))
+                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/types/check_database.py", line 29, in inspect
+    require(tables['type_platform_data'] == [{'id': 1, 'name': 'Scalar Type Conformance', 'version': 1}], 'Exact root/bootstrap')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/types/check_database.py", line 16, in require
+    raise ValueError(message)
+ValueError: Exact root/bootstrap

@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "scope": "Installed public-package School console; actual bundled GCC C++/unwind runtime paths and relative RUNPATH verified; minimal environment readback plus independent ordinary/-O SQL snapshots identical; same Linux host only",
+  "runtimeCommit": "d0730d124d4f3a0970e137df7eea25c63730c033",
+  "commands": [
+    {
+      "name": "sql-before",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/packaging/attempt-2/school.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/fixtures"
+      ],
+      "exitCode": 0,
+      "environment": "task toolchain for checker/ELF inspector"
+    },
+    {
+      "name": "dependencies",
+      "args": [
+        "/usr/bin/ldd",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/scratch/cpp-school-bundle/bin/teaql_console"
+      ],
+      "exitCode": 0,
+      "environment": "minimal PATH and explicit local log sink only"
+    },
+    {
+      "name": "dynamic-elf",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/llvm-23.1.3/bin/llvm-readelf",
+        "--dynamic",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/scratch/cpp-school-bundle/bin/teaql_console"
+      ],
+      "exitCode": 0,
+      "environment": "task toolchain for checker/ELF inspector"
+    },
+    {
+      "name": "readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/scratch/cpp-school-bundle/bin/teaql_console",
+        "readback",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/packaging/attempt-2/school.sqlite"
+      ],
+      "exitCode": 0,
+      "environment": "minimal PATH and explicit local log sink only"
+    },
+    {
+      "name": "sql-after",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/packaging/attempt-2/school.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/fixtures"
+      ],
+      "exitCode": 0,
+      "environment": "task toolchain for checker/ELF inspector"
+    }
+  ],
+  "installedBinarySha256": "5d026b9fb7271decfbd6628ebd9e340f189a65f60db318726caf0d3fef069f3b",
+  "sourceSha256": "421eb69896f0e09403c43f6bee7e65fbc0621bd09e790b8e3130a7880269e16b",
+  "sourceHashes": {
+    "packaging/install-console.cmake": "88141fc07a922d81af1a07efbd707bf4a6830fb1aa02c866586fbae7d9d2d8fb",
+    "packaging/bundle-runtime.py": "8910558d11b2f142bf13189e93bda4f825fcfca7e68098c4a2a3bbde18bd03d3"
+  },
+  "runtimeSelection": {
+    "mode": "release",
+    "package_directory": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/cmake/teaql_cpp",
+    "runtime_version": "0.2.0"
+  },
+  "packages": [
+    {
+      "ref": "teaql-cpp/0.2.0#3ce55b9c977b276de153c2bff21a06fa",
+      "rrev": "3ce55b9c977b276de153c2bff21a06fa",
+      "package_id": "16047f709f7eae972ee947284295db7356e030a9",
+      "prev": "70f89c0e6314d9891ff322131cf0e38a",
+      "binary": "Cache",
+      "settings": {
+        "os": "Linux",
+        "arch": "x86_64",
+        "compiler": "clang",
+        "compiler.cppstd": "20",
+        "compiler.libcxx": "libstdc++11",
+        "compiler.version": "23",
+        "build_type": "Debug"
+      }
+    },
+    {
+      "ref": "sqlite3/3.53.2#d20c5ad5f1ceb2c0f37c575ee47d51e6",
+      "rrev": "d20c5ad5f1ceb2c0f37c575ee47d51e6",
+      "package_id": "559fc8ddd98e69475ec7de66a7140feccb592016",
+      "prev": "d5ee8f31595abecc7328a6baaf6a203b",
+      "binary": "Cache",
+      "settings": {
+        "os": "Linux",
+        "arch": "x86_64",
+        "compiler": "clang",
+        "compiler.version": "23",
+        "build_type": "Debug"
+      }
+    }
+  ],
+  "limits": [
+    "Host glibc/libm/dynamic loader remain required; no other OS/distribution/ABI tested",
+    "No generated endpoint/exporter/cloud service is installed",
+    "Application bundle, not a runtime package release or a website deployment"
+  ]
+}

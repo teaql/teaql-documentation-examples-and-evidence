@@ -1,0 +1,71 @@
+[
+  {
+    "name": "sql-before",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/check_database.py",
+      "--model",
+      "school",
+      "--database",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/business.sqlite",
+      "--fixtures",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/fixtures"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "lifetimes-0",
+    "args": [
+      "bash",
+      "-euo",
+      "pipefail",
+      "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/lifecycle-schema-readers/lifetimes-0.sh"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "lifetimes-1",
+    "args": [
+      "bash",
+      "-euo",
+      "pipefail",
+      "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/lifecycle-schema-readers/lifetimes-1.sh"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "schema-and-bootstrap-0",
+    "args": [
+      "bash",
+      "-euo",
+      "pipefail",
+      "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/lifecycle-schema-readers/schema-and-bootstrap-0.sh"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "schema-and-bootstrap-1",
+    "args": [
+      "bash",
+      "-euo",
+      "pipefail",
+      "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/lifecycle-schema-readers/schema-and-bootstrap-1.sh"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "sql-after",
+    "args": [
+      "python3",
+      "-O",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/check_database.py",
+      "--model",
+      "school",
+      "--database",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/business.sqlite",
+      "--fixtures",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/fixtures"
+    ],
+    "exitCode": 0
+  }
+]

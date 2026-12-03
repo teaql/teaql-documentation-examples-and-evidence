@@ -1,0 +1,133 @@
+{
+  "status": "PASS",
+  "runtimeCommit": "d0730d124d4f3a0970e137df7eea25c63730c033",
+  "sourceSnapshot": "adba794bab68ceead714da360ca4243ddc0a3012",
+  "scope": "Both complete guide setup/run blocks executed verbatim in independent public-package School consumer; before/after readonly business SQL snapshots identical",
+  "commands": [
+    {
+      "name": "sql-before",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/business.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/fixtures"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "lifetimes-0",
+      "args": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/lifecycle-schema-readers/lifetimes-0.sh"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "lifetimes-1",
+      "args": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/lifecycle-schema-readers/lifetimes-1.sh"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "schema-and-bootstrap-0",
+      "args": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/lifecycle-schema-readers/schema-and-bootstrap-0.sh"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "schema-and-bootstrap-1",
+      "args": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/lifecycle-schema-readers/schema-and-bootstrap-1.sh"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "sql-after",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/business.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/school/fixtures"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "runtimeSelection": {
+    "mode": "release",
+    "package_directory": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/reader-school/conan-release/p/teaql1a721e9f388ff/p/lib/cmake/teaql_cpp",
+    "runtime_version": "0.2.0"
+  },
+  "binaryHashes": {
+    "teaql_school_lifetimes": "c2b968bf01c5018a2ef7f1234fdfd8849b0dddb09dd1079ba72d155f1aeffa41",
+    "teaql_school_native_resource": "8d92938ffbbc1128cf581b8f98b7085fd982e0540ed7c61bc92ef955d9e1a686",
+    "teaql_school_schema_startup": "d019fb261d5a41fab7a6f56885854d5ab11dd348ec278440ec5cd7ab345b2da5"
+  },
+  "guideBlockHashes": {
+    "schema-and-bootstrap-0.sh": "2541d26f12266c37b0be3d9a4e220acdf9e27eef0f7f9b5c355424edb4540add",
+    "lifetimes-0.sh": "189a9ae50c8d0a07f3b8128091afb1967cac9cf7f3a4181d12e62b3952ab5cc6",
+    "schema-and-bootstrap-1.sh": "4a58a4a570022286d8d9788c496fc743f64b17e89945c7f77b085f4b748e2fc4",
+    "lifetimes-1.sh": "edc3c0c9f1cd0991d86f8a4c6b7467f63f42db9277d255e3018358f9c830f837"
+  },
+  "schemaVersion": 1,
+  "files": {
+    "build-final.log": "b6e4cebc84aff02d51f83bc308ab6e46068be5c32bfe3ee1889c24081aaaf2d7",
+    "build.log": "559f222e9459cebe572435e2a4255acdefe8d9506d1ba13dbac761273c02d3e6",
+    "cleanup.json": "95f4e8a7868f35c63a0f6b6fe147e7846c487d3836ff51057d67a12347455a8e",
+    "commands.json": "0e11882830f7e35b3898484ece83d92b5f011dbb7e38974776833b29bb7981c3",
+    "contract-tests.log": "ef0372068ff286e5b734b9eb6f67b700e2fb37ba432f275ad1d6084a0e23875b",
+    "contracts-final.log": "e50837aa674a63ff1b6d1ce90e6b3021da3bb2bb6cf35bcb828d0fb2e71fbb57",
+    "contracts-shared.log": "e50837aa674a63ff1b6d1ce90e6b3021da3bb2bb6cf35bcb828d0fb2e71fbb57",
+    "contracts.log": "e50837aa674a63ff1b6d1ce90e6b3021da3bb2bb6cf35bcb828d0fb2e71fbb57",
+    "cpp-tests-final.log": "ed1b950a7e31b0e86343e2d0248ca552f62895c0dfc7bc6b33ee21811469fe01",
+    "cpp-tests.log": "982d1863cb77fd1e2b9399d585d76eaf557acf43ac8aa86ab359ecb075031566",
+    "download-tests.log": "73bbfe6e554aa9682bf5241a5e7a4acaf6d742823291230d6e39ea2585a3a08c",
+    "launcher.log": "17b090bac7761a29a044890903b9f429fd4da0dbc17b125ab704a940a70a18ba",
+    "lifetimes-0.sh": "189a9ae50c8d0a07f3b8128091afb1967cac9cf7f3a4181d12e62b3952ab5cc6",
+    "lifetimes-0.stderr": "017b449b1700c36cc4cc563b0c56b5c18e837cd1b0e8fad7220a73000cdea4e3",
+    "lifetimes-0.stdout": "9a7d77dba2b8851f32941a73a1c15373fb3b9c9ee8724f713ea6191ebfbddbef",
+    "lifetimes-1.sh": "edc3c0c9f1cd0991d86f8a4c6b7467f63f42db9277d255e3018358f9c830f837",
+    "lifetimes-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lifetimes-1.stdout": "a4be3062df22388d8a10c6a116326f40c0ef2cbf5de00ce4e21a971c6ff37acf",
+    "links-final.log": "a9ebe879655a2b83875c7d8110848ec1d7cfdcda1c7f0f2d1ddbc7c28d0b15bb",
+    "links.log": "ee376e8676bd53235440a3b869cf2f2b6fae88e61bd538e3ec8095461ca303f5",
+    "public-application-selector.cmake": "b2e9526086a9c84a3b31300dd99669337cf3fb39848ea9e7202bf9c726bb0b3d",
+    "resource-registration.json": "fa3319ef89294d4332adfd6bc247ef81deee97b7ff8e56d63a7f6f3f0b3d8fae",
+    "run.py": "c941f82172264fadf59a76b439dc834b0a7183a3c72d43b7a4026ffd941f883f",
+    "runtime.log": "609e83d09b17acf40e3682413f9f8ed9d7eefbd0fa1cb96fba738fdd6ac4ea84",
+    "schema-and-bootstrap-0.sh": "2541d26f12266c37b0be3d9a4e220acdf9e27eef0f7f9b5c355424edb4540add",
+    "schema-and-bootstrap-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "schema-and-bootstrap-0.stdout": "86f6df8d7bfb4e4248d8c2dc068432a50c9f5f934d717b587fb97590ed000503",
+    "schema-and-bootstrap-1.sh": "4a58a4a570022286d8d9788c496fc743f64b17e89945c7f77b085f4b748e2fc4",
+    "schema-and-bootstrap-1.stderr": "c82439ce93e750b666a07b7776a15f08aeba08e551d2bf9ef17e4cd51ceb2ad2",
+    "schema-and-bootstrap-1.stdout": "cb2dc6e12d40136b98a36cf44e027f897a2d94873cf3399cad48db00ef691fdc",
+    "sdk-unchanged.json": "a5c6e1ba2e6cea98e773f7c38cf44530f774bfe99f70d9b9462b1bef32b949d4",
+    "source-verify.log": "d2965f8d742a1cdefa9ecb436ffa5802d712e957de7696e08c2c7aba8870a21f",
+    "sql-after.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sql-after.stdout": "be4997fde128dfab6cf32057ef9151ed541a7268313658d32d1feabcbca970b9",
+    "sql-before.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sql-before.stdout": "be4997fde128dfab6cf32057ef9151ed541a7268313658d32d1feabcbca970b9"
+  },
+  "cleanup": "cleanup.json"
+}

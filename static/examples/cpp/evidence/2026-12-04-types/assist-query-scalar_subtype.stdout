@@ -1,0 +1,36 @@
+model input: /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/types/complete-scalar/model.xml
+using https://api.teaql.io/latest/cpp-assist-query/scalar_subtype
+# scalar_subtype: query
+
+Fetch a specific `scalar_subtype` using its generated query, then execute with the same UserContext that created it. Initialize the trusted runtime and schema first.
+
+```cpp
+#include <scalar_type_conformance_service.hpp>
+#include <cstdint>
+
+namespace scalar_type_conformance_service::assist_workflows::scalar_subtype {
+inline const ::teaql::SmartList<ScalarSubtype>& queryById(
+    ::teaql::UserContext& user_context, std::uint64_t id) {
+    auto Q = user_context.queries<query_factory>();
+    auto request = Q.scalarSubtypesMinimal()
+        .withIdIs(id)
+        .comment("what: look up the requested scalar_subtype ID")
+        .purpose("why: show the caller the authorized scalar_subtype");
+    return require_value(request.executeForList(user_context).wait());
+}
+}
+```
+
+Read projected values before the owning UserContext closes. See [E reads](expression.md) and [List Page](list_page.md) for field access and paging.
+
+## Model fields
+
+[`id`](fields/id.md), [`type_platform`](fields/type_platform.md), [`required_string`](fields/required_string.md), [`optional_string`](fields/optional_string.md), [`large_text`](fields/large_text.md), [`required_boolean`](fields/required_boolean.md), [`optional_boolean`](fields/optional_boolean.md), [`required_integer`](fields/required_integer.md), [`optional_integer`](fields/optional_integer.md), [`required_long`](fields/required_long.md), [`optional_long`](fields/optional_long.md), [`required_decimal`](fields/required_decimal.md), [`optional_decimal`](fields/optional_decimal.md), [`required_float`](fields/required_float.md), [`optional_float`](fields/optional_float.md), [`required_double`](fields/required_double.md), [`optional_double`](fields/optional_double.md), [`required_date`](fields/required_date.md), [`optional_date`](fields/optional_date.md), [`required_time`](fields/required_time.md), [`optional_time`](fields/optional_time.md), [`required_datetime`](fields/required_datetime.md), [`optional_datetime`](fields/optional_datetime.md), [`create_time`](fields/create_time.md), [`update_time`](fields/update_time.md), [`required_json`](fields/required_json.md), [`optional_json`](fields/optional_json.md), [`version`](fields/version.md), [`category_code`](fields/category_code.md)
+
+See the [model index](../../ASSIST.md) for relation selection, grouping, roll-ups, facets and Context ownership.
+
+## Field-specific Query Assist
+
+Use `cpp-assist-query/<entity>.<field>` with one of the model fields.
+
+category_code, create_time, id, large_text, optional_boolean, optional_date, optional_datetime, optional_decimal, optional_double, optional_float, optional_integer, optional_json, optional_long, optional_string, optional_time, required_boolean, required_date, required_datetime, required_decimal, required_double, required_float, required_integer, required_json, required_long, required_string, required_time, type_platform, update_time, version

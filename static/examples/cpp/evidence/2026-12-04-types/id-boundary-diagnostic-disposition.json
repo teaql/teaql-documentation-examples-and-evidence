@@ -1,0 +1,7 @@
+{
+  "scope": "Additional bounded SQLite identity parameter controls, not the existing full type-hint correction",
+  "retainedCompilerFailures": ["build-probe-final.log", "build-probe-final-2.log"],
+  "cause": "Initial application assertions confused the policy's nested Runtime Graph category with the data-service wrapper. Compiler identifies DataServiceError<SqlExecutorError<MutationExecutorError>>, whose outer kinds are Runtime/Entity/Executor.",
+  "repair": "Use exact typed Executor -> SqlExecutor Transport -> provider Bind checks from public framework declarations and inspect the preserved bind cause. No enum casts, generated-source lookup, altered SDK or weaker generic failure check.",
+  "status": "final compile and native observation pending"
+}

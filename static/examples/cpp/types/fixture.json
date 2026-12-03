@@ -1,0 +1,255 @@
+{
+  "fullPayload": "{\"requiredString\":\"TeaQL 类型 🌱\",\"optionalString\":null,\"largeText\":\"line one\\nline two\",\"requiredBoolean\":true,\"optionalBoolean\":false,\"requiredInteger\":2147483647,\"optionalInteger\":null,\"requiredLong\":\"9223372036854775807\",\"optionalLong\":\"-9223372036854775808\",\"requiredDecimal\":\"12345678901234567890.12345678\",\"optionalDecimal\":null,\"requiredFloat\":1.25,\"optionalFloat\":-0.5,\"requiredDouble\":1.125,\"optionalDouble\":null,\"requiredDate\":\"2024-02-29\",\"optionalDate\":null,\"requiredTime\":\"23:59:59.123456789\",\"optionalTime\":null,\"requiredDatetime\":\"2024-02-29T23:59:59.123Z\",\"optionalDatetime\":null,\"requiredJson\":{\"message\":\"类型 🌱\",\"items\":[true,null,3]},\"optionalJson\":null}",
+  "cases": [
+    {
+      "id": "id-zero",
+      "payload": "{\"id\":\"0\"}",
+      "accepted": true
+    },
+    {
+      "id": "id-u64-max",
+      "payload": "{\"id\":\"18446744073709551615\"}",
+      "accepted": true
+    },
+    {
+      "id": "id-u64-overflow",
+      "payload": "{\"id\":\"18446744073709551616\"}",
+      "accepted": false
+    },
+    {
+      "id": "id-safe-number",
+      "payload": "{\"id\":9007199254740991}",
+      "accepted": true
+    },
+    {
+      "id": "id-unsafe-number",
+      "payload": "{\"id\":9007199254740992}",
+      "accepted": false
+    },
+    {
+      "id": "id-negative",
+      "payload": "{\"id\":-1}",
+      "accepted": false
+    },
+    {
+      "id": "id-leading-zero",
+      "payload": "{\"id\":\"01\"}",
+      "accepted": false
+    },
+    {
+      "id": "version-i64-min",
+      "payload": "{\"version\":\"-9223372036854775808\"}",
+      "accepted": true
+    },
+    {
+      "id": "version-i64-max",
+      "payload": "{\"version\":\"9223372036854775807\"}",
+      "accepted": true
+    },
+    {
+      "id": "version-overflow",
+      "payload": "{\"version\":\"9223372036854775808\"}",
+      "accepted": false
+    },
+    {
+      "id": "integer-min",
+      "payload": "{\"requiredInteger\":-2147483648}",
+      "accepted": true
+    },
+    {
+      "id": "integer-max",
+      "payload": "{\"requiredInteger\":2147483647}",
+      "accepted": true
+    },
+    {
+      "id": "integer-underflow",
+      "payload": "{\"requiredInteger\":-2147483649}",
+      "accepted": false
+    },
+    {
+      "id": "integer-overflow",
+      "payload": "{\"requiredInteger\":2147483648}",
+      "accepted": false
+    },
+    {
+      "id": "integer-string",
+      "payload": "{\"requiredInteger\":\"1\"}",
+      "accepted": false
+    },
+    {
+      "id": "integer-fraction",
+      "payload": "{\"requiredInteger\":1.5}",
+      "accepted": false
+    },
+    {
+      "id": "long-max-string",
+      "payload": "{\"requiredLong\":\"9223372036854775807\"}",
+      "accepted": true
+    },
+    {
+      "id": "long-min-string",
+      "payload": "{\"requiredLong\":\"-9223372036854775808\"}",
+      "accepted": true
+    },
+    {
+      "id": "long-unsafe-number",
+      "payload": "{\"requiredLong\":9007199254740992}",
+      "accepted": false
+    },
+    {
+      "id": "long-overflow",
+      "payload": "{\"requiredLong\":\"9223372036854775808\"}",
+      "accepted": false
+    },
+    {
+      "id": "bool-true",
+      "payload": "{\"requiredBoolean\":true}",
+      "accepted": true
+    },
+    {
+      "id": "bool-number",
+      "payload": "{\"requiredBoolean\":1}",
+      "accepted": false
+    },
+    {
+      "id": "bool-string",
+      "payload": "{\"requiredBoolean\":\"true\"}",
+      "accepted": false
+    },
+    {
+      "id": "decimal-exact",
+      "payload": "{\"requiredDecimal\":\"12345678901234567890.12345678\"}",
+      "accepted": true
+    },
+    {
+      "id": "decimal-coefficient-max",
+      "payload": "{\"requiredDecimal\":\"79228162514264337593543950335\"}",
+      "accepted": true
+    },
+    {
+      "id": "decimal-coefficient-overflow",
+      "payload": "{\"requiredDecimal\":\"79228162514264337593543950336\"}",
+      "accepted": false
+    },
+    {
+      "id": "decimal-29-scale",
+      "payload": "{\"requiredDecimal\":\"0.00000000000000000000000000001\"}",
+      "accepted": false
+    },
+    {
+      "id": "decimal-json-number",
+      "payload": "{\"requiredDecimal\":1.25}",
+      "accepted": false
+    },
+    {
+      "id": "decimal-exponent-string",
+      "payload": "{\"requiredDecimal\":\"1e2\"}",
+      "accepted": false
+    },
+    {
+      "id": "float-exact",
+      "payload": "{\"requiredFloat\":1.25}",
+      "accepted": true
+    },
+    {
+      "id": "float-overflow",
+      "payload": "{\"requiredFloat\":1e+39}",
+      "accepted": false
+    },
+    {
+      "id": "double-large",
+      "payload": "{\"requiredDouble\":1e+39}",
+      "accepted": true
+    },
+    {
+      "id": "double-string",
+      "payload": "{\"requiredDouble\":\"1.25\"}",
+      "accepted": false
+    },
+    {
+      "id": "date-leap",
+      "payload": "{\"requiredDate\":\"2024-02-29\"}",
+      "accepted": true
+    },
+    {
+      "id": "date-invalid",
+      "payload": "{\"requiredDate\":\"2023-02-29\"}",
+      "accepted": false
+    },
+    {
+      "id": "date-unpadded",
+      "payload": "{\"requiredDate\":\"2024-2-9\"}",
+      "accepted": false
+    },
+    {
+      "id": "time-nanos",
+      "payload": "{\"requiredTime\":\"23:59:59.123456789\"}",
+      "accepted": true
+    },
+    {
+      "id": "time-range",
+      "payload": "{\"requiredTime\":\"24:00:00\"}",
+      "accepted": false
+    },
+    {
+      "id": "datetime-offset",
+      "payload": "{\"requiredDatetime\":\"2024-02-29T20:00:00.123+08:00\"}",
+      "accepted": true
+    },
+    {
+      "id": "datetime-no-zone",
+      "payload": "{\"requiredDatetime\":\"2024-02-29T12:00:00\"}",
+      "accepted": false
+    },
+    {
+      "id": "datetime-submillis",
+      "payload": "{\"requiredDatetime\":\"2024-02-29T12:00:00.123456789Z\"}",
+      "accepted": false
+    },
+    {
+      "id": "optional-null",
+      "payload": "{\"optionalString\":null}",
+      "accepted": true
+    },
+    {
+      "id": "optional-empty",
+      "payload": "{\"optionalString\":\"\"}",
+      "accepted": true
+    },
+    {
+      "id": "required-null",
+      "payload": "{\"requiredString\":null}",
+      "accepted": false
+    },
+    {
+      "id": "optional-long-null",
+      "payload": "{\"optionalLong\":null}",
+      "accepted": true
+    },
+    {
+      "id": "json-nested",
+      "payload": "{\"requiredJson\":{\"message\":\"类型 🌱\",\"items\":[true,null,3]}}",
+      "accepted": true
+    },
+    {
+      "id": "json-null",
+      "payload": "{\"requiredJson\":null}",
+      "accepted": true
+    },
+    {
+      "id": "unknown-field",
+      "payload": "{\"unknownField\":1}",
+      "accepted": false
+    },
+    {
+      "id": "duplicate-field",
+      "payload": "{\"requiredString\":\"a\",\"requiredString\":\"b\"}",
+      "accepted": false
+    },
+    {
+      "id": "nonfinite-json",
+      "payload": "{\"requiredDouble\":NaN}",
+      "accepted": false
+    }
+  ]
+}

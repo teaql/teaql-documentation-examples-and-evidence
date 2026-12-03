@@ -1,0 +1,7 @@
+from pathlib import Path
+import os,subprocess,json
+root=Path.cwd();out=root/'artifacts/cpp-alignment/types/generator';repo=root/'.alignment/workspaces/teaql-code-gen';model=root/'.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/types/complete-scalar/model.xml';helper=root/'.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py';cp=os.pathsep.join([str(repo/'generator/target/classes'),str(repo/'codegen-core/target/classes'),(root/'.alignment/cache/generator-classpath.txt').read_text().strip()]);java='/home/philip/.sdkman/candidates/java/17.0.0-tem/bin/java'
+with (out/'render-provenance.stdout').open('xb') as stdout,(out/'render-provenance.stderr').open('xb') as stderr:subprocess.run(['python3',str(helper),'stamp','--input',str(model)],stdout=stdout,stderr=stderr,check=True,timeout=60)
+args=[java,'--class-path',cp,str(repo/'docs/cpp/evidence/2026-12-04-assist/RenderCppAssist.java'),str(model),'cpp-assist-expression/scalar_type_probe']
+with (out/'source-qualified-expression.md').open('xb') as stdout,(out/'render.stderr').open('xb') as stderr:result=subprocess.run(args,stdout=stdout,stderr=stderr,timeout=120)
+(out/'render-execution.json').write_text(json.dumps({'exitCode':result.returncode,'route':'cpp-assist-expression/scalar_type_probe','model':str(model),'sourceQualified':True,'publicServiceDeployment':False},indent=2)+'\n');raise SystemExit(result.returncode)

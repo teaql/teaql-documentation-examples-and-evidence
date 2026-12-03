@@ -1,0 +1,30 @@
+model input: /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/types/complete-scalar/model.xml
+using https://api.teaql.io/latest/evaluate
+<!-- ephemeral -->
+# KSML Evaluation Report
+## 📊 Summary
+- **Errors**: 0
+- **Warnings**: 1
+- **Suggestions**: 0
+- **Solids**: 9
+
+## ⚠️ Warnings
+
+| Rule ID | Target | Source | Warning Message |
+|---------|--------|--------|-----------------|
+| `KSML-DOMAIN-ROOT-002` | `` | `model.xml:2` | Multiple independent business objects found: type_platform, scalar_subtype. The model may have disconnected graphs. |
+
+
+## ✅ Solids
+
+| Rule ID | Target | Source | Message |
+|---------|--------|--------|---------|
+| `KSML-UPLOAD-001` | `` | — | The upload contains 1 files. |
+| `KSML-UPLOAD-005` | `` | `model.xml:2` | Resolved entrypoint: model.xml |
+| `KSML-XML-002` | `` | `model.xml:2` | The XML document model.xml was parsed successfully. |
+| `KSML-ROOT-003` | `` | `model.xml:2` | Root name 'scalar-type-conformance-service' is well-formed. |
+| `KSML-ROOT-008` | `` | `model.xml:2` | External JSON business fields use the default camelCase profile. |
+| `KSML-OBJECT-001` | `type_platform` | `model.xml:3` | Object 'type_platform' defines display name, module, and module key metadata. |
+| `KSML-OBJECT-001` | `scalar_type_probe` | `model.xml:4` | Object 'scalar_type_probe' defines display name, module, and module key metadata. |
+| `KSML-OBJECT-001` | `scalar_subtype` | `model.xml:5` | Object 'scalar_subtype' defines display name, module, and module key metadata. |
+| `KSML-REFERENCE-003` | `scalar_type_probe.type_platform` | `model.xml:4` | Reference 'type_platform' in 'scalar_type_probe' successfully resolves to target object 'type_platform'. |

@@ -1,0 +1,13 @@
+{
+  "status": "ALL_THREE_FINAL_COHORTS_QUALIFIED",
+  "execution": "public-scalars-final-scalars-readback.execution.json",
+  "typedObservation": "The bound INT64_MAX query succeeds with no row; INT64_MAX+1 and UINT64_MAX fail under DataServiceError::Runtime with nested RuntimeError::Graph. The precise provider bind cause remains in the message. The generated graph query adapter flattens the lower SqlExecutor/Bind alternatives; those are not exposed as outer kind tags.",
+  "retainedFailedAssumptions": [
+    "build-probe-final.log",
+    "build-probe-final-2.log",
+    "public-scalars-final-scalars-seed.execution.json"
+  ],
+  "preservedAssertions": "Exact typed outer/inner categories, both overflow values, precise bind-cause text, all 50 wire cases, full scalar roundtrip and persistent readback. Full seed/readback still require inheritance; scalar-only commands are separately named and never counted as full acceptance.",
+  "staleBuildAttempt": "build-probe-final-4/candidate-build-final-4 reported no work after an edit precondition failed; these are explicitly not final-source evidence. Final-source builds are the -5 logs.",
+  "finalAcceptance": "final-commands-2.json"
+}
