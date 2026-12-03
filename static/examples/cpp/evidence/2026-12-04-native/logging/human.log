@@ -1,0 +1,318 @@
+2026-12-03T16:56:07.305Z [TeaQL][teaql][INFO] runtime.start runtime=cpp
+  TeaQL runtime started
+2026-12-03T16:56:07.309Z [TeaQL][teaql][INFO] audit.event runtime=cpp
+  TeaQL audit event
+  category="AUDIT"
+  entity="Platform"
+  entity_id=null
+  fields=[{"field":"field_count","masked":false,"truncated":false,"value":"6"},{"field":"table_name","masked":false,"truncated":false,"value":"platform_data"}]
+  outcome="success"
+  trace_chain=[]
+2026-12-03T16:56:07.309Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="AUDIT"
+  error_code=null
+  outcome="success"
+  trace_id=null
+2026-12-03T16:56:07.310Z [TeaQL][teaql][INFO] audit.event runtime=cpp
+  TeaQL audit event
+  category="AUDIT"
+  entity="School"
+  entity_id=null
+  fields=[{"field":"field_count","masked":false,"truncated":false,"value":"11"},{"field":"table_name","masked":false,"truncated":false,"value":"school_data"}]
+  outcome="success"
+  trace_chain=[]
+2026-12-03T16:56:07.310Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="AUDIT"
+  error_code=null
+  outcome="success"
+  trace_id=null
+2026-12-03T16:56:07.310Z [TeaQL][teaql][INFO] audit.event runtime=cpp
+  TeaQL audit event
+  category="AUDIT"
+  entity="SchoolType"
+  entity_id=null
+  fields=[{"field":"field_count","masked":false,"truncated":false,"value":"6"},{"field":"table_name","masked":false,"truncated":false,"value":"school_type_data"}]
+  outcome="success"
+  trace_chain=[]
+2026-12-03T16:56:07.310Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="AUDIT"
+  error_code=null
+  outcome="success"
+  trace_id=null
+2026-12-03T16:56:07.312Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="what: locate generated Domain Root"
+  elapsed_us=134
+  omission_reason=null
+  outcome="success"
+  purpose="why: idempotent runtime bootstrap"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT id, version, name, base_url, create_time, update_time FROM platform_data WHERE ((version > 0) AND (id = 1)) LIMIT 10000
+  trace_chain=[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"Platform"},{"detail":"what: locate generated Domain Root","kind":"Comment","name":"Platform"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"Platform"},{"detail":"","kind":"Request","name":"Platform"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-03T16:56:07.312Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="QUERY"
+  outcome="success"
+2026-12-03T16:56:07.314Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="what: locate generated constant"
+  elapsed_us=115
+  omission_reason=null
+  outcome="success"
+  purpose="why: idempotent runtime bootstrap"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT id, version, name, code, display_order, platform AS platform_id FROM school_type_data WHERE ((version > 0) AND (id = 1001)) LIMIT 10000
+  trace_chain=[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"SchoolType"},{"detail":"what: locate generated constant","kind":"Comment","name":"SchoolType"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"SchoolType"},{"detail":"","kind":"Request","name":"SchoolType"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-03T16:56:07.314Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="QUERY"
+  outcome="success"
+2026-12-03T16:56:07.315Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="what: locate generated constant"
+  elapsed_us=71
+  omission_reason=null
+  outcome="success"
+  purpose="why: idempotent runtime bootstrap"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT id, version, name, code, display_order, platform AS platform_id FROM school_type_data WHERE ((version > 0) AND (id = 1002)) LIMIT 10000
+  trace_chain=[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"SchoolType"},{"detail":"what: locate generated constant","kind":"Comment","name":"SchoolType"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"SchoolType"},{"detail":"","kind":"Request","name":"SchoolType"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-03T16:56:07.316Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="QUERY"
+  outcome="success"
+2026-12-03T16:56:07.316Z [TeaQL][teaql][INFO] audit.event runtime=cpp
+  TeaQL audit event
+  category="AUDIT"
+  entity="Platform"
+  entity_id=null
+  fields=[{"field":"field_count","masked":false,"truncated":false,"value":"6"},{"field":"table_name","masked":false,"truncated":false,"value":"platform_data"}]
+  outcome="success"
+  trace_chain=[]
+2026-12-03T16:56:07.316Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="AUDIT"
+  error_code=null
+  outcome="success"
+  trace_id=null
+2026-12-03T16:56:07.317Z [TeaQL][teaql][INFO] audit.event runtime=cpp
+  TeaQL audit event
+  category="AUDIT"
+  entity="School"
+  entity_id=null
+  fields=[{"field":"field_count","masked":false,"truncated":false,"value":"11"},{"field":"table_name","masked":false,"truncated":false,"value":"school_data"}]
+  outcome="success"
+  trace_chain=[]
+2026-12-03T16:56:07.317Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="AUDIT"
+  error_code=null
+  outcome="success"
+  trace_id=null
+2026-12-03T16:56:07.318Z [TeaQL][teaql][INFO] audit.event runtime=cpp
+  TeaQL audit event
+  category="AUDIT"
+  entity="SchoolType"
+  entity_id=null
+  fields=[{"field":"field_count","masked":false,"truncated":false,"value":"6"},{"field":"table_name","masked":false,"truncated":false,"value":"school_type_data"}]
+  outcome="success"
+  trace_chain=[]
+2026-12-03T16:56:07.318Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="AUDIT"
+  error_code=null
+  outcome="success"
+  trace_id=null
+2026-12-03T16:56:07.319Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="what: locate generated Domain Root"
+  elapsed_us=109
+  omission_reason=null
+  outcome="success"
+  purpose="why: idempotent runtime bootstrap"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT id, version, name, base_url, create_time, update_time FROM platform_data WHERE ((version > 0) AND (id = 1)) LIMIT 10000
+  trace_chain=[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"Platform"},{"detail":"what: locate generated Domain Root","kind":"Comment","name":"Platform"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"Platform"},{"detail":"","kind":"Request","name":"Platform"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-03T16:56:07.319Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="QUERY"
+  outcome="success"
+2026-12-03T16:56:07.320Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="what: locate generated constant"
+  elapsed_us=107
+  omission_reason=null
+  outcome="success"
+  purpose="why: idempotent runtime bootstrap"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT id, version, name, code, display_order, platform AS platform_id FROM school_type_data WHERE ((version > 0) AND (id = 1001)) LIMIT 10000
+  trace_chain=[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"SchoolType"},{"detail":"what: locate generated constant","kind":"Comment","name":"SchoolType"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"SchoolType"},{"detail":"","kind":"Request","name":"SchoolType"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-03T16:56:07.321Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="QUERY"
+  outcome="success"
+2026-12-03T16:56:07.322Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="what: locate generated constant"
+  elapsed_us=69
+  omission_reason=null
+  outcome="success"
+  purpose="why: idempotent runtime bootstrap"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT id, version, name, code, display_order, platform AS platform_id FROM school_type_data WHERE ((version > 0) AND (id = 1002)) LIMIT 10000
+  trace_chain=[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"SchoolType"},{"detail":"what: locate generated constant","kind":"Comment","name":"SchoolType"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"SchoolType"},{"detail":"","kind":"Request","name":"SchoolType"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-03T16:56:07.322Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="QUERY"
+  outcome="success"
+2026-12-03T16:56:07.324Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="Read the complete persisted School fixture"
+  elapsed_us=197
+  omission_reason=null
+  outcome="success"
+  purpose="Verify business values and restart stability"
+  result_count=5
+  sql:
+    -- TeaQL SAFE
+    SELECT id, version, name, address, established_date, student_capacity, active, create_time, update_time, platform AS platform_id, school_type AS school_type_id FROM school_data WHERE (version > 0) ORDER BY id ASC LIMIT 10
+  trace_chain=[{"detail":"Verify business values and restart stability","kind":"Purpose","name":"School"},{"detail":"Read the complete persisted School fixture","kind":"Comment","name":"School"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-03T16:56:07.325Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="QUERY"
+  outcome="success"
+2026-12-03T16:56:07.326Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="Load a bounded offset page with exact count"
+  elapsed_us=87
+  omission_reason=null
+  outcome="success"
+  purpose="Display the School list"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT COUNT(*) AS count FROM school_data WHERE (version > 0) LIMIT 10000
+  trace_chain=[{"detail":"Display the School list","kind":"Purpose","name":"School"},{"detail":"Load a bounded offset page with exact count","kind":"Comment","name":"School"},{"detail":"count()","kind":"Comment","name":"School"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-03T16:56:07.327Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="Load a bounded offset page with exact count"
+  elapsed_us=143
+  omission_reason=null
+  outcome="success"
+  purpose="Display the School list"
+  result_count=2
+  sql:
+    -- TeaQL SAFE
+    SELECT id, version, name, address, established_date, student_capacity, active, create_time, update_time, platform AS platform_id, school_type AS school_type_id FROM school_data WHERE (version > 0) ORDER BY id ASC LIMIT 2 OFFSET 2
+  trace_chain=[{"detail":"Display the School list","kind":"Purpose","name":"School"},{"detail":"Load a bounded offset page with exact count","kind":"Comment","name":"School"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-03T16:56:07.328Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="QUERY"
+  outcome="success"
+2026-12-03T16:56:07.329Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="Load an offset beyond the final row"
+  elapsed_us=81
+  omission_reason=null
+  outcome="success"
+  purpose="Preserve the total on an empty page"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT COUNT(*) AS count FROM school_data WHERE (version > 0) LIMIT 10000
+  trace_chain=[{"detail":"Preserve the total on an empty page","kind":"Purpose","name":"School"},{"detail":"Load an offset beyond the final row","kind":"Comment","name":"School"},{"detail":"count()","kind":"Comment","name":"School"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-03T16:56:07.330Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="Load an offset beyond the final row"
+  elapsed_us=115
+  omission_reason=null
+  outcome="success"
+  purpose="Preserve the total on an empty page"
+  result_count=0
+  sql:
+    -- TeaQL SAFE
+    SELECT id, version, name, address, established_date, student_capacity, active, create_time, update_time, platform AS platform_id, school_type AS school_type_id FROM school_data WHERE (version > 0) ORDER BY id ASC LIMIT 2 OFFSET 100
+  trace_chain=[{"detail":"Preserve the total on an empty page","kind":"Purpose","name":"School"},{"detail":"Load an offset beyond the final row","kind":"Comment","name":"School"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-03T16:56:07.330Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="QUERY"
+  outcome="success"
+2026-12-03T16:56:07.331Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="Select only a name"
+  elapsed_us=94
+  omission_reason=null
+  outcome="success"
+  purpose="Verify the difference between an omitted field and NULL"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT id, version, name FROM school_data WHERE (version > 0) LIMIT 1
+  trace_chain=[{"detail":"Verify the difference between an omitted field and NULL","kind":"Purpose","name":"School"},{"detail":"Select only a name","kind":"Comment","name":"School"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-03T16:56:07.332Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="QUERY"
+  outcome="success"

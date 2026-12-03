@@ -1,0 +1,7 @@
+{
+  "status": "PASS: matched Debug configure/build and transactions-run-2.log; independent normal/optimized SQL checker passed",
+  "failure": "transactions-build-2.log",
+  "diagnostic": "undefined sqlite3 symbols; consumer CMake Release did not match Conan Debug dependency configuration",
+  "repair": "restore CMAKE_BUILD_TYPE=Debug; retain --build=never and identical public package revisions; no generated files edited",
+  "prematureExecution": "transactions-run-1.log exited 127 before linking completed; not a runtime result"
+}

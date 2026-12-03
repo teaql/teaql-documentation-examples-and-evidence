@@ -1,0 +1,214 @@
+[
+  {
+    "case": "stdout",
+    "environment": {
+      "TEAQL_LOG_ENDPOINT": "stdout"
+    },
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "events": {
+      "audit.event": 6,
+      "operation.success": 16,
+      "runtime.start": 1,
+      "sql.success": 12
+    },
+    "paths": []
+  },
+  {
+    "case": "stderr",
+    "environment": {
+      "TEAQL_LOG_ENDPOINT": "stderr"
+    },
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "events": {
+      "audit.event": 6,
+      "operation.success": 16,
+      "runtime.start": 1,
+      "sql.success": 12
+    },
+    "paths": []
+  },
+  {
+    "case": "dash",
+    "environment": {
+      "TEAQL_LOG_ENDPOINT": "-"
+    },
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "events": {
+      "audit.event": 6,
+      "operation.success": 16,
+      "runtime.start": 1,
+      "sql.success": 12
+    },
+    "paths": []
+  },
+  {
+    "case": "empty-endpoint",
+    "environment": {
+      "TEAQL_LOG_ENDPOINT": ""
+    },
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "events": {
+      "audit.event": 6,
+      "operation.success": 16,
+      "runtime.start": 1,
+      "sql.success": 12
+    },
+    "paths": [
+      "logs/teaql.log"
+    ]
+  },
+  {
+    "case": "domain",
+    "environment": {
+      "TEAQL_DOMAIN": "school-evidence"
+    },
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "events": {
+      "audit.event": 6,
+      "operation.success": 16,
+      "runtime.start": 1,
+      "sql.success": 12
+    },
+    "paths": [
+      "logs/school-evidence.log"
+    ]
+  },
+  {
+    "case": "empty-domain",
+    "environment": {
+      "TEAQL_DOMAIN": ""
+    },
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "events": {
+      "audit.event": 6,
+      "operation.success": 16,
+      "runtime.start": 1,
+      "sql.success": 12
+    },
+    "paths": [
+      "logs/teaql.log"
+    ]
+  },
+  {
+    "case": "invalid-domain",
+    "environment": {
+      "TEAQL_DOMAIN": "../invalid"
+    },
+    "exitCode": 1,
+    "expectedExitCode": 1,
+    "events": {
+      "logging.failure": 1
+    },
+    "paths": []
+  },
+  {
+    "case": "empty-size",
+    "environment": {
+      "TEAQL_LOG_MAX_SIZE": ""
+    },
+    "exitCode": 1,
+    "expectedExitCode": 1,
+    "events": {
+      "logging.failure": 1
+    },
+    "paths": []
+  },
+  {
+    "case": "empty-retention",
+    "environment": {
+      "TEAQL_LOG_MAX_FILES": ""
+    },
+    "exitCode": 1,
+    "expectedExitCode": 1,
+    "events": {
+      "logging.failure": 1
+    },
+    "paths": []
+  },
+  {
+    "case": "zero-retention",
+    "environment": {
+      "TEAQL_LOG_MAX_SIZE": "1K",
+      "TEAQL_LOG_MAX_FILES": "0"
+    },
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "events": {
+      "operation.success": 1
+    },
+    "paths": [
+      "logs/teaql.log"
+    ]
+  },
+  {
+    "case": "invalid-endpoint",
+    "environment": {
+      "TEAQL_LOG_ENDPOINT": "https://invalid.example/log"
+    },
+    "exitCode": 1,
+    "expectedExitCode": 1,
+    "events": {
+      "logging.failure": 1
+    },
+    "paths": []
+  },
+  {
+    "case": "category-silent",
+    "environment": {
+      "TEAQL_SQL_LOG": "_silent",
+      "TEAQL_AUDIT_LOG": "_silent"
+    },
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "events": {
+      "audit.event": 6,
+      "operation.success": 16,
+      "runtime.start": 1,
+      "sql.success": 12
+    },
+    "paths": [
+      "logs/teaql.log"
+    ]
+  },
+  {
+    "case": "category-filter",
+    "environment": {
+      "TEAQL_SQL_LOG_TABLES": "not_a_real_table",
+      "TEAQL_AUDIT_LOG_ENTITIES": "not_an_entity"
+    },
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "events": {
+      "audit.event": 6,
+      "operation.success": 16,
+      "runtime.start": 1,
+      "sql.success": 12
+    },
+    "paths": [
+      "logs/teaql.log"
+    ]
+  },
+  {
+    "case": "non-utf8-domain",
+    "environment": {
+      "TEAQL_DOMAIN": "\udcff"
+    },
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "events": {
+      "audit.event": 6,
+      "operation.success": 16,
+      "runtime.start": 1,
+      "sql.success": 12
+    },
+    "paths": [
+      "logs/teaql.log"
+    ]
+  }
+]

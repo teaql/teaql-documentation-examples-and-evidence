@@ -1,0 +1,10 @@
+{
+  "originalFailure": "school-advanced-run-3.log: numeric wire ID rejected assertion failed for JSON id:1",
+  "authority": {
+    "release": "d0730d124d4f3a0970e137df7eea25c63730c033",
+    "document": "docs/parity/v8_2_0/model_owned_json.md",
+    "implementation": "teaql_runtime/src/entity_json/scalar.cpp/read_id",
+    "rule": "Canonical output uses strings; input accepts nonnegative JavaScript-safe integer numbers and full-width decimal strings."
+  },
+  "disposition": "The test incorrectly assumed all numeric ID input must fail. Retain the failure, assert numeric 1 and safe maximum are accepted, reject unsafe numeric input and string overflow, and verify full-width ID/Long strings exactly. No runtime gate or implementation changed."
+}

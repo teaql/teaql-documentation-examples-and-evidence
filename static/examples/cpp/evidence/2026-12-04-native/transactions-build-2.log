@@ -1,0 +1,244 @@
+[1/2] Building CXX object cpp_app_console/CMakeFiles/teaql_school_transactions.dir/src/transactions.cpp.o
+[2/2] Linking CXX executable cpp_app_console/teaql_school_transactions
+FAILED: [code=1] cpp_app_console/teaql_school_transactions 
+: && /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/llvm-23.1.3/bin/clang++ -m64 -stdlib=libstdc++ -O3 -DNDEBUG -m64 cpp_app_console/CMakeFiles/teaql_school_transactions.dir/src/transactions.cpp.o -o cpp_app_console/teaql_school_transactions  /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a  /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_runtime.a  /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_sql.a  /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_data_service.a  /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_core.a  /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_memory.a && :
+/usr/bin/ld: /usr/bin/ld: DWARF error: invalid or unhandled FORM value: 0x23
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::(anonymous namespace)::native_error(std::pmr::memory_resource*, sqlite3*, int)':
+provider.cpp:(.text+0x7ade): undefined reference to `sqlite3_errcode'
+/usr/bin/ld: provider.cpp:(.text+0x7aeb): undefined reference to `sqlite3_errstr'
+/usr/bin/ld: provider.cpp:(.text+0x7afa): undefined reference to `sqlite3_errmsg'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::SqliteConnectionState::release_statement(sqlite3_stmt*&, teaql::detail::(anonymous namespace)::StatementEntry*&)':
+provider.cpp:(.text+0x7b89): undefined reference to `sqlite3_reset'
+/usr/bin/ld: provider.cpp:(.text+0x7b97): undefined reference to `sqlite3_clear_bindings'
+/usr/bin/ld: provider.cpp:(.text+0x7c63): undefined reference to `sqlite3_finalize'
+/usr/bin/ld: provider.cpp:(.text+0x7ddf): undefined reference to `sqlite3_finalize'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::SqliteConnectionState::prepare(std::pmr::memory_resource*, std::basic_string_view<char, std::char_traits<char> >, bool, sqlite3_stmt*&, teaql::detail::(anonymous namespace)::StatementEntry*&)':
+provider.cpp:(.text+0x82af): undefined reference to `sqlite3_prepare_v3'
+/usr/bin/ld: provider.cpp:(.text+0x84ab): undefined reference to `sqlite3_prepare_v3'
+/usr/bin/ld: provider.cpp:(.text+0x85a3): undefined reference to `sqlite3_finalize'
+/usr/bin/ld: provider.cpp:(.text+0x8693): undefined reference to `sqlite3_finalize'
+/usr/bin/ld: provider.cpp:(.text+0x88c1): undefined reference to `sqlite3_finalize'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::(anonymous namespace)::prepare_error(std::pmr::memory_resource*, sqlite3*, int, std::basic_string_view<char, std::char_traits<char> >)':
+provider.cpp:(.text+0x89a9): undefined reference to `sqlite3_error_offset'
+/usr/bin/ld: provider.cpp:(.text+0x89d3): undefined reference to `sqlite3_errmsg'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::(anonymous namespace)::SynchronousTransactionCleanup::abandon()':
+provider.cpp:(.text+0xb01b): undefined reference to `sqlite3_exec'
+/usr/bin/ld: provider.cpp:(.text+0xb03c): undefined reference to `sqlite3_get_autocommit'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::SqliteNativeTransaction::is_transaction_bound() const':
+provider.cpp:(.text._ZNK5teaql6detail23SqliteNativeTransaction20is_transaction_boundEv[_ZNK5teaql6detail23SqliteNativeTransaction20is_transaction_boundEv]+0x4d): undefined reference to `sqlite3_get_autocommit'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::SqliteConnectionState::id_transaction(std::pmr::memory_resource*) const':
+provider.cpp:(.text._ZNK5teaql6detail21SqliteConnectionState14id_transactionEPNSt3pmr15memory_resourceE[_ZNK5teaql6detail21SqliteConnectionState14id_transactionEPNSt3pmr15memory_resourceE]+0x55): undefined reference to `sqlite3_get_autocommit'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::SqliteIdAccess::execute(std::basic_string_view<char, std::char_traits<char> >, std::span<teaql::Value const, 18446744073709551615ul>)':
+provider.cpp:(.text._ZN5teaql6detail14SqliteIdAccess7executeESt17basic_string_viewIcSt11char_traitsIcEESt4spanIKNS_5ValueELm18446744073709551615EE[_ZN5teaql6detail14SqliteIdAccess7executeESt17basic_string_viewIcSt11char_traitsIcEESt4spanIKNS_5ValueELm18446744073709551615EE]+0x163): undefined reference to `sqlite3_changes64'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::SqliteConnectionState::flush()':
+provider.cpp:(.text._ZN5teaql6detail21SqliteConnectionState5flushEv[_ZN5teaql6detail21SqliteConnectionState5flushEv]+0x8b): undefined reference to `sqlite3_finalize'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::SqliteNativeTransaction::do_bind_transaction_resources(std::pmr::memory_resource*)':
+provider.cpp:(.text._ZN5teaql6detail23SqliteNativeTransaction29do_bind_transaction_resourcesEPNSt3pmr15memory_resourceE[_ZN5teaql6detail23SqliteNativeTransaction29do_bind_transaction_resourcesEPNSt3pmr15memory_resourceE]+0x53): undefined reference to `sqlite3_get_autocommit'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::SqliteCursor::next()':
+provider.cpp:(.text._ZN5teaql6detail12SqliteCursor4nextEv[_ZN5teaql6detail12SqliteCursor4nextEv]+0x19): undefined reference to `sqlite3_step'
+/usr/bin/ld: provider.cpp:(.text._ZN5teaql6detail12SqliteCursor4nextEv[_ZN5teaql6detail12SqliteCursor4nextEv]+0x33): undefined reference to `sqlite3_get_autocommit'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::SqliteIdAccess::integer(int)':
+provider.cpp:(.text._ZN5teaql6detail14SqliteIdAccess7integerEi[_ZN5teaql6detail14SqliteIdAccess7integerEi]+0x25): undefined reference to `sqlite3_column_type'
+/usr/bin/ld: provider.cpp:(.text._ZN5teaql6detail14SqliteIdAccess7integerEi[_ZN5teaql6detail14SqliteIdAccess7integerEi]+0xc9): undefined reference to `sqlite3_column_name'
+/usr/bin/ld: provider.cpp:(.text._ZN5teaql6detail14SqliteIdAccess7integerEi[_ZN5teaql6detail14SqliteIdAccess7integerEi]+0x1b0): undefined reference to `sqlite3_column_int64'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::SqliteCursor::reset()':
+provider.cpp:(.text._ZN5teaql6detail12SqliteCursor5resetEv[_ZN5teaql6detail12SqliteCursor5resetEv]+0x19): undefined reference to `sqlite3_reset'
+/usr/bin/ld: provider.cpp:(.text._ZN5teaql6detail12SqliteCursor5resetEv[_ZN5teaql6detail12SqliteCursor5resetEv]+0x8e): undefined reference to `sqlite3_clear_bindings'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::SqliteNativeTransaction::abandon()':
+provider.cpp:(.text._ZN5teaql6detail23SqliteNativeTransaction7abandonEv[_ZN5teaql6detail23SqliteNativeTransaction7abandonEv]+0x57): undefined reference to `sqlite3_exec'
+/usr/bin/ld: provider.cpp:(.text._ZN5teaql6detail23SqliteNativeTransaction7abandonEv[_ZN5teaql6detail23SqliteNativeTransaction7abandonEv]+0x81): undefined reference to `sqlite3_get_autocommit'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::SqliteCall<unsigned long>::poll(teaql::WakeSignal&)':
+provider.cpp:(.text._ZN5teaql6detail10SqliteCallImE4pollERNS_10WakeSignalE[_ZN5teaql6detail10SqliteCallImE4pollERNS_10WakeSignalE]+0x526): undefined reference to `sqlite3_changes64'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::SqliteDynamicCall<std::monostate>::poll(teaql::WakeSignal&)':
+provider.cpp:(.text._ZN5teaql6detail17SqliteDynamicCallISt9monostateE4pollERNS_10WakeSignalE[_ZN5teaql6detail17SqliteDynamicCallISt9monostateE4pollERNS_10WakeSignalE]+0x6b): undefined reference to `sqlite3_get_autocommit'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::SqliteDynamicCall<std::map<unsigned long, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::pmr::polymorphic_allocator<char> >, teaql::Value, std::less<void>, std::pmr::polymorphic_allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::pmr::polymorphic_allocator<char> > const, teaql::Value> > >, std::less<unsigned long>, std::pmr::polymorphic_allocator<std::pair<unsigned long const, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::pmr::polymorphic_allocator<char> >, teaql::Value, std::less<void>, std::pmr::polymorphic_allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::pmr::polymorphic_allocator<char> > const, teaql::Value> > > > > > >::poll(teaql::WakeSignal&)':
+provider.cpp:(.text._ZN5teaql6detail17SqliteDynamicCallISt3mapImS2_INSt7__cxx1112basic_stringIcSt11char_traitsIcENSt3pmr21polymorphic_allocatorIcEEEENS_5ValueESt4lessIvENS8_ISt4pairIKSA_SB_EEEESC_ImENS8_ISE_IKmSI_EEEEE4pollERNS_10WakeSignalE[_ZN5teaql6detail17SqliteDynamicCallISt3mapImS2_INSt7__cxx1112basic_stringIcSt11char_traitsIcENSt3pmr21polymorphic_allocatorIcEEEENS_5ValueESt4lessIvENS8_ISt4pairIKSA_SB_EEEESC_ImENS8_ISE_IKmSI_EEEEE4pollERNS_10WakeSignalE]+0x6b): undefined reference to `sqlite3_get_autocommit'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::SqliteConnectionState::SqliteConnectionState(std::allocator_arg_t, std::pmr::polymorphic_allocator<std::byte>, std::basic_string_view<char, std::char_traits<char> >)':
+provider.cpp:(.text._ZN5teaql6detail21SqliteConnectionStateC2ESt15allocator_arg_tNSt3pmr21polymorphic_allocatorISt4byteEESt17basic_string_viewIcSt11char_traitsIcEE[_ZN5teaql6detail21SqliteConnectionStateC2ESt15allocator_arg_tNSt3pmr21polymorphic_allocatorISt4byteEESt17basic_string_viewIcSt11char_traitsIcEE]+0x24d): undefined reference to `sqlite3_open_v2'
+/usr/bin/ld: provider.cpp:(.text._ZN5teaql6detail21SqliteConnectionStateC2ESt15allocator_arg_tNSt3pmr21polymorphic_allocatorISt4byteEESt17basic_string_viewIcSt11char_traitsIcEE[_ZN5teaql6detail21SqliteConnectionStateC2ESt15allocator_arg_tNSt3pmr21polymorphic_allocatorISt4byteEESt17basic_string_viewIcSt11char_traitsIcEE]+0x2a0): undefined reference to `sqlite3_errmsg'
+/usr/bin/ld: provider.cpp:(.text._ZN5teaql6detail21SqliteConnectionStateC2ESt15allocator_arg_tNSt3pmr21polymorphic_allocatorISt4byteEESt17basic_string_viewIcSt11char_traitsIcEE[_ZN5teaql6detail21SqliteConnectionStateC2ESt15allocator_arg_tNSt3pmr21polymorphic_allocatorISt4byteEESt17basic_string_viewIcSt11char_traitsIcEE]+0x34d): undefined reference to `sqlite3_close'
+/usr/bin/ld: provider.cpp:(.text._ZN5teaql6detail21SqliteConnectionStateC2ESt15allocator_arg_tNSt3pmr21polymorphic_allocatorISt4byteEESt17basic_string_viewIcSt11char_traitsIcEE[_ZN5teaql6detail21SqliteConnectionStateC2ESt15allocator_arg_tNSt3pmr21polymorphic_allocatorISt4byteEESt17basic_string_viewIcSt11char_traitsIcEE]+0x392): undefined reference to `sqlite3_extended_result_codes'
+/usr/bin/ld: provider.cpp:(.text._ZN5teaql6detail21SqliteConnectionStateC2ESt15allocator_arg_tNSt3pmr21polymorphic_allocatorISt4byteEESt17basic_string_viewIcSt11char_traitsIcEE[_ZN5teaql6detail21SqliteConnectionStateC2ESt15allocator_arg_tNSt3pmr21polymorphic_allocatorISt4byteEESt17basic_string_viewIcSt11char_traitsIcEE]+0x3a9): undefined reference to `sqlite3_busy_timeout'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(provider.cpp.o): in function `teaql::detail::SqliteConnectionState::~SqliteConnectionState()':
+provider.cpp:(.text._ZN5teaql6detail21SqliteConnectionStateD2Ev[_ZN5teaql6detail21SqliteConnectionStateD2Ev]+0x48): undefined reference to `sqlite3_close'
+/usr/bin/ld: /usr/bin/ld: DWARF error: invalid or unhandled FORM value: 0x23
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(statistical_functions.cpp.o): in function `teaql::detail::register_sqlite_statistical_functions(sqlite3&)':
+statistical_functions.cpp:(.text+0xb4): undefined reference to `sqlite3_create_function_v2'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(statistical_functions.cpp.o): in function `teaql::detail::(anonymous namespace)::moments_step(sqlite3_context*, int, sqlite3_value**)':
+statistical_functions.cpp:(.text+0x13e): undefined reference to `sqlite3_value_type'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x168): undefined reference to `sqlite3_aggregate_context'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x18c): undefined reference to `sqlite3_result_error_nomem'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x1c7): undefined reference to `sqlite3_value_double'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x277): undefined reference to `sqlite3_value_int64'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x299): undefined reference to `sqlite3_value_double'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(statistical_functions.cpp.o): in function `void teaql::detail::(anonymous namespace)::moments_final<false, true>(sqlite3_context*)':
+statistical_functions.cpp:(.text+0x523): undefined reference to `sqlite3_aggregate_context'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x541): undefined reference to `sqlite3_result_null'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x574): undefined reference to `sqlite3_result_null'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x5d3): undefined reference to `sqlite3_result_double'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(statistical_functions.cpp.o): in function `void teaql::detail::(anonymous namespace)::moments_final<true, true>(sqlite3_context*)':
+statistical_functions.cpp:(.text+0x603): undefined reference to `sqlite3_aggregate_context'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x621): undefined reference to `sqlite3_result_null'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x64d): undefined reference to `sqlite3_result_null'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x6a9): undefined reference to `sqlite3_result_double'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(statistical_functions.cpp.o): in function `void teaql::detail::(anonymous namespace)::moments_final<false, false>(sqlite3_context*)':
+statistical_functions.cpp:(.text+0x6d3): undefined reference to `sqlite3_aggregate_context'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x6f1): undefined reference to `sqlite3_result_null'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x724): undefined reference to `sqlite3_result_null'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x776): undefined reference to `sqlite3_result_double'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(statistical_functions.cpp.o): in function `void teaql::detail::(anonymous namespace)::moments_final<true, false>(sqlite3_context*)':
+statistical_functions.cpp:(.text+0x7a3): undefined reference to `sqlite3_aggregate_context'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x7c1): undefined reference to `sqlite3_result_null'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x7ea): undefined reference to `sqlite3_result_null'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x839): undefined reference to `sqlite3_result_double'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(statistical_functions.cpp.o): in function `void teaql::detail::(anonymous namespace)::bits_step<(teaql::detail::(anonymous namespace)::BitOperation)0>(sqlite3_context*, int, sqlite3_value**)':
+statistical_functions.cpp:(.text+0x86b): undefined reference to `sqlite3_value_type'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x88f): undefined reference to `sqlite3_aggregate_context'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x8ad): undefined reference to `sqlite3_result_error_nomem'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x910): undefined reference to `sqlite3_value_int64'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(statistical_functions.cpp.o): in function `teaql::detail::(anonymous namespace)::bits_final(sqlite3_context*)':
+statistical_functions.cpp:(.text+0x983): undefined reference to `sqlite3_aggregate_context'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x9a1): undefined reference to `sqlite3_result_null'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x9d1): undefined reference to `sqlite3_result_int64'
+/usr/bin/ld: statistical_functions.cpp:(.text+0x9de): undefined reference to `sqlite3_result_null'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(statistical_functions.cpp.o): in function `void teaql::detail::(anonymous namespace)::bits_step<(teaql::detail::(anonymous namespace)::BitOperation)1>(sqlite3_context*, int, sqlite3_value**)':
+statistical_functions.cpp:(.text+0xa1b): undefined reference to `sqlite3_value_type'
+/usr/bin/ld: statistical_functions.cpp:(.text+0xa3f): undefined reference to `sqlite3_aggregate_context'
+/usr/bin/ld: statistical_functions.cpp:(.text+0xa5d): undefined reference to `sqlite3_result_error_nomem'
+/usr/bin/ld: statistical_functions.cpp:(.text+0xac0): undefined reference to `sqlite3_value_int64'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(statistical_functions.cpp.o): in function `void teaql::detail::(anonymous namespace)::bits_step<(teaql::detail::(anonymous namespace)::BitOperation)2>(sqlite3_context*, int, sqlite3_value**)':
+statistical_functions.cpp:(.text+0xb3b): undefined reference to `sqlite3_value_type'
+/usr/bin/ld: statistical_functions.cpp:(.text+0xb5f): undefined reference to `sqlite3_aggregate_context'
+/usr/bin/ld: statistical_functions.cpp:(.text+0xb7d): undefined reference to `sqlite3_result_error_nomem'
+/usr/bin/ld: statistical_functions.cpp:(.text+0xbe0): undefined reference to `sqlite3_value_int64'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(statistical_functions.cpp.o): in function `void teaql::detail::(anonymous namespace)::fail<teaql::detail::(anonymous namespace)::Moments>(sqlite3_context*, void*, teaql::detail::(anonymous namespace)::Moments, char const*)':
+statistical_functions.cpp:(.text+0xcb4): undefined reference to `sqlite3_result_error'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(statistical_functions.cpp.o): in function `teaql::detail::(anonymous namespace)::centered(sqlite3_value*, int, teaql::detail::(anonymous namespace)::Moments const&)':
+statistical_functions.cpp:(.text+0xcf2): undefined reference to `sqlite3_value_int64'
+/usr/bin/ld: statistical_functions.cpp:(.text+0xd88): undefined reference to `sqlite3_value_double'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(statistical_functions.cpp.o): in function `void teaql::detail::(anonymous namespace)::fail<teaql::detail::(anonymous namespace)::Bits>(sqlite3_context*, void*, teaql::detail::(anonymous namespace)::Bits, char const*)':
+statistical_functions.cpp:(.text+0xeb9): undefined reference to `sqlite3_result_error'
+/usr/bin/ld: /usr/bin/ld: DWARF error: invalid or unhandled FORM value: 0x23
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(decimal_functions.cpp.o): in function `teaql::detail::register_sqlite_decimal_functions(sqlite3&)':
+decimal_functions.cpp:(.text+0x2c): undefined reference to `sqlite3_create_collation_v2'
+/usr/bin/ld: decimal_functions.cpp:(.text+0x7d): undefined reference to `sqlite3_create_function_v2'
+/usr/bin/ld: decimal_functions.cpp:(.text+0xd0): undefined reference to `sqlite3_create_function_v2'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(decimal_functions.cpp.o): in function `teaql::detail::(anonymous namespace)::valid_decimal(sqlite3_context*, int, sqlite3_value**)':
+decimal_functions.cpp:(.text+0x2ee): undefined reference to `sqlite3_value_type'
+/usr/bin/ld: decimal_functions.cpp:(.text+0x30c): undefined reference to `sqlite3_result_int'
+/usr/bin/ld: decimal_functions.cpp:(.text+0x31f): undefined reference to `sqlite3_value_text'
+/usr/bin/ld: decimal_functions.cpp:(.text+0x343): undefined reference to `sqlite3_result_error_nomem'
+/usr/bin/ld: decimal_functions.cpp:(.text+0x361): undefined reference to `sqlite3_value_bytes'
+/usr/bin/ld: decimal_functions.cpp:(.text+0x43d): undefined reference to `sqlite3_result_int'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(decimal_functions.cpp.o): in function `teaql::detail::(anonymous namespace)::sum_step(sqlite3_context*, int, sqlite3_value**)':
+decimal_functions.cpp:(.text+0x47e): undefined reference to `sqlite3_value_type'
+/usr/bin/ld: decimal_functions.cpp:(.text+0x4a8): undefined reference to `sqlite3_aggregate_context'
+/usr/bin/ld: decimal_functions.cpp:(.text+0x4cc): undefined reference to `sqlite3_result_error_nomem'
+/usr/bin/ld: decimal_functions.cpp:(.text+0x584): undefined reference to `sqlite3_value_text'
+/usr/bin/ld: decimal_functions.cpp:(.text+0x5cc): undefined reference to `sqlite3_value_bytes'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(decimal_functions.cpp.o): in function `teaql::detail::(anonymous namespace)::sum_final(sqlite3_context*)':
+decimal_functions.cpp:(.text+0x726): undefined reference to `sqlite3_aggregate_context'
+/usr/bin/ld: decimal_functions.cpp:(.text+0x74a): undefined reference to `sqlite3_result_null'
+/usr/bin/ld: decimal_functions.cpp:(.text+0x91e): undefined reference to `sqlite3_result_text'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(decimal_functions.cpp.o): in function `teaql::detail::(anonymous namespace)::fail(sqlite3_context*, void*, teaql::detail::(anonymous namespace)::Total&, char const*)':
+decimal_functions.cpp:(.text+0xb74): undefined reference to `sqlite3_result_error'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(decimal_functions.cpp.o): in function `teaql::detail::(anonymous namespace)::no_memory(sqlite3_context*, void*, teaql::detail::(anonymous namespace)::Total&)':
+decimal_functions.cpp:(.text+0xbc7): undefined reference to `sqlite3_result_error_nomem'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(decimal_functions.cpp.o): in function `teaql::detail::(anonymous namespace)::release(teaql::detail::(anonymous namespace)::Total&)':
+decimal_functions.cpp:(.text+0x1495): undefined reference to `sqlite3_free'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(decimal_functions.cpp.o): in function `teaql::detail::(anonymous namespace)::reserve(teaql::detail::(anonymous namespace)::Total&, unsigned long)':
+decimal_functions.cpp:(.text+0x180c): undefined reference to `sqlite3_realloc64'
+/usr/bin/ld: /usr/bin/ld: DWARF error: invalid or unhandled FORM value: 0x23
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(dynamic_fields.cpp.o): in function `teaql::detail::sqlite_dynamic_ensure_schema(std::pmr::memory_resource*, sqlite3*)':
+dynamic_fields.cpp:(.text+0x4f): undefined reference to `sqlite3_exec'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(dynamic_fields.cpp.o): in function `teaql::detail::sqlite_dynamic_apply(std::pmr::memory_resource*, teaql::detail::SqliteDynamicStatementCache&, std::span<teaql::DynamicFieldWrite const, 18446744073709551615ul>)':
+dynamic_fields.cpp:(.text+0xccb): undefined reference to `sqlite3_reset'
+/usr/bin/ld: dynamic_fields.cpp:(.text+0xcd9): undefined reference to `sqlite3_clear_bindings'
+/usr/bin/ld: dynamic_fields.cpp:(.text+0x10bc): undefined reference to `sqlite3_bind_int'
+/usr/bin/ld: dynamic_fields.cpp:(.text+0x111f): undefined reference to `sqlite3_bind_null'
+/usr/bin/ld: dynamic_fields.cpp:(.text+0x142e): undefined reference to `sqlite3_step'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(dynamic_fields.cpp.o): in function `teaql::detail::(anonymous namespace)::bind_text(std::pmr::memory_resource*, sqlite3_stmt*, int, std::basic_string_view<char, std::char_traits<char> >)':
+dynamic_fields.cpp:(.text+0x16cc): undefined reference to `sqlite3_bind_text'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(dynamic_fields.cpp.o): in function `teaql::detail::sqlite_dynamic_load[abi:cxx11](std::pmr::memory_resource*, teaql::detail::SqliteDynamicStatementCache&, std::basic_string_view<char, std::char_traits<char> >, teaql::DynamicFieldDefinitions const&, std::span<unsigned long const, 18446744073709551615ul>, teaql::DynamicFieldSelection const&)':
+dynamic_fields.cpp:(.text+0x1eb4): undefined reference to `sqlite3_step'
+/usr/bin/ld: dynamic_fields.cpp:(.text+0x204e): undefined reference to `sqlite3_column_type'
+/usr/bin/ld: dynamic_fields.cpp:(.text+0x208c): undefined reference to `sqlite3_column_int64'
+/usr/bin/ld: dynamic_fields.cpp:(.text+0x20cb): undefined reference to `sqlite3_column_type'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(dynamic_fields.cpp.o): in function `teaql::detail::(anonymous namespace)::column_text(std::pmr::memory_resource*, sqlite3_stmt*, int)':
+dynamic_fields.cpp:(.text+0x29d3): undefined reference to `sqlite3_column_type'
+/usr/bin/ld: dynamic_fields.cpp:(.text+0x29f1): undefined reference to `sqlite3_column_text'
+/usr/bin/ld: dynamic_fields.cpp:(.text+0x2a01): undefined reference to `sqlite3_column_bytes'
+/usr/bin/ld: /usr/bin/ld: DWARF error: invalid or unhandled FORM value: 0x23
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(driver_error.cpp.o): in function `teaql::SqliteNativeError::to_string[abi:cxx11](std::pmr::memory_resource*) const':
+driver_error.cpp:(.text+0x11c): undefined reference to `sqlite3_errstr'
+/usr/bin/ld: /usr/bin/ld: DWARF error: invalid or unhandled FORM value: 0x23
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(schema.cpp.o): in function `teaql::detail::ensure_sqlite_physical_schema(std::pmr::memory_resource*, sqlite3&, teaql::SqliteDialect const&, std::span<teaql::EntityDescriptor const* const, 18446744073709551615ul>, std::span<teaql::EntityDescriptor const* const, 18446744073709551615ul>, teaql::UserContext const&)':
+schema.cpp:(.text+0x5ef): undefined reference to `sqlite3_create_function_v2'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(schema.cpp.o): in function `teaql::detail::(anonymous namespace)::soundex_callback(sqlite3_context*, int, sqlite3_value**)':
+schema.cpp:(.text+0x1987): undefined reference to `sqlite3_value_type'
+/usr/bin/ld: schema.cpp:(.text+0x19aa): undefined reference to `sqlite3_value_text'
+/usr/bin/ld: schema.cpp:(.text+0x19dc): undefined reference to `sqlite3_value_bytes'
+/usr/bin/ld: schema.cpp:(.text+0x1a94): undefined reference to `sqlite3_result_text'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(schema.cpp.o): in function `teaql::detail::(anonymous namespace)::error(std::pmr::memory_resource*, sqlite3&, int)':
+schema.cpp:(.text+0x1ae5): undefined reference to `sqlite3_errcode'
+/usr/bin/ld: schema.cpp:(.text+0x1af3): undefined reference to `sqlite3_errmsg'
+/usr/bin/ld: schema.cpp:(.text+0x1b01): undefined reference to `sqlite3_errstr'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(schema.cpp.o): in function `teaql::detail::(anonymous namespace)::Statement::Statement(std::pmr::memory_resource*, sqlite3&, std::basic_string_view<char, std::char_traits<char> >)':
+schema.cpp:(.text+0x4b2e): undefined reference to `sqlite3_prepare_v2'
+/usr/bin/ld: schema.cpp:(.text+0x4cdd): undefined reference to `sqlite3_prepare_v2'
+/usr/bin/ld: schema.cpp:(.text+0x4db0): undefined reference to `sqlite3_finalize'
+/usr/bin/ld: schema.cpp:(.text+0x4e8c): undefined reference to `sqlite3_finalize'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(schema.cpp.o): in function `teaql::detail::(anonymous namespace)::Statement::bind(std::basic_string_view<char, std::char_traits<char> >)':
+schema.cpp:(.text+0x4f36): undefined reference to `sqlite3_bind_text64'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(schema.cpp.o): in function `teaql::detail::(anonymous namespace)::Statement::next()':
+schema.cpp:(.text+0x4fc9): undefined reference to `sqlite3_step'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(schema.cpp.o): in function `teaql::detail::(anonymous namespace)::Statement::integer(int)':
+schema.cpp:(.text+0x5090): undefined reference to `sqlite3_column_int64'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(schema.cpp.o): in function `teaql::detail::(anonymous namespace)::Statement::~Statement()':
+schema.cpp:(.text+0x50b5): undefined reference to `sqlite3_finalize'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(schema.cpp.o): in function `teaql::detail::(anonymous namespace)::prepare_error(std::pmr::memory_resource*, sqlite3&, int, std::basic_string_view<char, std::char_traits<char> >)':
+schema.cpp:(.text+0x5119): undefined reference to `sqlite3_error_offset'
+/usr/bin/ld: schema.cpp:(.text+0x513f): undefined reference to `sqlite3_errmsg'
+/usr/bin/ld: schema.cpp:(.text+0x5162): undefined reference to `sqlite3_error_offset'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(schema.cpp.o): in function `teaql::detail::(anonymous namespace)::Statement::require_type(int, int)':
+schema.cpp:(.text+0x5258): undefined reference to `sqlite3_column_type'
+/usr/bin/ld: schema.cpp:(.text+0x5322): undefined reference to `sqlite3_column_name'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(schema.cpp.o): in function `teaql::detail::(anonymous namespace)::Statement::text[abi:cxx11](int)':
+schema.cpp:(.text+0x55ae): undefined reference to `sqlite3_column_text'
+/usr/bin/ld: schema.cpp:(.text+0x5670): undefined reference to `sqlite3_column_bytes'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(schema.cpp.o): in function `teaql::detail::(anonymous namespace)::Statement::optional_text[abi:cxx11](int)':
+schema.cpp:(.text+0x591e): undefined reference to `sqlite3_column_type'
+/usr/bin/ld: /usr/bin/ld: DWARF error: invalid or unhandled FORM value: 0x23
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(bindings.cpp.o): in function `teaql::detail::bind_statement(std::pmr::memory_resource*, sqlite3_stmt&, std::span<teaql::detail::SqliteBoundValue const, 18446744073709551615ul>)':
+bindings.cpp:(.text+0x455): undefined reference to `sqlite3_bind_parameter_count'
+/usr/bin/ld: bindings.cpp:(.text+0x4f9): undefined reference to `sqlite3_db_handle'
+/usr/bin/ld: bindings.cpp:(.text+0x501): undefined reference to `sqlite3_errmsg'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(bindings.cpp.o): in function `auto teaql::detail::bind_statement(std::pmr::memory_resource*, sqlite3_stmt&, std::span<teaql::detail::SqliteBoundValue const, 18446744073709551615ul>)::$_0::operator()<std::monostate>(std::monostate const&) const':
+bindings.cpp:(.text+0x249e): undefined reference to `sqlite3_bind_null'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(bindings.cpp.o): in function `auto teaql::detail::bind_statement(std::pmr::memory_resource*, sqlite3_stmt&, std::span<teaql::detail::SqliteBoundValue const, 18446744073709551615ul>)::$_0::operator()<long>(long const&) const':
+bindings.cpp:(.text+0x2555): undefined reference to `sqlite3_bind_int64'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(bindings.cpp.o): in function `auto teaql::detail::bind_statement(std::pmr::memory_resource*, sqlite3_stmt&, std::span<teaql::detail::SqliteBoundValue const, 18446744073709551615ul>)::$_0::operator()<double>(double const&) const':
+bindings.cpp:(.text+0x2606): undefined reference to `sqlite3_bind_double'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(bindings.cpp.o): in function `auto teaql::detail::bind_statement(std::pmr::memory_resource*, sqlite3_stmt&, std::span<teaql::detail::SqliteBoundValue const, 18446744073709551615ul>)::$_0::operator()<std::__cxx11::basic_string<char, std::char_traits<char>, std::pmr::polymorphic_allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::pmr::polymorphic_allocator<char> > const&) const':
+bindings.cpp:(.text+0x26e6): undefined reference to `sqlite3_bind_text64'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(bindings.cpp.o): in function `auto teaql::detail::bind_statement(std::pmr::memory_resource*, sqlite3_stmt&, std::span<teaql::detail::SqliteBoundValue const, 18446744073709551615ul>)::$_0::operator()<std::vector<unsigned char, std::pmr::polymorphic_allocator<unsigned char> > >(std::vector<unsigned char, std::pmr::polymorphic_allocator<unsigned char> > const&) const':
+bindings.cpp:(.text+0x27e5): undefined reference to `sqlite3_bind_blob64'
+/usr/bin/ld: /usr/bin/ld: DWARF error: invalid or unhandled FORM value: 0x23
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(decoding.cpp.o): in function `teaql::detail::SqliteRowLayout::SqliteRowLayout(std::allocator_arg_t, std::pmr::polymorphic_allocator<std::byte>, sqlite3_stmt&)':
+decoding.cpp:(.text+0x1457): undefined reference to `sqlite3_column_count'
+/usr/bin/ld: decoding.cpp:(.text+0x147f): undefined reference to `sqlite3_column_decltype'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(decoding.cpp.o): in function `teaql::detail::(anonymous namespace)::names[abi:cxx11](std::pmr::memory_resource*, sqlite3_stmt&)':
+decoding.cpp:(.text+0x15cf): undefined reference to `sqlite3_column_count'
+/usr/bin/ld: decoding.cpp:(.text+0x15ee): undefined reference to `sqlite3_column_name'
+/usr/bin/ld: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/libteaql_provider_sqlite.a(decoding.cpp.o): in function `teaql::detail::decode_sqlite_row(std::pmr::memory_resource*, sqlite3_stmt&, teaql::detail::SqliteRowLayout const&)':
+decoding.cpp:(.text+0x2b12): undefined reference to `sqlite3_column_count'
+/usr/bin/ld: decoding.cpp:(.text+0x2c48): undefined reference to `sqlite3_column_type'
+/usr/bin/ld: decoding.cpp:(.text+0x2ca9): undefined reference to `sqlite3_column_int64'
+/usr/bin/ld: decoding.cpp:(.text+0x2ce6): undefined reference to `sqlite3_column_int64'
+/usr/bin/ld: decoding.cpp:(.text+0x2d25): undefined reference to `sqlite3_column_double'
+/usr/bin/ld: decoding.cpp:(.text+0x2d65): undefined reference to `sqlite3_column_text'
+/usr/bin/ld: decoding.cpp:(.text+0x2e4c): undefined reference to `sqlite3_column_bytes'
+/usr/bin/ld: decoding.cpp:(.text+0x2fc5): undefined reference to `sqlite3_column_blob'
+/usr/bin/ld: decoding.cpp:(.text+0x2feb): undefined reference to `sqlite3_column_bytes'
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+ninja: build stopped: subcommand failed.

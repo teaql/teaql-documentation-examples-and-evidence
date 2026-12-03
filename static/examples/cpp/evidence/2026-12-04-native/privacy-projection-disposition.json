@@ -1,0 +1,15 @@
+{
+  "initialFailure": "ValueError: Rendered SQL binding leak",
+  "classification": "incorrect application assertion; ordinary unmasked business values are rendered by safe SQL projection",
+  "authority": {
+    "commit": "d0730d124d4f3a0970e137df7eea25c63730c033",
+    "file": "teaql_runtime/src/audit_privacy.cpp",
+    "lines": "496-605"
+  },
+  "distinction": "Generated SafeSqlEvidence copies parameterized SQL without bindings/rendered SQL. RuntimeLogger SQL records use privacy-projected debug_sql, which retains ordinary unmasked fields.",
+  "strongerAssertions": [
+    "Masked fixture: synthetic marker absent from entire JSON output; all address audit fields marked masked; stored address unchanged",
+    "Unmasked control: marker present in rendered SQL and audit output; address field not masked; stored address unchanged"
+  ],
+  "checkerFailure": "Initial helper used non-existing school table; corrected to independently observed school_data without changing the data assertions"
+}

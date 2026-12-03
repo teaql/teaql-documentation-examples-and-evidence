@@ -1,0 +1,342 @@
+
+> teaql-io-website@0.0.0 test:docs-contracts
+> node --test scripts/check-doc-contracts.test.mjs
+
+TAP version 13
+# Subtest: requires all seven executable School fixtures
+ok 1 - requires all seven executable School fixtures
+  ---
+  duration_ms: 72.569122
+  type: 'test'
+  ...
+# Subtest: checks query and audit contracts in executable School source
+ok 2 - checks query and audit contracts in executable School source
+  ---
+  duration_ms: 76.000087
+  type: 'test'
+  ...
+# Subtest: checks every advanced runtime and analytic terminal
+ok 3 - checks every advanced runtime and analytic terminal
+  ---
+  duration_ms: 227.771691
+  type: 'test'
+  ...
+# Subtest: accepts a query with both intent fields and an audited mutation
+ok 4 - accepts a query with both intent fields and an audited mutation
+  ---
+  duration_ms: 73.378187
+  type: 'test'
+  ...
+# Subtest: accepts either intent order and intervening query methods
+ok 5 - accepts either intent order and intervening query methods
+  ---
+  duration_ms: 76.69462
+  type: 'test'
+  ...
+# Subtest: rejects a query missing either intent field
+ok 6 - rejects a query missing either intent field
+  ---
+  duration_ms: 76.915665
+  type: 'test'
+  ...
+# Subtest: rejects current SQLx provider labeling but allows historical removal text
+ok 7 - rejects current SQLx provider labeling but allows historical removal text
+  ---
+  duration_ms: 147.830103
+  type: 'test'
+  ...
+# Subtest: rejects legacy formatter variables in generated-workspace shell examples
+ok 8 - rejects legacy formatter variables in generated-workspace shell examples
+  ---
+  duration_ms: 77.009687
+  type: 'test'
+  ...
+# Subtest: recognizes the published native C++ endpoint without enabling legacy category examples
+not ok 9 - recognizes the published native C++ endpoint without enabling legacy category examples
+  ---
+  duration_ms: 86.216795
+  type: 'test'
+  location: '/home/philip/workspace/align-teaql-cpp/scripts/check-doc-contracts.test.mjs:168:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Documentation contract check failed:
+    
+    sidebars.js:1 [language-navigation] Java must begin with its standard language journey, including the Order tutorial.
+    sidebars.js:1 [language-navigation] Rust must begin with its standard language journey, including the Order tutorial.
+    sidebars.js:1 [language-navigation] TypeScript must begin with its standard language journey, including the Order tutorial.
+    sidebars.js:1 [language-navigation] Swift must begin with its standard language journey, including the Order tutorial.
+    sidebars.js:1 [language-navigation] Python must begin with its standard language journey, including the Order tutorial.
+    sidebars.js:1 [language-navigation] C# / .NET must begin with its standard language journey, including the Order tutorial.
+    sidebars.js:1 [language-navigation] Go must begin with its standard language journey, including the Order tutorial.
+    sidebars.js:1 [language-navigation] C++ must begin with its standard language journey using the separate SQLite console.
+    docs/languages/java/index.md:1 [language-coverage] Missing required language journey page: java/index.
+    docs/languages/java/quick-start.md:1 [language-coverage] Missing required language journey page: java/quick-start.
+    docs/languages/java/order-tutorial.md:1 [language-coverage] Missing required language journey page: java/order-tutorial.
+    docs/languages/java/first-verification.md:1 [language-coverage] Missing required language journey page: java/first-verification.
+    docs/languages/java/scenarios.md:1 [language-coverage] Missing required language journey page: java/scenarios.
+    docs/languages/java/customization.md:1 [language-coverage] Missing required language journey page: java/customization.
+    docs/languages/java/debugging.md:1 [language-coverage] Missing required language journey page: java/debugging.
+    docs/languages/java/advanced/data-operations.md:1 [language-coverage] Missing required language journey page: java/advanced/data-operations.
+    docs/languages/rust/index.md:1 [language-coverage] Missing required language journey page: rust/index.
+    docs/languages/rust/quick-start.md:1 [language-coverage] Missing required language journey page: rust/quick-start.
+    docs/languages/rust/order-tutorial.md:1 [language-coverage] Missing required language journey page: rust/order-tutorial.
+    docs/languages/rust/first-verification.md:1 [language-coverage] Missing required language journey page: rust/first-verification.
+    docs/languages/rust/scenarios.md:1 [language-coverage] Missing required language journey page: rust/scenarios.
+    docs/languages/rust/customization.md:1 [language-coverage] Missing required language journey page: rust/customization.
+    docs/languages/rust/debugging.md:1 [language-coverage] Missing required language journey page: rust/debugging.
+    docs/languages/rust/advanced/data-operations.md:1 [language-coverage] Missing required language journey page: rust/advanced/data-operations.
+    docs/languages/typescript/index.md:1 [language-coverage] Missing required language journey page: typescript/index.
+    docs/languages/typescript/quick-start.md:1 [language-coverage] Missing required language journey page: typescript/quick-start.
+    docs/languages/typescript/order-tutorial.md:1 [language-coverage] Missing required language journey page: typescript/order-tutorial.
+    docs/languages/typescript/first-verification.md:1 [language-coverage] Missing required language journey page: typescript/first-verification.
+    docs/languages/typescript/scenarios.md:1 [language-coverage] Missing required language journey page: typescript/scenarios.
+    docs/languages/typescript/customization.md:1 [language-coverage] Missing required language journey page: typescript/customization.
+    docs/languages/typescript/debugging.md:1 [language-coverage] Missing required language journey page: typescript/debugging.
+    docs/languages/typescript/advanced/data-operations.md:1 [language-coverage] Missing required language journey page: typescript/advanced/data-operations.
+    docs/languages/swift/index.md:1 [language-coverage] Missing required language journey page: swift/index.
+    docs/languages/swift/quick-start.md:1 [language-coverage] Missing required language journey page: swift/quick-start.
+    docs/languages/swift/order-tutorial.md:1 [language-coverage] Missing required language journey page: swift/order-tutorial.
+    docs/languages/swift/first-verification.md:1 [language-coverage] Missing required language journey page: swift/first-verification.
+    docs/languages/swift/scenarios.md:1 [language-coverage] Missing required language journey page: swift/scenarios.
+    docs/languages/swift/customization.md:1 [language-coverage] Missing required language journey page: swift/customization.
+    docs/languages/swift/debugging.md:1 [language-coverage] Missing required language journey page: swift/debugging.
+    docs/languages/swift/advanced/data-operations.md:1 [language-coverage] Missing required language journey page: swift/advanced/data-operations.
+    docs/languages/python/index.md:1 [language-coverage] Missing required language journey page: python/index.
+    docs/languages/python/quick-start.md:1 [language-coverage] Missing required language journey page: python/quick-start.
+    docs/languages/python/order-tutorial.md:1 [language-coverage] Missing required language journey page: python/order-tutorial.
+    docs/languages/python/first-verification.md:1 [language-coverage] Missing required language journey page: python/first-verification.
+    docs/languages/python/scenarios.md:1 [language-coverage] Missing required language journey page: python/scenarios.
+    docs/languages/python/customization.md:1 [language-coverage] Missing required language journey page: python/customization.
+    docs/languages/python/debugging.md:1 [language-coverage] Missing required language journey page: python/debugging.
+    docs/languages/python/advanced/data-operations.md:1 [language-coverage] Missing required language journey page: python/advanced/data-operations.
+    docs/languages/dotnet/index.md:1 [language-coverage] Missing required language journey page: dotnet/index.
+    docs/languages/dotnet/quick-start.md:1 [language-coverage] Missing required language journey page: dotnet/quick-start.
+    docs/languages/dotnet/order-tutorial.md:1 [language-coverage] Missing required language journey page: dotnet/order-tutorial.
+    docs/languages/dotnet/first-verification.md:1 [language-coverage] Missing required language journey page: dotnet/first-verification.
+    docs/languages/dotnet/scenarios.md:1 [language-coverage] Missing required language journey page: dotnet/scenarios.
+    docs/languages/dotnet/customization.md:1 [language-coverage] Missing required language journey page: dotnet/customization.
+    docs/languages/dotnet/debugging.md:1 [language-coverage] Missing required language journey page: dotnet/debugging.
+    docs/languages/dotnet/advanced/data-operations.md:1 [language-coverage] Missing required language journey page: dotnet/advanced/data-operations.
+    docs/languages/go/index.md:1 [language-coverage] Missing required language journey page: go/index.
+    docs/languages/go/quick-start.md:1 [language-coverage] Missing required language journey page: go/quick-start.
+    docs/languages/go/order-tutorial.md:1 [language-coverage] Missing required language journey page: go/order-tutorial.
+    docs/languages/go/first-verification.md:1 [language-coverage] Missing required language journey page: go/first-verification.
+    docs/languages/go/scenarios.md:1 [language-coverage] Missing required language journey page: go/scenarios.
+    docs/languages/go/customization.md:1 [language-coverage] Missing required language journey page: go/customization.
+    docs/languages/go/debugging.md:1 [language-coverage] Missing required language journey page: go/debugging.
+    docs/languages/go/advanced/data-operations.md:1 [language-coverage] Missing required language journey page: go/advanced/data-operations.
+    docs/languages/cpp/index.md:1 [language-coverage] Missing required language journey page: cpp/index.
+    docs/languages/cpp/quick-start.md:1 [language-coverage] Missing required language journey page: cpp/quick-start.
+    docs/languages/cpp/first-verification.md:1 [language-coverage] Missing required language journey page: cpp/first-verification.
+    docs/languages/cpp/scenarios.md:1 [language-coverage] Missing required language journey page: cpp/scenarios.
+    docs/languages/cpp/customization.md:1 [language-coverage] Missing required language journey page: cpp/customization.
+    docs/languages/cpp/debugging.md:1 [language-coverage] Missing required language journey page: cpp/debugging.
+    docs/languages/cpp/advanced/data-operations.md:1 [language-coverage] Missing required language journey page: cpp/advanced/data-operations.
+    docs/languages/overview.md:1 [seven-language-contract] Language overview is missing the current contract marker: Java.
+    docs/languages/overview.md:1 [seven-language-contract] Language overview is missing the current contract marker: Rust.
+    docs/languages/overview.md:1 [seven-language-contract] Language overview is missing the current contract marker: Go.
+    docs/languages/overview.md:1 [seven-language-contract] Language overview is missing the current contract marker: Python.
+    docs/languages/overview.md:1 [seven-language-contract] Language overview is missing the current contract marker: C# / .NET.
+    docs/languages/overview.md:1 [seven-language-contract] Language overview is missing the current contract marker: TypeScript.
+    docs/languages/overview.md:1 [seven-language-contract] Language overview is missing the current contract marker: Swift.
+    docs/languages/overview.md:1 [seven-language-contract] Language overview is missing the current contract marker: TeaQL Agent Kit.
+    docs/languages/overview.md:1 [seven-language-contract] Language overview is missing the current contract marker: Runtime Module.
+    docs/languages/overview.md:1 [seven-language-contract] Language overview is missing the current contract marker: RuntimeTelemetry.
+    
+    81 violation(s).
+    Use <!-- doc-contract-ignore: reason --> only for an intentionally invalid example.
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/philip/workspace/align-teaql-cpp/scripts/check-doc-contracts.test.mjs:171:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rejects a non-mutating dry-run promise but allows the current warning
+ok 10 - rejects a non-mutating dry-run promise but allows the current warning
+  ---
+  duration_ms: 154.431338
+  type: 'test'
+  ...
+# Subtest: rejects descriptor-only Ensure Schema guidance
+ok 11 - rejects descriptor-only Ensure Schema guidance
+  ---
+  duration_ms: 154.437728
+  type: 'test'
+  ...
+# Subtest: requires the maintained Agent Rules intent statements
+ok 12 - requires the maintained Agent Rules intent statements
+  ---
+  duration_ms: 164.613214
+  type: 'test'
+  ...
+# Subtest: java: accepts both intent orders, nesting and audited saves
+ok 13 - java: accepts both intent orders, nesting and audited saves
+  ---
+  duration_ms: 91.134296
+  type: 'test'
+  ...
+# Subtest: java: rejects missing or blank intent and unaudited mutations
+ok 14 - java: rejects missing or blank intent and unaudited mutations
+  ---
+  duration_ms: 526.534654
+  type: 'test'
+  ...
+# Subtest: rust: accepts both intent orders, nesting and audited saves
+ok 15 - rust: accepts both intent orders, nesting and audited saves
+  ---
+  duration_ms: 75.468923
+  type: 'test'
+  ...
+# Subtest: rust: rejects missing or blank intent and unaudited mutations
+ok 16 - rust: rejects missing or blank intent and unaudited mutations
+  ---
+  duration_ms: 479.830996
+  type: 'test'
+  ...
+# Subtest: typescript: accepts both intent orders, nesting and audited saves
+ok 17 - typescript: accepts both intent orders, nesting and audited saves
+  ---
+  duration_ms: 76.967515
+  type: 'test'
+  ...
+# Subtest: typescript: rejects missing or blank intent and unaudited mutations
+ok 18 - typescript: rejects missing or blank intent and unaudited mutations
+  ---
+  duration_ms: 475.954596
+  type: 'test'
+  ...
+# Subtest: python: accepts both intent orders, nesting and audited saves
+ok 19 - python: accepts both intent orders, nesting and audited saves
+  ---
+  duration_ms: 78.544369
+  type: 'test'
+  ...
+# Subtest: python: rejects missing or blank intent and unaudited mutations
+ok 20 - python: rejects missing or blank intent and unaudited mutations
+  ---
+  duration_ms: 483.301789
+  type: 'test'
+  ...
+# Subtest: go: accepts both intent orders, nesting and audited saves
+ok 21 - go: accepts both intent orders, nesting and audited saves
+  ---
+  duration_ms: 79.37733
+  type: 'test'
+  ...
+# Subtest: go: rejects missing or blank intent and unaudited mutations
+ok 22 - go: rejects missing or blank intent and unaudited mutations
+  ---
+  duration_ms: 466.868961
+  type: 'test'
+  ...
+# Subtest: csharp: accepts both intent orders, nesting and audited saves
+ok 23 - csharp: accepts both intent orders, nesting and audited saves
+  ---
+  duration_ms: 68.110676
+  type: 'test'
+  ...
+# Subtest: csharp: rejects missing or blank intent and unaudited mutations
+ok 24 - csharp: rejects missing or blank intent and unaudited mutations
+  ---
+  duration_ms: 452.818974
+  type: 'test'
+  ...
+# Subtest: swift: accepts both intent orders, nesting and audited saves
+ok 25 - swift: accepts both intent orders, nesting and audited saves
+  ---
+  duration_ms: 80.784342
+  type: 'test'
+  ...
+# Subtest: swift: rejects missing or blank intent and unaudited mutations
+ok 26 - swift: rejects missing or blank intent and unaudited mutations
+  ---
+  duration_ms: 478.683653
+  type: 'test'
+  ...
+# Subtest: cpp: accepts both intent orders, nesting and audited saves
+ok 27 - cpp: accepts both intent orders, nesting and audited saves
+  ---
+  duration_ms: 79.432155
+  type: 'test'
+  ...
+# Subtest: cpp: rejects missing or blank intent and unaudited mutations
+ok 28 - cpp: rejects missing or blank intent and unaudited mutations
+  ---
+  duration_ms: 461.941718
+  type: 'test'
+  ...
+# Subtest: checks documented language aliases and Go line-break chaining
+ok 29 - checks documented language aliases and Go line-break chaining
+  ---
+  duration_ms: 757.594565
+  type: 'test'
+  ...
+# Subtest: checks C++ Context-bound query intent before wait
+ok 30 - checks C++ Context-bound query intent before wait
+  ---
+  duration_ms: 158.857933
+  type: 'test'
+  ...
+# Subtest: does not borrow intent or audit from another statement or nested request
+ok 31 - does not borrow intent or audit from another statement or nested request
+  ---
+  duration_ms: 544.021024
+  type: 'test'
+  ...
+# Subtest: allows a scoped negative example without exempting the following block
+ok 32 - allows a scoped negative example without exempting the following block
+  ---
+  duration_ms: 182.852018
+  type: 'test'
+  ...
+# Subtest: checks all runtime React CodeBlocks as well as Markdown
+ok 33 - checks all runtime React CodeBlocks as well as Markdown
+  ---
+  duration_ms: 632.692226
+  type: 'test'
+  ...
+# Subtest: rejects contradictory multiline intent and schema prose
+ok 34 - rejects contradictory multiline intent and schema prose
+  ---
+  duration_ms: 316.951311
+  type: 'test'
+  ...
+# Subtest: rejects generated API discovery but permits manifests and negative guidance
+ok 35 - rejects generated API discovery but permits manifests and negative guidance
+  ---
+  duration_ms: 304.411195
+  type: 'test'
+  ...
+# Subtest: rejects obsolete publication placeholders and allows dated history
+ok 36 - rejects obsolete publication placeholders and allows dated history
+  ---
+  duration_ms: 234.383925
+  type: 'test'
+  ...
+# Subtest: transaction save_audited requires an audited entity in its own argument
+ok 37 - transaction save_audited requires an audited entity in its own argument
+  ---
+  duration_ms: 259.765827
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 36
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9329.326188

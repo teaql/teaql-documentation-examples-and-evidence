@@ -78,3 +78,81 @@ After all processes exit, retain sources, the database, exact dependency
 revisions, command exits and compact outputs; reclaim this consumer's build
 directory and downloaded generation archive. Keep a compatible toolchain and
 dependency cache in a stable, explicitly owned location.
+
+## Additional native School scenarios
+
+These programs add task-specific observations. They do not replace the original
+full School advanced oracle or qualify Order isolation. Complete the basic
+School run first and retain its workspace/database. Use the exact same **Debug**
+CMake configuration as the emitted Debug Conan profile. CMake's runtime mode
+`release` selects published packages; it does not mean CMAKE_BUILD_TYPE=Release.
+A Release consumer combined with Debug-only Conan dependency targets can omit
+SQLite from its link command.
+
+From the existing generated School workspace, with `examples_root` still an
+absolute path, add one include to the editable application CMake file:
+
+```bash
+printf '\ninclude("%s/cpp/school/advanced.cmake")\n' "$examples_root" \
+  >> cpp_app_console/CMakeLists.txt
+cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=conan/conan_toolchain.cmake \
+  -DCMAKE_BUILD_TYPE=Debug -DTEAQL_RUNTIME_MODE=release
+cmake --build build --target teaql_school_advanced teaql_school_paging \
+  teaql_school_configuration teaql_school_transactions teaql_school_privacy teaql_school_i18n --parallel 2
+./build/cpp_app_console/teaql_school_advanced "$consumer/business.sqlite" \
+  "$PWD/cpp_lib_core/lib/teaql-i18n.json"
+./build/cpp_app_console/teaql_school_paging "$consumer/business.sqlite"
+TEAQL_DOMAIN=env-name TEAQL_LOG_FORMAT=json \
+  ./build/cpp_app_console/teaql_school_configuration logging
+./build/cpp_app_console/teaql_school_configuration environment
+./build/cpp_app_console/teaql_school_i18n
+```
+
+Do not add the include twice. The CMake file references handwritten files beside
+it and links the generated public target. It never edits domain implementation.
+The first program verifies statistics, Facet, stream/cancellation, Context copy,
+JSON bounds, i18n and resource close. Paging compiles exact C++ fences from the
+task-qualified Assist repair at generator source `5aa4c64400ca8e4decd71e7a88c449f121b74707`;
+the public service has not been deployed with that repair. It checks cursor and
+retained-ID execution, fallback, capacity, filter separation and expiry.
+
+The transaction program deliberately changes an isolated database copy. Create
+that copy using SQLite backup, not a filesystem copy of an active database:
+
+```bash
+python3 - "$consumer/business.sqlite" "$consumer/transactions.sqlite" <<'PY'
+import pathlib, sqlite3, sys
+source, destination = map(pathlib.Path, sys.argv[1:])
+if destination.exists():
+    raise ValueError('Choose a fresh transaction database; preserve prior runs')
+with sqlite3.connect(source.resolve().as_uri() + '?mode=ro', uri=True) as src:
+    with sqlite3.connect(destination) as dst:
+        src.backup(dst)
+PY
+./build/cpp_app_console/teaql_school_transactions "$consumer/transactions.sqlite"
+```
+
+Run the privacy program against two clean databases and two generated SDKs:
+original School (`control`), and the evaluated `school/privacy/model.xml`
+(`masked`). The latter has its own model UUID and an explicit address mask;
+retain both original and derivative model files. Generate the derivative into
+a separate workspace using the same basic evaluation/console commands above,
+read its AGENTS/Assist, copy `school/privacy/privacy.cpp` as that application's
+`cpp_app_console/src/main.cpp`, and install/build the same published Debug
+profile. Use JSON logging and fresh database paths:
+
+```bash
+TEAQL_LOG_FORMAT=json TEAQL_LOG_ENDPOINT="$consumer/privacy-control.log" \
+  ./build/cpp_app_console/teaql_school_privacy control "$consumer/privacy-control.sqlite"
+# In the separately generated masked workspace:
+TEAQL_LOG_FORMAT=json TEAQL_LOG_ENDPOINT="$consumer/privacy-masked.log" \
+  ./build/cpp_app_console/teaql_console masked "$consumer/privacy-masked.sqlite"
+python3 "$examples_root/cpp/check_privacy.py" "$consumer"
+python3 -O "$examples_root/cpp/check_privacy.py" "$consumer"
+```
+
+Both programs require no preexisting business rows. The independent checker
+requires unchanged stored test values, address masking metadata, absence of the
+synthetic marker from all masked JSON output, and its presence in both ordinary
+control audit and rendered SQL. Parameterized Debug Assist evidence and rendered
+ordinary logger output are different projections; do not conflate them.

@@ -1,0 +1,127 @@
+[
+  {
+    "name": "default",
+    "environment": {},
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "command": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/cpp_app_console/teaql_console",
+      "readback",
+      "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/p0/pinned-school-current/school.sqlite"
+    ]
+  },
+  {
+    "name": "json",
+    "environment": {
+      "TEAQL_LOG_FORMAT": "json",
+      "TEAQL_LOG_ENDPOINT": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/p1/logging/json.log"
+    },
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "command": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/cpp_app_console/teaql_console",
+      "readback",
+      "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/p0/pinned-school-current/school.sqlite"
+    ]
+  },
+  {
+    "name": "human",
+    "environment": {
+      "TEAQL_LOG_FORMAT": "human",
+      "TEAQL_LOG_ENDPOINT": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/p1/logging/human.log"
+    },
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "command": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/cpp_app_console/teaql_console",
+      "readback",
+      "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/p0/pinned-school-current/school.sqlite"
+    ]
+  },
+  {
+    "name": "invalid-format",
+    "environment": {
+      "TEAQL_LOG_FORMAT": "debug",
+      "TEAQL_LOG_ENDPOINT": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/p1/logging/invalid.log"
+    },
+    "exitCode": 1,
+    "expectedExitCode": 1,
+    "command": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/cpp_app_console/teaql_console",
+      "readback",
+      "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/p0/pinned-school-current/school.sqlite"
+    ]
+  },
+  {
+    "name": "empty-format",
+    "environment": {
+      "TEAQL_LOG_FORMAT": ""
+    },
+    "exitCode": 1,
+    "expectedExitCode": 1,
+    "command": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/cpp_app_console/teaql_console",
+      "readback",
+      "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/p0/pinned-school-current/school.sqlite"
+    ]
+  },
+  {
+    "name": "invalid-size",
+    "environment": {
+      "TEAQL_LOG_MAX_SIZE": "0"
+    },
+    "exitCode": 1,
+    "expectedExitCode": 1,
+    "command": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/cpp_app_console/teaql_console",
+      "readback",
+      "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/p0/pinned-school-current/school.sqlite"
+    ]
+  },
+  {
+    "name": "invalid-retention",
+    "environment": {
+      "TEAQL_LOG_MAX_FILES": "-1"
+    },
+    "exitCode": 1,
+    "expectedExitCode": 1,
+    "command": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/cpp_app_console/teaql_console",
+      "readback",
+      "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/p0/pinned-school-current/school.sqlite"
+    ]
+  },
+  {
+    "name": "rotate",
+    "environment": {
+      "TEAQL_LOG_FORMAT": "json",
+      "TEAQL_LOG_ENDPOINT": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/p1/logging/rotate.log",
+      "TEAQL_LOG_MAX_SIZE": "1K",
+      "TEAQL_LOG_MAX_FILES": "2"
+    },
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "command": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/cpp_app_console/teaql_console",
+      "readback",
+      "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/p0/pinned-school-current/school.sqlite"
+    ]
+  },
+  {
+    "jsonEvents": [
+      "audit.event",
+      "operation.success",
+      "runtime.start",
+      "sql.success"
+    ],
+    "jsonRecordCount": 35,
+    "defaultLogs": [
+      "default/logs/teaql.log"
+    ],
+    "rotationFiles": {
+      "rotate.log": 194,
+      "rotate.log.1": 862,
+      "rotate.log.2": 194
+    }
+  }
+]

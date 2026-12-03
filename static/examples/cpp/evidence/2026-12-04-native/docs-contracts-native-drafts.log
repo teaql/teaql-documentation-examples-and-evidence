@@ -1,0 +1,13 @@
+
+> teaql-io-website@0.0.0 check:docs-contracts
+> node scripts/check-doc-contracts.mjs && node scripts/check-language-docs.mjs
+
+Documentation contract check failed:
+
+docs/languages/cpp/advanced/logging-observability.md:1 [sidebar-coverage] Documentation page is not reachable from docsSidebar.
+docs/languages/cpp/advanced/logging-observability.md:25 [legacy-generated-workspace-config] Operational shell example uses formatter-layer *_LOG variables as if they were current generated-workspace settings.
+docs/languages/cpp/advanced/transactions.md:1 [sidebar-coverage] Documentation page is not reachable from docsSidebar.
+docs/languages/cpp/advanced/transactions.md:38 [legacy-generated-workspace-config] Operational shell example uses formatter-layer *_LOG variables as if they were current generated-workspace settings.
+
+4 violation(s).
+Use <!-- doc-contract-ignore: reason --> only for an intentionally invalid example.

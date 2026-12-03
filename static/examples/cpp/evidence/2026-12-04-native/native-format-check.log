@@ -1,0 +1,174 @@
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:15:20: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!condition) throw std::runtime_error(std::string(message));
+                   ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:15:68: error: code should be clang-formatted [-Wclang-format-violations]
+    if (!condition) throw std::runtime_error(std::string(message));
+                                                                   ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:23:23: error: code should be clang-formatted [-Wclang-format-violations]
+    bool fail = false;
+                      ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:24:58: error: code should be clang-formatted [-Wclang-format-violations]
+    AuditProbe(std::allocator_arg_t, teaql::Allocator) {}
+                                                         ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:25:65: error: code should be clang-formatted [-Wclang-format-violations]
+    teaql::RuntimeHookResult on_safe_event(teaql::Memory memory,
+                                                                ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:26:69: error: code should be clang-formatted [-Wclang-format-violations]
+                                          const teaql::UserContext&,
+                                                                    ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:29:18: error: code should be clang-formatted [-Wclang-format-violations]
+        if (fail) return teaql::RuntimeHookResult::err(
+                 ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:29:56: error: code should be clang-formatted [-Wclang-format-violations]
+        if (fail) return teaql::RuntimeHookResult::err(
+                                                       ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:30:87: error: code should be clang-formatted [-Wclang-format-violations]
+            memory, teaql::RuntimeError::event(memory, "Synthetic delivery failure"));
+                                                                                      ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:45:43: error: code should be clang-formatted [-Wclang-format-violations]
+    teaql::WakeSignal::Forward forwarding;
+                                          ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:46:35: error: code should be clang-formatted [-Wclang-format-violations]
+    SaveBody(std::allocator_arg_t, teaql::Allocator, const Scope& scope,
+                                  ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:46:53: error: code should be clang-formatted [-Wclang-format-violations]
+    SaveBody(std::allocator_arg_t, teaql::Allocator, const Scope& scope,
+                                                    ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:47:37: error: code should be clang-formatted [-Wclang-format-violations]
+             domain::School& entity, const AuditProbe& sink, bool abort)
+                                    ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:47:61: error: code should be clang-formatted [-Wclang-format-violations]
+             domain::School& entity, const AuditProbe& sink, bool abort)
+                                                            ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:48:88: error: code should be clang-formatted [-Wclang-format-violations]
+        : scope(scope), entity(entity), sink(sink), before(sink.calls), abort(abort) {}
+                                                                                       ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:54:22: error: code should be clang-formatted [-Wclang-format-violations]
+            pending = &scope.save_audited(std::move(copy).audit_as("Apply an outer transaction edit"));
+                     ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:58:21: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!result) return {};
+                    ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:58:32: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!result) return {};
+                               ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:59:22: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!*result) return Saved::err(memory, teaql::RuntimeError(std::allocator_arg, teaql::Allocator(memory), result->error()));
+                     ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:59:41: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!*result) return Saved::err(memory, teaql::RuntimeError(std::allocator_arg, teaql::Allocator(memory), result->error()));
+                                        ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:59:48: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!*result) return Saved::err(memory, teaql::RuntimeError(std::allocator_arg, teaql::Allocator(memory), result->error()));
+                                               ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:59:133: error: code should be clang-formatted [-Wclang-format-violations]
+        if (!*result) return Saved::err(memory, teaql::RuntimeError(std::allocator_arg, teaql::Allocator(memory), result->error()));
+                                                                                                                                    ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:61:19: error: code should be clang-formatted [-Wclang-format-violations]
+        if (abort) return Saved::err(memory, teaql::RuntimeError::event(memory, "Deliberate outer abort"));
+                  ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:61:108: error: code should be clang-formatted [-Wclang-format-violations]
+        if (abort) return Saved::err(memory, teaql::RuntimeError::event(memory, "Deliberate outer abort"));
+                                                                                                           ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:64:6: error: code should be clang-formatted [-Wclang-format-violations]
+    }
+     ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:65:38: error: code should be clang-formatted [-Wclang-format-violations]
+    void finish_and_wait() noexcept { forwarding.reset(); }
+                                     ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:65:58: error: code should be clang-formatted [-Wclang-format-violations]
+    void finish_and_wait() noexcept { forwarding.reset(); }
+                                                         ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:65:60: error: code should be clang-formatted [-Wclang-format-violations]
+    void finish_and_wait() noexcept { forwarding.reset(); }
+                                                           ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:68:21: error: code should be clang-formatted [-Wclang-format-violations]
+        if (pending) pending->cancel();
+                    ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:68:40: error: code should be clang-formatted [-Wclang-format-violations]
+        if (pending) pending->cancel();
+                                       ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:75:20: error: code should be clang-formatted [-Wclang-format-violations]
+        Q.schools().selectSelfFields().withIdIs(1).limit(1)
+                   ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:75:39: error: code should be clang-formatted [-Wclang-format-violations]
+        Q.schools().selectSelfFields().withIdIs(1).limit(1)
+                                      ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:75:51: error: code should be clang-formatted [-Wclang-format-violations]
+        Q.schools().selectSelfFields().withIdIs(1).limit(1)
+                                                  ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:78:41: error: code should be clang-formatted [-Wclang-format-violations]
+            .executeForOne(user_context).wait());
+                                        ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:85:23: error: code should be clang-formatted [-Wclang-format-violations]
+        if (argc != 2) throw std::invalid_argument("usage: teaql_school_transactions DATABASE_PATH");
+                      ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:85:102: error: code should be clang-formatted [-Wclang-format-violations]
+        if (argc != 2) throw std::invalid_argument("usage: teaql_school_transactions DATABASE_PATH");
+                                                                                                     ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:99:31: error: code should be clang-formatted [-Wclang-format-violations]
+        const auto& rollback = user_context.execute_in_transaction<domain::ServiceRuntimeExecutor, domain::School>(
+                              ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:99:44: error: code should be clang-formatted [-Wclang-format-violations]
+        const auto& rollback = user_context.execute_in_transaction<domain::ServiceRuntimeExecutor, domain::School>(
+                                           ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:99:116: error: code should be clang-formatted [-Wclang-format-violations]
+        const auto& rollback = user_context.execute_in_transaction<domain::ServiceRuntimeExecutor, domain::School>(
+                                                                                                                   ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:100:71: error: code should be clang-formatted [-Wclang-format-violations]
+            [&](const Scope& scope) -> teaql::AsyncOperation<Saved>& {
+                                                                      ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:101:63: error: code should be clang-formatted [-Wclang-format-violations]
+                return teaql::make_operation<Saved, SaveBody>(user_context.memory_resource(), scope, edit, sink, true);
+                                                              ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:101:120: error: code should be clang-formatted [-Wclang-format-violations]
+                return teaql::make_operation<Saved, SaveBody>(user_context.memory_resource(), scope, edit, sink, true);
+                                                                                                                       ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:102:15: error: code should be clang-formatted [-Wclang-format-violations]
+            }).wait();
+              ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:106:101: error: code should be clang-formatted [-Wclang-format-violations]
+        check(domain::E::school(unchanged).getAddress().unwrap() == std::string_view(old_address) &&
+                                                                                                    ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:111:32: error: code should be clang-formatted [-Wclang-format-violations]
+        const auto& committed = user_context.execute_in_transaction<domain::ServiceRuntimeExecutor, domain::School>(
+                               ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:111:45: error: code should be clang-formatted [-Wclang-format-violations]
+        const auto& committed = user_context.execute_in_transaction<domain::ServiceRuntimeExecutor, domain::School>(
+                                            ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:111:117: error: code should be clang-formatted [-Wclang-format-violations]
+        const auto& committed = user_context.execute_in_transaction<domain::ServiceRuntimeExecutor, domain::School>(
+                                                                                                                    ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:112:71: error: code should be clang-formatted [-Wclang-format-violations]
+            [&](const Scope& scope) -> teaql::AsyncOperation<Saved>& {
+                                                                      ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:113:63: error: code should be clang-formatted [-Wclang-format-violations]
+                return teaql::make_operation<Saved, SaveBody>(user_context.memory_resource(), scope, edit, sink, false);
+                                                              ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:113:121: error: code should be clang-formatted [-Wclang-format-violations]
+                return teaql::make_operation<Saved, SaveBody>(user_context.memory_resource(), scope, edit, sink, false);
+                                                                                                                        ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:114:15: error: code should be clang-formatted [-Wclang-format-violations]
+            }).wait();
+              ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:119:96: error: code should be clang-formatted [-Wclang-format-violations]
+        check(domain::E::school(stored).getAddress().unwrap() == "Outer transaction address" &&
+                                                                                               ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:125:38: error: code should be clang-formatted [-Wclang-format-violations]
+        const auto& failed_delivery = domain::AuditedSaveExt<domain::School>::save(
+                                     ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:125:84: error: code should be clang-formatted [-Wclang-format-violations]
+        const auto& failed_delivery = domain::AuditedSaveExt<domain::School>::save(
+                                                                                   ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:126:96: error: code should be clang-formatted [-Wclang-format-violations]
+            std::move(final_edit).audit_as("Exercise post-commit audit failure"), user_context).wait();
+                                                                                               ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:127:34: error: code should be clang-formatted [-Wclang-format-violations]
+        check(!failed_delivery && failed_delivery.error().kind() == teaql::RuntimeError::Kind::AuditAfterCommit,
+                                 ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:131:70: error: code should be clang-formatted [-Wclang-format-violations]
+        check(domain::E::school(final_value).getAddress().unwrap() == "Committed despite audit delivery failure" &&
+                                                                     ^
+.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/transactions.cpp:131:116: error: code should be clang-formatted [-Wclang-format-violations]
+        check(domain::E::school(final_value).getAddress().unwrap() == "Committed despite audit delivery failure" &&
+                                                                                                                   ^

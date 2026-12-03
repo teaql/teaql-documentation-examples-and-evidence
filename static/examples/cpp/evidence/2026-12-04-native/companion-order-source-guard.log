@@ -1,0 +1,11 @@
+file:///home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/scripts/order-examples.mjs:18
+for (let i=0;i<args.length;i+=2) if (!allowed.includes(args[i]) || !args[i+1] || args[i+1].startsWith('--')) throw new Error(`Invalid option ${args[i]}`);
+                                                                                                                   ^
+
+Error: Invalid option --check-receipt-source
+    at file:///home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/scripts/order-examples.mjs:18:116
+    at ModuleJob.run (node:internal/modules/esm/module_job:345:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.20.0

@@ -1,0 +1,10 @@
+{
+  "failure": "school-paging-run-1.log expected CACHE_MISS, observed FIRST_PAGE after a cold offset page",
+  "source": "teaql-cpp d0730d124d4f3a0970e137df7eea25c63730c033",
+  "authority": [
+    "teaql_runtime/include/teaql/runtime/detail/data_service/entity_query.hpp:358-360,518-523",
+    "teaql_provider_sqlite/tests/entity_service_tests.cpp:703-712"
+  ],
+  "meaning": "The final observation after successfully registering the next cursor is FIRST_PAGE, including a cold nonzero offset or distinct purpose. The intermediate CACHE_MISS is not the retained final plan.",
+  "disposition": "Preserve failure; assert the actual final plan and additionally verify that the same request next uses CURSOR_SEEK with the correct row. No runtime behavior or gate was relaxed."
+}

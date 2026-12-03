@@ -1,0 +1,9 @@
+[TeaQL][MUTATION-POLICY-001] request=Platform.saveGraph source=GeneratedDefault approval=NotApplicable
+[TeaQL][MUTATION-POLICY-001] request=SchoolType.saveGraph source=GeneratedDefault approval=NotApplicable
+[TeaQL][MUTATION-POLICY-001] request=School.saveGraph source=GeneratedDefault approval=NotApplicable
+PASS clean privacy fixture database
+PASS masking preserves the business value
+PASS safe application sink receives the changed address field
+PASS declared address mask reaches the custom sink
+PASS credential redaction wins over plaintext acknowledgement
+SCHOOL_CPP_PRIVACY_OK masked

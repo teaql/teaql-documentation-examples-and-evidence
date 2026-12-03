@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-03T16:32:20Z",
+  "siteBaseline": "a429b5ff55aea405d1b43af5e3a2e82601067c02",
+  "runtime": {
+    "repository": "teaql/teaql-cpp",
+    "tag": "0.2.0",
+    "commit": "d0730d124d4f3a0970e137df7eea25c63730c033",
+    "toolchainLockSha256": "cb872117610ef3606215c9ac92f40382fd21321aedf731249175b8f4ff53c102",
+    "semanticReference": {
+      "schema": "teaql.cpp.migration_targets.v1",
+      "status": "qualified",
+      "plan": "docs/migration_8_2_0_plan.md",
+      "historical_runtime_lock": "docs/parity/baselines/v5_0_6.lock.json",
+      "runtime": {
+        "repository": "https://github.com/teaql/teaql-rs.git",
+        "tag": "v8.2.0",
+        "version": "8.2.0",
+        "commit": "ebbc6c3ef3f241e4f35f4db997944fe31853cc51",
+        "reference": ".reference/teaql_rs_8_2_0"
+      },
+      "generator": {
+        "repository": "https://github.com/teaql/teaql-code-gen.git",
+        "tag": "v4.3.0",
+        "version": "4.3.0",
+        "commit": "2857e0b0bc6afbf88618a4b9e1ffa79c9d764bd7",
+        "reference": ".reference/teaql_code_gen_4_3_0"
+      },
+      "policy": "Use these exact source commits for the new migration. Preserve historical 5.0.6 locks and evidence until an explicit qualified handoff. Target pinning is not migration acceptance."
+    },
+    "profile": "linux-x86_64-clang23-debug",
+    "conanClient": "2.35.0",
+    "conanPackages": [
+      {
+        "ref": "teaql-cpp/0.2.0#3ce55b9c977b276de153c2bff21a06fa",
+        "rrev": "3ce55b9c977b276de153c2bff21a06fa",
+        "package_id": "16047f709f7eae972ee947284295db7356e030a9",
+        "prev": "70f89c0e6314d9891ff322131cf0e38a",
+        "binary": "Download",
+        "remote": "teaql",
+        "settings": {
+          "os": "Linux",
+          "arch": "x86_64",
+          "compiler": "clang",
+          "compiler.cppstd": "20",
+          "compiler.libcxx": "libstdc++11",
+          "compiler.version": "23",
+          "build_type": "Debug"
+        }
+      },
+      {
+        "ref": "sqlite3/3.53.2#d20c5ad5f1ceb2c0f37c575ee47d51e6",
+        "rrev": "d20c5ad5f1ceb2c0f37c575ee47d51e6",
+        "package_id": "559fc8ddd98e69475ec7de66a7140feccb592016",
+        "prev": "d5ee8f31595abecc7328a6baaf6a203b",
+        "binary": "Download",
+        "remote": "teaql",
+        "settings": {
+          "os": "Linux",
+          "arch": "x86_64",
+          "compiler": "clang",
+          "compiler.version": "23",
+          "build_type": "Debug"
+        }
+      }
+    ]
+  },
+  "generator": {
+    "endpoint": "https://api.teaql.io/latest/",
+    "build": "20261203.115143",
+    "commit": "f8e3f23020e054a72c116a4d485223589afe69eb",
+    "client": "cargo-teaql 2.0.14",
+    "cppVersionComponent": "absent; generated conanfile.txt selects teaql-cpp/0.2.0",
+    "taskQualifiedAssist": {
+      "repository": "teaql/teaql-code-gen",
+      "sourceCommit": "5aa4c64400ca8e4decd71e7a88c449f121b74707",
+      "evidenceCommit": "55f8488be56863f518bcbe307f340c811df8f1c8",
+      "baseCommit": "f8e3f23020e054a72c116a4d485223589afe69eb",
+      "status": "324 C++ producer regressions and extracted School pagination guide compiled/run against published 0.2.0; not deployed to public service",
+      "receipt": "docs/cpp/evidence/2026-12-04-assist/receipt.json"
+    }
+  },
+  "conformance": {
+    "repository": "teaql/teaql-conformance",
+    "commit": "5ea34d09aaeef30af5b51e320c0cd542b7b28d4d",
+    "runtimeCorePath": "runtime/100-core/contracts/runtime-core-capability-matrix.md",
+    "cppAdmission": "not present in this committed snapshot; never import another worktree draft"
+  },
+  "agentKit": {
+    "repository": "teaql/teaql-agent-kit",
+    "commit": "77093b5fb9113ef869a129ffc6e67c4765000864",
+    "cppResolver": "not supported; use generated CMake selector",
+    "languageRoster": "stale C++ exclusion; public services explicitly advertise C++"
+  },
+  "examples": {
+    "repository": "teaql/teaql-documentation-examples-and-evidence",
+    "baseline": "21f0773fa3ea79d26dc75a44902ea15e51462086",
+    "basicConsumerCommit": "0ad39ab245437296f08efde776e1993dd5265ec5"
+  },
+  "models": {
+    "school": {
+      "originalSha256": "e795ead6817660dc858a3ce04d458c9558dee4296f4d1787db9852262e359d8e",
+      "evaluatedSha256": "1e4f73479df0e52d97388188ecf048ef9b120fb269e369ca2bffae8a23ceda77",
+      "archiveSha256": "e5e4d324cb3234029fd470d3348a5fe615c9d68c1ac945fe51f697247f00580f",
+      "source": "business model preserved; caller actor metadata refreshed before evaluation"
+    },
+    "order": {
+      "originalSha256": "889a3da34df2edaf359ff169ec5dc8c146acbdd79297ed08cdeda3205e0397b4",
+      "evaluatedSha256": "3a853b6b1fd726edfe6bd34843ad0bd6441255a4e728a7a01c01aac039f24c5f",
+      "archiveSha256": "fd4e1c3130270b8dd09db881668a5e97accd20d3ba6ad86ecd324e8749114f4b",
+      "source": "business model preserved; caller actor metadata refreshed before evaluation"
+    }
+  }
+}
