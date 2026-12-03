@@ -1,0 +1,61 @@
+{
+  "binarySha256": "330652d47d836984f798c45ceb53a9ae2d9f745783f68d86d8efb2f98293798f",
+  "sourceSha256": "600234c767d33c38d909b3f756220a06de5a4dd1176833e7bb459b279c962880",
+  "database": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/advanced-2.sqlite",
+  "commands": [
+    {
+      "name": "run-2-bootstrap",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/cpp_app_console/teaql_school_oracle",
+        "bootstrap",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/advanced-2.sqlite"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.064
+    },
+    {
+      "name": "sql-2-bootstrap",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_school_oracle.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/advanced-2.sqlite",
+        "bootstrap",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/school/advanced/fixture.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.032
+    },
+    {
+      "name": "run-2-seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/cpp_app_console/teaql_school_oracle",
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/advanced-2.sqlite"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.114
+    },
+    {
+      "name": "sql-2-seed",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_school_oracle.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/advanced-2.sqlite",
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/school/advanced/fixture.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.033
+    },
+    {
+      "name": "run-2-query",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/cpp_app_console/teaql_school_oracle",
+        "query",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/school-oracle/advanced-2.sqlite"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 0.032
+    }
+  ]
+}

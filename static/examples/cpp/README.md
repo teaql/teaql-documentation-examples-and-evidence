@@ -7,7 +7,7 @@ They are a new C++ evidence cohort; they do not change any seven-runtime result.
 The [basic receipt](evidence/2026-12-04-basic/receipt.json) records the executed
 scope, source hashes, failures, commands and limits. The full advanced School
 oracle, continuous/retained-ID pagination, transaction failure cases and Order
-isolation are separate work; this receipt does not certify them.
+isolation have separate evidence scopes; this basic receipt does not certify them.
 
 ## Run a consumer
 
@@ -156,3 +156,63 @@ requires unchanged stored test values, address masking metadata, absence of the
 synthetic marker from all masked JSON output, and its presence in both ordinary
 control audit and rendered SQL. Parameterized Debug Assist evidence and rendered
 ordinary logger output are different projections; do not conflate them.
+
+## Complete original School oracle and release observation correction
+
+The [full oracle receipt](evidence/2026-12-04-school-oracle/receipt.json) runs all
+34 original catalog cases against unchanged fixture/expectation inputs. The
+public 0.2.0 package matches **33/34** and the runner returns **FAIL**: cold
+nonzero-offset cursor warmup overwrites CACHE_MISS with FIRST_PAGE. Rows, exact
+count and the next seek are correct. This is retained release behavior, also
+present in its locked Rust 8.2.0 reference; neither expected values nor the old
+seven-runtime receipts were changed.
+
+The separate C++ source correction is
+`433047598d54c4131b20eec122a3daff5e4ae94c`. A native direct regression is RED on
+public binaries and GREEN on that source. An isolated CMake-installed candidate
+then passes **34/34**, with 20 child commands and 16 independent database checks.
+The same version label does not make it a published package. Both executions,
+full diagnostics, failed attempts, source hashes, exact binary/archive identities
+and cleanup remain separately identified. No runtime package was published.
+
+From an existing School workspace, add `school/oracle.cmake` once to the editable
+application CMake file and build `teaql_school_oracle`. Keep its adjacent
+`oracle.cpp` and `pagination_guide.hpp`. The complete portable runner is:
+
+```bash
+python3 "$examples_root/cpp/run_school_oracle.py" \
+  --binary "$PWD/build/cpp_app_console/teaql_school_oracle" \
+  --output "$consumer/school-oracle" \
+  --fixtures "$examples_root/school/advanced"
+```
+
+The output directory must be new. With the public package, expect the exact
+33/34 failure above; a nonzero result is not promoted to PASS. To test corrected
+source, use a separately identified source-built installation and retain that
+provenance. `TEAQL_RUNTIME_MODE=release` selects an installed CMake package; only
+the stronger public-binary runner's recipe/package/path checks establish Conan
+publication. Do not place a source candidate inside a public package cache.
+
+The read-only C++ physical projection checks Decimal `display_order` as exact
+text and exact Decimal value. The older shared checker expects Python integers;
+its original failure is retained. All other fixture/value/version checks remain,
+and the new projection adds strict per-entity ID-floor checks. Corruption controls
+run under ordinary and optimized Python, including a decimal change too small
+for a float comparison. The case comparator still checks the original full JSON
+shape, finite numeric values, exact plans, missing cases and duplicates.
+
+## Retain native values and close pending work
+
+The [lifetime receipt](evidence/2026-12-04-lifetimes/receipt.json) uses public 0.2.0
+and the five-row basic School database. Include `school/lifetimes.cmake` once;
+its complete `lifetimes.cpp` verifies a destination model/nested relation survives
+source close and roundtrips JSON, then closes genuinely pending application
+AsyncOperation work before destroying a registered native resource. Cancellation
+and destruction happen once. This is not a cancelled SQLite statement, network
+callback or cross-thread ownership test. Read-only before/after snapshots match.
+
+The [fresh Order reader receipt](evidence/2026-12-04-reader-order/receipt.json)
+repeats model evaluation/generation, public binary resolution in its own cache,
+build, real graph change, separate-process readback and ordinary/optimized SQL
+corruption controls. Its build is reclaimed after all children exit. It does not
+qualify Order tenant/actor isolation, export/analytics, stock or lifecycle faults.

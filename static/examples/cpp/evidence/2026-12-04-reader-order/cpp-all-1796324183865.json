@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "model": "order",
+  "status": "PASS",
+  "scope": "C++ published-package Linux SQLite business consumer",
+  "runnerSha256": "c4c15945b1c1d4a86ba8e72d49d47503e6c2afbeef6e955bb44098a218f664f8",
+  "startedAt": "2026-12-03T18:56:23.866Z",
+  "output": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader",
+  "cache": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader",
+  "conanHome": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/conan-release",
+  "database": {
+    "model": "order",
+    "status": "PASS",
+    "snapshotSha256": "3eee7d8ea3c91b402e1e0dc742a5b12feb98c5ec4eda885cc8a421b07a10fc74",
+    "tables": {
+      "commerce_platform_data": 1,
+      "customer_order_data": 3,
+      "order_item_data": 6,
+      "order_status_data": 3,
+      "teaql_id_space": 4
+    },
+    "idFloors": {
+      "commerce_platform": 1,
+      "order_status": 1003,
+      "customer_order": 3,
+      "order_item": 6
+    }
+  },
+  "modelSha256": "3a853b6b1fd726edfe6bd34843ad0bd6441255a4e728a7a01c01aac039f24c5f",
+  "sourceSha256": "47ce0dde45ed983f02bc666d29e1a9036b6c03f6af585eb3a0644670b7645ba5",
+  "checkerSha256": "de9d846dde3e86e563e2193aa8e924af9dae58e9ac4819824d665a6d81be592e",
+  "commands": [
+    {
+      "label": "client",
+      "executable": "cargo-teaql",
+      "args": [
+        "--version"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:56:23.947Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/01-client-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/01-client-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:56:23.952Z"
+    },
+    {
+      "label": "compiler",
+      "executable": "clang++",
+      "args": [
+        "--version"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:56:23.952Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/02-compiler-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/02-compiler-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:56:23.960Z"
+    },
+    {
+      "label": "cmake",
+      "executable": "cmake",
+      "args": [
+        "--version"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:56:23.961Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/03-cmake-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/03-cmake-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:56:23.964Z"
+    },
+    {
+      "label": "ninja",
+      "executable": "ninja",
+      "args": [
+        "--version"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:56:23.964Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/04-ninja-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/04-ninja-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:56:23.967Z"
+    },
+    {
+      "label": "conan",
+      "executable": "conan",
+      "args": [
+        "--version"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:56:23.967Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/05-conan-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/05-conan-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:56:24.218Z"
+    },
+    {
+      "label": "provenance",
+      "executable": "python3",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+        "stamp",
+        "--input",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:56:24.219Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/06-provenance-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/06-provenance-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:56:24.389Z"
+    },
+    {
+      "label": "evaluate",
+      "executable": "cargo-teaql",
+      "args": [
+        "--input",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models",
+        "--endpoint-prefix",
+        "https://api.teaql.io/latest/",
+        "evaluate"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:56:24.390Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/07-evaluate-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/07-evaluate-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:56:25.195Z"
+    },
+    {
+      "label": "generator-version",
+      "executable": "cargo-teaql",
+      "args": [
+        "--endpoint-prefix",
+        "https://api.teaql.io/latest/",
+        "version"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:56:25.195Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/08-generator-version-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/08-generator-version-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:56:25.942Z"
+    },
+    {
+      "label": "provenance",
+      "executable": "python3",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+        "stamp",
+        "--input",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:56:25.942Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/09-provenance-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/09-provenance-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:56:26.096Z"
+    },
+    {
+      "label": "generate",
+      "executable": "cargo-teaql",
+      "args": [
+        "--input",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/models",
+        "--endpoint-prefix",
+        "https://api.teaql.io/latest/",
+        "cpp-app-console",
+        "--output",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/workspace"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:56:26.096Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/10-generate-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/10-generate-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:56:27.849Z"
+    },
+    {
+      "label": "markers",
+      "executable": "python3",
+      "args": [
+        "tools/context_markers.py",
+        "--check"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/workspace",
+      "environment": {},
+      "startedAt": "2026-12-03T18:56:27.864Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/11-markers-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/11-markers-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:56:27.895Z"
+    },
+    {
+      "label": "conan-remotes",
+      "executable": "conan",
+      "args": [
+        "remote",
+        "list",
+        "--format=json"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {
+        "CONAN_HOME": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/conan-release"
+      },
+      "startedAt": "2026-12-03T18:56:27.896Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/12-conan-remotes-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/12-conan-remotes-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:56:28.152Z"
+    },
+    {
+      "label": "conan-add-remote",
+      "executable": "conan",
+      "args": [
+        "remote",
+        "add",
+        "teaql",
+        "https://nexus.teaql.io/repository/conan-hosted/conan"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {
+        "CONAN_HOME": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/conan-release"
+      },
+      "startedAt": "2026-12-03T18:56:28.152Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/13-conan-add-remote-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/13-conan-add-remote-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:56:28.409Z"
+    },
+    {
+      "label": "conan-install",
+      "executable": "conan",
+      "args": [
+        "install",
+        ".",
+        "-r",
+        "teaql",
+        "--build=never",
+        "-pr:h",
+        "profiles/linux-x86_64-clang23-debug",
+        "-pr:b",
+        "profiles/linux-x86_64-clang23-debug",
+        "-of",
+        "build/conan",
+        "--format=json"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/workspace",
+      "environment": {
+        "CONAN_HOME": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/conan-release"
+      },
+      "startedAt": "2026-12-03T18:56:28.409Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/14-conan-install-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/14-conan-install-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:56:46.591Z"
+    },
+    {
+      "label": "configure",
+      "executable": "cmake",
+      "args": [
+        "-S",
+        ".",
+        "-B",
+        "build",
+        "-G",
+        "Ninja",
+        "-DCMAKE_TOOLCHAIN_FILE=conan/conan_toolchain.cmake",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DTEAQL_RUNTIME_MODE=release"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/workspace",
+      "environment": {},
+      "startedAt": "2026-12-03T18:56:46.592Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/15-configure-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/15-configure-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:56:47.001Z"
+    },
+    {
+      "label": "build",
+      "executable": "cmake",
+      "args": [
+        "--build",
+        "build",
+        "--parallel",
+        "2"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/workspace",
+      "environment": {},
+      "startedAt": "2026-12-03T18:56:47.002Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/16-build-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/16-build-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:57:44.200Z"
+    },
+    {
+      "label": "starter-smoke",
+      "executable": "ctest",
+      "args": [
+        "--test-dir",
+        "build",
+        "--output-on-failure",
+        "--no-tests=error"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/workspace",
+      "environment": {},
+      "startedAt": "2026-12-03T18:57:44.200Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/17-starter-smoke-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/17-starter-smoke-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:57:44.262Z"
+    },
+    {
+      "label": "seed",
+      "executable": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/workspace/build/cpp_app_console/teaql_console",
+      "args": [
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/order.sqlite"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader",
+      "environment": {},
+      "startedAt": "2026-12-03T18:57:45.255Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/18-seed-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/18-seed-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:57:45.579Z"
+    },
+    {
+      "label": "database-before",
+      "executable": "python3",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "order",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/order.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:57:45.579Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/19-database-before-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/19-database-before-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:57:45.619Z"
+    },
+    {
+      "label": "readback",
+      "executable": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/workspace/build/cpp_app_console/teaql_console",
+      "args": [
+        "readback",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/order.sqlite"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader",
+      "environment": {},
+      "startedAt": "2026-12-03T18:57:45.619Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/20-readback-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/20-readback-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:57:45.675Z"
+    },
+    {
+      "label": "database-after",
+      "executable": "python3",
+      "args": [
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "order",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/order.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples",
+        "--compare",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/database-before.json"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:57:45.675Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/21-database-after-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/21-database-after-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:57:45.862Z"
+    },
+    {
+      "label": "corruption",
+      "executable": "python3",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/test_checker.py",
+        "--model",
+        "order",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/order.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:57:45.864Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/22-corruption-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/22-corruption-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:57:45.927Z"
+    },
+    {
+      "label": "corruption-optimized",
+      "executable": "python3",
+      "args": [
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/test_checker.py",
+        "--model",
+        "order",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/order.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples"
+      ],
+      "cwd": "/home/philip/workspace/align-teaql-cpp",
+      "environment": {},
+      "startedAt": "2026-12-03T18:57:45.927Z",
+      "stdout": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/23-corruption-optimized-1796324183865.stdout",
+      "stderr": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/order-reader/23-corruption-optimized-1796324183865.stderr",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-12-03T18:57:46.157Z"
+    }
+  ],
+  "cleanup": [
+    {
+      "path": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/workspace/domain.zip",
+      "reason": "Archive identity retained; extracted source is available"
+    },
+    {
+      "path": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/order/workspace/build",
+      "reason": "Task-owned consumer build reclaimed after child exit"
+    }
+  ],
+  "source": {
+    "kind": "hydrated immutable manifest",
+    "repository": "teaql/teaql-documentation-examples-and-evidence",
+    "commit": "bf66716adf92575079edeca867e2caa257205d1c",
+    "manifestSha256": "5ae7d925b60b226ddbc5d36e284edba2026f57afca67659083ec228807e06b36"
+  },
+  "disk": {
+    "type": 61267,
+    "bsize": 4096,
+    "blocks": 245715567,
+    "bfree": 89354853,
+    "bavail": 76854770,
+    "files": 62480384,
+    "ffree": 54074845
+  },
+  "evaluatedModelSha256": "3a853b6b1fd726edfe6bd34843ad0bd6441255a4e728a7a01c01aac039f24c5f",
+  "generator": "using https://api.teaql.io/latest/version\n\n# TeaQL Component Versions\n\n| Component | Version |\n| --- | --- |\n| **Generator Server** | `20261203.115143` |\n| **teaql-java** | `6.4.0` |\n| **teaql-rs** | `8.3.0` |\n| **teaql-golang** | `v0.7.0` |\n| **teaql-python** | `0.7.0` |\n| **teaql-dotnet** | `0.7.0` |\n| **teaql-ts** | `0.7.0` |\n\n| **teaql-swift** | `0.7.0` |\n\n### Recent Server Commits\n\n```text\nf8e3f230 [2026-12-03 11:51:33] Merge pull request #357 from teaql/codex/cpp-assist-example-style\ne28347a0 [2026-12-03 11:48:31] Align C++ Assist examples with application workflows\ncfc4b187 [2026-12-03 07:15:31] Merge pull request #356 from teaql/codex/align-assist-preview-actions\n2d1f6def [2026-12-03 07:12:51] Align Assist preview rows by action\n3f9f6550 [2026-12-03 07:07:38] Merge pull request #355 from teaql/codex/cpp-assist-before-validation\n```\n\n",
+  "archiveSha256": "b552dbd9db5acf06a1814d14b08bae4ec44a2d061b51e453e47fb3488170cc9c",
+  "packages": [
+    {
+      "ref": "teaql-cpp/0.2.0#3ce55b9c977b276de153c2bff21a06fa",
+      "rrev": "3ce55b9c977b276de153c2bff21a06fa",
+      "package_id": "16047f709f7eae972ee947284295db7356e030a9",
+      "prev": "70f89c0e6314d9891ff322131cf0e38a",
+      "binary": "Download",
+      "remote": "teaql",
+      "settings": {
+        "os": "Linux",
+        "arch": "x86_64",
+        "compiler": "clang",
+        "compiler.cppstd": "20",
+        "compiler.libcxx": "libstdc++11",
+        "compiler.version": "23",
+        "build_type": "Debug"
+      }
+    },
+    {
+      "ref": "sqlite3/3.53.2#d20c5ad5f1ceb2c0f37c575ee47d51e6",
+      "rrev": "d20c5ad5f1ceb2c0f37c575ee47d51e6",
+      "package_id": "559fc8ddd98e69475ec7de66a7140feccb592016",
+      "prev": "d5ee8f31595abecc7328a6baaf6a203b",
+      "binary": "Download",
+      "remote": "teaql",
+      "settings": {
+        "os": "Linux",
+        "arch": "x86_64",
+        "compiler": "clang",
+        "compiler.version": "23",
+        "build_type": "Debug"
+      }
+    }
+  ],
+  "runtimeSelection": {
+    "mode": "release",
+    "package_directory": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/order-reader/conan-release/p/teaql1a721e9f388ff/p/lib/cmake/teaql_cpp",
+    "runtime_version": "0.2.0"
+  },
+  "finishedAt": "2026-12-03T18:57:46.266Z"
+}

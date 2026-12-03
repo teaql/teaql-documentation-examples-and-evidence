@@ -1,0 +1,38 @@
+-- The CXX compiler identification is Clang 23.1.3
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/llvm-23.1.3/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found SQLite3: /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/sqlit92c0e21f0e23b/p/lib/libsqlite3.a (found suitable version "3.53.2", minimum required is "3.37")
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/tests/migration_8_2_0/historical_query_active_routing.py", line 239, in <module>
+    main()
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/tests/migration_8_2_0/historical_query_active_routing.py", line 225, in main
+    emit_cmake(args.profile)
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/tests/migration_8_2_0/historical_query_active_routing.py", line 156, in emit_cmake
+    value = profile_spec(profile)
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/tests/migration_8_2_0/historical_query_active_routing.py", line 45, in profile_spec
+    return contract()['profiles'][profile]
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/tests/migration_8_2_0/historical_query_active_routing.py", line 28, in contract
+    require(digest(proof) == '67976cd42171eaf26fba81f0f9a41c33ea795f5853414d49a5504e97563c0010',
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/tests/migration_8_2_0/historical_query_inputs.py", line 21, in digest
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+  File "/usr/lib/python3.10/pathlib.py", line 1126, in read_bytes
+    with self.open(mode='rb') as f:
+  File "/usr/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/measurements/migration/2026_11_23_rust_8_2_0/historical_query_profile_comparison_witnesses.json'
+CMake Error at cmake/historical_query.cmake:20 (execute_process):
+  execute_process failed command indexes:
+
+    1: "Child return code: 1"
+
+Call Stack (most recent call first):
+  CMakeLists.txt:105 (include)
+
+
+-- Configuring incomplete, errors occurred!

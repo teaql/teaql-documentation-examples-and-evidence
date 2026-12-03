@@ -1,0 +1,2 @@
+add_executable(teaql_school_lifetimes "${CMAKE_CURRENT_LIST_DIR}/lifetimes.cpp")
+target_link_libraries(teaql_school_lifetimes PRIVATE school_management_service)
