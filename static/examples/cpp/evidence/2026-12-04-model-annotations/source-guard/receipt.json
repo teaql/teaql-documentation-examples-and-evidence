@@ -1,0 +1,106 @@
+{
+  "status": "SOURCE_QUALIFIED_NOT_DEPLOYED",
+  "baseCommit": "814ff1084c81b436c98a4d1dd42fd38f6d288e31",
+  "publicGeneratorBuild": "20261203.115143",
+  "publicServiceDeployed": false,
+  "runtimePackagePublished": false,
+  "change": "Reject nonblank legacy hard_encrypt/soft_encrypt metadata before C++ emission, including root metadata preserved only in original source bundle. No encrypted-field implementation.",
+  "commands": [
+    {
+      "stage": "producer-offline-preparation-failure",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/maven-toolchain/apache-maven-3.9.11/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/home/philip/workspace/align-teaql-cpp/.alignment/cache/maven",
+        "-pl",
+        "generator",
+        "-am",
+        "-Dtest=CppUnsupportedEncryptionAnnotationTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "exitCode": 1,
+      "seconds": 1.565,
+      "scope": "Expected rejection tests before source guard; preserve actual failure"
+    },
+    {
+      "stage": "producer-red-online",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/maven-toolchain/apache-maven-3.9.11/bin/mvn",
+        "-B",
+        "-Dmaven.repo.local=/home/philip/workspace/align-teaql-cpp/.alignment/cache/maven",
+        "-pl",
+        "generator",
+        "-am",
+        "-Dtest=CppUnsupportedEncryptionAnnotationTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "exitCode": 1,
+      "seconds": 13.785,
+      "scope": "Actual unsupported-annotation rejection tests, after retaining offline preparation failure"
+    },
+    {
+      "stage": "producer-first-guard-root-failure",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/maven-toolchain/apache-maven-3.9.11/bin/mvn",
+        "-B",
+        "-Dmaven.repo.local=/home/philip/workspace/align-teaql-cpp/.alignment/cache/maven",
+        "-pl",
+        "generator",
+        "-am",
+        "-Dtest=CppUnsupportedEncryptionAnnotationTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "exitCode": 1,
+      "seconds": 13.575
+    },
+    {
+      "stage": "producer-final-targeted",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/maven-toolchain/apache-maven-3.9.11/bin/mvn",
+        "-B",
+        "-Dmaven.repo.local=/home/philip/workspace/align-teaql-cpp/.alignment/cache/maven",
+        "-pl",
+        "generator",
+        "-am",
+        "-Dtest=CppUnsupportedEncryptionAnnotationTest",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "exitCode": 0,
+      "seconds": 12.865
+    },
+    {
+      "stage": "producer-final-all-cpp",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/maven-toolchain/apache-maven-3.9.11/bin/mvn",
+        "-B",
+        "-Dmaven.repo.local=/home/philip/workspace/align-teaql-cpp/.alignment/cache/maven",
+        "-pl",
+        "generator",
+        "-am",
+        "-Dtest=Cpp*",
+        "-Dsurefire.failIfNoSpecifiedTests=false",
+        "test"
+      ],
+      "exitCode": 0,
+      "seconds": 47.277
+    }
+  ],
+  "finalCppTests": {
+    "tests": 333,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "newTests": 5,
+  "securityBoundary": "Original uploaded XML is parsed with DOCTYPE/external entities/DTD/schema access disabled; parse failure is generic and emits no payload diagnostics.",
+  "sourceFiles": {
+    "generator/src/main/java/com/skynet/codegenerator/cpp/CppCoreGenerator.java": "b915a4543f7c5aaf2476b74d907b66364e148e984c09efe63cce934564a46976",
+    "generator/src/test/java/com/skynet/codegenerator/cpp/CppUnsupportedEncryptionAnnotationTest.java": "37e1b6d8e9f7ec7b52b0268f3bda5653170c1fb6cc9f8ac1f815be051acd271e"
+  },
+  "scope": "Unsupported annotations now fail in this source candidate; public generation still accepts the tested complete School models with unchanged 13-file SDK. Model evaluation is a separate path."
+}

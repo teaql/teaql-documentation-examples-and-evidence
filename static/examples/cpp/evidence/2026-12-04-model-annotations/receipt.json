@@ -1,0 +1,290 @@
+{
+  "status": "OBSERVED_NOT_FEATURE_QUALIFICATION",
+  "scope": "Complete School model evaluation/generation probes; no new native business or encryption qualification",
+  "runtimeRelease": "0.2.0",
+  "generatorBuild": "20261203.115143",
+  "generatorPublicSource": "f8e3f23020e054a72c116a4d485223589afe69eb",
+  "client": "cargo-teaql 2.0.14",
+  "agentKitCommit": "77093b5fb9113ef869a129ffc6e67c4765000864",
+  "modelsSavedBeforeClientVerification": true,
+  "apiDiscovery": "No emitted domain implementation read or edited; SDK byte identity only",
+  "cases": [
+    {
+      "case": "baseline",
+      "evaluationExitCode": 0,
+      "diagnosticCounts": {
+        "Errors": 0,
+        "Warnings": 0,
+        "Suggestions": 0
+      },
+      "generated": true,
+      "generationExitCode": 0,
+      "changes": [],
+      "modelSha256": "c601144d3316ed6ef1e438b990bdfdd15f20150915458835a6adfd83c71d6f5c",
+      "sdkFiles": 13,
+      "baselineChangedFiles": [],
+      "archiveSha256": "a52cc7c9ead8908f42b640fc5cb5a69b731d5a4d9d003bc9795d3e88034e3990"
+    },
+    {
+      "case": "ui-hints",
+      "evaluationExitCode": 0,
+      "diagnosticCounts": {
+        "Errors": 0,
+        "Warnings": 0,
+        "Suggestions": 0
+      },
+      "generated": true,
+      "generationExitCode": 0,
+      "changes": [
+        [
+          "school",
+          "_ui-hidden",
+          "true"
+        ],
+        [
+          "school",
+          "_ui-type",
+          "table"
+        ]
+      ],
+      "modelSha256": "677d9b7ce3a5181f8e15d94cb6d30d1664e06f7a4682d3b0a29637458f670f7b",
+      "sdkFiles": 13,
+      "baselineChangedFiles": [],
+      "archiveSha256": "9d502e85da6078160bb93dea1f8f59a8f46029a92cea8e3dcf6dab619807ef7b"
+    },
+    {
+      "case": "no-sample-data",
+      "evaluationExitCode": 0,
+      "diagnosticCounts": {
+        "Errors": 0,
+        "Warnings": 0,
+        "Suggestions": 0
+      },
+      "generated": true,
+      "generationExitCode": 0,
+      "changes": [
+        [
+          "school",
+          "_features",
+          "no_sample_data"
+        ]
+      ],
+      "modelSha256": "a6eab75ac70e727fde8d3731699aa24181e6001bbea3c2226a73d01bf05d0247",
+      "sdkFiles": 13,
+      "baselineChangedFiles": [],
+      "archiveSha256": "88b1b2128150f07506efdb1f0b7dc2a4b68cdac6aebb7c84ca835fdcdba8e3d7"
+    },
+    {
+      "case": "hard-encrypt",
+      "evaluationExitCode": 0,
+      "diagnosticCounts": {
+        "Errors": 0,
+        "Warnings": 0,
+        "Suggestions": 0
+      },
+      "generated": true,
+      "generationExitCode": 0,
+      "changes": [
+        [
+          "school",
+          "_hard_encrypt",
+          "address"
+        ]
+      ],
+      "modelSha256": "09f599ae7878cc7d22fa6ad6e0c509508529d9189bdb06a2259b0bd505dcead0",
+      "sdkFiles": 13,
+      "baselineChangedFiles": [],
+      "archiveSha256": "afa72d257acadb0deaa0e35be91248a69afe1859b4ba92659dac2f2aeccafa01"
+    },
+    {
+      "case": "soft-encrypt",
+      "evaluationExitCode": 0,
+      "diagnosticCounts": {
+        "Errors": 0,
+        "Warnings": 0,
+        "Suggestions": 0
+      },
+      "generated": true,
+      "generationExitCode": 0,
+      "changes": [
+        [
+          "school",
+          "_soft_encrypt",
+          "address"
+        ]
+      ],
+      "modelSha256": "5fe21fef25213aab3b4df3581446a0e0c3534d270bdd1ea6d90b17b003b638a5",
+      "sdkFiles": 13,
+      "baselineChangedFiles": [],
+      "archiveSha256": "d5212090a3d9049c5cfe2bc39ad798c3e6f5e16904fc75b0055f9021e0eaf410"
+    },
+    {
+      "case": "audit-mask",
+      "evaluationExitCode": 0,
+      "diagnosticCounts": {
+        "Errors": 0,
+        "Warnings": 0,
+        "Suggestions": 0
+      },
+      "generated": true,
+      "generationExitCode": 0,
+      "changes": [
+        [
+          "school",
+          "_audit_mask_fields",
+          "address"
+        ]
+      ],
+      "modelSha256": "6435c2b136891fa1c1366ba25886b3a744919784caa5ce9c829ab136835f21ad",
+      "sdkFiles": 13,
+      "baselineChangedFiles": [
+        "generated_sources.json",
+        "include/school_management_service/models.hpp"
+      ],
+      "archiveSha256": "78529e40cf1047a348a83000420e8630a0e18851e3bd3b02d73d8cfa71ae7c91"
+    },
+    {
+      "case": "invalid-audit-limit",
+      "evaluationExitCode": 0,
+      "diagnosticCounts": {
+        "Errors": 0,
+        "Warnings": 0,
+        "Suggestions": 0
+      },
+      "generated": true,
+      "generationExitCode": 0,
+      "changes": [
+        [
+          "school",
+          "_audit_value_max_len",
+          "not-an-integer"
+        ]
+      ],
+      "modelSha256": "680327d8d07c7405a1eaa0e7ae8d473992617b6fa43e4b5daa34748c6ac52841",
+      "sdkFiles": 13,
+      "baselineChangedFiles": [],
+      "archiveSha256": "a6d0fd3e1aedb70a8eb7b6db54e4a6013642a276145cd036f354a0451cce9d4d"
+    },
+    {
+      "case": "invalid-identifier",
+      "evaluationExitCode": 1,
+      "diagnosticCounts": {
+        "Errors": 1,
+        "Warnings": 0,
+        "Suggestions": 0
+      },
+      "generated": false,
+      "changes": [
+        [
+          "school_type",
+          "_identifier",
+          "unknown_field"
+        ]
+      ],
+      "modelSha256": "777a5d12e764fff3b99bcfabf1e2befb735d2d633422ec169de9f8189eb1d83a"
+    },
+    {
+      "case": "max-four-masked",
+      "evaluationExitCode": 0,
+      "diagnosticCounts": {
+        "Errors": 0,
+        "Warnings": 0,
+        "Suggestions": 0
+      },
+      "generated": true,
+      "generationExitCode": 0,
+      "changes": [
+        [
+          "school",
+          "_audit_mask_fields",
+          "address"
+        ],
+        [
+          "school",
+          "_audit_value_max_len",
+          "4"
+        ]
+      ],
+      "modelSha256": "d0e41cd9a55459640452fc446f4c726d12337569f8b28586d0f7202ace16ff7a",
+      "sdkFiles": 13,
+      "baselineChangedFiles": [
+        "generated_sources.json",
+        "include/school_management_service/models.hpp"
+      ],
+      "archiveSha256": "5e13418c52f11d94f28829255cdd17a82c0fa899bdb9834fc41972442bd10059"
+    },
+    {
+      "case": "invalid-limit-masked",
+      "evaluationExitCode": 0,
+      "diagnosticCounts": {
+        "Errors": 0,
+        "Warnings": 0,
+        "Suggestions": 0
+      },
+      "generated": true,
+      "generationExitCode": 0,
+      "changes": [
+        [
+          "school",
+          "_audit_mask_fields",
+          "address"
+        ],
+        [
+          "school",
+          "_audit_value_max_len",
+          "not-an-integer"
+        ]
+      ],
+      "modelSha256": "d0a0449ff0269fa230ca91695062261f4141631426aca81d4ee7d5319ef8408c",
+      "sdkFiles": 13,
+      "baselineChangedFiles": [
+        "generated_sources.json",
+        "include/school_management_service/models.hpp"
+      ],
+      "archiveSha256": "b5eccb9c9e5d05bcf78f5849ac23697e869099ef348f6a37034546bb22c69602"
+    },
+    {
+      "case": "max-four-alone",
+      "evaluationExitCode": 0,
+      "diagnosticCounts": {
+        "Errors": 0,
+        "Warnings": 0,
+        "Suggestions": 0
+      },
+      "generated": true,
+      "generationExitCode": 0,
+      "changes": [
+        [
+          "school",
+          "_audit_value_max_len",
+          "4"
+        ]
+      ],
+      "modelSha256": "1fcab635e414ab6979ae73304650563289daca668abec64f258670ae6bd54064",
+      "sdkFiles": 13,
+      "baselineChangedFiles": [
+        "generated_sources.json",
+        "include/school_management_service/models.hpp"
+      ],
+      "archiveSha256": "7723995706bd3448e9dc53295037ce532ecfb7b6bd035d913598776b97e56eee"
+    }
+  ],
+  "generatedCases": 10,
+  "sdkFilesPerGeneratedCase": 13,
+  "sourceCorrection": {
+    "commit": "c97778e3822349a8c4f1aa7a35ffea84d4b6c97f",
+    "publicServiceDeployed": false,
+    "status": "SOURCE_QUALIFIED_NOT_DEPLOYED",
+    "cppTests": 333,
+    "newTests": 5,
+    "receipt": "source-guard/receipt.json",
+    "behavior": "Reject unsupported nonblank hard/soft encryption annotations before emission; no encrypted-field implementation"
+  },
+  "nativeQualification": "Existing School, privacy and model-regeneration cohorts retain their own original releases and receipts; none renewed here",
+  "limitations": [
+    "No C++ UI/browser or no_sample_data behavior qualification",
+    "Audit metadata differences do not themselves prove native sink/redaction behavior",
+    "Malformed audit length accepted with default metadata, not a rejection guarantee",
+    "Other legacy annotations and hosted generator deployments remain unqualified"
+  ]
+}
