@@ -1,0 +1,162 @@
+{
+  "status": "PASS",
+  "state": "clear",
+  "business": {
+    "status": "PASS",
+    "state": "clear",
+    "tables": {
+      "platform_data": [
+        {
+          "id": 1,
+          "name": "Campus Learning Platform",
+          "base_url": "https://campus.example.com",
+          "create_time": 1796365624599,
+          "update_time": 1796365624599,
+          "version": 1
+        }
+      ],
+      "school_data": [
+        {
+          "id": 1,
+          "name": "School attachment fixture",
+          "address": "12 River Road, Springfield",
+          "established_date": "1995-09-01",
+          "student_capacity": 800,
+          "active": 1,
+          "create_time": 1796365624648,
+          "update_time": 1796365625045,
+          "contract_key": "school/1/alice/contract-v2.pdf",
+          "cover_key": null,
+          "version": 3,
+          "platform": 1,
+          "school_type": 1001
+        }
+      ],
+      "school_type_data": [
+        {
+          "id": 1001,
+          "name": "Primary",
+          "code": "PRIMARY",
+          "display_order": "1",
+          "version": 1,
+          "platform": 1
+        },
+        {
+          "id": 1002,
+          "name": "Secondary",
+          "code": "SECONDARY",
+          "display_order": "2",
+          "version": 1,
+          "platform": 1
+        }
+      ],
+      "teaql_id_space": [
+        {
+          "type_name": "platform",
+          "current_level": 1
+        },
+        {
+          "type_name": "school",
+          "current_level": 1
+        },
+        {
+          "type_name": "school_type",
+          "current_level": 1002
+        }
+      ]
+    },
+    "storageTypes": {
+      "platform_data": [
+        {
+          "id": "integer",
+          "name": "text",
+          "base_url": "text",
+          "create_time": "integer",
+          "update_time": "integer",
+          "version": "integer"
+        }
+      ],
+      "school_data": [
+        {
+          "id": "integer",
+          "name": "text",
+          "address": "text",
+          "established_date": "text",
+          "student_capacity": "integer",
+          "active": "integer",
+          "create_time": "integer",
+          "update_time": "integer",
+          "contract_key": "text",
+          "cover_key": "null",
+          "version": "integer",
+          "platform": "integer",
+          "school_type": "integer"
+        }
+      ],
+      "school_type_data": [
+        {
+          "id": "integer",
+          "name": "text",
+          "code": "text",
+          "display_order": "text",
+          "version": "integer",
+          "platform": "integer"
+        },
+        {
+          "id": "integer",
+          "name": "text",
+          "code": "text",
+          "display_order": "text",
+          "version": "integer",
+          "platform": "integer"
+        }
+      ],
+      "teaql_id_space": [
+        {
+          "type_name": "text",
+          "current_level": "integer"
+        },
+        {
+          "type_name": "text",
+          "current_level": "integer"
+        },
+        {
+          "type_name": "text",
+          "current_level": "integer"
+        }
+      ]
+    },
+    "databaseSha256": "750b4f119a8040cb7e13fd26af96d4be02594edbf8d906a0de5f88559de610bd"
+  },
+  "storage": {
+    "status": "PASS",
+    "state": "clear",
+    "rows": [
+      {
+        "object_key": "school/1/alice/contract-v1.pdf",
+        "file_name": "upload-TBnXdq",
+        "size": 624,
+        "content_type": "application/pdf",
+        "metadata": "{\"fixture\":\"synthetic\"}"
+      },
+      {
+        "object_key": "school/1/alice/contract-v2.pdf",
+        "file_name": "upload-2xF9ok",
+        "size": 624,
+        "content_type": "application/pdf",
+        "metadata": "{\"fixture\":\"synthetic\"}"
+      }
+    ],
+    "physical": {
+      "upload-TBnXdq": {
+        "size": 624,
+        "sha256": "7e931bcad2f4098932c2b46e83de6ade633efdc07498cf849d6f217930c3bbfc"
+      },
+      "upload-2xF9ok": {
+        "size": 624,
+        "sha256": "9aecb93f3becc753fe532bf0cd0ea6332534c87a75c188be6df4403d04bf1e8b"
+      }
+    },
+    "catalogSha256": "194b4de84ef34b08912abd224c5de961d68cf3df08204da787a4f1cd8ed3a03c"
+  }
+}

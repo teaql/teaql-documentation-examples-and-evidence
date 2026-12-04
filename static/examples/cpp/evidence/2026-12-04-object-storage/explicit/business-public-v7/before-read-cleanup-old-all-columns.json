@@ -1,0 +1,362 @@
+{
+  "business": {
+    "databaseSha256": "eb7512eba5063b2dd6ebf9eb1cc9749783a0bd84c860828e28e5afc39cea8351",
+    "tables": {
+      "platform_data": {
+        "schema": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "name",
+            "type": "VARCHAR(100)",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "base_url",
+            "type": "VARCHAR(100)",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "create_time",
+            "type": "TIMESTAMP",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 4,
+            "name": "update_time",
+            "type": "TIMESTAMP",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 5,
+            "name": "version",
+            "type": "INTEGER",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          }
+        ],
+        "rows": [
+          {
+            "id": 1,
+            "name": "Campus Learning Platform",
+            "base_url": "https://campus.example.com",
+            "create_time": 1796364919328,
+            "update_time": 1796364919328,
+            "version": 1
+          }
+        ]
+      },
+      "school_data": {
+        "schema": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "name",
+            "type": "VARCHAR(100)",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "address",
+            "type": "VARCHAR(100)",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "established_date",
+            "type": "DATE",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 4,
+            "name": "student_capacity",
+            "type": "INTEGER",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 5,
+            "name": "active",
+            "type": "BOOLEAN",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 6,
+            "name": "create_time",
+            "type": "TIMESTAMP",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 7,
+            "name": "update_time",
+            "type": "TIMESTAMP",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 8,
+            "name": "contract_key",
+            "type": "VARCHAR(100)",
+            "notnull": 0,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 9,
+            "name": "cover_key",
+            "type": "VARCHAR(100)",
+            "notnull": 0,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 10,
+            "name": "version",
+            "type": "INTEGER",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 11,
+            "name": "platform",
+            "type": "INTEGER",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 12,
+            "name": "school_type",
+            "type": "INTEGER",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          }
+        ],
+        "rows": [
+          {
+            "id": 1,
+            "name": "School attachment fixture",
+            "address": "12 River Road, Springfield",
+            "established_date": "1995-09-01",
+            "student_capacity": 800,
+            "active": 1,
+            "create_time": 1796364919373,
+            "update_time": 1796364919545,
+            "contract_key": "school/1/alice/contract-v3.pdf",
+            "cover_key": null,
+            "version": 4,
+            "platform": 1,
+            "school_type": 1001
+          }
+        ]
+      },
+      "school_type_data": {
+        "schema": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "name",
+            "type": "VARCHAR(100)",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "code",
+            "type": "VARCHAR(100)",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "display_order",
+            "type": "DECIMAL_TEXT(19,7)",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 4,
+            "name": "version",
+            "type": "INTEGER",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 5,
+            "name": "platform",
+            "type": "INTEGER",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          }
+        ],
+        "rows": [
+          {
+            "id": 1001,
+            "name": "Primary",
+            "code": "PRIMARY",
+            "display_order": "1",
+            "version": 1,
+            "platform": 1
+          },
+          {
+            "id": 1002,
+            "name": "Secondary",
+            "code": "SECONDARY",
+            "display_order": "2",
+            "version": 1,
+            "platform": 1
+          }
+        ]
+      },
+      "teaql_id_space": {
+        "schema": [
+          {
+            "cid": 0,
+            "name": "type_name",
+            "type": "VARCHAR(100)",
+            "notnull": 0,
+            "dflt_value": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "current_level",
+            "type": "BIGINT",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          }
+        ],
+        "rows": [
+          {
+            "type_name": "platform",
+            "current_level": 1
+          },
+          {
+            "type_name": "school",
+            "current_level": 1
+          },
+          {
+            "type_name": "school_type",
+            "current_level": 1002
+          }
+        ]
+      }
+    }
+  },
+  "storage": {
+    "databaseSha256": "4ee5ad47cd0c4fea2287cab48f12fc32043e468f08342f0f37750d2f1202bf6f",
+    "tables": {
+      "objects": {
+        "schema": [
+          {
+            "cid": 0,
+            "name": "object_key",
+            "type": "TEXT",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "file_name",
+            "type": "TEXT",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "size",
+            "type": "INTEGER",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "content_type",
+            "type": "TEXT",
+            "notnull": 0,
+            "dflt_value": null,
+            "pk": 0
+          },
+          {
+            "cid": 4,
+            "name": "metadata",
+            "type": "TEXT",
+            "notnull": 1,
+            "dflt_value": null,
+            "pk": 0
+          }
+        ],
+        "rows": [
+          {
+            "object_key": "school/1/alice/contract-v3.pdf",
+            "file_name": "upload-Ht1AAi",
+            "size": 624,
+            "content_type": "application/pdf",
+            "metadata": "{\"fixture\":\"synthetic\"}"
+          }
+        ]
+      }
+    }
+  },
+  "files": {
+    "upload-Ht1AAi": {
+      "bytes": 624,
+      "sha256": "f5e877ec4abbb48b0f76e894c68be9da636e174e89a962547c2355388b1bd935"
+    }
+  }
+}

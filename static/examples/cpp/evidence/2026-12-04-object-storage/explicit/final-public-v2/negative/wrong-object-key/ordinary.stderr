@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py", line 121, in <module>
+    print(json.dumps(inspect_all(args.database,args.catalog,args.objects,args.inputs,args.state,before),indent=2))
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py", line 115, in inspect_all
+    storage=inspect_store(catalog,objects,inputs,state)
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py", line 90, in inspect_store
+    require([r['object_key'] for r in rows]==[PREFIX+n for n in STATES[state][3]],'Exact object set; reject stale and orphan catalog entries')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py", line 25, in require
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Exact object set; reject stale and orphan catalog entries

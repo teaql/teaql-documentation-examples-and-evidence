@@ -1,0 +1,52 @@
+{
+  "status": "FAIL",
+  "schemaVersion": 1,
+  "profile": "public C++ 0.2.0/Linux SQLite; application-owned FileStore with explicit nullable string keys",
+  "python": "3.13.18 (main, Dec  1 2026, 15:54:21) [Clang 23.1.3 ]",
+  "sourceHashes": {
+    "AGENTS.md": "d684d11cdacdbb167416899e2a601fea29720e6b2cd36d7f0c24d306aeb5c64c",
+    "README.md": "c05dd030e95b70e8e20db552cc271bcc79b7e0f21de4d924d10869d7806e1d54",
+    "app-targets.cmake": "95fb64010627199cf2fc6f873c3a509cafb3cdc68b6105363f41fcc68d8131e6",
+    "check_business.py": "15519840b835a0a576b10f7c59c96ce9e561aab2f52b033235334b19eb042079",
+    "decimal_constraints.py": "85f3a95b9fc32c9e28f780d42aa19e29586188a630e0d121ab57bdb73b9f8cab",
+    "file_store.hpp": "fb8f966b759749dbdb4d75c4b5fe71bd9006f39d3dfabea774c61690ce2b491e",
+    "inputs/contract-v1.pdf": "7e931bcad2f4098932c2b46e83de6ade633efdc07498cf849d6f217930c3bbfc",
+    "inputs/contract-v2.pdf": "9aecb93f3becc753fe532bf0cd0ea6332534c87a75c188be6df4403d04bf1e8b",
+    "inputs/contract-v3.pdf": "f5e877ec4abbb48b0f76e894c68be9da636e174e89a962547c2355388b1bd935",
+    "inputs/cover.png": "09f3f5db986c6c065d40bc4a182d9ef11ed2a2b674f1e5269e036e89a7233973",
+    "lifetime-controls.cpp": "411d4dab66232543657e585ce355f07d05ea3103c5e09eed5dab3efea80effeb",
+    "main.cpp": "ea5d6bc211f6c81099ba65a161edfd1c76a16c21b6e656f37ae6cf69506fece1",
+    "model.xml": "510b43d9a8ae80da34217f9309c68f8a134a49a41a7df13007e10fd6aa9aa392",
+    "provider-controls.cpp": "cc8390d1ec454da568c3b375a9bc5fef2308b06248c7cc499a3a5d106725d1a1",
+    "test_checker.py": "4e92dbba033951d8834e57aca886ce1109217dfb4c3cbf8e1268e723633688be",
+    "verify.py": "5238191425caebad068e7b05df5979617d2ed499f5fe06e445bb58cfcdc0f2f9"
+  },
+  "binaries": {
+    "business": {
+      "sha256": "4d2f97f4a6cafa3c1f04f9a198c63477b604e5b2a2ccf0f3d523a2512948a240"
+    },
+    "controls": {
+      "sha256": "aef2a250689104df8d941b227e9137385470cd177ee11618f8b406457566e6c8"
+    },
+    "lifetime": {
+      "sha256": "c0cb897065642887e9315ce25a06646168d4b819ccfcece9cc939907f0f5d496"
+    }
+  },
+  "commands": [
+    {
+      "label": "seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/build/cpp_app_console/teaql_console",
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v1/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v1/workflow/store",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "7d47e627c0de71965475865c9a16b3706a9da62da17552a77dfc649d5eb20e92"
+    }
+  ],
+  "stages": [],
+  "error": "seed failed; preserve all diagnostics and data"
+}

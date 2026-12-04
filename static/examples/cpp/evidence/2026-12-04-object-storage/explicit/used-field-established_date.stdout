@@ -1,0 +1,25 @@
+model input: /home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/models
+using https://api.teaql.io/latest/cpp-assist-query/school.established_date
+# Field Assist: school.established_date
+
+Use the exact generated names below. SDK setters are not a client-writable allow-list. Do not accept internal IDs, versions, Context-root assignments or readonly/generated server fields from untrusted input. Choose writable business fields explicitly. Load complete scalar state before modifying a persisted entity. E reads preserve NULL and NotLoaded without SQL.
+
+- Model: `establishedDate()` / `updateEstablishedDate(const Date&)`; changed `changedEstablishedDate()`; evaluation `evalEstablishedDate()`; expression `getEstablishedDate()`.
+- Scalar predicates: `withEstablishedDateIs`, `withEstablishedDateIsNot`, `withEstablishedDateGreaterThan`, `withEstablishedDateGreaterThanOrEqualTo`, `withEstablishedDateLessThan`, `withEstablishedDateLessThanOrEqualTo`. Arguments: `const Date&`.
+- Range/set/null predicates: `withEstablishedDateBetween(lower, upper)`, `withEstablishedDateIn(std::span<const Date>)`, `withEstablishedDateNotIn(std::span<const Date>)`, `withEstablishedDateIsNull()`, `withEstablishedDateIsNotNull()`.
+- Projection/order/group: `selectEstablishedDate()`, `orderByEstablishedDateAsc()`, `orderByEstablishedDateDesc()`, `groupByEstablishedDate()`.
+- Group/count: `groupByEstablishedDate()`, `groupByEstablishedDateAs(alias)`, `groupByEstablishedDateWithFunction(alias, function)`, `countEstablishedDate()` and `countEstablishedDateAs(alias)`.
+- Scalar aggregate: `sumEstablishedDate()` uses alias `"sum_established_date"`; `sumEstablishedDateAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `avgEstablishedDate()` uses alias `"avg_established_date"`; `avgEstablishedDateAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `minEstablishedDate()` uses alias `"min_established_date"`; `minEstablishedDateAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `maxEstablishedDate()` uses alias `"max_established_date"`; `maxEstablishedDateAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+
+Null alias: `withEstablishedDateIsKnown()` selects SQL non-NULL, not E load availability.
+
+Null alias: `withEstablishedDateIsUnknown()` selects SQL NULL, not E load availability.
+
+A candidate predicate occupying a Null/Known name retains its literal candidate meaning; use the exact candidate entries above.
+
+Date predicates: `withEstablishedDateBefore(value)`, `withEstablishedDateAfter(value)` and `withEstablishedDateBetween(from, to)`.
+
+[Model/action index](../../../ASSIST.md)

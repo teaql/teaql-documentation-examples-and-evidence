@@ -1,0 +1,28 @@
+[
+  {
+    "label": "business-v5-build",
+    "args": [
+      "cmake",
+      "--build",
+      "build",
+      "--parallel",
+      "2"
+    ],
+    "exitCode": 0,
+    "sourceSha256": "f17d62bb927c4634849e5f108bcd05c2ddb712c5ac73c4e55c8ec8199c56af74",
+    "adapterSha256": "fb8f966b759749dbdb4d75c4b5fe71bd9006f39d3dfabea774c61690ce2b491e"
+  },
+  {
+    "label": "business-v5-ctest",
+    "args": [
+      "ctest",
+      "--test-dir",
+      "build",
+      "--output-on-failure",
+      "--no-tests=error"
+    ],
+    "exitCode": 0,
+    "sourceSha256": "f17d62bb927c4634849e5f108bcd05c2ddb712c5ac73c4e55c8ec8199c56af74",
+    "adapterSha256": "fb8f966b759749dbdb4d75c4b5fe71bd9006f39d3dfabea774c61690ce2b491e"
+  }
+]

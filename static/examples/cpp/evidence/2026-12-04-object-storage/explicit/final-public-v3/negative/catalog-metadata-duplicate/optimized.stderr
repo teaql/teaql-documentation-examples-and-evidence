@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py", line 121, in <module>
+    print(json.dumps(inspect_all(args.database,args.catalog,args.objects,args.inputs,args.state,before),indent=2))
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py", line 115, in inspect_all
+    storage=inspect_store(catalog,objects,inputs,state)
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py", line 102, in inspect_store
+    require(type(row['metadata']) is str and json.loads(row['metadata'],object_pairs_hook=unique_pairs)=={'fixture':'synthetic'},'Exact custom metadata JSON')
+                                             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-standalone/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/json/__init__.py", line 365, in loads
+    return cls(**kw).decode(s)
+           ~~~~~~~~~~~~~~~~^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-standalone/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-standalone/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py", line 100, in unique_pairs
+    require(key not in output,'Duplicate JSON metadata key');output[key]=value
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py", line 25, in require
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Duplicate JSON metadata key

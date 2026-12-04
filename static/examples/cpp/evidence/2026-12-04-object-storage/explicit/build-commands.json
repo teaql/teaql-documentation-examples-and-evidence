@@ -1,0 +1,55 @@
+[
+  {
+    "label": "conan-install",
+    "args": [
+      "conan",
+      "install",
+      ".",
+      "-r",
+      "teaql",
+      "--build=never",
+      "-pr:h",
+      "profiles/linux-x86_64-clang23-debug",
+      "-pr:b",
+      "profiles/linux-x86_64-clang23-debug",
+      "-of",
+      "build/conan",
+      "--format=json"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "c74a0207b8207669d56e657052342957dc2ba5a458159fede8e72066bcf2ae84",
+    "stderrSha256": "3b5e350917959601252649fac36bb17c41fea8d572f6cb37e362e24fbaa0fe20"
+  },
+  {
+    "label": "configure",
+    "args": [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_TOOLCHAIN_FILE=conan/conan_toolchain.cmake",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DTEAQL_RUNTIME_MODE=release",
+      "-DTEAQL_RUNTIME_SOURCE="
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "b7fb8537071448ec2a992ca1de3ac690715f6154489428eaff9436bab5de191d",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "build",
+    "args": [
+      "cmake",
+      "--build",
+      "build",
+      "--parallel",
+      "2"
+    ],
+    "exitCode": 1,
+    "stdoutSha256": "bba9d39de40bac9ea2873daec65f74f83c8e97f3f63bd3e5ad5a10c98663310b",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

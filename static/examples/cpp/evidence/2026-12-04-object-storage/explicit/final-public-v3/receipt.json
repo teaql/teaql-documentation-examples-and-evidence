@@ -1,0 +1,561 @@
+{
+  "status": "PASS",
+  "schemaVersion": 1,
+  "profile": "public C++ 0.2.0/Linux SQLite; application-owned FileStore with explicit nullable string keys",
+  "python": "3.13.18 (main, Dec  1 2026, 15:54:21) [Clang 23.1.3 ]",
+  "sourceHashes": {
+    "AGENTS.md": "d684d11cdacdbb167416899e2a601fea29720e6b2cd36d7f0c24d306aeb5c64c",
+    "README.md": "c05dd030e95b70e8e20db552cc271bcc79b7e0f21de4d924d10869d7806e1d54",
+    "app-targets.cmake": "95fb64010627199cf2fc6f873c3a509cafb3cdc68b6105363f41fcc68d8131e6",
+    "check_business.py": "449c742de6b7507f7a0cc1faf38558c84b2a3a96b5295bfb7b703e7c3923e758",
+    "decimal_constraints.py": "85f3a95b9fc32c9e28f780d42aa19e29586188a630e0d121ab57bdb73b9f8cab",
+    "file_store.hpp": "fb8f966b759749dbdb4d75c4b5fe71bd9006f39d3dfabea774c61690ce2b491e",
+    "inputs/contract-v1.pdf": "7e931bcad2f4098932c2b46e83de6ade633efdc07498cf849d6f217930c3bbfc",
+    "inputs/contract-v2.pdf": "9aecb93f3becc753fe532bf0cd0ea6332534c87a75c188be6df4403d04bf1e8b",
+    "inputs/contract-v3.pdf": "f5e877ec4abbb48b0f76e894c68be9da636e174e89a962547c2355388b1bd935",
+    "inputs/cover.png": "09f3f5db986c6c065d40bc4a182d9ef11ed2a2b674f1e5269e036e89a7233973",
+    "lifetime-controls.cpp": "411d4dab66232543657e585ce355f07d05ea3103c5e09eed5dab3efea80effeb",
+    "main.cpp": "ea5d6bc211f6c81099ba65a161edfd1c76a16c21b6e656f37ae6cf69506fece1",
+    "model.xml": "510b43d9a8ae80da34217f9309c68f8a134a49a41a7df13007e10fd6aa9aa392",
+    "provider-controls.cpp": "cc8390d1ec454da568c3b375a9bc5fef2308b06248c7cc499a3a5d106725d1a1",
+    "test_checker.py": "4e92dbba033951d8834e57aca886ce1109217dfb4c3cbf8e1268e723633688be",
+    "verify.py": "5238191425caebad068e7b05df5979617d2ed499f5fe06e445bb58cfcdc0f2f9"
+  },
+  "binaries": {
+    "business": {
+      "sha256": "b8447d5c85724c7fdda64452a16161cc60e2afbb5ef15b5127a97d24b09ab632"
+    },
+    "controls": {
+      "sha256": "aef2a250689104df8d941b227e9137385470cd177ee11618f8b406457566e6c8"
+    },
+    "lifetime": {
+      "sha256": "c0cb897065642887e9315ce25a06646168d4b819ccfcece9cc939907f0f5d496"
+    }
+  },
+  "commands": [
+    {
+      "label": "seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/build/cpp_app_console/teaql_console",
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "96b7aaa4e5ba2d780c6e024c189129a052e190564c5bdcbd08cb51272e912bc7",
+      "stderrSha256": "867c38eb8079b9609a52c2707ffb7dc68abaac57d3427166a800a0601cdad928"
+    },
+    {
+      "label": "seed-oracle",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "4bce869ab8ed240d39d84ae64308130fc3752fd07e92650ba8844daebeee2b8a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "seed-oracle-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "4bce869ab8ed240d39d84ae64308130fc3752fd07e92650ba8844daebeee2b8a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "read-seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/build/cpp_app_console/teaql_console",
+        "read-seed",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "4b7e14125badb8ff2d23c7a532c7123beaa6dc827975c3bfa79532a4da781c45",
+      "stderrSha256": "41edbfefaf5ffd177e57bf516acd47e5bb37385ef06bdd2fdbba015933093bd8"
+    },
+    {
+      "label": "read-seed-oracle",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "4bce869ab8ed240d39d84ae64308130fc3752fd07e92650ba8844daebeee2b8a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "read-seed-oracle-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "4bce869ab8ed240d39d84ae64308130fc3752fd07e92650ba8844daebeee2b8a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "replace",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/build/cpp_app_console/teaql_console",
+        "replace",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "9df6f67e968dddfba5a8e74601279e2fa87540611df848f8b324b9fcab6825e0",
+      "stderrSha256": "14b438e6b8cf57721a44ace17e8c5e651e5f9999bebe4a6f4ba027e4e1f6facf"
+    },
+    {
+      "label": "replace-oracle",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "replace",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "a8f2cf75b06d6585d8734720ea98d7c7e857e6da0ffe23218258aa635cbd1042",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "replace-oracle-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "replace",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "a8f2cf75b06d6585d8734720ea98d7c7e857e6da0ffe23218258aa635cbd1042",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "read-replace",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/build/cpp_app_console/teaql_console",
+        "read-replace",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "022ce771b5ba72682eded4d86d75afacc2d1cc380ee5319f64ec7c3a6e540947",
+      "stderrSha256": "dbb1851e82db88692beae8ec580560b30ef6a19efb38e6b58e8abb6c09457709"
+    },
+    {
+      "label": "read-replace-oracle",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "replace"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "a8f2cf75b06d6585d8734720ea98d7c7e857e6da0ffe23218258aa635cbd1042",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "read-replace-oracle-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "replace"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "a8f2cf75b06d6585d8734720ea98d7c7e857e6da0ffe23218258aa635cbd1042",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "clear",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/build/cpp_app_console/teaql_console",
+        "clear",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "3caad8b57b0993ce1a2122e0a6d2b28a66be53012a54bad30e68c14ed5ac90f6",
+      "stderrSha256": "b3b66e509f5a6934939d58cedce5374277fd671e2a0ae319485d9ab41ffbcaeb"
+    },
+    {
+      "label": "clear-oracle",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/replace-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "2513a56653a4bf67beed77122c1efa00ea09170934adff7258d9857c2896b65e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "clear-oracle-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/replace-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "2513a56653a4bf67beed77122c1efa00ea09170934adff7258d9857c2896b65e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "read-clear",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/build/cpp_app_console/teaql_console",
+        "read-clear",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "44cb2845d740b66e1194ed340d0188b0aeb404add4ce857f562cdf0f4308082f",
+      "stderrSha256": "8f09eac58c0c6b098b7ed300aaaa7aaf9cda1bdfc2c51b151f51cfa78ddeb281"
+    },
+    {
+      "label": "read-clear-oracle",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "clear"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "2513a56653a4bf67beed77122c1efa00ea09170934adff7258d9857c2896b65e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "read-clear-oracle-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "clear"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "2513a56653a4bf67beed77122c1efa00ea09170934adff7258d9857c2896b65e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "audit-failure",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/build/cpp_app_console/teaql_console",
+        "audit-failure",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "a74af3f39e4dc0cd2369bd9ba6dd6953b05620153d82279bc5609b36a5ceb7b7",
+      "stderrSha256": "5d0e3aa252e49fbc3522de70d572898d28bdca6c4b9f6ce37736b08667bd8761"
+    },
+    {
+      "label": "audit-failure-oracle",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "audit-failure",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/clear-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "54ace274bce7d471db95ef5f12d30b0fc01023a37de1d1ae4edf926c897c9701",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "audit-failure-oracle-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "audit-failure",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/clear-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "54ace274bce7d471db95ef5f12d30b0fc01023a37de1d1ae4edf926c897c9701",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "read-audit-failure",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/build/cpp_app_console/teaql_console",
+        "read-audit-failure",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "03a20f44f6cc50741ac582de3f7c89061c1d91350a8e1da3a94b3454b542fa31",
+      "stderrSha256": "5a60f2b824012ddc5ed71da0c9b328e38e67799ea42132917e59826aa557c493"
+    },
+    {
+      "label": "read-audit-failure-oracle",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "audit-failure"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "54ace274bce7d471db95ef5f12d30b0fc01023a37de1d1ae4edf926c897c9701",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "read-audit-failure-oracle-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "audit-failure"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "54ace274bce7d471db95ef5f12d30b0fc01023a37de1d1ae4edf926c897c9701",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cleanup-old",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/build/cpp_app_console/teaql_console",
+        "cleanup-old",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "28de10c6ccdf9d9d2f9712f7b2011b4bbf14f0e43767cad0a2a2cc7f6052763a",
+      "stderrSha256": "023dd1ddf34d9427c51c3a94c75b7f9356af336849ee1a97d65745b6809611d9"
+    },
+    {
+      "label": "cleanup-old-oracle",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "cleanup-old",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/audit-failure-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "cafcd77dbb12d5996503d104963b9cd45661741aab41490d6634e6fc39f620c5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cleanup-old-oracle-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "cleanup-old",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/audit-failure-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "cafcd77dbb12d5996503d104963b9cd45661741aab41490d6634e6fc39f620c5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "read-cleanup-old",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/build/cpp_app_console/teaql_console",
+        "read-cleanup-old",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "91c9e717210066d51e1fbd89723ea388f6576ba78f77409a8b6b69bc5404b15b",
+      "stderrSha256": "e5faafd28cfb634ebde8ed4487e0d5af256f2c42a554673647494083a4ebc71d"
+    },
+    {
+      "label": "read-cleanup-old-oracle",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "cleanup-old"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "cafcd77dbb12d5996503d104963b9cd45661741aab41490d6634e6fc39f620c5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "read-cleanup-old-oracle-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/check_business.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/catalog.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/store/objects",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs",
+        "cleanup-old"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "cafcd77dbb12d5996503d104963b9cd45661741aab41490d6634e6fc39f620c5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "copy-ledgers",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/build/cpp_app_console/teaql_copy_controls",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow/business.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "2385086b4d9d0036c28ee377131f14ac89e2a6f2845146d4b6ed37d995f2215a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "provider-controls",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/build/cpp_app_console/teaql_storage_controls",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/controls-store"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "6ffed3f19abd66f1de5911a4eefdefce18427f9711b9afff0207f72eec0692b5",
+      "stderrSha256": "f51a0cb3bb54996b59a49c771dc1fdfe42c55844cd3b502b180abbf2bba823a2"
+    },
+    {
+      "label": "negative-oracles",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/test_checker.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/workflow",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/final-public-v3/negative",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/inputs"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "dc846562ef7acd964a172a016c584b49fa832349ab2f2ecf1348abae092fe950",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "stages": [
+    {
+      "phase": "seed",
+      "version": 1,
+      "status": "PASS"
+    },
+    {
+      "phase": "replace",
+      "version": 2,
+      "status": "PASS"
+    },
+    {
+      "phase": "clear",
+      "version": 3,
+      "status": "PASS"
+    },
+    {
+      "phase": "audit-failure",
+      "version": 4,
+      "status": "PASS"
+    },
+    {
+      "phase": "cleanup-old",
+      "version": 4,
+      "status": "PASS"
+    }
+  ],
+  "nativeCommands": 12,
+  "independentSQLCommands": 20,
+  "nativeBoundaryChecks": 90,
+  "negativeCopies": 46,
+  "negativeChecks": 92,
+  "independentReadbacks": 5,
+  "copyProbeDatabaseUnchanged": true,
+  "storageObserverEvents": 76
+}

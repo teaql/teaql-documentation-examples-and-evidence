@@ -1,0 +1,91 @@
+PASS usage: storage_controls NEW_STORE
+PASS blank comment rejected before absent-provider lookup
+PASS default provider is absent
+PASS checked storage facade configured
+PASS control key validates in its owning Context
+PASS control byte declaration is a valid core value
+PASS CreateOnly persists original bytes
+PASS control byte declaration is a valid core value
+PASS CreateOnly conflict does not replace existing object
+PASS open old physical object before replacement
+PASS old file stream owns one live descriptor
+PASS control byte declaration is a valid core value
+PASS explicit Replace commits a new physical object
+PASS retained open stream returns successful chunk
+PASS already-open old stream survives replacement unlink
+PASS new lookup returns replacement bytes
+PASS bounded get rejects body exceeding caller limit
+PASS bounded read rejection closes its physical stream
+PASS control key validates in its owning Context
+PASS control byte declaration is a valid core value
+PASS zero-byte object can be committed
+PASS zero-byte object reads as successful empty body
+PASS control key validates in its owning Context
+PASS head reports absent object without invented metadata
+PASS deleting an absent logical object is idempotent
+PASS local file adapter explicitly cannot issue HTTP read URLs
+PASS control key validates in its owning Context
+PASS missing/wrong root or actor denied
+PASS authorization denial precedes catalog I/O
+PASS control key validates in its owning Context
+PASS missing/wrong root or actor denied
+PASS authorization denial precedes catalog I/O
+PASS control key validates in its owning Context
+PASS missing/wrong root or actor denied
+PASS authorization denial precedes catalog I/O
+PASS control key validates in its owning Context
+PASS missing/wrong root or actor denied
+PASS authorization denial precedes catalog I/O
+PASS control key validates in its owning Context
+PASS logical key prefix is checked independently of current actor
+PASS wrong logical key scope rejected before catalog lookup
+PASS control key validates in its owning Context
+PASS control byte declaration is a valid core value
+PASS wrong declared length or upstream failure cannot commit a catalog row
+PASS rejected input has no catalog entry
+PASS rejected input closes source and staging descriptor exactly once
+PASS control key validates in its owning Context
+PASS control byte declaration is a valid core value
+PASS wrong declared length or upstream failure cannot commit a catalog row
+PASS rejected input has no catalog entry
+PASS rejected input closes source and staging descriptor exactly once
+PASS control key validates in its owning Context
+PASS control byte declaration is a valid core value
+PASS wrong declared length or upstream failure cannot commit a catalog row
+PASS rejected input has no catalog entry
+PASS rejected input closes source and staging descriptor exactly once
+PASS control key validates in its owning Context
+PASS control byte declaration is a valid core value
+PASS application 1 MiB limit rejects actual larger body below core 5 GiB limit
+PASS control key validates in its owning Context
+PASS control byte declaration is a valid core value
+PASS lazy cancellation starts neither input polling nor physical staging
+PASS pending terminal path quiesces source and staging resources
+PASS control key validates in its owning Context
+PASS control byte declaration is a valid core value
+PASS Pending input retains one tracked staging descriptor
+PASS cancelled/revoked pending staging file removed
+PASS pending terminal path quiesces source and staging resources
+PASS control key validates in its owning Context
+PASS control byte declaration is a valid core value
+PASS Pending input retains one tracked staging descriptor
+PASS revocation is rechecked on resume before committing pending bytes
+PASS cancelled/revoked pending staging file removed
+PASS pending terminal path quiesces source and staging resources
+PASS control key validates in its owning Context
+PASS control byte declaration is a valid core value
+PASS Pending input retains one tracked staging descriptor
+PASS Pending stream resumes and commits after source wake notification
+PASS completed pending control object explicitly deleted
+PASS pending terminal path quiesces source and staging resources
+PASS control key validates in its owning Context
+PASS control byte declaration is a valid core value
+PASS Context close control starts a pending physical upload
+PASS Context destruction cancels pending source and closes staging before reclaiming memory
+PASS control key validates in its owning Context
+PASS unconsumed content keeps a tracked read descriptor until Context close
+PASS Context destruction releases unconsumed read stream without dereferencing expired borrows
+PASS explicit cleanup removes only owned successful control uploads
+PASS no orphan physical data or staging file remains after controls
+PASS all adapter descriptors close and all terminal cleanup operations succeed
+PROVIDER_CONTROLS_OK checks=90 opened=16 closed=16

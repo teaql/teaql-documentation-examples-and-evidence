@@ -1,0 +1,32 @@
+model input: /home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage-file-model/models
+using https://api.teaql.io/latest/cpp-assist-query/school.cover
+# Field Assist: school.cover
+
+Use the exact generated names below. SDK setters are not a client-writable allow-list. Do not accept internal IDs, versions, Context-root assignments or readonly/generated server fields from untrusted input. Choose writable business fields explicitly. Load complete scalar state before modifying a persisted entity. E reads preserve NULL and NotLoaded without SQL.
+
+- Model: `cover()` / `updateCover(std::string_view)`; changed `changedCover()`; evaluation `evalCover()`; expression `getCover()`.
+- Scalar predicates: `withCoverIs`, `withCoverIsNot`, `withCoverGreaterThan`, `withCoverGreaterThanOrEqualTo`, `withCoverLessThan`, `withCoverLessThanOrEqualTo`. Arguments: `std::string_view`.
+- Range/set/null predicates: `withCoverBetween(lower, upper)`, `withCoverIn(std::span<const String>)`, `withCoverNotIn(std::span<const String>)`, `withCoverIsNull()`, `withCoverIsNotNull()`.
+- Projection/order/group: `selectCover()`, `orderByCoverAsc()`, `orderByCoverDesc()`, `groupByCover()`.
+- Group/count: `groupByCover()`, `groupByCoverAs(alias)`, `groupByCoverWithFunction(alias, function)`, `countCover()` and `countCoverAs(alias)`.
+- Scalar aggregate: `sumCover()` uses alias `"sum_cover"`; `sumCoverAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `avgCover()` uses alias `"avg_cover"`; `avgCoverAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `minCover()` uses alias `"min_cover"`; `minCoverAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `maxCover()` uses alias `"max_cover"`; `maxCoverAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Text predicates: `withCoverContaining(text)`, `withCoverStartingWith(text)`, `withCoverEndingWith(text)`.
+
+Null alias: `withCoverIsKnown()` selects SQL non-NULL, not E load availability.
+
+Null alias: `withCoverIsUnknown()` selects SQL NULL, not E load availability.
+
+A candidate predicate occupying a Null/Known name retains its literal candidate meaning; use the exact candidate entries above.
+
+Text predicate: `withCoverNotContaining(value)`.
+
+Text predicate: `withCoverNotStartingWith(value)`.
+
+Text predicate: `withCoverNotEndingWith(value)`.
+
+Text predicate: `withCoverSoundingLike(value)`.
+
+[Model/action index](../../../ASSIST.md)

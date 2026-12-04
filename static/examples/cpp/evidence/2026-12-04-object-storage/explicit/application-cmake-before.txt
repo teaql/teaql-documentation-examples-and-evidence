@@ -1,0 +1,6 @@
+add_executable(teaql_console src/main.cpp)
+target_link_libraries(teaql_console PRIVATE school_management_service)
+add_executable(teaql_console_smoke tests/smoke.cpp)
+target_include_directories(teaql_console_smoke PRIVATE src)
+target_link_libraries(teaql_console_smoke PRIVATE school_management_service)
+add_test(NAME teaql_console_smoke COMMAND teaql_console_smoke)

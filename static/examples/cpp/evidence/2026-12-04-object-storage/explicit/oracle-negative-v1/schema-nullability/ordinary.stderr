@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/check_business.py", line 121, in <module>
+    print(json.dumps(inspect_all(args.database,args.catalog,args.objects,args.inputs,args.state,before),indent=2))
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/check_business.py", line 114, in inspect_all
+    business=inspect(database,state,before['business'] if before else None)
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/check_business.py", line 39, in inspect
+    require([(r['name'],r['type'],r['notnull'],r['pk']) for r in info]==columns,'Exact schema/nullability mismatch: '+name)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/check_business.py", line 25, in require
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Exact schema/nullability mismatch: school_data

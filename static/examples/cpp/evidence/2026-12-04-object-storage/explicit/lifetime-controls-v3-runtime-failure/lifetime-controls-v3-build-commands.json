@@ -1,0 +1,28 @@
+[
+  {
+    "label": "lifetime-controls-v3-build",
+    "args": [
+      "cmake",
+      "--build",
+      "build",
+      "--parallel",
+      "2"
+    ],
+    "exitCode": 0,
+    "sourceSha256": "c69b4b6c3a1cf40e4ec570b1a96a5b30a6db15663fe1bac8aa6bfc69c693e6bf",
+    "adapterSha256": "fb8f966b759749dbdb4d75c4b5fe71bd9006f39d3dfabea774c61690ce2b491e"
+  },
+  {
+    "label": "lifetime-controls-v3-ctest",
+    "args": [
+      "ctest",
+      "--test-dir",
+      "build",
+      "--output-on-failure",
+      "--no-tests=error"
+    ],
+    "exitCode": 0,
+    "sourceSha256": "c69b4b6c3a1cf40e4ec570b1a96a5b30a6db15663fe1bac8aa6bfc69c693e6bf",
+    "adapterSha256": "fb8f966b759749dbdb4d75c4b5fe71bd9006f39d3dfabea774c61690ce2b491e"
+  }
+]

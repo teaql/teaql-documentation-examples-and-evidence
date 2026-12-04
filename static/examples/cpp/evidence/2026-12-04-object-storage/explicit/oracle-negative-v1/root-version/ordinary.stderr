@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/check_business.py", line 121, in <module>
+    print(json.dumps(inspect_all(args.database,args.catalog,args.objects,args.inputs,args.state,before),indent=2))
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/check_business.py", line 114, in inspect_all
+    business=inspect(database,state,before['business'] if before else None)
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/check_business.py", line 48, in inspect
+    require(root_static=={'id':1,'name':'Campus Learning Platform','base_url':'https://campus.example.com','version':1},'Root identity/business state changed')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/check_business.py", line 25, in require
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Root identity/business state changed

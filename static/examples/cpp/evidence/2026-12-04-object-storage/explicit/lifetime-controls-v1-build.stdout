@@ -1,0 +1,53 @@
+[1/2] Building CXX object cpp_app_console/CMakeFiles/teaql_console.dir/src/main.cpp.o
+FAILED: [code=1] cpp_app_console/CMakeFiles/teaql_console.dir/src/main.cpp.o 
+/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-cpp/.tools/toolchains/llvm-23.1.3/bin/clang++  -I/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_lib_core/lib/include -isystem /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/include -isystem /home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/sqlit92c0e21f0e23b/p/include -m64 -stdlib=libstdc++ -g -std=c++20 -MD -MT cpp_app_console/CMakeFiles/teaql_console.dir/src/main.cpp.o -MF cpp_app_console/CMakeFiles/teaql_console.dir/src/main.cpp.o.d -o cpp_app_console/CMakeFiles/teaql_console.dir/src/main.cpp.o -c /home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp:6:20: error: expected namespace name
+    6 | namespace domain = school_management;
+      |                    ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp:15:7: error: use of undeclared identifier 'domain'
+   15 | const domain::School& load(teaql::UserContext& context) {
+      |       ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp:16:30: error: use of undeclared identifier 'domain'
+   16 |     auto Q = context.queries<domain::query_factory>();
+      |                              ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp:17:26: error: use of undeclared identifier 'domain'
+   17 |     const auto& result = domain::require_value(
+      |                          ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp:30:42: error: use of undeclared identifier 'domain'
+   30 | void assign(teaql::UserContext& context, domain::School& school, std::string_view key) {
+      |                                          ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp:35:16: error: use of undeclared identifier 'domain'
+   35 | bool has(const domain::School& school, std::string_view key) {
+      |                ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp:36:24: error: use of undeclared identifier 'domain'
+   36 |     const auto value = domain::E::school(school).getContractKey().eval();
+      |                        ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp:46:9: error: use of undeclared identifier 'domain'
+   46 |         domain::configureRuntime(source, argv[1]);
+      |         ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp:50:19: error: use of undeclared identifier 'domain'
+   50 |                   domain::E::school(existing).getVersion().unwrap() == 4,
+      |                   ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp:52:35: error: use of undeclared identifier 'domain'
+   52 |         auto& first = source.make<domain::School>(existing);
+      |                                   ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp:53:36: error: use of undeclared identifier 'domain'
+   53 |         auto& second = source.make<domain::School>(existing);
+      |                                    ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp:61:9: error: use of undeclared identifier 'domain'
+   61 |         domain::configureRuntime(target, argv[1]);
+      |         ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp:63:38: error: use of undeclared identifier 'domain'
+   63 |         auto& detached = target.make<domain::School>(first);
+      |                                      ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp:76:15: error: use of undeclared identifier 'domain'
+   76 |         check(domain::E::school(detached).getVersion().unwrap() == 4 &&
+      |               ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp:77:19: error: use of undeclared identifier 'domain'
+   77 |                   domain::E::school(existing).getVersion().unwrap() == 4,
+      |                   ^
+/home/philip/workspace/align-teaql-cpp/.alignment/cache/object-storage/workspace/cpp_app_console/src/main.cpp:81:9: error: use of undeclared identifier 'domain'
+   81 |         domain::configureRuntime(independent, argv[1]);
+      |         ^
+16 errors generated.
+ninja: build stopped: subcommand failed.

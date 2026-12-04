@@ -1,0 +1,28 @@
+[
+  {
+    "label": "provider-v2-build",
+    "args": [
+      "cmake",
+      "--build",
+      "build",
+      "--parallel",
+      "2"
+    ],
+    "exitCode": 0,
+    "sourceSha256": "ab4bd3187aea22e6abca42577e2e2b6e2e38617bc8674ca505dd1ac2d84e4477",
+    "adapterSha256": "fb8f966b759749dbdb4d75c4b5fe71bd9006f39d3dfabea774c61690ce2b491e"
+  },
+  {
+    "label": "provider-v2-ctest",
+    "args": [
+      "ctest",
+      "--test-dir",
+      "build",
+      "--output-on-failure",
+      "--no-tests=error"
+    ],
+    "exitCode": 0,
+    "sourceSha256": "ab4bd3187aea22e6abca42577e2e2b6e2e38617bc8674ca505dd1ac2d84e4477",
+    "adapterSha256": "fb8f966b759749dbdb4d75c4b5fe71bd9006f39d3dfabea774c61690ce2b491e"
+  }
+]

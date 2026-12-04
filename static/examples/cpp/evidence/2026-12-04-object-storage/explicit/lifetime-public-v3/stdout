@@ -1,0 +1,9 @@
+PASS usage: copy_controls EXISTING_DATABASE
+PASS existing complete School loaded with bounded explicit intent
+PASS original committed key and version precede every in-memory edit
+PASS same-Context copies share the pending edit ledger with their source
+PASS explicit destination Context copy preserves currently staged scalar state
+PASS later same-Context edit is visible through every shared copy
+PASS destination Context ledger is independent of later source edits
+PASS destination-owned edit does not modify source Context ledger
+PASS staging edits alone does not advance either optimistic version

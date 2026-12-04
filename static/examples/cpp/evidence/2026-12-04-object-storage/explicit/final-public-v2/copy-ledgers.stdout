@@ -1,0 +1,17 @@
+PASS usage: copy_controls EXISTING_DATABASE
+PASS existing complete School loaded with bounded explicit intent
+PASS original committed key and version precede every in-memory edit
+PASS same-Context copies share the pending edit ledger with their source
+PASS explicit destination Context copy preserves currently staged scalar state
+PASS later same-Context edit is visible through every shared copy
+PASS destination Context ledger is independent of later source edits
+PASS destination-owned edit does not modify source Context ledger
+PASS staging edits alone does not advance either optimistic version
+PASS nullable E reads retain per-instance local values while changedContractKey exposes shared pending intent
+COPY_VIEW existing local=school/1/alice/contract-v3.pdf pending=school/1/alice/copy-second.pdf
+COPY_VIEW first local=school/1/alice/copy-first.pdf pending=school/1/alice/copy-second.pdf
+COPY_VIEW second local=school/1/alice/copy-second.pdf pending=school/1/alice/copy-second.pdf
+COPY_VIEW detached local=school/1/alice/copy-detached.pdf pending=school/1/alice/copy-detached.pdf
+PASS existing complete School loaded with bounded explicit intent
+PASS fresh independent request still loads committed key from SQLite
+COPY_LEDGER_CONTROLS_OK_NO_SAVE

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/verify.py", line 60, in <module>
+    p=argparse.ArgumentParser();p.add_argument('business',type=Path);p.add_argument('controls',type=Path);p.add_argument('lifetime',type=Path);p.add_argument('output',type=Path);a=p.parse_args();main(a.business,a.controls,a.lifetime,a.output)
+                                                                                                                                                                                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/verify.py", line 28, in main
+    native=command(phase,[business,phase,database,store,inputs]);require('ATTACHMENT_WORKFLOW_OK '+phase in native.stdout,'Missing actual native workflow marker')
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/verify.py", line 22, in command
+    require(p.returncode==0,label+' failed; preserve all diagnostics and data');return p
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/object-storage/reader-source/verify.py", line 6, in require
+    if not ok:raise ValueError(message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: seed failed; preserve all diagnostics and data

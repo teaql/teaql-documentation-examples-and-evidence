@@ -1,0 +1,151 @@
+{
+  "status": "PASS",
+  "state": "cleanup-old",
+  "business": {
+    "status": "PASS",
+    "state": "cleanup-old",
+    "tables": {
+      "platform_data": [
+        {
+          "id": 1,
+          "name": "Campus Learning Platform",
+          "base_url": "https://campus.example.com",
+          "create_time": 1796364919328,
+          "update_time": 1796364919328,
+          "version": 1
+        }
+      ],
+      "school_data": [
+        {
+          "id": 1,
+          "name": "School attachment fixture",
+          "address": "12 River Road, Springfield",
+          "established_date": "1995-09-01",
+          "student_capacity": 800,
+          "active": 1,
+          "create_time": 1796364919373,
+          "update_time": 1796364919545,
+          "contract_key": "school/1/alice/contract-v3.pdf",
+          "cover_key": null,
+          "version": 4,
+          "platform": 1,
+          "school_type": 1001
+        }
+      ],
+      "school_type_data": [
+        {
+          "id": 1001,
+          "name": "Primary",
+          "code": "PRIMARY",
+          "display_order": "1",
+          "version": 1,
+          "platform": 1
+        },
+        {
+          "id": 1002,
+          "name": "Secondary",
+          "code": "SECONDARY",
+          "display_order": "2",
+          "version": 1,
+          "platform": 1
+        }
+      ],
+      "teaql_id_space": [
+        {
+          "type_name": "platform",
+          "current_level": 1
+        },
+        {
+          "type_name": "school",
+          "current_level": 1
+        },
+        {
+          "type_name": "school_type",
+          "current_level": 1002
+        }
+      ]
+    },
+    "storageTypes": {
+      "platform_data": [
+        {
+          "id": "integer",
+          "name": "text",
+          "base_url": "text",
+          "create_time": "integer",
+          "update_time": "integer",
+          "version": "integer"
+        }
+      ],
+      "school_data": [
+        {
+          "id": "integer",
+          "name": "text",
+          "address": "text",
+          "established_date": "text",
+          "student_capacity": "integer",
+          "active": "integer",
+          "create_time": "integer",
+          "update_time": "integer",
+          "contract_key": "text",
+          "cover_key": "null",
+          "version": "integer",
+          "platform": "integer",
+          "school_type": "integer"
+        }
+      ],
+      "school_type_data": [
+        {
+          "id": "integer",
+          "name": "text",
+          "code": "text",
+          "display_order": "text",
+          "version": "integer",
+          "platform": "integer"
+        },
+        {
+          "id": "integer",
+          "name": "text",
+          "code": "text",
+          "display_order": "text",
+          "version": "integer",
+          "platform": "integer"
+        }
+      ],
+      "teaql_id_space": [
+        {
+          "type_name": "text",
+          "current_level": "integer"
+        },
+        {
+          "type_name": "text",
+          "current_level": "integer"
+        },
+        {
+          "type_name": "text",
+          "current_level": "integer"
+        }
+      ]
+    },
+    "databaseSha256": "bff78c29a2fd153c6d1ea88435c014d8ad5f17aa3ae5cbb6f9badd48536dc7b9"
+  },
+  "storage": {
+    "status": "PASS",
+    "state": "cleanup-old",
+    "rows": [
+      {
+        "object_key": "school/1/alice/contract-v3.pdf",
+        "file_name": "upload-Ht1AAi",
+        "size": 624,
+        "content_type": "application/pdf",
+        "metadata": "{\"fixture\":\"synthetic\"}"
+      }
+    ],
+    "physical": {
+      "upload-Ht1AAi": {
+        "size": 624,
+        "sha256": "f5e877ec4abbb48b0f76e894c68be9da636e174e89a962547c2355388b1bd935"
+      }
+    },
+    "catalogSha256": "3de2b29ebb0355f1c8ea0a16cd9069f639e5b8da02f990048b7b098c111572a1"
+  }
+}

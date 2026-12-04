@@ -1,0 +1,15 @@
+752: };
+753: }
+754: 
+755: class EntityRuntimeState {
+756: public:
+757:     using allocator_type = Allocator;
+758:     using Keys = std::pmr::set<EntityKey>;
+759:     EntityRuntimeState(std::allocator_arg_t, Allocator);
+760:     // Same-domain copies share the lazy ledger and immutable graph. Copies into
+761:     // another explicit Context deep-copy both, preserving cycles within that copy.
+762:     EntityRuntimeState(std::allocator_arg_t, Allocator, const EntityRuntimeState&);
+763: 
+764:     EntityRuntimeState(std::allocator_arg_t, Allocator a, EntityRuntimeState&& other)
+765:         : EntityRuntimeState(detail::move_to(a.resource(), std::move(other))) {}
+766: 

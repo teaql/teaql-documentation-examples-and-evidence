@@ -1,0 +1,90 @@
+847:         String field = fieldName(fd);
+848:         boolean storedOnly = fd.getBooleanAttribute("optional") || baseType(fd).equals("Json");
+849:         line(
+850:             out,
+851:             (storedOnly ? "const " + storageType(fd) + "&" : applicationType(fd))
+852:                 + " "
+853:                 + field
+854:                 + "() const { return "
+855:                 + (storedOnly
+856:                     ? field + "_"
+857:                     : (CppBusinessIdMetadata.isBusinessId(fd)
+858:                             ? "GeneratedBusinessIdAccess::from_canonical<"
+859:                                 + applicationType(fd)
+860:                                 + ">("
+861:                                 + "memory_resource(), "
+862:                             : "")
+863:                         + "detail::EntityRuntimeAccess::current_field(root, entity_key(), "
+864:                         + mutationKey(od, fd)
+865:                         + ", "
+866:                         + field
+867:                         + "_)"
+868:                         + (CppBusinessIdMetadata.isBusinessId(fd) ? ")" : ""))
+869:                 + "; }");
+870:         if (fd.isId()) {
+871:           line(out, storageType(fd) + " id_for_runtime() const { return " + field + "_; }");
+872:         }
+873:         if (nativeMetadata(od) != null) {
+874:           line(out, "std::optional<Value> " + camel("changed_" + field)
+875:               + "() const { return generated_change(" + fieldConstant(fd) + "); }");
+876:         } else {
+877:           line(out, "std::optional<Value> " + camel("changed_" + field)
+878:               + "() const { return root.get(entity_key(), " + quote(canonical(fd)) + "); }");
+879:         }
+880:         line(
+881:             out,
+882:             "eval::EvalResult<"
+883:                 + applicationType(fd)
+884:                 + "> "
+885:                 + camel("eval_" + field)
+886:                 + "() const { return detail::EntityRuntimeAccess::eval_field<"
+887:                 + applicationType(fd)
+888:                 + ">(memory_resource(), load_state, "
+889:                 + (nativeMetadata(od) == null ? quote(canonical(fd)) : fieldConstant(fd) + ".query_key")
+890:                 + ", [this] { return detail::clone_in(memory_resource(), "
+891:                 + field
+892:                 + "()); }); }");
+893:         if (fd.isContextRoot() || fd.isConstantObjectField()) {
+894:           line(out, "private: // Scoped and constant assignments belong to generated runtime code.");
+895:         }
+896:         line(out, name + "& update_" + field + "(" + argumentType(fd) + " value) {");
+897:         // The locked setter rule trims only the literal Rust type spelling String.
+898:         // Compiler-equivalent aliases retain their text through the ordinary clone/stage path.
+899:         boolean textField = !CppBusinessIdMetadata.isBusinessId(fd) && baseType(fd).equals("String")
+900:             && "String".equals(RustTypeNaming.rustType(fd.getFieldType()));
+901:         if (textField && nativeMetadata(od) != null) {
+902:           line(out, "Value operand = generated_detail::encode(memory_resource(), value);");
+903:           if (fd.getBooleanAttribute("optional")) {
+904:             line(out, "if (auto normalized = operand.try_text()) { detail::trim(*normalized); "
+905:                 + field + "_.emplace(*normalized, memory_resource()); } else { " + field + "_.reset(); }");
+906:           } else {
+907:             line(out, "auto normalized = *operand.try_text(); detail::trim(normalized); " + field + "_.assign(normalized);");
+908:           }
+909:           line(out, "set_generated_field(" + fieldConstant(fd) + ", std::move(operand));");
+910:         } else if (textField) {
+911:           line(out, "detail::EntityRuntimeAccess::update_text(root, entity_key(), "
+912:               + quote(canonical(fd)) + ", " + field + "_, value);");
+913:         } else {
+914:           if (CppBusinessIdMetadata.isBusinessId(fd)) {
+915:             line(out, field + "_.assign(value.asStr());");
+916:           } else {
+917:             line(out, field + "_ = detail::clone_in(memory_resource(), value);");
+918:           }
+919:           if (nativeMetadata(od) != null) {
+920:             line(out, "set_generated_field(" + fieldConstant(fd)
+921:                 + ", generated_detail::encode(memory_resource(), " + field + "_));");
+922:           } else {
+923:             line(out, "root.set(entity_key(), " + quote(canonical(fd))
+924:                 + ", generated_detail::encode(memory_resource(), " + field + "_));");
+925:           }
+926:         }
+927:         if (nativeMetadata(od) == null) {
+928:           line(out, "load_state.mark_loaded(" + quote(canonical(fd))
+929:               + ", &detail::ContextArena::from_memory(memory_resource()).loaded_snapshots()).value();");
+930:         }
+931:         line(out, "return *this; }");
+932:         if (fd.isContextRoot() || fd.isConstantObjectField()) {
+933:           line(out, "public:");
+934:         }
+935:         if (fd.isVersion()) {
+936:           line(out, "std::int64_t version_value() const { return " + field + "_; }");

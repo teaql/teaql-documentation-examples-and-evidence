@@ -1,0 +1,293 @@
+{
+  "platform_data": {
+    "schema": [
+      {
+        "cid": 0,
+        "name": "id",
+        "type": "INTEGER",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "name",
+        "type": "VARCHAR(100)",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "base_url",
+        "type": "VARCHAR(100)",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "create_time",
+        "type": "TIMESTAMP",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "update_time",
+        "type": "TIMESTAMP",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "version",
+        "type": "INTEGER",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      }
+    ],
+    "rows": [
+      {
+        "id": 1,
+        "name": "Campus Learning Platform",
+        "base_url": "https://campus.example.com",
+        "create_time": 1796362058078,
+        "update_time": 1796362058078,
+        "version": 1
+      }
+    ]
+  },
+  "school_data": {
+    "schema": [
+      {
+        "cid": 0,
+        "name": "id",
+        "type": "INTEGER",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "name",
+        "type": "VARCHAR(100)",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "address",
+        "type": "VARCHAR(100)",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "established_date",
+        "type": "DATE",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "student_capacity",
+        "type": "INTEGER",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "active",
+        "type": "BOOLEAN",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "create_time",
+        "type": "TIMESTAMP",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "update_time",
+        "type": "TIMESTAMP",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "contract",
+        "type": "VARCHAR(100)",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "cover",
+        "type": "VARCHAR(100)",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "version",
+        "type": "INTEGER",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "platform",
+        "type": "INTEGER",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 12,
+        "name": "school_type",
+        "type": "INTEGER",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      }
+    ],
+    "rows": [
+      {
+        "id": 1,
+        "name": "Storage binding fixture",
+        "address": "12 River Road, Springfield",
+        "established_date": "1995-09-01",
+        "student_capacity": 800,
+        "active": 1,
+        "create_time": 1796362058120,
+        "update_time": 1796362058120,
+        "contract": "school/1/contract-v1.pdf",
+        "cover": "school/1/cover-v1.png",
+        "version": 1,
+        "platform": 1,
+        "school_type": 1001
+      }
+    ]
+  },
+  "school_type_data": {
+    "schema": [
+      {
+        "cid": 0,
+        "name": "id",
+        "type": "INTEGER",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "name",
+        "type": "VARCHAR(100)",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "code",
+        "type": "VARCHAR(100)",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "display_order",
+        "type": "DECIMAL_TEXT(19,7)",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "version",
+        "type": "INTEGER",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "platform",
+        "type": "INTEGER",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      }
+    ],
+    "rows": [
+      {
+        "id": 1001,
+        "name": "Primary",
+        "code": "PRIMARY",
+        "display_order": "1",
+        "version": 1,
+        "platform": 1
+      },
+      {
+        "id": 1002,
+        "name": "Secondary",
+        "code": "SECONDARY",
+        "display_order": "2",
+        "version": 1,
+        "platform": 1
+      }
+    ]
+  },
+  "teaql_id_space": {
+    "schema": [
+      {
+        "cid": 0,
+        "name": "type_name",
+        "type": "VARCHAR(100)",
+        "notnull": 0,
+        "dflt_value": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "current_level",
+        "type": "BIGINT",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      }
+    ],
+    "rows": [
+      {
+        "type_name": "platform",
+        "current_level": 1
+      },
+      {
+        "type_name": "school",
+        "current_level": 1
+      },
+      {
+        "type_name": "school_type",
+        "current_level": 1002
+      }
+    ]
+  }
+}
