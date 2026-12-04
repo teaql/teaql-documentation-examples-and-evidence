@@ -1,0 +1,67 @@
+{
+  "status": "OBSERVED",
+  "providers": [
+    {
+      "name": "postgres-cpp-app-console",
+      "args": [
+        "cargo",
+        "teaql",
+        "--input",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/postgres/models",
+        "--endpoint-prefix",
+        "https://api.teaql.io/latest/",
+        "cpp-app-console",
+        "--output",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/postgres/workspace"
+      ],
+      "exitCode": 1
+    },
+    {
+      "name": "mysql-cpp-app-console",
+      "args": [
+        "cargo",
+        "teaql",
+        "--input",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/mysql/models",
+        "--endpoint-prefix",
+        "https://api.teaql.io/latest/",
+        "cpp-app-console",
+        "--output",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/mysql/workspace"
+      ],
+      "exitCode": 1
+    },
+    {
+      "name": "mem-cpp-app-console",
+      "args": [
+        "cargo",
+        "teaql",
+        "--input",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/mem/models",
+        "--endpoint-prefix",
+        "https://api.teaql.io/latest/",
+        "cpp-app-console",
+        "--output",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/mem/workspace"
+      ],
+      "exitCode": 1
+    },
+    {
+      "name": "unset-cpp-app-console",
+      "args": [
+        "cargo",
+        "teaql",
+        "--input",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/unset/models",
+        "--endpoint-prefix",
+        "https://api.teaql.io/latest/",
+        "cpp-app-console",
+        "--output",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/unset/workspace"
+      ],
+      "exitCode": 1
+    }
+  ],
+  "publicGeneratorBuild": "20261203.115143",
+  "qualification": "Named unsupported providers require target-specific nonzero rejection; unset result is recorded independently, not promoted to native verification"
+}

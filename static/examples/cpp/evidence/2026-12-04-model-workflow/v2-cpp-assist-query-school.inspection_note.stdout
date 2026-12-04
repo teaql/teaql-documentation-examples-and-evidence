@@ -1,0 +1,32 @@
+model input: /home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/models
+using https://api.teaql.io/latest/cpp-assist-query/school.inspection_note
+# Field Assist: school.inspection_note
+
+Use the exact generated names below. SDK setters are not a client-writable allow-list. Do not accept internal IDs, versions, Context-root assignments or readonly/generated server fields from untrusted input. Choose writable business fields explicitly. Load complete scalar state before modifying a persisted entity. E reads preserve NULL and NotLoaded without SQL.
+
+- Model: `inspectionNote()` / `updateInspectionNote(const std::optional<String>&)`; changed `changedInspectionNote()`; evaluation `evalInspectionNote()`; expression `getInspectionNote()`.
+- Scalar predicates: `withInspectionNoteIs`, `withInspectionNoteIsNot`, `withInspectionNoteGreaterThan`, `withInspectionNoteGreaterThanOrEqualTo`, `withInspectionNoteLessThan`, `withInspectionNoteLessThanOrEqualTo`. Arguments: `std::string_view`.
+- Range/set/null predicates: `withInspectionNoteBetween(lower, upper)`, `withInspectionNoteIn(std::span<const String>)`, `withInspectionNoteNotIn(std::span<const String>)`, `withInspectionNoteIsNull()`, `withInspectionNoteIsNotNull()`.
+- Projection/order/group: `selectInspectionNote()`, `orderByInspectionNoteAsc()`, `orderByInspectionNoteDesc()`, `groupByInspectionNote()`.
+- Group/count: `groupByInspectionNote()`, `groupByInspectionNoteAs(alias)`, `groupByInspectionNoteWithFunction(alias, function)`, `countInspectionNote()` and `countInspectionNoteAs(alias)`.
+- Scalar aggregate: `sumInspectionNote()` uses alias `"sum_inspection_note"`; `sumInspectionNoteAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `avgInspectionNote()` uses alias `"avg_inspection_note"`; `avgInspectionNoteAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `minInspectionNote()` uses alias `"min_inspection_note"`; `minInspectionNoteAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `maxInspectionNote()` uses alias `"max_inspection_note"`; `maxInspectionNoteAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Text predicates: `withInspectionNoteContaining(text)`, `withInspectionNoteStartingWith(text)`, `withInspectionNoteEndingWith(text)`.
+
+Null alias: `withInspectionNoteIsKnown()` selects SQL non-NULL, not E load availability.
+
+Null alias: `withInspectionNoteIsUnknown()` selects SQL NULL, not E load availability.
+
+A candidate predicate occupying a Null/Known name retains its literal candidate meaning; use the exact candidate entries above.
+
+Text predicate: `withInspectionNoteNotContaining(value)`.
+
+Text predicate: `withInspectionNoteNotStartingWith(value)`.
+
+Text predicate: `withInspectionNoteNotEndingWith(value)`.
+
+Text predicate: `withInspectionNoteSoundingLike(value)`.
+
+[Model/action index](../../../ASSIST.md)

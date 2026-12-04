@@ -1,0 +1,66 @@
+[
+  {
+    "name": "baseline-evaluate-stamp",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/models"
+    ],
+    "exitCode": 0,
+    "modelSha256": "1e4f73479df0e52d97388188ecf048ef9b120fb269e369ca2bffae8a23ceda77"
+  },
+  {
+    "name": "baseline-evaluate",
+    "args": [
+      "cargo",
+      "teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "evaluate"
+    ],
+    "exitCode": 0,
+    "modelSha256": "1e4f73479df0e52d97388188ecf048ef9b120fb269e369ca2bffae8a23ceda77"
+  },
+  {
+    "name": "baseline-generate-stamp",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/models"
+    ],
+    "exitCode": 0,
+    "modelSha256": "1e4f73479df0e52d97388188ecf048ef9b120fb269e369ca2bffae8a23ceda77"
+  },
+  {
+    "name": "baseline-generate",
+    "args": [
+      "cargo",
+      "teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-app-console",
+      "--output",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace"
+    ],
+    "exitCode": 0,
+    "modelSha256": "1e4f73479df0e52d97388188ecf048ef9b120fb269e369ca2bffae8a23ceda77"
+  },
+  {
+    "name": "baseline-markers",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/tools/context_markers.py",
+      "--check"
+    ],
+    "exitCode": 0,
+    "modelSha256": "1e4f73479df0e52d97388188ecf048ef9b120fb269e369ca2bffae8a23ceda77"
+  }
+]

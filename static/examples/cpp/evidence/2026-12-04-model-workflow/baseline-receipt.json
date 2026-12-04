@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "commands": [
+    {
+      "name": "baseline-conan",
+      "args": [
+        "conan",
+        "install",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace",
+        "-r",
+        "teaql",
+        "--build=never",
+        "-pr:h",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/profiles/linux-x86_64-clang23-debug",
+        "-pr:b",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/profiles/linux-x86_64-clang23-debug",
+        "-of",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/build/conan",
+        "--format=json"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "62666d5566489a8db0d1a453522353027779b603438f6f20f5f4087c37fda4d1",
+      "stderrSha256": "60f764bdce2345d41439099c8c0016460d66a959095268eb6fe6982ea1d8c082"
+    },
+    {
+      "name": "baseline-configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace",
+        "-B",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/build",
+        "-G",
+        "Ninja",
+        "-DCMAKE_TOOLCHAIN_FILE=conan/conan_toolchain.cmake",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DTEAQL_RUNTIME_MODE=release",
+        "-DTEAQL_RUNTIME_SOURCE="
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "76bc9f4cac3e5c82f9375b13eb640cf81fe750b4103ced17672399273cf4a9bd",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/build",
+        "--parallel",
+        "2"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "22524ed628a7638662a9d06ea95430ac2b8cd6597884a07ecc24783c4671d3e9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline-ctest",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/build",
+        "--output-on-failure",
+        "--no-tests=error"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "c8026d32ad5651b80cfce221d5810a3c4c630eaf05875e6373e94625bac2c685",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline-seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/build/cpp_app_console/teaql_school_fixture",
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/school.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "b87ca9757de8c835b4ddbbff6a3cd3172ceaef37893d68799db688b10f3210b6",
+      "stderrSha256": "ee43f5f6f3d9edfb1a5c3dd4dd90f344742240cee7e2bc8366142fe40f2461c6"
+    },
+    {
+      "name": "baseline-sql-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/school.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "ebbf839a61725d0f5c30c8f4753138542d9b06a1177ff3d37676f2095d7f9825",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline-sql-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/school.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "ebbf839a61725d0f5c30c8f4753138542d9b06a1177ff3d37676f2095d7f9825",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "binarySha256": "9af5cbff9556e1a67b5c6c2ff05a940d6a645343d19ce32cb7d27a4966648993",
+  "databaseSha256": "1757518f57f0cc6e8f355941fcb21a760379447da2cd6bded602933c9cbf6020",
+  "runtimeSelection": {
+    "mode": "release",
+    "package_directory": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/cmake/teaql_cpp",
+    "runtime_version": "0.2.0"
+  },
+  "appFiles": {
+    "cpp_app_console/AGENTS.md": "fc011020b9eeb39b6a4f20a365a56f28f6d90c5276ee6e7e6829b111fda7c116",
+    "cpp_app_console/CMakeLists.txt": "ce20faba2b8fdbd6f47ec9a61c9f72b4605ac5112a908efb1878ca1892564820",
+    "cpp_app_console/src/business.hpp": "8842fd192d8cc72693a515bbca3da729f40a815278af4bed1a5f1dcb7033fcdb",
+    "cpp_app_console/src/main.cpp": "25c41a66342bd81a11f43d3c444d005fdbb74e838c0546c62c5586f62dd79c3c",
+    "cpp_app_console/src/school_fixture.cpp": "421eb69896f0e09403c43f6bee7e65fbc0621bd09e790b8e3130a7880269e16b",
+    "cpp_app_console/tests/smoke.cpp": "4920cdf2901d09b8af85687b3b54c6b7e2b5e8009fdeac18e54e779511ee53cc"
+  },
+  "sdk": {
+    "status": "PASS",
+    "files": {
+      ".agent-no-read.md": "4cd975b66a1a446e627e0ed8c753f8cd9f248b7a48790e304f0336af05710ff3",
+      "CMakeLists.txt": "d7cd9403e80a5077f70b47878469047fab261b23ab1d319108a429bdecd0ce54",
+      "MODEL_CONFIGURATION.json": "6452acde21c09f881a8feeb9abdc915b463d600350c4c30fc043a21849e2b2d4",
+      "generated_sources.json": "3b35f99d2f63491ac93f19e4c8e7f5f50c30464bb6b3d024bef0f503776829eb",
+      "include/school_management_service/checkers.hpp": "de029b5c366dd011dd157fb044892f1788e0ec4da12c73264b1fe998db222d7f",
+      "include/school_management_service/expressions.hpp": "8c52b3f32c2e93eea8f8a2ecf21034ca72ece0a6a7435e96ef363065203ae632",
+      "include/school_management_service/models.hpp": "888e651c0feed03ae30456975f1a9637d2e198beff8f9d050fdcf1babbca9052",
+      "include/school_management_service/queries.hpp": "09ce3c55f5ca1edb3944af598528d7df967dea62e855bcb481d5e842626d2f91",
+      "include/school_management_service/runtime.hpp": "5937c0b3d84ec04ea2f1c49a173ff73e8ea10d3c47a3aa28866aad4c85a1895e",
+      "include/school_management_service/sample_data.hpp": "f0ad3920ac84c1044fad934babc54857a8a6340301d759be849b0e6a7a445b45",
+      "include/school_management_service/support.hpp": "1103eb3a3d09ded8720530338530a886424a4fd9cc1871d08efc1b6e7c13f0f4",
+      "include/school_management_service.hpp": "c3c1b9276d503edef10b69d0d20817a409152bbda1dcd013b10f0e2528e1a2dc",
+      "teaql-i18n.json": "785b10a761a7e3d13b88878bc8702546b19f9bc637d28e76fa780fc79f97ca3d"
+    }
+  }
+}

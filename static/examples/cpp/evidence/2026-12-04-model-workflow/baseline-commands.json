@@ -1,0 +1,112 @@
+[
+  {
+    "name": "baseline-conan",
+    "args": [
+      "conan",
+      "install",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace",
+      "-r",
+      "teaql",
+      "--build=never",
+      "-pr:h",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/profiles/linux-x86_64-clang23-debug",
+      "-pr:b",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/profiles/linux-x86_64-clang23-debug",
+      "-of",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/build/conan",
+      "--format=json"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "62666d5566489a8db0d1a453522353027779b603438f6f20f5f4087c37fda4d1",
+    "stderrSha256": "60f764bdce2345d41439099c8c0016460d66a959095268eb6fe6982ea1d8c082"
+  },
+  {
+    "name": "baseline-configure",
+    "args": [
+      "cmake",
+      "-S",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace",
+      "-B",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_TOOLCHAIN_FILE=conan/conan_toolchain.cmake",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DTEAQL_RUNTIME_MODE=release",
+      "-DTEAQL_RUNTIME_SOURCE="
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "76bc9f4cac3e5c82f9375b13eb640cf81fe750b4103ced17672399273cf4a9bd",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "baseline-build",
+    "args": [
+      "cmake",
+      "--build",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/build",
+      "--parallel",
+      "2"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "22524ed628a7638662a9d06ea95430ac2b8cd6597884a07ecc24783c4671d3e9",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "baseline-ctest",
+    "args": [
+      "ctest",
+      "--test-dir",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/build",
+      "--output-on-failure",
+      "--no-tests=error"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "c8026d32ad5651b80cfce221d5810a3c4c630eaf05875e6373e94625bac2c685",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "baseline-seed",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/build/cpp_app_console/teaql_school_fixture",
+      "seed",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/school.sqlite"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "b87ca9757de8c835b4ddbbff6a3cd3172ceaef37893d68799db688b10f3210b6",
+    "stderrSha256": "ee43f5f6f3d9edfb1a5c3dd4dd90f344742240cee7e2bc8366142fe40f2461c6"
+  },
+  {
+    "name": "baseline-sql-False",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+      "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+      "--model",
+      "school",
+      "--database",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/school.sqlite",
+      "--fixtures",
+      "/home/philip/workspace/align-teaql-cpp/static/examples"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "ebbf839a61725d0f5c30c8f4753138542d9b06a1177ff3d37676f2095d7f9825",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "baseline-sql-True",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+      "-O",
+      "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+      "--model",
+      "school",
+      "--database",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/school.sqlite",
+      "--fixtures",
+      "/home/philip/workspace/align-teaql-cpp/static/examples"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "ebbf839a61725d0f5c30c8f4753138542d9b06a1177ff3d37676f2095d7f9825",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

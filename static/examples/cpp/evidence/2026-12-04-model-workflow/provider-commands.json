@@ -1,0 +1,202 @@
+[
+  {
+    "name": "postgres-evaluate-stamp",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/postgres/models"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "postgres-evaluate",
+    "args": [
+      "cargo",
+      "teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/postgres/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "evaluate"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "postgres-cpp-app-console-stamp",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/postgres/models"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "postgres-cpp-app-console",
+    "args": [
+      "cargo",
+      "teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/postgres/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-app-console",
+      "--output",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/postgres/workspace"
+    ],
+    "exitCode": 1
+  },
+  {
+    "name": "mysql-evaluate-stamp",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/mysql/models"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "mysql-evaluate",
+    "args": [
+      "cargo",
+      "teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/mysql/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "evaluate"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "mysql-cpp-app-console-stamp",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/mysql/models"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "mysql-cpp-app-console",
+    "args": [
+      "cargo",
+      "teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/mysql/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-app-console",
+      "--output",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/mysql/workspace"
+    ],
+    "exitCode": 1
+  },
+  {
+    "name": "mem-evaluate-stamp",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/mem/models"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "mem-evaluate",
+    "args": [
+      "cargo",
+      "teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/mem/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "evaluate"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "mem-cpp-app-console-stamp",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/mem/models"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "mem-cpp-app-console",
+    "args": [
+      "cargo",
+      "teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/mem/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-app-console",
+      "--output",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/mem/workspace"
+    ],
+    "exitCode": 1
+  },
+  {
+    "name": "unset-evaluate-stamp",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/unset/models"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "unset-evaluate",
+    "args": [
+      "cargo",
+      "teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/unset/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "evaluate"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "unset-cpp-app-console-stamp",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/unset/models"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "unset-cpp-app-console",
+    "args": [
+      "cargo",
+      "teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/unset/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-app-console",
+      "--output",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/providers/unset/workspace"
+    ],
+    "exitCode": 1
+  }
+]

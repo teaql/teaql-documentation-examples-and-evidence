@@ -1,0 +1,390 @@
+{
+  "status": "PASS",
+  "phases": [
+    {
+      "phase": "prepare",
+      "status": "PASS",
+      "beforeSha256": "1757518f57f0cc6e8f355941fcb21a760379447da2cd6bded602933c9cbf6020",
+      "afterSha256": "4ed8cc68267c337be149db805664eaf54d031cc3f08a714bb0b569097cc0a6d5"
+    },
+    {
+      "phase": "save",
+      "status": "PASS",
+      "beforeSha256": "4ed8cc68267c337be149db805664eaf54d031cc3f08a714bb0b569097cc0a6d5",
+      "afterSha256": "43a31b92622c9e699b88de5304562db101728efae3bd37e4e432f5b7fa247dc3"
+    },
+    {
+      "phase": "read",
+      "status": "PASS",
+      "beforeSha256": "43a31b92622c9e699b88de5304562db101728efae3bd37e4e432f5b7fa247dc3",
+      "afterSha256": "43a31b92622c9e699b88de5304562db101728efae3bd37e4e432f5b7fa247dc3"
+    }
+  ],
+  "commands": [
+    {
+      "name": "prepare",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/build/cpp_app_console/teaql_inspection_note",
+        "prepare",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/school-fresh.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "a79c764c5e291a82037671372fcabe1d3375cb34fa11cd4d508f8bd0e71f7a9f",
+      "stderrSha256": "6509a41ceee28dff764f65b3cd47533d5a1751ba554d33b061614de6f2e58285"
+    },
+    {
+      "name": "prepare-sql-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "prepare",
+        ".alignment/cache/model-workflow/consumer/school-fresh.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "e4d5cfdca4142b153723164c3d373b0eddf1e3a828454853c7826296f3d8e5cb",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "prepare-sql-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "prepare",
+        ".alignment/cache/model-workflow/consumer/school-fresh.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "e4d5cfdca4142b153723164c3d373b0eddf1e3a828454853c7826296f3d8e5cb",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "save",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/build/cpp_app_console/teaql_inspection_note",
+        "save",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/school-fresh.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "4513a5355a54b92f7f14ac28d148239996011a073a627fd2e63bd63af8322c5b",
+      "stderrSha256": "aaa0938b11bd10b2827fe56caf5721b23e3081c9d53b834fa790c805af0aa85d"
+    },
+    {
+      "name": "save-sql-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "save",
+        ".alignment/cache/model-workflow/consumer/school-fresh.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "9561e06c8742dc7306b1d493988a4a0ace4bdf62f645200e8239076970336317",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "save-sql-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "save",
+        ".alignment/cache/model-workflow/consumer/school-fresh.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "9561e06c8742dc7306b1d493988a4a0ace4bdf62f645200e8239076970336317",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "read",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/workspace/build/cpp_app_console/teaql_inspection_note",
+        "read",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/model-workflow/consumer/school-fresh.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "052171abdc0c021501453c4e793f57c49cd3702c139d5fc3e2a8d7f4180b129f",
+      "stderrSha256": "afb16d35903f4b758924fb61e6d9eca3b861ab46c68340804d863237e3f89cdd"
+    },
+    {
+      "name": "read-sql-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        ".alignment/cache/model-workflow/consumer/school-fresh.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "5121b2c64d2dd4b8c7f074c9ced4be722b02c4c9cb5bff3e9855e2288343351f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "read-sql-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        ".alignment/cache/model-workflow/consumer/school-fresh.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "5121b2c64d2dd4b8c7f074c9ced4be722b02c4c9cb5bff3e9855e2288343351f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "controls/note-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/note.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/note-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/note.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/version-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/version.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/version-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/version.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/old-address-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/old-address.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/old-address-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/old-address.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/other-school-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/other-school.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/other-school-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/other-school.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/root-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/root.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/root-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/root.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/constant-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/constant.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/constant-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/constant.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/floor-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/floor.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/floor-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/floor.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/missing-row-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/missing-row.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/missing-row-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/missing-row.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/old-created-time-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/old-created-time.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    },
+    {
+      "name": "controls/old-created-time-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-tools/bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py",
+        "read",
+        "artifacts/cpp-alignment/model-workflow/public-fresh-qualified/controls/old-created-time.sqlite",
+        "artifacts/cpp-alignment/model-workflow/baseline-all-columns.json"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2da4ebf359aaabb33c0bd61f1d6b9d31835522d9ccd4f2bc37888c9f98587bb7"
+    }
+  ],
+  "negativeSqlControls": 18,
+  "binarySha256": "b7ed7cb5e62bcf2476f9c91be8dd0e37e0193ae8d29c609d92e7630a184db697",
+  "baselineSha256": "f7735df23ede80007b21acf7bc81a23d402795d08e1721d5504a1bd2c25915ca",
+  "sourceSha256": "c0c69f6fc05f11619f11d543b31e08df0e895a8fc6c5dd2034d5d16d464acb68",
+  "checkerSha256": "6e6f3f32c13fc5aec2343456ded00a1c226e665ee6f4f0742376980adfd4c324",
+  "verifierSha256": "e7f66ad9e04c6751e99d1694dbfcb3f8efda7dcc0da37c7c804eacf30fdc60c8",
+  "pythonVersion": "3.10.12",
+  "oracleSqliteVersion": "3.37.2"
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py", line 87, in <module>
+    print(json.dumps(inspect(Path(sys.argv[2]), sys.argv[1], Path(sys.argv[3])), sort_keys=True))
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py", line 82, in inspect
+    require(len(field) == 1 and field[0]['type'] == 'TEXT' and field[0]['notnull'] == 0 and field[0]['dflt_value'] is None and field[0]['pk'] == 0, 'Actual nullable TEXT column without fabricated default')
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/model-workflow/check_database.py", line 17, in require
+    raise ValueError(message)
+ValueError: Actual nullable TEXT column without fabricated default
