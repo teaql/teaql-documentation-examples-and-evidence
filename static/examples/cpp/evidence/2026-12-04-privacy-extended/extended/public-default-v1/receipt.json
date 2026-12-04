@@ -1,0 +1,47 @@
+{
+  "status": "FAIL",
+  "nativeExitCode": 1,
+  "binarySha256": "8f0c649644f49a3935365a6c807eba5b14f81904114e8e00f252b6294c2861e6",
+  "sourceSha256": "076d4df252ce2000d01e112b715d6a7145d570d2b49e5bd106ba051e8375a20c",
+  "environment": {
+    "TEAQL_LOG_FORMAT": "json",
+    "TEAQL_LOG_ENDPOINT": "stdout",
+    "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "unset"
+  },
+  "commands": [
+    {
+      "label": "ctest",
+      "args": [
+        "cmake",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "4d92ce18ddf9889d463ac875608423312823ad89e7fd5178b02a21ea26a2bd3d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "starter-ctest",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-extended/workspace/build",
+        "--output-on-failure",
+        "--no-tests=error"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "a550dec1c6e8ddc9c95b89953a44d0f54218450f6a74ed7ad6673e769a7f2fd3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-extended/workspace/build/cpp_app_console/teaql_console",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-extended/public-default-v1/database.sqlite"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "229ae323f7b1b8e5905f3619494c8a83879f10e9342b41a62f4739496d3aa364",
+      "stderrSha256": "b20923cb4915e76edccd34056ecb3350dc628cae594b7a1179c837d1d40654af"
+    }
+  ],
+  "qualification": "Initial privacy probe only; full independent SQL/matrix still pending"
+}

@@ -1,0 +1,133 @@
+PASS usage: privacy_extended seed|secret|clear|read-seed|read-secret|read-clear|helpers masked|plain DATABASE
+PASS known expected privacy policy
+2026-12-04T04:39:03.138Z [TeaQL][teaql][INFO] runtime.start runtime=cpp
+  TeaQL runtime started
+PASS known business phase
+2026-12-04T04:39:03.144Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="Load the complete current synthetic School"
+  elapsed_us=475
+  omission_reason=null
+  outcome="success"
+  purpose="Keep authoritative state and original optimistic version"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT id, version, name, address, established_date, student_capacity, active, create_time, update_time, contact_hint, audit_payload, platform AS platform_id, school_type AS school_type_id FROM school_data WHERE ((version > 0) AND (id = 1)) LIMIT 1
+  trace_chain=[{"detail":"Keep authoritative state and original optimistic version","kind":"Purpose","name":"School"},{"detail":"Load the complete current synthetic School","kind":"Comment","name":"School"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-04T04:39:03.145Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="QUERY"
+  outcome="success"
+PASS retained School is present
+PASS exact persisted identity and optimistic version
+PASS business address remains intact
+PASS loaded contact text remains intact
+PASS typed JSON preserves complete business payload
+2026-12-04T04:39:03.150Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason="Change synthetic nullable and credential-bearing fields"
+  category="SQL"
+  comment="Change synthetic nullable and credential-bearing fields"
+  elapsed_us=170
+  omission_reason=null
+  outcome="success"
+  purpose="runtime: load state for an audited graph mutation"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT id, name, address, established_date, student_capacity, active, create_time, update_time, contact_hint, audit_payload, version, platform AS platform_id, school_type AS school_type_id FROM school_data WHERE (id = 1) LIMIT 10000
+  trace_chain=[{"detail":"runtime: load state for an audited graph mutation","kind":"Purpose","name":"School"},{"detail":"Change synthetic nullable and credential-bearing fields","kind":"Comment","name":"School"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-04T04:39:03.152Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=1
+  audit_reason="Change synthetic nullable and credential-bearing fields"
+  category="SQL"
+  comment="Change synthetic nullable and credential-bearing fields"
+  elapsed_us=161
+  omission_reason=null
+  outcome="success"
+  purpose=null
+  result_count=null
+  sql:
+    -- TeaQL SAFE; MASKED; NOT REPLAYABLE
+    UPDATE school_data SET update_time = 1796359143146, contact_hint = NULL /* masked */, audit_payload = NULL /* masked */, version = 3 WHERE id = 1 AND version = 2
+  trace_chain=[]
+  trace_path=[{"detail":"mutation","kind":"Operation","name":"School"},{"detail":"","kind":"Entity","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"update"}]
+2026-12-04T04:39:03.153Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason="Change synthetic nullable and credential-bearing fields"
+  category="SQL"
+  comment="Change synthetic nullable and credential-bearing fields"
+  elapsed_us=142
+  omission_reason=null
+  outcome="success"
+  purpose="verify the persisted mutation result"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT id, name, address, established_date, student_capacity, active, create_time, update_time, contact_hint, audit_payload, version, platform AS platform_id, school_type AS school_type_id FROM school_data WHERE (id = 1)
+  trace_chain=[]
+  trace_path=[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-04T04:39:03.155Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason="Change synthetic nullable and credential-bearing fields"
+  category="SQL"
+  comment="Change synthetic nullable and credential-bearing fields"
+  elapsed_us=75
+  omission_reason=null
+  outcome="success"
+  purpose="runtime: load state for an audited graph mutation"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT id, name, address, established_date, student_capacity, active, create_time, update_time, contact_hint, audit_payload, version, platform AS platform_id, school_type AS school_type_id FROM school_data WHERE (id = 1) LIMIT 10000
+  trace_chain=[{"detail":"runtime: load state for an audited graph mutation","kind":"Purpose","name":"School"},{"detail":"Change synthetic nullable and credential-bearing fields","kind":"Comment","name":"School"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+AUDIT_FIELD {"name":"audit_payload","masked":true,"truncated":false,"value":"[REDACTED]","rawLength":4,"outputLength":10}
+AUDIT_FIELD {"name":"contact_hint","masked":false,"truncated":false,"value":"Null","rawLength":4,"outputLength":4}
+AUDIT_FIELD {"name":"id","masked":false,"truncated":false,"value":"1","rawLength":1,"outputLength":1}
+AUDIT_FIELD {"name":"update_time","masked":false,"truncated":true,"value":"...)","rawLength":35,"outputLength":4}
+AUDIT_FIELD {"name":"version","masked":false,"truncated":false,"value":"3","rawLength":1,"outputLength":1}
+2026-12-04T04:39:03.160Z [TeaQL][teaql][INFO] audit.event runtime=cpp
+  TeaQL audit event
+  category="AUDIT"
+  entity="School"
+  entity_id=1
+  fields=[{"field":"audit_payload","masked":true,"truncated":false,"value":"[REDACTED]"},{"field":"contact_hint","masked":true,"truncated":false,"value":"****"},{"field":"id","masked":false,"truncated":false,"value":"1"},{"field":"update_time","masked":false,"truncated":true,"value":"...)"},{"field":"version","masked":false,"truncated":false,"value":"3"}]
+  outcome="success"
+  trace_chain=[{"detail":"Change synthetic nullable and credential-bearing fields","kind":"AuditReason","name":"School"}]
+2026-12-04T04:39:03.160Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="AUDIT"
+  error_code=null
+  outcome="success"
+  trace_id=null
+2026-12-04T04:39:03.161Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="MUTATION"
+  outcome="success"
+PASS exact persisted identity and optimistic version
+PASS business address remains intact
+PASS contact SQL NULL is loaded NULL
+PASS cleared structured field is loaded NULL
+PASS actual Save delivers custom safe event
+PASS actual changed field reaches custom safe sink
+PASS nullable safe presentation state
+PASS SQL NULL display at exact maximum is not truncated
+PASS actual changed field reaches custom safe sink
+PASS typed credential redaction overrides model maximum even for old value
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PRIVACY_EXTENDED_OK clear

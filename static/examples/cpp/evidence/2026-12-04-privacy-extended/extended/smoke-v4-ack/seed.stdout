@@ -1,0 +1,44 @@
+PASS usage: privacy_extended seed|secret|clear|read-seed|read-secret|read-clear|helpers masked|plain DATABASE
+PASS known expected privacy policy
+PASS known business phase
+PASS fresh business database
+PASS synthetic JSON parses
+AUDIT_FIELD {"name":"active","masked":false,"truncated":false,"value":"Bool(true)","rawLength":10,"outputLength":10}
+AUDIT_FIELD {"name":"address","masked":false,"truncated":false,"value":"SYNTHETIC-ADDRESS-EXTENDED-2026","rawLength":31,"outputLength":31}
+AUDIT_FIELD {"name":"audit_payload","masked":false,"truncated":false,"value":"Json(Object {\"items\": Array [Number(1), Null, Bool(true)], \"memo\": String(\"SYNTHETIC-PAYLOAD-EXTENDED-2026\")})","rawLength":110,"outputLength":110}
+AUDIT_FIELD {"name":"contact_hint","masked":false,"truncated":false,"value":"Null","rawLength":4,"outputLength":4}
+AUDIT_FIELD {"name":"create_time","masked":false,"truncated":false,"value":"Timestamp(Timestamp(1796357709492))","rawLength":35,"outputLength":35}
+AUDIT_FIELD {"name":"established_date","masked":false,"truncated":false,"value":"Date(1995-09-01)","rawLength":16,"outputLength":16}
+AUDIT_FIELD {"name":"id","masked":false,"truncated":false,"value":"1","rawLength":1,"outputLength":1}
+AUDIT_FIELD {"name":"name","masked":false,"truncated":false,"value":"Extended privacy fixture","rawLength":24,"outputLength":24}
+AUDIT_FIELD {"name":"platform","masked":false,"truncated":false,"value":"1","rawLength":1,"outputLength":1}
+AUDIT_FIELD {"name":"school_type","masked":false,"truncated":false,"value":"1001","rawLength":4,"outputLength":4}
+AUDIT_FIELD {"name":"student_capacity","masked":false,"truncated":false,"value":"800","rawLength":3,"outputLength":3}
+AUDIT_FIELD {"name":"update_time","masked":false,"truncated":false,"value":"Timestamp(Timestamp(1796357709492))","rawLength":35,"outputLength":35}
+AUDIT_FIELD {"name":"version","masked":false,"truncated":false,"value":"1","rawLength":1,"outputLength":1}
+PASS exact persisted identity and optimistic version
+PASS business address remains intact
+PASS contact SQL NULL is loaded NULL
+PASS typed JSON preserves complete business payload
+PASS actual Save delivers custom safe event
+PASS actual changed field reaches custom safe sink
+PASS declared address mask follows explicit plaintext acknowledgement
+PASS actual changed field reaches custom safe sink
+PASS nullable field has explicit safe presentation state
+PASS SQL NULL safe display differs from expression NULL state
+PASS actual changed field reaches custom safe sink
+PASS structured noncredential payload follows declared mask
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PRIVACY_EXTENDED_OK seed

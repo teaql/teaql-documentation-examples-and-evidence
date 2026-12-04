@@ -1,0 +1,52 @@
+PASS usage: privacy_extended seed|secret|clear|read-seed|read-secret|read-clear|helpers masked|plain DATABASE
+PASS known expected privacy policy
+2026-12-04T04:39:02.857Z [TeaQL][teaql][INFO] runtime.start runtime=cpp
+  TeaQL runtime started
+PASS known business phase
+2026-12-04T04:39:02.863Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="Load the complete current synthetic School"
+  elapsed_us=394
+  omission_reason=null
+  outcome="success"
+  purpose="Keep authoritative state and original optimistic version"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT id, version, name, address, established_date, student_capacity, active, create_time, update_time, contact_hint, audit_payload, platform AS platform_id, school_type AS school_type_id FROM school_data WHERE ((version > 0) AND (id = 1)) LIMIT 1
+  trace_chain=[{"detail":"Keep authoritative state and original optimistic version","kind":"Purpose","name":"School"},{"detail":"Load the complete current synthetic School","kind":"Comment","name":"School"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-04T04:39:02.864Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="QUERY"
+  outcome="success"
+PASS retained School is present
+PASS exact persisted identity and optimistic version
+PASS business address remains intact
+PASS contact SQL NULL is loaded NULL
+PASS typed JSON preserves complete business payload
+2026-12-04T04:39:02.865Z [TeaQL][teaql][INFO] sql.success runtime=cpp
+  TeaQL SQL execution
+  affected_rows=null
+  audit_reason=null
+  category="SQL"
+  comment="Read only the existing identity"
+  elapsed_us=90
+  omission_reason=null
+  outcome="success"
+  purpose="Preserve NotLoaded separately from NULL"
+  result_count=1
+  sql:
+    -- TeaQL SAFE
+    SELECT id, version FROM school_data WHERE ((version > 0) AND (id = 1)) LIMIT 1
+  trace_chain=[{"detail":"Preserve NotLoaded separately from NULL","kind":"Purpose","name":"School"},{"detail":"Read only the existing identity","kind":"Comment","name":"School"}]
+  trace_path=[{"detail":"query","kind":"Operation","name":"School"},{"detail":"","kind":"Request","name":"School"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]
+2026-12-04T04:39:02.865Z [TeaQL][teaql][INFO] operation.success runtime=cpp
+  TeaQL operation success
+  category="QUERY"
+  outcome="success"
+PASS unselected nullable field stays NotLoaded
+PRIVACY_EXTENDED_OK read-seed

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py", line 92, in <module>
+    print(json.dumps(inspect(args.database,args.state,before,args.unchanged),indent=2,ensure_ascii=False))
+                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py", line 63, in inspect
+    require({k:v for k,v in school.items() if k not in ['create_time','update_time','audit_payload']}==expected,'School scalar/NULL/version/ownership mismatch')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py", line 20, in require
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: School scalar/NULL/version/ownership mismatch

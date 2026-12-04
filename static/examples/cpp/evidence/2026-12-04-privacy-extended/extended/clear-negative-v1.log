@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-extended/test_checker.py", line 63, in <module>
+    p=argparse.ArgumentParser();p.add_argument('database',type=Path);p.add_argument('state',choices=['seed','secret','clear']);p.add_argument('output',type=Path);a=p.parse_args();main(a.database,a.state,a.output)
+                                                                                                                                                                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-extended/test_checker.py", line 53, in main
+    con.execute('PRAGMA foreign_keys=OFF');con.execute(sql);con.commit()
+                                           ~~~~~~~~~~~^^^^^
+sqlite3.OperationalError: unknown function: teaql_decimal_valid()

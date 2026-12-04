@@ -1,0 +1,4157 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "binarySha256": "0be3089d2885e43f52810747b263b6b10695c83827064fa11c09139078f18ddc",
+  "sourceSha256": "873b50797042c56e54166ee39d4a2a0dad13be398696eabcdc9ed05a6cd655e5",
+  "verifierSha256": "916e0c7249ecf65bd9899bf25a48698f09e1dd5b9b3627aeed74d98499bae28c",
+  "python": "3.13.18 (main, Dec  1 2026, 15:54:21) [Clang 23.1.3 ]",
+  "commands": [
+    {
+      "label": "default-file-seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "seed",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-seed.stdout",
+      "stderr": "default-file-seed.stderr",
+      "stdoutSha256": "f66a160e31a5e962db40317bb1844b258d58df8d60d4ab6c717531051d3793ed",
+      "stderrSha256": "ee43f5f6f3d9edfb1a5c3dd4dd90f344742240cee7e2bc8366142fe40f2461c6"
+    },
+    {
+      "label": "default-file-seed-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-seed-sql.stdout",
+      "stderr": "default-file-seed-sql.stderr",
+      "stdoutSha256": "f5906c87bb439445a7c5bc4f8f9f9bdb37800b0e7b0a1ea9edec2699bc647323",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "default-file-seed-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-seed-sql-optimized.stdout",
+      "stderr": "default-file-seed-sql-optimized.stderr",
+      "stdoutSha256": "f5906c87bb439445a7c5bc4f8f9f9bdb37800b0e7b0a1ea9edec2699bc647323",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "default-file-seed-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-seed",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-seed-readback.stdout",
+      "stderr": "default-file-seed-readback.stderr",
+      "stdoutSha256": "2ce5f7643de5eb12113cabdf8e9467fe5a51801268712350e07b317d654f6bac",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "default-file-seed-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite",
+        "seed",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/seed-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-seed-readback-sql.stdout",
+      "stderr": "default-file-seed-readback-sql.stderr",
+      "stdoutSha256": "f5906c87bb439445a7c5bc4f8f9f9bdb37800b0e7b0a1ea9edec2699bc647323",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "default-file-seed-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite",
+        "seed",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/seed-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-seed-readback-sql-optimized.stdout",
+      "stderr": "default-file-seed-readback-sql-optimized.stderr",
+      "stdoutSha256": "f5906c87bb439445a7c5bc4f8f9f9bdb37800b0e7b0a1ea9edec2699bc647323",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "default-file-secret",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "secret",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-secret.stdout",
+      "stderr": "default-file-secret.stderr",
+      "stdoutSha256": "aa34182edf1992eca5a3ffb2c398de10b5061f2f2ce01b0479817bd0ccf64062",
+      "stderrSha256": "b29130e2f2a643c6603cc374b869fe9c2208b3081788d04f933cc0e82105472b"
+    },
+    {
+      "label": "default-file-secret-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-secret-sql.stdout",
+      "stderr": "default-file-secret-sql.stderr",
+      "stdoutSha256": "221018a4b3a6b297983bffdd655ac97e0fe4873fff20c6566877a659f4ab53b4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "default-file-secret-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-secret-sql-optimized.stdout",
+      "stderr": "default-file-secret-sql-optimized.stderr",
+      "stdoutSha256": "221018a4b3a6b297983bffdd655ac97e0fe4873fff20c6566877a659f4ab53b4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "default-file-secret-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-secret",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-secret-readback.stdout",
+      "stderr": "default-file-secret-readback.stderr",
+      "stdoutSha256": "64053a2ae1103700f01f4a017c8b0b4cb8d498cb14b60cd3cfcd41df34a64ed6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "default-file-secret-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/secret-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-secret-readback-sql.stdout",
+      "stderr": "default-file-secret-readback-sql.stderr",
+      "stdoutSha256": "221018a4b3a6b297983bffdd655ac97e0fe4873fff20c6566877a659f4ab53b4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "default-file-secret-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/secret-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-secret-readback-sql-optimized.stdout",
+      "stderr": "default-file-secret-readback-sql-optimized.stderr",
+      "stdoutSha256": "221018a4b3a6b297983bffdd655ac97e0fe4873fff20c6566877a659f4ab53b4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "default-file-clear",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "clear",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-clear.stdout",
+      "stderr": "default-file-clear.stderr",
+      "stdoutSha256": "bdf99ea83f41c2e6a46e5cba6e453ad601fabf3172150f8a43a72fff3b93eafc",
+      "stderrSha256": "b29130e2f2a643c6603cc374b869fe9c2208b3081788d04f933cc0e82105472b"
+    },
+    {
+      "label": "default-file-clear-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/secret-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-clear-sql.stdout",
+      "stderr": "default-file-clear-sql.stderr",
+      "stdoutSha256": "2e08833dc06ee417a8034a495d2d6a03036c19ff392b4e7b3155d289c012fee5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "default-file-clear-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/secret-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-clear-sql-optimized.stdout",
+      "stderr": "default-file-clear-sql-optimized.stderr",
+      "stdoutSha256": "2e08833dc06ee417a8034a495d2d6a03036c19ff392b4e7b3155d289c012fee5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "default-file-clear-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-clear",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-clear-readback.stdout",
+      "stderr": "default-file-clear-readback.stderr",
+      "stdoutSha256": "cda0d8ea9ab93eb58c8cca35fdc2507d085e06057f5e2f8dfef55e4a63ac1334",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "default-file-clear-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/clear-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-clear-readback-sql.stdout",
+      "stderr": "default-file-clear-readback-sql.stderr",
+      "stdoutSha256": "2e08833dc06ee417a8034a495d2d6a03036c19ff392b4e7b3155d289c012fee5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "default-file-clear-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/clear-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "default-file-clear-readback-sql-optimized.stdout",
+      "stderr": "default-file-clear-readback-sql-optimized.stderr",
+      "stdoutSha256": "2e08833dc06ee417a8034a495d2d6a03036c19ff392b4e7b3155d289c012fee5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "empty-stdout-seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "seed",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-seed.stdout",
+      "stderr": "empty-stdout-seed.stderr",
+      "stdoutSha256": "2946835cdc4ef0f31369991d20fe05d7e5783ea37143620fed90adbd8cc4cb30",
+      "stderrSha256": "ee43f5f6f3d9edfb1a5c3dd4dd90f344742240cee7e2bc8366142fe40f2461c6"
+    },
+    {
+      "label": "empty-stdout-seed-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-seed-sql.stdout",
+      "stderr": "empty-stdout-seed-sql.stderr",
+      "stdoutSha256": "3b9b65fce802c8015ed4f033307b22669c4f313f59efc488d1fae047d6f9ddc4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "empty-stdout-seed-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-seed-sql-optimized.stdout",
+      "stderr": "empty-stdout-seed-sql-optimized.stderr",
+      "stdoutSha256": "3b9b65fce802c8015ed4f033307b22669c4f313f59efc488d1fae047d6f9ddc4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "empty-stdout-seed-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-seed",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-seed-readback.stdout",
+      "stderr": "empty-stdout-seed-readback.stderr",
+      "stdoutSha256": "e5a6e4db0446861d676af1e6fb71d0b9ec6656a66502054bad8cee0a3710e0f8",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "empty-stdout-seed-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite",
+        "seed",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/seed-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-seed-readback-sql.stdout",
+      "stderr": "empty-stdout-seed-readback-sql.stderr",
+      "stdoutSha256": "3b9b65fce802c8015ed4f033307b22669c4f313f59efc488d1fae047d6f9ddc4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "empty-stdout-seed-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite",
+        "seed",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/seed-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-seed-readback-sql-optimized.stdout",
+      "stderr": "empty-stdout-seed-readback-sql-optimized.stderr",
+      "stdoutSha256": "3b9b65fce802c8015ed4f033307b22669c4f313f59efc488d1fae047d6f9ddc4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "empty-stdout-secret",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "secret",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-secret.stdout",
+      "stderr": "empty-stdout-secret.stderr",
+      "stdoutSha256": "426142ffe29092bd4483d11d55ed1f04b14af883d7460576d69997399af4dd24",
+      "stderrSha256": "b29130e2f2a643c6603cc374b869fe9c2208b3081788d04f933cc0e82105472b"
+    },
+    {
+      "label": "empty-stdout-secret-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-secret-sql.stdout",
+      "stderr": "empty-stdout-secret-sql.stderr",
+      "stdoutSha256": "2f26e12fb5095ee2a0e4e4e4382a2d9fcfe18cc998d38455ac4ae5ac67b7a97c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "empty-stdout-secret-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-secret-sql-optimized.stdout",
+      "stderr": "empty-stdout-secret-sql-optimized.stderr",
+      "stdoutSha256": "2f26e12fb5095ee2a0e4e4e4382a2d9fcfe18cc998d38455ac4ae5ac67b7a97c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "empty-stdout-secret-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-secret",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-secret-readback.stdout",
+      "stderr": "empty-stdout-secret-readback.stderr",
+      "stdoutSha256": "e7025735d1dfd6775564a3484b3fa132945c818a4105f5eb87dae1606a1cba8f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "empty-stdout-secret-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/secret-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-secret-readback-sql.stdout",
+      "stderr": "empty-stdout-secret-readback-sql.stderr",
+      "stdoutSha256": "2f26e12fb5095ee2a0e4e4e4382a2d9fcfe18cc998d38455ac4ae5ac67b7a97c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "empty-stdout-secret-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/secret-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-secret-readback-sql-optimized.stdout",
+      "stderr": "empty-stdout-secret-readback-sql-optimized.stderr",
+      "stdoutSha256": "2f26e12fb5095ee2a0e4e4e4382a2d9fcfe18cc998d38455ac4ae5ac67b7a97c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "empty-stdout-clear",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "clear",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-clear.stdout",
+      "stderr": "empty-stdout-clear.stderr",
+      "stdoutSha256": "cfcb3911544ac5c9251bf337b65e38e749fb18ee9eaca9c15d1c81b6d6009720",
+      "stderrSha256": "b29130e2f2a643c6603cc374b869fe9c2208b3081788d04f933cc0e82105472b"
+    },
+    {
+      "label": "empty-stdout-clear-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/secret-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-clear-sql.stdout",
+      "stderr": "empty-stdout-clear-sql.stderr",
+      "stdoutSha256": "a7a8ce830c9e04d39eceabbd21a79275a37532309771ce6f043c431f5dc3403a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "empty-stdout-clear-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/secret-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-clear-sql-optimized.stdout",
+      "stderr": "empty-stdout-clear-sql-optimized.stderr",
+      "stdoutSha256": "a7a8ce830c9e04d39eceabbd21a79275a37532309771ce6f043c431f5dc3403a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "empty-stdout-clear-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-clear",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-clear-readback.stdout",
+      "stderr": "empty-stdout-clear-readback.stderr",
+      "stdoutSha256": "acdca0a1524d62cd49c7e82b5cc6ef02abc68f5f689a503f16148567bcb490dd",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "empty-stdout-clear-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/clear-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-clear-readback-sql.stdout",
+      "stderr": "empty-stdout-clear-readback-sql.stderr",
+      "stdoutSha256": "a7a8ce830c9e04d39eceabbd21a79275a37532309771ce6f043c431f5dc3403a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "empty-stdout-clear-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/empty-stdout/clear-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "empty-stdout-clear-readback-sql-optimized.stdout",
+      "stderr": "empty-stdout-clear-readback-sql-optimized.stderr",
+      "stdoutSha256": "a7a8ce830c9e04d39eceabbd21a79275a37532309771ce6f043c431f5dc3403a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "invalid-stderr-seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "seed",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-seed.stdout",
+      "stderr": "invalid-stderr-seed.stderr",
+      "stdoutSha256": "f66a160e31a5e962db40317bb1844b258d58df8d60d4ab6c717531051d3793ed",
+      "stderrSha256": "78e97779f1d7bdac75b9d0b5b6b287b94b2d7b855d717e08b59c52d9491c70f8"
+    },
+    {
+      "label": "invalid-stderr-seed-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-seed-sql.stdout",
+      "stderr": "invalid-stderr-seed-sql.stderr",
+      "stdoutSha256": "b9ae3428e985f913dee5d5c7c51737b5b9c2807cae93f781cd36da05e649bb7e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "invalid-stderr-seed-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-seed-sql-optimized.stdout",
+      "stderr": "invalid-stderr-seed-sql-optimized.stderr",
+      "stdoutSha256": "b9ae3428e985f913dee5d5c7c51737b5b9c2807cae93f781cd36da05e649bb7e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "invalid-stderr-seed-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-seed",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-seed-readback.stdout",
+      "stderr": "invalid-stderr-seed-readback.stderr",
+      "stdoutSha256": "2ce5f7643de5eb12113cabdf8e9467fe5a51801268712350e07b317d654f6bac",
+      "stderrSha256": "a0d266b9b205902e1c755c0527261e2dc08e3df60420cd5901709df9a1bf07a6"
+    },
+    {
+      "label": "invalid-stderr-seed-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite",
+        "seed",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/seed-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-seed-readback-sql.stdout",
+      "stderr": "invalid-stderr-seed-readback-sql.stderr",
+      "stdoutSha256": "b9ae3428e985f913dee5d5c7c51737b5b9c2807cae93f781cd36da05e649bb7e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "invalid-stderr-seed-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite",
+        "seed",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/seed-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-seed-readback-sql-optimized.stdout",
+      "stderr": "invalid-stderr-seed-readback-sql-optimized.stderr",
+      "stdoutSha256": "b9ae3428e985f913dee5d5c7c51737b5b9c2807cae93f781cd36da05e649bb7e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "invalid-stderr-secret",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "secret",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-secret.stdout",
+      "stderr": "invalid-stderr-secret.stderr",
+      "stdoutSha256": "aa34182edf1992eca5a3ffb2c398de10b5061f2f2ce01b0479817bd0ccf64062",
+      "stderrSha256": "f1ed083de6c83ad612fcdeb79d580916e7bd09e8c0b0363df9739f5295f43fbf"
+    },
+    {
+      "label": "invalid-stderr-secret-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-secret-sql.stdout",
+      "stderr": "invalid-stderr-secret-sql.stderr",
+      "stdoutSha256": "a7b9341cbeab1bfc076d68a19ad35ef4c56b7b97d28a06ad9f675485ff7b8a67",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "invalid-stderr-secret-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-secret-sql-optimized.stdout",
+      "stderr": "invalid-stderr-secret-sql-optimized.stderr",
+      "stdoutSha256": "a7b9341cbeab1bfc076d68a19ad35ef4c56b7b97d28a06ad9f675485ff7b8a67",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "invalid-stderr-secret-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-secret",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-secret-readback.stdout",
+      "stderr": "invalid-stderr-secret-readback.stderr",
+      "stdoutSha256": "64053a2ae1103700f01f4a017c8b0b4cb8d498cb14b60cd3cfcd41df34a64ed6",
+      "stderrSha256": "9aa56d08178019b3d11e517e8a9f48a31c4b89213bc6cb6f409e97921a972b69"
+    },
+    {
+      "label": "invalid-stderr-secret-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/secret-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-secret-readback-sql.stdout",
+      "stderr": "invalid-stderr-secret-readback-sql.stderr",
+      "stdoutSha256": "a7b9341cbeab1bfc076d68a19ad35ef4c56b7b97d28a06ad9f675485ff7b8a67",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "invalid-stderr-secret-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/secret-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-secret-readback-sql-optimized.stdout",
+      "stderr": "invalid-stderr-secret-readback-sql-optimized.stderr",
+      "stdoutSha256": "a7b9341cbeab1bfc076d68a19ad35ef4c56b7b97d28a06ad9f675485ff7b8a67",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "invalid-stderr-clear",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "clear",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-clear.stdout",
+      "stderr": "invalid-stderr-clear.stderr",
+      "stdoutSha256": "bdf99ea83f41c2e6a46e5cba6e453ad601fabf3172150f8a43a72fff3b93eafc",
+      "stderrSha256": "6cda4af08b8edb37d38f80ba41944aed7225c5b39b173f20398c333d945b6a5c"
+    },
+    {
+      "label": "invalid-stderr-clear-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/secret-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-clear-sql.stdout",
+      "stderr": "invalid-stderr-clear-sql.stderr",
+      "stdoutSha256": "f9c3b056aa81312e92efffaa82512635575b85aa709dee8aba011299c92fce39",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "invalid-stderr-clear-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/secret-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-clear-sql-optimized.stdout",
+      "stderr": "invalid-stderr-clear-sql-optimized.stderr",
+      "stdoutSha256": "f9c3b056aa81312e92efffaa82512635575b85aa709dee8aba011299c92fce39",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "invalid-stderr-clear-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-clear",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-clear-readback.stdout",
+      "stderr": "invalid-stderr-clear-readback.stderr",
+      "stdoutSha256": "cda0d8ea9ab93eb58c8cca35fdc2507d085e06057f5e2f8dfef55e4a63ac1334",
+      "stderrSha256": "b165807b3a4510186828818b2b9257e464e7951d4dc8b719f045b7d2af29f70a"
+    },
+    {
+      "label": "invalid-stderr-clear-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/clear-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-clear-readback-sql.stdout",
+      "stderr": "invalid-stderr-clear-readback-sql.stderr",
+      "stdoutSha256": "f9c3b056aa81312e92efffaa82512635575b85aa709dee8aba011299c92fce39",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "invalid-stderr-clear-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/invalid-stderr/clear-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "invalid-stderr-clear-readback-sql-optimized.stdout",
+      "stderr": "invalid-stderr-clear-readback-sql-optimized.stderr",
+      "stdoutSha256": "f9c3b056aa81312e92efffaa82512635575b85aa709dee8aba011299c92fce39",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wrong-case-file-seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "seed",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-seed.stdout",
+      "stderr": "wrong-case-file-seed.stderr",
+      "stdoutSha256": "f66a160e31a5e962db40317bb1844b258d58df8d60d4ab6c717531051d3793ed",
+      "stderrSha256": "ee43f5f6f3d9edfb1a5c3dd4dd90f344742240cee7e2bc8366142fe40f2461c6"
+    },
+    {
+      "label": "wrong-case-file-seed-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-seed-sql.stdout",
+      "stderr": "wrong-case-file-seed-sql.stderr",
+      "stdoutSha256": "6f197366a7d194df1dfa3c9b9c79283083d7ef50347de3dc93a9870ec4074cb9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wrong-case-file-seed-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-seed-sql-optimized.stdout",
+      "stderr": "wrong-case-file-seed-sql-optimized.stderr",
+      "stdoutSha256": "6f197366a7d194df1dfa3c9b9c79283083d7ef50347de3dc93a9870ec4074cb9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wrong-case-file-seed-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-seed",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-seed-readback.stdout",
+      "stderr": "wrong-case-file-seed-readback.stderr",
+      "stdoutSha256": "2ce5f7643de5eb12113cabdf8e9467fe5a51801268712350e07b317d654f6bac",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wrong-case-file-seed-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite",
+        "seed",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/seed-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-seed-readback-sql.stdout",
+      "stderr": "wrong-case-file-seed-readback-sql.stderr",
+      "stdoutSha256": "6f197366a7d194df1dfa3c9b9c79283083d7ef50347de3dc93a9870ec4074cb9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wrong-case-file-seed-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite",
+        "seed",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/seed-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-seed-readback-sql-optimized.stdout",
+      "stderr": "wrong-case-file-seed-readback-sql-optimized.stderr",
+      "stdoutSha256": "6f197366a7d194df1dfa3c9b9c79283083d7ef50347de3dc93a9870ec4074cb9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wrong-case-file-secret",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "secret",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-secret.stdout",
+      "stderr": "wrong-case-file-secret.stderr",
+      "stdoutSha256": "aa34182edf1992eca5a3ffb2c398de10b5061f2f2ce01b0479817bd0ccf64062",
+      "stderrSha256": "b29130e2f2a643c6603cc374b869fe9c2208b3081788d04f933cc0e82105472b"
+    },
+    {
+      "label": "wrong-case-file-secret-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-secret-sql.stdout",
+      "stderr": "wrong-case-file-secret-sql.stderr",
+      "stdoutSha256": "bd581717bfef0224e03cb93ba0de4ff108a1cb26fdd9b80a9138b49eb41bf57a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wrong-case-file-secret-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-secret-sql-optimized.stdout",
+      "stderr": "wrong-case-file-secret-sql-optimized.stderr",
+      "stdoutSha256": "bd581717bfef0224e03cb93ba0de4ff108a1cb26fdd9b80a9138b49eb41bf57a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wrong-case-file-secret-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-secret",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-secret-readback.stdout",
+      "stderr": "wrong-case-file-secret-readback.stderr",
+      "stdoutSha256": "64053a2ae1103700f01f4a017c8b0b4cb8d498cb14b60cd3cfcd41df34a64ed6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wrong-case-file-secret-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/secret-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-secret-readback-sql.stdout",
+      "stderr": "wrong-case-file-secret-readback-sql.stderr",
+      "stdoutSha256": "bd581717bfef0224e03cb93ba0de4ff108a1cb26fdd9b80a9138b49eb41bf57a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wrong-case-file-secret-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/secret-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-secret-readback-sql-optimized.stdout",
+      "stderr": "wrong-case-file-secret-readback-sql-optimized.stderr",
+      "stdoutSha256": "bd581717bfef0224e03cb93ba0de4ff108a1cb26fdd9b80a9138b49eb41bf57a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wrong-case-file-clear",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "clear",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-clear.stdout",
+      "stderr": "wrong-case-file-clear.stderr",
+      "stdoutSha256": "bdf99ea83f41c2e6a46e5cba6e453ad601fabf3172150f8a43a72fff3b93eafc",
+      "stderrSha256": "b29130e2f2a643c6603cc374b869fe9c2208b3081788d04f933cc0e82105472b"
+    },
+    {
+      "label": "wrong-case-file-clear-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/secret-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-clear-sql.stdout",
+      "stderr": "wrong-case-file-clear-sql.stderr",
+      "stdoutSha256": "28d9f65718d70206c38afca1adbd104257531c6542263e5bd8e1a462f0d4f7a6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wrong-case-file-clear-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/secret-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-clear-sql-optimized.stdout",
+      "stderr": "wrong-case-file-clear-sql-optimized.stderr",
+      "stdoutSha256": "28d9f65718d70206c38afca1adbd104257531c6542263e5bd8e1a462f0d4f7a6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wrong-case-file-clear-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-clear",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-clear-readback.stdout",
+      "stderr": "wrong-case-file-clear-readback.stderr",
+      "stdoutSha256": "cda0d8ea9ab93eb58c8cca35fdc2507d085e06057f5e2f8dfef55e4a63ac1334",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wrong-case-file-clear-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/clear-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-clear-readback-sql.stdout",
+      "stderr": "wrong-case-file-clear-readback-sql.stderr",
+      "stdoutSha256": "28d9f65718d70206c38afca1adbd104257531c6542263e5bd8e1a462f0d4f7a6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "wrong-case-file-clear-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/clear-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "wrong-case-file-clear-readback-sql-optimized.stdout",
+      "stderr": "wrong-case-file-clear-readback-sql-optimized.stderr",
+      "stdoutSha256": "28d9f65718d70206c38afca1adbd104257531c6542263e5bd8e1a462f0d4f7a6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-file-seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "seed",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-seed.stdout",
+      "stderr": "ack-file-seed.stderr",
+      "stdoutSha256": "166050339a956c830bb096276cbd7c5bf7bdb0286b16b384ee7b13898882da63",
+      "stderrSha256": "f584dc06f35b9f37e19bba91bfd5edb2f521374fc257883a0493f90a99e40f91"
+    },
+    {
+      "label": "ack-file-seed-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-seed-sql.stdout",
+      "stderr": "ack-file-seed-sql.stderr",
+      "stdoutSha256": "be7590a1f447c60b410f1276a41e9932b500ce51050bf73d4536a26ee65029db",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-file-seed-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-seed-sql-optimized.stdout",
+      "stderr": "ack-file-seed-sql-optimized.stderr",
+      "stdoutSha256": "be7590a1f447c60b410f1276a41e9932b500ce51050bf73d4536a26ee65029db",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-file-seed-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-seed",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-seed-readback.stdout",
+      "stderr": "ack-file-seed-readback.stderr",
+      "stdoutSha256": "2ce5f7643de5eb12113cabdf8e9467fe5a51801268712350e07b317d654f6bac",
+      "stderrSha256": "732923a1e1324012637ab63bbdbf3a31fbd0c963f822faad80e0a5a815426db8"
+    },
+    {
+      "label": "ack-file-seed-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite",
+        "seed",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/seed-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-seed-readback-sql.stdout",
+      "stderr": "ack-file-seed-readback-sql.stderr",
+      "stdoutSha256": "be7590a1f447c60b410f1276a41e9932b500ce51050bf73d4536a26ee65029db",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-file-seed-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite",
+        "seed",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/seed-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-seed-readback-sql-optimized.stdout",
+      "stderr": "ack-file-seed-readback-sql-optimized.stderr",
+      "stdoutSha256": "be7590a1f447c60b410f1276a41e9932b500ce51050bf73d4536a26ee65029db",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-file-secret",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "secret",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-secret.stdout",
+      "stderr": "ack-file-secret.stderr",
+      "stdoutSha256": "b74b79a7d3c67756834835badf8f00ca6f6ccedc3984388fce8623388391f76d",
+      "stderrSha256": "64502143b71d13cda42abc4d4a0bd9d2ec018dbad03c94b89ce1a0106337ec41"
+    },
+    {
+      "label": "ack-file-secret-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-secret-sql.stdout",
+      "stderr": "ack-file-secret-sql.stderr",
+      "stdoutSha256": "9f5f1cef281a9b713f5b8206c36d06342741e786cf506df6d7f17b2a337f35f7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-file-secret-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-secret-sql-optimized.stdout",
+      "stderr": "ack-file-secret-sql-optimized.stderr",
+      "stdoutSha256": "9f5f1cef281a9b713f5b8206c36d06342741e786cf506df6d7f17b2a337f35f7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-file-secret-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-secret",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-secret-readback.stdout",
+      "stderr": "ack-file-secret-readback.stderr",
+      "stdoutSha256": "64053a2ae1103700f01f4a017c8b0b4cb8d498cb14b60cd3cfcd41df34a64ed6",
+      "stderrSha256": "732923a1e1324012637ab63bbdbf3a31fbd0c963f822faad80e0a5a815426db8"
+    },
+    {
+      "label": "ack-file-secret-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/secret-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-secret-readback-sql.stdout",
+      "stderr": "ack-file-secret-readback-sql.stderr",
+      "stdoutSha256": "9f5f1cef281a9b713f5b8206c36d06342741e786cf506df6d7f17b2a337f35f7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-file-secret-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/secret-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-secret-readback-sql-optimized.stdout",
+      "stderr": "ack-file-secret-readback-sql-optimized.stderr",
+      "stdoutSha256": "9f5f1cef281a9b713f5b8206c36d06342741e786cf506df6d7f17b2a337f35f7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-file-clear",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "clear",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-clear.stdout",
+      "stderr": "ack-file-clear.stderr",
+      "stdoutSha256": "c851701fefc73f3ffb0851b47578801c00ed76ea256a240cc38cbf39278bd471",
+      "stderrSha256": "64502143b71d13cda42abc4d4a0bd9d2ec018dbad03c94b89ce1a0106337ec41"
+    },
+    {
+      "label": "ack-file-clear-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/secret-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-clear-sql.stdout",
+      "stderr": "ack-file-clear-sql.stderr",
+      "stdoutSha256": "b45410a4662de909c965dc570f7bb6a1cb3b9dc45a90019c972c1ff9c0314be1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-file-clear-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/secret-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-clear-sql-optimized.stdout",
+      "stderr": "ack-file-clear-sql-optimized.stderr",
+      "stdoutSha256": "b45410a4662de909c965dc570f7bb6a1cb3b9dc45a90019c972c1ff9c0314be1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-file-clear-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-clear",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-clear-readback.stdout",
+      "stderr": "ack-file-clear-readback.stderr",
+      "stdoutSha256": "cda0d8ea9ab93eb58c8cca35fdc2507d085e06057f5e2f8dfef55e4a63ac1334",
+      "stderrSha256": "732923a1e1324012637ab63bbdbf3a31fbd0c963f822faad80e0a5a815426db8"
+    },
+    {
+      "label": "ack-file-clear-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/clear-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-clear-readback-sql.stdout",
+      "stderr": "ack-file-clear-readback-sql.stderr",
+      "stdoutSha256": "b45410a4662de909c965dc570f7bb6a1cb3b9dc45a90019c972c1ff9c0314be1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-file-clear-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/clear-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-file-clear-readback-sql-optimized.stdout",
+      "stderr": "ack-file-clear-readback-sql-optimized.stderr",
+      "stdoutSha256": "b45410a4662de909c965dc570f7bb6a1cb3b9dc45a90019c972c1ff9c0314be1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-silent-categories-seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "seed",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-seed.stdout",
+      "stderr": "ack-silent-categories-seed.stderr",
+      "stdoutSha256": "166050339a956c830bb096276cbd7c5bf7bdb0286b16b384ee7b13898882da63",
+      "stderrSha256": "f584dc06f35b9f37e19bba91bfd5edb2f521374fc257883a0493f90a99e40f91"
+    },
+    {
+      "label": "ack-silent-categories-seed-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-seed-sql.stdout",
+      "stderr": "ack-silent-categories-seed-sql.stderr",
+      "stdoutSha256": "c105164852f42416ea3a95f1948715ba35eadb8a4535fbb03b5debbcf73fc698",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-silent-categories-seed-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-seed-sql-optimized.stdout",
+      "stderr": "ack-silent-categories-seed-sql-optimized.stderr",
+      "stdoutSha256": "c105164852f42416ea3a95f1948715ba35eadb8a4535fbb03b5debbcf73fc698",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-silent-categories-seed-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-seed",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-seed-readback.stdout",
+      "stderr": "ack-silent-categories-seed-readback.stderr",
+      "stdoutSha256": "2ce5f7643de5eb12113cabdf8e9467fe5a51801268712350e07b317d654f6bac",
+      "stderrSha256": "732923a1e1324012637ab63bbdbf3a31fbd0c963f822faad80e0a5a815426db8"
+    },
+    {
+      "label": "ack-silent-categories-seed-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite",
+        "seed",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/seed-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-seed-readback-sql.stdout",
+      "stderr": "ack-silent-categories-seed-readback-sql.stderr",
+      "stdoutSha256": "c105164852f42416ea3a95f1948715ba35eadb8a4535fbb03b5debbcf73fc698",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-silent-categories-seed-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite",
+        "seed",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/seed-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-seed-readback-sql-optimized.stdout",
+      "stderr": "ack-silent-categories-seed-readback-sql-optimized.stderr",
+      "stdoutSha256": "c105164852f42416ea3a95f1948715ba35eadb8a4535fbb03b5debbcf73fc698",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-silent-categories-secret",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "secret",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-secret.stdout",
+      "stderr": "ack-silent-categories-secret.stderr",
+      "stdoutSha256": "b74b79a7d3c67756834835badf8f00ca6f6ccedc3984388fce8623388391f76d",
+      "stderrSha256": "64502143b71d13cda42abc4d4a0bd9d2ec018dbad03c94b89ce1a0106337ec41"
+    },
+    {
+      "label": "ack-silent-categories-secret-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-secret-sql.stdout",
+      "stderr": "ack-silent-categories-secret-sql.stderr",
+      "stdoutSha256": "e83ce4168e48fd122981c39fd0c4bbc40f1466b048d4d42fbebf1c5f69fc7988",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-silent-categories-secret-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-secret-sql-optimized.stdout",
+      "stderr": "ack-silent-categories-secret-sql-optimized.stderr",
+      "stdoutSha256": "e83ce4168e48fd122981c39fd0c4bbc40f1466b048d4d42fbebf1c5f69fc7988",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-silent-categories-secret-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-secret",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-secret-readback.stdout",
+      "stderr": "ack-silent-categories-secret-readback.stderr",
+      "stdoutSha256": "64053a2ae1103700f01f4a017c8b0b4cb8d498cb14b60cd3cfcd41df34a64ed6",
+      "stderrSha256": "732923a1e1324012637ab63bbdbf3a31fbd0c963f822faad80e0a5a815426db8"
+    },
+    {
+      "label": "ack-silent-categories-secret-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/secret-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-secret-readback-sql.stdout",
+      "stderr": "ack-silent-categories-secret-readback-sql.stderr",
+      "stdoutSha256": "e83ce4168e48fd122981c39fd0c4bbc40f1466b048d4d42fbebf1c5f69fc7988",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-silent-categories-secret-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/secret-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-secret-readback-sql-optimized.stdout",
+      "stderr": "ack-silent-categories-secret-readback-sql-optimized.stderr",
+      "stdoutSha256": "e83ce4168e48fd122981c39fd0c4bbc40f1466b048d4d42fbebf1c5f69fc7988",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-silent-categories-clear",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "clear",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-clear.stdout",
+      "stderr": "ack-silent-categories-clear.stderr",
+      "stdoutSha256": "c851701fefc73f3ffb0851b47578801c00ed76ea256a240cc38cbf39278bd471",
+      "stderrSha256": "64502143b71d13cda42abc4d4a0bd9d2ec018dbad03c94b89ce1a0106337ec41"
+    },
+    {
+      "label": "ack-silent-categories-clear-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/secret-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-clear-sql.stdout",
+      "stderr": "ack-silent-categories-clear-sql.stderr",
+      "stdoutSha256": "193a5e9150ee9022baf833affce6c9b7830be1a044ac0773e8aca51bb0b86710",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-silent-categories-clear-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/secret-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-clear-sql-optimized.stdout",
+      "stderr": "ack-silent-categories-clear-sql-optimized.stderr",
+      "stdoutSha256": "193a5e9150ee9022baf833affce6c9b7830be1a044ac0773e8aca51bb0b86710",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-silent-categories-clear-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-clear",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-clear-readback.stdout",
+      "stderr": "ack-silent-categories-clear-readback.stderr",
+      "stdoutSha256": "cda0d8ea9ab93eb58c8cca35fdc2507d085e06057f5e2f8dfef55e4a63ac1334",
+      "stderrSha256": "732923a1e1324012637ab63bbdbf3a31fbd0c963f822faad80e0a5a815426db8"
+    },
+    {
+      "label": "ack-silent-categories-clear-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/clear-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-clear-readback-sql.stdout",
+      "stderr": "ack-silent-categories-clear-readback-sql.stderr",
+      "stdoutSha256": "193a5e9150ee9022baf833affce6c9b7830be1a044ac0773e8aca51bb0b86710",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ack-silent-categories-clear-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/clear-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "ack-silent-categories-clear-readback-sql-optimized.stdout",
+      "stderr": "ack-silent-categories-clear-readback-sql-optimized.stderr",
+      "stdoutSha256": "193a5e9150ee9022baf833affce6c9b7830be1a044ac0773e8aca51bb0b86710",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-masked-seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "seed",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-seed.stdout",
+      "stderr": "human-masked-seed.stderr",
+      "stdoutSha256": "f66a160e31a5e962db40317bb1844b258d58df8d60d4ab6c717531051d3793ed",
+      "stderrSha256": "ee43f5f6f3d9edfb1a5c3dd4dd90f344742240cee7e2bc8366142fe40f2461c6"
+    },
+    {
+      "label": "human-masked-seed-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-seed-sql.stdout",
+      "stderr": "human-masked-seed-sql.stderr",
+      "stdoutSha256": "2ec46e2445e20aacc511b053c0f7163225cc1aa31b0cd3338912df2e8f13dee9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-masked-seed-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-seed-sql-optimized.stdout",
+      "stderr": "human-masked-seed-sql-optimized.stderr",
+      "stdoutSha256": "2ec46e2445e20aacc511b053c0f7163225cc1aa31b0cd3338912df2e8f13dee9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-masked-seed-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-seed",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-seed-readback.stdout",
+      "stderr": "human-masked-seed-readback.stderr",
+      "stdoutSha256": "2ce5f7643de5eb12113cabdf8e9467fe5a51801268712350e07b317d654f6bac",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-masked-seed-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite",
+        "seed",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/seed-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-seed-readback-sql.stdout",
+      "stderr": "human-masked-seed-readback-sql.stderr",
+      "stdoutSha256": "2ec46e2445e20aacc511b053c0f7163225cc1aa31b0cd3338912df2e8f13dee9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-masked-seed-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite",
+        "seed",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/seed-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-seed-readback-sql-optimized.stdout",
+      "stderr": "human-masked-seed-readback-sql-optimized.stderr",
+      "stdoutSha256": "2ec46e2445e20aacc511b053c0f7163225cc1aa31b0cd3338912df2e8f13dee9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-masked-secret",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "secret",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-secret.stdout",
+      "stderr": "human-masked-secret.stderr",
+      "stdoutSha256": "aa34182edf1992eca5a3ffb2c398de10b5061f2f2ce01b0479817bd0ccf64062",
+      "stderrSha256": "b29130e2f2a643c6603cc374b869fe9c2208b3081788d04f933cc0e82105472b"
+    },
+    {
+      "label": "human-masked-secret-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-secret-sql.stdout",
+      "stderr": "human-masked-secret-sql.stderr",
+      "stdoutSha256": "c85d57c9e430b644ee2b9800941805053eac5ada7323da7d51212fcb93b335b7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-masked-secret-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-secret-sql-optimized.stdout",
+      "stderr": "human-masked-secret-sql-optimized.stderr",
+      "stdoutSha256": "c85d57c9e430b644ee2b9800941805053eac5ada7323da7d51212fcb93b335b7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-masked-secret-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-secret",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-secret-readback.stdout",
+      "stderr": "human-masked-secret-readback.stderr",
+      "stdoutSha256": "64053a2ae1103700f01f4a017c8b0b4cb8d498cb14b60cd3cfcd41df34a64ed6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-masked-secret-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/secret-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-secret-readback-sql.stdout",
+      "stderr": "human-masked-secret-readback-sql.stderr",
+      "stdoutSha256": "c85d57c9e430b644ee2b9800941805053eac5ada7323da7d51212fcb93b335b7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-masked-secret-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/secret-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-secret-readback-sql-optimized.stdout",
+      "stderr": "human-masked-secret-readback-sql-optimized.stderr",
+      "stdoutSha256": "c85d57c9e430b644ee2b9800941805053eac5ada7323da7d51212fcb93b335b7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-masked-clear",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "clear",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-clear.stdout",
+      "stderr": "human-masked-clear.stderr",
+      "stdoutSha256": "bdf99ea83f41c2e6a46e5cba6e453ad601fabf3172150f8a43a72fff3b93eafc",
+      "stderrSha256": "b29130e2f2a643c6603cc374b869fe9c2208b3081788d04f933cc0e82105472b"
+    },
+    {
+      "label": "human-masked-clear-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/secret-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-clear-sql.stdout",
+      "stderr": "human-masked-clear-sql.stderr",
+      "stdoutSha256": "ec47787dc2dd9a6d2d98f136361a256342693445c57c0484aae58e7f16e46227",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-masked-clear-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/secret-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-clear-sql-optimized.stdout",
+      "stderr": "human-masked-clear-sql-optimized.stderr",
+      "stdoutSha256": "ec47787dc2dd9a6d2d98f136361a256342693445c57c0484aae58e7f16e46227",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-masked-clear-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-clear",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-clear-readback.stdout",
+      "stderr": "human-masked-clear-readback.stderr",
+      "stdoutSha256": "cda0d8ea9ab93eb58c8cca35fdc2507d085e06057f5e2f8dfef55e4a63ac1334",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-masked-clear-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/clear-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-clear-readback-sql.stdout",
+      "stderr": "human-masked-clear-readback-sql.stderr",
+      "stdoutSha256": "ec47787dc2dd9a6d2d98f136361a256342693445c57c0484aae58e7f16e46227",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-masked-clear-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/clear-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "human-masked-clear-readback-sql-optimized.stdout",
+      "stderr": "human-masked-clear-readback-sql-optimized.stderr",
+      "stdoutSha256": "ec47787dc2dd9a6d2d98f136361a256342693445c57c0484aae58e7f16e46227",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-ack-stdout-seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "seed",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-seed.stdout",
+      "stderr": "human-ack-stdout-seed.stderr",
+      "stdoutSha256": "ada9089265def34df503bba1c7e488bb154f3286c14a7ca1abc78673c064f1c1",
+      "stderrSha256": "f584dc06f35b9f37e19bba91bfd5edb2f521374fc257883a0493f90a99e40f91"
+    },
+    {
+      "label": "human-ack-stdout-seed-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-seed-sql.stdout",
+      "stderr": "human-ack-stdout-seed-sql.stderr",
+      "stdoutSha256": "c3def6a8d9f941e3190c467b18cc7917737aecfc215af8f19ae8e6f18fed3dd3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-ack-stdout-seed-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite",
+        "seed"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-seed-sql-optimized.stdout",
+      "stderr": "human-ack-stdout-seed-sql-optimized.stderr",
+      "stdoutSha256": "c3def6a8d9f941e3190c467b18cc7917737aecfc215af8f19ae8e6f18fed3dd3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-ack-stdout-seed-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-seed",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-seed-readback.stdout",
+      "stderr": "human-ack-stdout-seed-readback.stderr",
+      "stdoutSha256": "bbedfd240060cc1e626da75e9b90127a9e2e13cafcfedc429be6ec9e456c3a0b",
+      "stderrSha256": "732923a1e1324012637ab63bbdbf3a31fbd0c963f822faad80e0a5a815426db8"
+    },
+    {
+      "label": "human-ack-stdout-seed-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite",
+        "seed",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/seed-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-seed-readback-sql.stdout",
+      "stderr": "human-ack-stdout-seed-readback-sql.stderr",
+      "stdoutSha256": "c3def6a8d9f941e3190c467b18cc7917737aecfc215af8f19ae8e6f18fed3dd3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-ack-stdout-seed-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite",
+        "seed",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/seed-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-seed-readback-sql-optimized.stdout",
+      "stderr": "human-ack-stdout-seed-readback-sql-optimized.stderr",
+      "stdoutSha256": "c3def6a8d9f941e3190c467b18cc7917737aecfc215af8f19ae8e6f18fed3dd3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-ack-stdout-secret",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "secret",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-secret.stdout",
+      "stderr": "human-ack-stdout-secret.stderr",
+      "stdoutSha256": "dd27d2dce1143234c320a3ef873e4fab10d340354d42498b5a6e35c3a65f95af",
+      "stderrSha256": "64502143b71d13cda42abc4d4a0bd9d2ec018dbad03c94b89ce1a0106337ec41"
+    },
+    {
+      "label": "human-ack-stdout-secret-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-secret-sql.stdout",
+      "stderr": "human-ack-stdout-secret-sql.stderr",
+      "stdoutSha256": "0a37ee4786e29b79dbca2a18507841f06f006ef98a3e3d2deacd5ee0b938b019",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-ack-stdout-secret-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/seed-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-secret-sql-optimized.stdout",
+      "stderr": "human-ack-stdout-secret-sql-optimized.stderr",
+      "stdoutSha256": "0a37ee4786e29b79dbca2a18507841f06f006ef98a3e3d2deacd5ee0b938b019",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-ack-stdout-secret-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-secret",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-secret-readback.stdout",
+      "stderr": "human-ack-stdout-secret-readback.stderr",
+      "stdoutSha256": "3ff786f50c51a947ab390114b708eb6f92031d71d2bfc15465b62717076ff5f0",
+      "stderrSha256": "732923a1e1324012637ab63bbdbf3a31fbd0c963f822faad80e0a5a815426db8"
+    },
+    {
+      "label": "human-ack-stdout-secret-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/secret-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-secret-readback-sql.stdout",
+      "stderr": "human-ack-stdout-secret-readback-sql.stderr",
+      "stdoutSha256": "0a37ee4786e29b79dbca2a18507841f06f006ef98a3e3d2deacd5ee0b938b019",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-ack-stdout-secret-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite",
+        "secret",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/secret-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-secret-readback-sql-optimized.stdout",
+      "stderr": "human-ack-stdout-secret-readback-sql-optimized.stderr",
+      "stdoutSha256": "0a37ee4786e29b79dbca2a18507841f06f006ef98a3e3d2deacd5ee0b938b019",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-ack-stdout-clear",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "clear",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-clear.stdout",
+      "stderr": "human-ack-stdout-clear.stderr",
+      "stdoutSha256": "21564cec4afd499d7f532e3c7e88e8a6e6aea18900845ce964953cdf935ab71c",
+      "stderrSha256": "64502143b71d13cda42abc4d4a0bd9d2ec018dbad03c94b89ce1a0106337ec41"
+    },
+    {
+      "label": "human-ack-stdout-clear-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/secret-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-clear-sql.stdout",
+      "stderr": "human-ack-stdout-clear-sql.stderr",
+      "stdoutSha256": "e9ad714613f9da9cc5c52a4067f21d177dc2e1501d1f284412828e982169fd61",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-ack-stdout-clear-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/secret-snapshot.json"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-clear-sql-optimized.stdout",
+      "stderr": "human-ack-stdout-clear-sql-optimized.stderr",
+      "stdoutSha256": "e9ad714613f9da9cc5c52a4067f21d177dc2e1501d1f284412828e982169fd61",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-ack-stdout-clear-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "read-clear",
+        "plain",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-clear-readback.stdout",
+      "stderr": "human-ack-stdout-clear-readback.stderr",
+      "stdoutSha256": "bd64464801261ebc649918ad00c4ee65a8cc367aea25370bbcc1e29d95315c16",
+      "stderrSha256": "732923a1e1324012637ab63bbdbf3a31fbd0c963f822faad80e0a5a815426db8"
+    },
+    {
+      "label": "human-ack-stdout-clear-readback-sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/clear-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-clear-readback-sql.stdout",
+      "stderr": "human-ack-stdout-clear-readback-sql.stderr",
+      "stdoutSha256": "e9ad714613f9da9cc5c52a4067f21d177dc2e1501d1f284412828e982169fd61",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "human-ack-stdout-clear-readback-sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/database.sqlite",
+        "clear",
+        "--before",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-ack-stdout/clear-snapshot.json",
+        "--unchanged"
+      ],
+      "exitCode": 0,
+      "stdout": "human-ack-stdout-clear-readback-sql-optimized.stdout",
+      "stderr": "human-ack-stdout-clear-readback-sql-optimized.stderr",
+      "stdoutSha256": "e9ad714613f9da9cc5c52a4067f21d177dc2e1501d1f284412828e982169fd61",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "helpers",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace/build/cpp_app_console/teaql_console",
+        "helpers",
+        "masked",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/unused.sqlite"
+      ],
+      "exitCode": 0,
+      "stdout": "helpers.stdout",
+      "stderr": "helpers.stderr",
+      "stdoutSha256": "bc9e471cebe6e4037f97d595cf311a8ca8caf7409a4b8a8fef5633c9b26090dd",
+      "stderrSha256": "732923a1e1324012637ab63bbdbf3a31fbd0c963f822faad80e0a5a815426db8"
+    },
+    {
+      "label": "negative-seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/test_checker.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/seed-before-next-mutation.sqlite",
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/negative-seed"
+      ],
+      "exitCode": 0,
+      "stdout": "negative-seed.stdout",
+      "stderr": "negative-seed.stderr",
+      "stdoutSha256": "4e66e2e970df1403ceb9206d4a6c5d005a60f75c41019de4a0980f103f7e22c5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "negative-secret",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/test_checker.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/secret-before-next-mutation.sqlite",
+        "secret",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/negative-secret"
+      ],
+      "exitCode": 0,
+      "stdout": "negative-secret.stdout",
+      "stderr": "negative-secret.stderr",
+      "stdoutSha256": "6847b363cdad3389664de3bca35698d70d5e9b58d5ae9666b5d7f2bb9da00eca",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "negative-clear",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/test_checker.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/default-file/database.sqlite",
+        "clear",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/negative-clear"
+      ],
+      "exitCode": 0,
+      "stdout": "negative-clear.stdout",
+      "stderr": "negative-clear.stderr",
+      "stdoutSha256": "6847b363cdad3389664de3bca35698d70d5e9b58d5ae9666b5d7f2bb9da00eca",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cohorts": [
+    {
+      "id": "default-file",
+      "ack": null,
+      "plain": false,
+      "format": null,
+      "sink": "default",
+      "environment": {},
+      "native": [
+        {
+          "phase": "seed",
+          "fields": [
+            {
+              "name": "active",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 10,
+              "outputLength": 4
+            },
+            {
+              "name": "address",
+              "masked": true,
+              "truncated": true,
+              "value": "...6",
+              "rawLength": 31,
+              "outputLength": 4
+            },
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 110,
+              "outputLength": 4
+            },
+            {
+              "name": "contact_hint",
+              "masked": true,
+              "truncated": false,
+              "value": "****",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "create_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "established_date",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 16,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "name",
+              "masked": false,
+              "truncated": true,
+              "value": "...e",
+              "rawLength": 24,
+              "outputLength": 4
+            },
+            {
+              "name": "platform",
+              "masked": false,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 1,
+              "outputLength": 10
+            },
+            {
+              "name": "school_type",
+              "masked": false,
+              "truncated": false,
+              "value": "[REDACTED]00[REDACTED]",
+              "rawLength": 4,
+              "outputLength": 22
+            },
+            {
+              "name": "student_capacity",
+              "masked": false,
+              "truncated": false,
+              "value": "800",
+              "rawLength": 3,
+              "outputLength": 3
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        },
+        {
+          "phase": "secret",
+          "fields": [
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 144,
+              "outputLength": 10
+            },
+            {
+              "name": "contact_hint",
+              "masked": true,
+              "truncated": true,
+              "value": "...6",
+              "rawLength": 31,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "2",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        },
+        {
+          "phase": "clear",
+          "fields": [
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 4,
+              "outputLength": 10
+            },
+            {
+              "name": "contact_hint",
+              "masked": true,
+              "truncated": false,
+              "value": "****",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "3",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        }
+      ],
+      "sqlSnapshots": [
+        "default-file/seed-snapshot.json",
+        "default-file/secret-snapshot.json",
+        "default-file/clear-snapshot.json"
+      ],
+      "status": "PASS",
+      "runtimeLogSha256": "cacf56fc55fdac8c2b00a47b99b8145357f348cfb09e4c137fb5174f04c143db",
+      "runtimeLog": "default-file/logs/teaql.log",
+      "runtimeEvents": {
+        "runtime.start": 6,
+        "audit.event": 12,
+        "operation.success": 27,
+        "sql.success": 32
+      }
+    },
+    {
+      "id": "empty-stdout",
+      "ack": "",
+      "plain": false,
+      "format": "json",
+      "sink": "stdout",
+      "environment": {
+        "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "",
+        "TEAQL_LOG_FORMAT": "json",
+        "TEAQL_LOG_ENDPOINT": "stdout"
+      },
+      "native": [
+        {
+          "phase": "seed",
+          "fields": [
+            {
+              "name": "active",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 10,
+              "outputLength": 4
+            },
+            {
+              "name": "address",
+              "masked": true,
+              "truncated": true,
+              "value": "...6",
+              "rawLength": 31,
+              "outputLength": 4
+            },
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 110,
+              "outputLength": 4
+            },
+            {
+              "name": "contact_hint",
+              "masked": true,
+              "truncated": false,
+              "value": "****",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "create_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "established_date",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 16,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "name",
+              "masked": false,
+              "truncated": true,
+              "value": "...e",
+              "rawLength": 24,
+              "outputLength": 4
+            },
+            {
+              "name": "platform",
+              "masked": false,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 1,
+              "outputLength": 10
+            },
+            {
+              "name": "school_type",
+              "masked": false,
+              "truncated": false,
+              "value": "[REDACTED]00[REDACTED]",
+              "rawLength": 4,
+              "outputLength": 22
+            },
+            {
+              "name": "student_capacity",
+              "masked": false,
+              "truncated": false,
+              "value": "800",
+              "rawLength": 3,
+              "outputLength": 3
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        },
+        {
+          "phase": "secret",
+          "fields": [
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 144,
+              "outputLength": 10
+            },
+            {
+              "name": "contact_hint",
+              "masked": true,
+              "truncated": true,
+              "value": "...6",
+              "rawLength": 31,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "2",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        },
+        {
+          "phase": "clear",
+          "fields": [
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 4,
+              "outputLength": 10
+            },
+            {
+              "name": "contact_hint",
+              "masked": true,
+              "truncated": false,
+              "value": "****",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "3",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        }
+      ],
+      "sqlSnapshots": [
+        "empty-stdout/seed-snapshot.json",
+        "empty-stdout/secret-snapshot.json",
+        "empty-stdout/clear-snapshot.json"
+      ],
+      "status": "PASS",
+      "runtimeEvents": {
+        "runtime.start": 6,
+        "audit.event": 12,
+        "operation.success": 27,
+        "sql.success": 32
+      }
+    },
+    {
+      "id": "invalid-stderr",
+      "ack": "true",
+      "plain": false,
+      "format": "json",
+      "sink": "stderr",
+      "environment": {
+        "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "true",
+        "TEAQL_LOG_FORMAT": "json",
+        "TEAQL_LOG_ENDPOINT": "stderr"
+      },
+      "native": [
+        {
+          "phase": "seed",
+          "fields": [
+            {
+              "name": "active",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 10,
+              "outputLength": 4
+            },
+            {
+              "name": "address",
+              "masked": true,
+              "truncated": true,
+              "value": "...6",
+              "rawLength": 31,
+              "outputLength": 4
+            },
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 110,
+              "outputLength": 4
+            },
+            {
+              "name": "contact_hint",
+              "masked": true,
+              "truncated": false,
+              "value": "****",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "create_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "established_date",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 16,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "name",
+              "masked": false,
+              "truncated": true,
+              "value": "...e",
+              "rawLength": 24,
+              "outputLength": 4
+            },
+            {
+              "name": "platform",
+              "masked": false,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 1,
+              "outputLength": 10
+            },
+            {
+              "name": "school_type",
+              "masked": false,
+              "truncated": false,
+              "value": "[REDACTED]00[REDACTED]",
+              "rawLength": 4,
+              "outputLength": 22
+            },
+            {
+              "name": "student_capacity",
+              "masked": false,
+              "truncated": false,
+              "value": "800",
+              "rawLength": 3,
+              "outputLength": 3
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        },
+        {
+          "phase": "secret",
+          "fields": [
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 144,
+              "outputLength": 10
+            },
+            {
+              "name": "contact_hint",
+              "masked": true,
+              "truncated": true,
+              "value": "...6",
+              "rawLength": 31,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "2",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        },
+        {
+          "phase": "clear",
+          "fields": [
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 4,
+              "outputLength": 10
+            },
+            {
+              "name": "contact_hint",
+              "masked": true,
+              "truncated": false,
+              "value": "****",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "3",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        }
+      ],
+      "sqlSnapshots": [
+        "invalid-stderr/seed-snapshot.json",
+        "invalid-stderr/secret-snapshot.json",
+        "invalid-stderr/clear-snapshot.json"
+      ],
+      "status": "PASS",
+      "runtimeEvents": {
+        "runtime.start": 6,
+        "audit.event": 12,
+        "operation.success": 27,
+        "sql.success": 32
+      }
+    },
+    {
+      "id": "wrong-case-file",
+      "ack": "i_understand_sensitive_data_may_be_written_to_disk",
+      "plain": false,
+      "format": "json",
+      "sink": "file",
+      "environment": {
+        "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "i_understand_sensitive_data_may_be_written_to_disk",
+        "TEAQL_LOG_FORMAT": "json",
+        "TEAQL_LOG_ENDPOINT": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/wrong-case-file/runtime.log"
+      },
+      "native": [
+        {
+          "phase": "seed",
+          "fields": [
+            {
+              "name": "active",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 10,
+              "outputLength": 4
+            },
+            {
+              "name": "address",
+              "masked": true,
+              "truncated": true,
+              "value": "...6",
+              "rawLength": 31,
+              "outputLength": 4
+            },
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 110,
+              "outputLength": 4
+            },
+            {
+              "name": "contact_hint",
+              "masked": true,
+              "truncated": false,
+              "value": "****",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "create_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "established_date",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 16,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "name",
+              "masked": false,
+              "truncated": true,
+              "value": "...e",
+              "rawLength": 24,
+              "outputLength": 4
+            },
+            {
+              "name": "platform",
+              "masked": false,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 1,
+              "outputLength": 10
+            },
+            {
+              "name": "school_type",
+              "masked": false,
+              "truncated": false,
+              "value": "[REDACTED]00[REDACTED]",
+              "rawLength": 4,
+              "outputLength": 22
+            },
+            {
+              "name": "student_capacity",
+              "masked": false,
+              "truncated": false,
+              "value": "800",
+              "rawLength": 3,
+              "outputLength": 3
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        },
+        {
+          "phase": "secret",
+          "fields": [
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 144,
+              "outputLength": 10
+            },
+            {
+              "name": "contact_hint",
+              "masked": true,
+              "truncated": true,
+              "value": "...6",
+              "rawLength": 31,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "2",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        },
+        {
+          "phase": "clear",
+          "fields": [
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 4,
+              "outputLength": 10
+            },
+            {
+              "name": "contact_hint",
+              "masked": true,
+              "truncated": false,
+              "value": "****",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "3",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        }
+      ],
+      "sqlSnapshots": [
+        "wrong-case-file/seed-snapshot.json",
+        "wrong-case-file/secret-snapshot.json",
+        "wrong-case-file/clear-snapshot.json"
+      ],
+      "status": "PASS",
+      "runtimeLogSha256": "1cf89b0485ad016c6532281ab658758bef1593b9b516dd75da498adf987cef76",
+      "runtimeLog": "wrong-case-file/runtime.log",
+      "runtimeEvents": {
+        "runtime.start": 6,
+        "audit.event": 12,
+        "operation.success": 27,
+        "sql.success": 32
+      }
+    },
+    {
+      "id": "ack-file",
+      "ack": "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK",
+      "plain": true,
+      "format": "json",
+      "sink": "file",
+      "environment": {
+        "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK",
+        "TEAQL_LOG_FORMAT": "json",
+        "TEAQL_LOG_ENDPOINT": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-file/runtime.log"
+      },
+      "native": [
+        {
+          "phase": "seed",
+          "fields": [
+            {
+              "name": "active",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 10,
+              "outputLength": 4
+            },
+            {
+              "name": "address",
+              "masked": false,
+              "truncated": true,
+              "value": "...6",
+              "rawLength": 31,
+              "outputLength": 4
+            },
+            {
+              "name": "audit_payload",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 110,
+              "outputLength": 4
+            },
+            {
+              "name": "contact_hint",
+              "masked": false,
+              "truncated": false,
+              "value": "Null",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "create_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "established_date",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 16,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "name",
+              "masked": false,
+              "truncated": true,
+              "value": "...e",
+              "rawLength": 24,
+              "outputLength": 4
+            },
+            {
+              "name": "platform",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "school_type",
+              "masked": false,
+              "truncated": false,
+              "value": "1001",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "student_capacity",
+              "masked": false,
+              "truncated": false,
+              "value": "800",
+              "rawLength": 3,
+              "outputLength": 3
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        },
+        {
+          "phase": "secret",
+          "fields": [
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 144,
+              "outputLength": 10
+            },
+            {
+              "name": "contact_hint",
+              "masked": false,
+              "truncated": true,
+              "value": "...6",
+              "rawLength": 31,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "2",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        },
+        {
+          "phase": "clear",
+          "fields": [
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 4,
+              "outputLength": 10
+            },
+            {
+              "name": "contact_hint",
+              "masked": false,
+              "truncated": false,
+              "value": "Null",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "3",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        }
+      ],
+      "sqlSnapshots": [
+        "ack-file/seed-snapshot.json",
+        "ack-file/secret-snapshot.json",
+        "ack-file/clear-snapshot.json"
+      ],
+      "status": "PASS",
+      "runtimeLogSha256": "4a7a2c2c665122e7c9afd63bcdd01160f42407f7596418c23703732a50bb3b4e",
+      "runtimeLog": "ack-file/runtime.log",
+      "runtimeEvents": {
+        "runtime.start": 6,
+        "audit.event": 12,
+        "operation.success": 27,
+        "sql.success": 32
+      }
+    },
+    {
+      "id": "ack-silent-categories",
+      "ack": "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK",
+      "plain": true,
+      "format": "json",
+      "sink": "file",
+      "silent": true,
+      "environment": {
+        "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK",
+        "TEAQL_LOG_FORMAT": "json",
+        "TEAQL_LOG_ENDPOINT": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/ack-silent-categories/runtime.log",
+        "TEAQL_SQL_LOG": "_silent",
+        "TEAQL_AUDIT_LOG": "_silent",
+        "TEAQL_TOOL_LOG": "_silent"
+      },
+      "native": [
+        {
+          "phase": "seed",
+          "fields": [
+            {
+              "name": "active",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 10,
+              "outputLength": 4
+            },
+            {
+              "name": "address",
+              "masked": false,
+              "truncated": true,
+              "value": "...6",
+              "rawLength": 31,
+              "outputLength": 4
+            },
+            {
+              "name": "audit_payload",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 110,
+              "outputLength": 4
+            },
+            {
+              "name": "contact_hint",
+              "masked": false,
+              "truncated": false,
+              "value": "Null",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "create_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "established_date",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 16,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "name",
+              "masked": false,
+              "truncated": true,
+              "value": "...e",
+              "rawLength": 24,
+              "outputLength": 4
+            },
+            {
+              "name": "platform",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "school_type",
+              "masked": false,
+              "truncated": false,
+              "value": "1001",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "student_capacity",
+              "masked": false,
+              "truncated": false,
+              "value": "800",
+              "rawLength": 3,
+              "outputLength": 3
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        },
+        {
+          "phase": "secret",
+          "fields": [
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 144,
+              "outputLength": 10
+            },
+            {
+              "name": "contact_hint",
+              "masked": false,
+              "truncated": true,
+              "value": "...6",
+              "rawLength": 31,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "2",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        },
+        {
+          "phase": "clear",
+          "fields": [
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 4,
+              "outputLength": 10
+            },
+            {
+              "name": "contact_hint",
+              "masked": false,
+              "truncated": false,
+              "value": "Null",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "3",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        }
+      ],
+      "sqlSnapshots": [
+        "ack-silent-categories/seed-snapshot.json",
+        "ack-silent-categories/secret-snapshot.json",
+        "ack-silent-categories/clear-snapshot.json"
+      ],
+      "status": "PASS",
+      "runtimeLogSha256": "1fce5c996ac4008686521df9f85e80144085b721ba90fa58b1b503f30ad9f9ff",
+      "runtimeLog": "ack-silent-categories/runtime.log",
+      "runtimeEvents": {
+        "runtime.start": 6,
+        "audit.event": 12,
+        "operation.success": 27,
+        "sql.success": 32
+      }
+    },
+    {
+      "id": "human-masked",
+      "ack": null,
+      "plain": false,
+      "format": "human",
+      "sink": "file",
+      "environment": {
+        "TEAQL_LOG_FORMAT": "human",
+        "TEAQL_LOG_ENDPOINT": "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/public-matrix-v1/human-masked/runtime.log"
+      },
+      "native": [
+        {
+          "phase": "seed",
+          "fields": [
+            {
+              "name": "active",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 10,
+              "outputLength": 4
+            },
+            {
+              "name": "address",
+              "masked": true,
+              "truncated": true,
+              "value": "...6",
+              "rawLength": 31,
+              "outputLength": 4
+            },
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 110,
+              "outputLength": 4
+            },
+            {
+              "name": "contact_hint",
+              "masked": true,
+              "truncated": false,
+              "value": "****",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "create_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "established_date",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 16,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "name",
+              "masked": false,
+              "truncated": true,
+              "value": "...e",
+              "rawLength": 24,
+              "outputLength": 4
+            },
+            {
+              "name": "platform",
+              "masked": false,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 1,
+              "outputLength": 10
+            },
+            {
+              "name": "school_type",
+              "masked": false,
+              "truncated": false,
+              "value": "[REDACTED]00[REDACTED]",
+              "rawLength": 4,
+              "outputLength": 22
+            },
+            {
+              "name": "student_capacity",
+              "masked": false,
+              "truncated": false,
+              "value": "800",
+              "rawLength": 3,
+              "outputLength": 3
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        },
+        {
+          "phase": "secret",
+          "fields": [
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 144,
+              "outputLength": 10
+            },
+            {
+              "name": "contact_hint",
+              "masked": true,
+              "truncated": true,
+              "value": "...6",
+              "rawLength": 31,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "2",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        },
+        {
+          "phase": "clear",
+          "fields": [
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 4,
+              "outputLength": 10
+            },
+            {
+              "name": "contact_hint",
+              "masked": true,
+              "truncated": false,
+              "value": "****",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "3",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        }
+      ],
+      "sqlSnapshots": [
+        "human-masked/seed-snapshot.json",
+        "human-masked/secret-snapshot.json",
+        "human-masked/clear-snapshot.json"
+      ],
+      "status": "PASS",
+      "runtimeLogSha256": "35f4dd663f91f0c7e897d93d3b5e9075b5c1027d446312dcc57929f613647ce7",
+      "runtimeLog": "human-masked/runtime.log",
+      "runtimeEvents": {
+        "runtime.start": 6,
+        "audit.event": 12,
+        "operation.success": 27,
+        "sql.success": 32
+      }
+    },
+    {
+      "id": "human-ack-stdout",
+      "ack": "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK",
+      "plain": true,
+      "format": "human",
+      "sink": "stdout",
+      "environment": {
+        "TEAQL_ALLOW_SENSITIVE_PLAINTEXT_LOGS": "I_UNDERSTAND_SENSITIVE_DATA_MAY_BE_WRITTEN_TO_DISK",
+        "TEAQL_LOG_FORMAT": "human",
+        "TEAQL_LOG_ENDPOINT": "stdout"
+      },
+      "native": [
+        {
+          "phase": "seed",
+          "fields": [
+            {
+              "name": "active",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 10,
+              "outputLength": 4
+            },
+            {
+              "name": "address",
+              "masked": false,
+              "truncated": true,
+              "value": "...6",
+              "rawLength": 31,
+              "outputLength": 4
+            },
+            {
+              "name": "audit_payload",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 110,
+              "outputLength": 4
+            },
+            {
+              "name": "contact_hint",
+              "masked": false,
+              "truncated": false,
+              "value": "Null",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "create_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "established_date",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 16,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "name",
+              "masked": false,
+              "truncated": true,
+              "value": "...e",
+              "rawLength": 24,
+              "outputLength": 4
+            },
+            {
+              "name": "platform",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "school_type",
+              "masked": false,
+              "truncated": false,
+              "value": "1001",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "student_capacity",
+              "masked": false,
+              "truncated": false,
+              "value": "800",
+              "rawLength": 3,
+              "outputLength": 3
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        },
+        {
+          "phase": "secret",
+          "fields": [
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 144,
+              "outputLength": 10
+            },
+            {
+              "name": "contact_hint",
+              "masked": false,
+              "truncated": true,
+              "value": "...6",
+              "rawLength": 31,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "2",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        },
+        {
+          "phase": "clear",
+          "fields": [
+            {
+              "name": "audit_payload",
+              "masked": true,
+              "truncated": false,
+              "value": "[REDACTED]",
+              "rawLength": 4,
+              "outputLength": 10
+            },
+            {
+              "name": "contact_hint",
+              "masked": false,
+              "truncated": false,
+              "value": "Null",
+              "rawLength": 4,
+              "outputLength": 4
+            },
+            {
+              "name": "id",
+              "masked": false,
+              "truncated": false,
+              "value": "1",
+              "rawLength": 1,
+              "outputLength": 1
+            },
+            {
+              "name": "update_time",
+              "masked": false,
+              "truncated": true,
+              "value": "...)",
+              "rawLength": 35,
+              "outputLength": 4
+            },
+            {
+              "name": "version",
+              "masked": false,
+              "truncated": false,
+              "value": "3",
+              "rawLength": 1,
+              "outputLength": 1
+            }
+          ]
+        }
+      ],
+      "sqlSnapshots": [
+        "human-ack-stdout/seed-snapshot.json",
+        "human-ack-stdout/secret-snapshot.json",
+        "human-ack-stdout/clear-snapshot.json"
+      ],
+      "status": "PASS",
+      "runtimeEvents": {
+        "runtime.start": 6,
+        "audit.event": 12,
+        "operation.success": 27,
+        "sql.success": 32
+      }
+    }
+  ],
+  "limits": "Linux public 0.2.0 SQLite fixture, not encryption/authentication or other hosts",
+  "nativeCommands": 49,
+  "independentSQLCommands": 96,
+  "cohortCount": 8,
+  "sameOperationFormatAndSinkCoverage": true
+}

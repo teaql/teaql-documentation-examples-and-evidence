@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py", line 92, in <module>
+    print(json.dumps(inspect(args.database,args.state,before,args.unchanged),indent=2,ensure_ascii=False))
+                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py", line 54, in inspect
+    require([len(tables[n]) for n in ['platform_data','school_data','school_type_data','teaql_id_space']]==[1,1,2,3],'Physical population mismatch')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-max-length/check_database.py", line 20, in require
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Physical population mismatch

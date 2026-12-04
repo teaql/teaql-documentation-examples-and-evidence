@@ -1,0 +1,320 @@
+
+> teaql-documentation-examples-and-evidence@0.0.0 test:school-evidence
+> node --test scripts/school-evidence.test.mjs scripts/school-runtime-source.test.mjs scripts/school-advanced.test.mjs scripts/school-runtime-archive.test.mjs scripts/school-transactions.test.mjs
+
+TAP version 13
+# Subtest: prioritized catalog covers every oracle case exactly once
+ok 1 - prioritized catalog covers every oracle case exactly once
+  ---
+  duration_ms: 6.422255
+  type: 'test'
+  ...
+# Subtest: all native case reports match the shared oracle; SQL group ordering is irrelevant
+ok 2 - all native case reports match the shared oracle; SQL group ordering is irrelevant
+  ---
+  duration_ms: 1.484352
+  type: 'test'
+  ...
+# Subtest: rejects incorrect filtered page total
+ok 3 - rejects incorrect filtered page total
+  ---
+  duration_ms: 0.394948
+  type: 'test'
+  ...
+# Subtest: rejects incorrect stable page ordering
+ok 4 - rejects incorrect stable page ordering
+  ---
+  duration_ms: 0.468171
+  type: 'test'
+  ...
+# Subtest: rejects incorrect group average
+ok 5 - rejects incorrect group average
+  ---
+  duration_ms: 0.346991
+  type: 'test'
+  ...
+# Subtest: rejects incorrect relation sum
+ok 6 - rejects incorrect relation sum
+  ---
+  duration_ms: 0.357464
+  type: 'test'
+  ...
+# Subtest: rejects incorrect zero facet bucket
+ok 7 - rejects incorrect zero facet bucket
+  ---
+  duration_ms: 0.887114
+  type: 'test'
+  ...
+# Subtest: rejects incorrect matched-only facet
+ok 8 - rejects incorrect matched-only facet
+  ---
+  duration_ms: 0.539928
+  type: 'test'
+  ...
+# Subtest: rejects incorrect per-parent Top-N
+ok 9 - rejects incorrect per-parent Top-N
+  ---
+  duration_ms: 0.577212
+  type: 'test'
+  ...
+# Subtest: rejects incorrect empty tail count
+ok 10 - rejects incorrect empty tail count
+  ---
+  duration_ms: 0.664755
+  type: 'test'
+  ...
+# Subtest: rejects incorrect duplicate page boundary
+ok 11 - rejects incorrect duplicate page boundary
+  ---
+  duration_ms: 0.453044
+  type: 'test'
+  ...
+# Subtest: rejects incorrect no-match total
+ok 12 - rejects incorrect no-match total
+  ---
+  duration_ms: 0.357834
+  type: 'test'
+  ...
+# Subtest: rejects incorrect empty facet domain
+ok 13 - rejects incorrect empty facet domain
+  ---
+  duration_ms: 0.568571
+  type: 'test'
+  ...
+# Subtest: rejects incorrect parent removed by child filter
+ok 14 - rejects incorrect parent removed by child filter
+  ---
+  duration_ms: 0.427129
+  type: 'test'
+  ...
+# Subtest: rejects incorrect negative relation predicate
+ok 15 - rejects incorrect negative relation predicate
+  ---
+  duration_ms: 0.425928
+  type: 'test'
+  ...
+# Subtest: rejects incorrect filtered aggregate scope
+ok 16 - rejects incorrect filtered aggregate scope
+  ---
+  duration_ms: 0.412126
+  type: 'test'
+  ...
+# Subtest: rejects incorrect blank intent accepted
+ok 17 - rejects incorrect blank intent accepted
+  ---
+  duration_ms: 0.462083
+  type: 'test'
+  ...
+# Subtest: rejects incorrect OFFSET masquerading as a cursor
+ok 18 - rejects incorrect OFFSET masquerading as a cursor
+  ---
+  duration_ms: 0.440324
+  type: 'test'
+  ...
+# Subtest: rejects incorrect ID set rebuilt on random jump
+ok 19 - rejects incorrect ID set rebuilt on random jump
+  ---
+  duration_ms: 0.455286
+  type: 'test'
+  ...
+# Subtest: rejects incorrect truncated set reported exact
+ok 20 - rejects incorrect truncated set reported exact
+  ---
+  duration_ms: 0.698528
+  type: 'test'
+  ...
+# Subtest: rejects incorrect lost overflow plan
+ok 21 - rejects incorrect lost overflow plan
+  ---
+  duration_ms: 0.423288
+  type: 'test'
+  ...
+# Subtest: rejects incorrect predicate identity collision
+ok 22 - rejects incorrect predicate identity collision
+  ---
+  duration_ms: 0.381969
+  type: 'test'
+  ...
+# Subtest: rejects incorrect empty set not retained
+ok 23 - rejects incorrect empty set not retained
+  ---
+  duration_ms: 0.364329
+  type: 'test'
+  ...
+# Subtest: rejects incorrect missing native scenario
+ok 24 - rejects incorrect missing native scenario
+  ---
+  duration_ms: 0.419157
+  type: 'test'
+  ...
+# Subtest: rejects stale writes that succeed and missing deleted-row retrieval
+ok 25 - rejects stale writes that succeed and missing deleted-row retrieval
+  ---
+  duration_ms: 0.342441
+  type: 'test'
+  ...
+# Subtest: post-delete reads reject tombstone leakage and child-to-parent scope leakage
+ok 26 - post-delete reads reject tombstone leakage and child-to-parent scope leakage
+  ---
+  duration_ms: 1.160768
+  type: 'test'
+  ...
+# Subtest: partial native failure preserves successful sibling cases
+ok 27 - partial native failure preserves successful sibling cases
+  ---
+  duration_ms: 0.436216
+  type: 'test'
+  ...
+# Subtest: isolated scenario requires its report and rejects duplicate or unexpected results
+ok 28 - isolated scenario requires its report and rejects duplicate or unexpected results
+  ---
+  duration_ms: 0.370675
+  type: 'test'
+  ...
+# Subtest: accepts stable restarts and rejects seed drift, read mutations and collateral updates
+ok 29 - accepts stable restarts and rejects seed drift, read mutations and collateral updates
+  ---
+  duration_ms: 2.741714
+  type: 'test'
+  ...
+# Subtest: accepts stable seed and restart snapshots
+ok 30 - accepts stable seed and restart snapshots
+  ---
+  duration_ms: 2.230937
+  type: 'test'
+  ...
+# Subtest: rejects a compile-only or missing-restart receipt
+ok 31 - rejects a compile-only or missing-restart receipt
+  ---
+  duration_ms: 1.939355
+  type: 'test'
+  ...
+# Subtest: rejects duplicate roots and empty create results
+ok 32 - rejects duplicate roots and empty create results
+  ---
+  duration_ms: 0.532225
+  type: 'test'
+  ...
+# Subtest: rejects a bootstrap that increments a constant version
+ok 33 - rejects a bootstrap that increments a constant version
+  ---
+  duration_ms: 1.313902
+  type: 'test'
+  ...
+# Subtest: rejects a read process that changes the stored foreign key
+ok 34 - rejects a read process that changes the stored foreign key
+  ---
+  duration_ms: 0.69625
+  type: 'test'
+  ...
+# Subtest: rejects a create operation that changes seeded data
+ok 35 - rejects a create operation that changes seeded data
+  ---
+  duration_ms: 0.341741
+  type: 'test'
+  ...
+# Subtest: python package proof rejects changed installed runtime bytes
+ok 36 - python package proof rejects changed installed runtime bytes
+  ---
+  duration_ms: 155.13014
+  type: 'test'
+  ...
+# Subtest: dotnet package proof rejects changed installed runtime bytes
+ok 37 - dotnet package proof rejects changed installed runtime bytes
+  ---
+  duration_ms: 126.359931
+  type: 'test'
+  ...
+# Subtest: workspace PASS requires the actual selected main module
+ok 38 - workspace PASS requires the actual selected main module
+  ---
+  duration_ms: 5.871704
+  type: 'test'
+  ...
+# Subtest: a release receipt cannot accept a workspace or replaced module
+ok 39 - a release receipt cannot accept a workspace or replaced module
+  ---
+  duration_ms: 1.247899
+  type: 'test'
+  ...
+# Subtest: workspace evidence must identify a commit and source bytes
+ok 40 - workspace evidence must identify a commit and source bytes
+  ---
+  duration_ms: 1.88935
+  type: 'test'
+  ...
+# Subtest: source changes after compilation invalidate verification
+ok 41 - source changes after compilation invalidate verification
+  ---
+  duration_ms: 3.022867
+  type: 'test'
+  ...
+# Subtest: fingerprint detects new and deleted files independent of list order
+ok 42 - fingerprint detects new and deleted files independent of list order
+  ---
+  duration_ms: 1.251406
+  type: 'test'
+  ...
+# Subtest: TypeScript workspace requires matching installed package bytes and real resolution
+ok 43 - TypeScript workspace requires matching installed package bytes and real resolution
+  ---
+  duration_ms: 3.732939
+  type: 'test'
+  ...
+# Subtest: TypeScript published resolution rejects a local tarball lock
+ok 44 - TypeScript published resolution rejects a local tarball lock
+  ---
+  duration_ms: 1.562418
+  type: 'test'
+  ...
+# Subtest: concurrent acceptance requires the same original version and exactly one winner
+ok 45 - concurrent acceptance requires the same original version and exactly one winner
+  ---
+  duration_ms: 5.422573
+  type: 'test'
+  ...
+# Subtest: independent records must both commit
+ok 46 - independent records must both commit
+  ---
+  duration_ms: 0.362211
+  type: 'test'
+  ...
+# Subtest: rollback keeps the competing School revision and restores every Platform field
+ok 47 - rollback keeps the competing School revision and restores every Platform field
+  ---
+  duration_ms: 2.224759
+  type: 'test'
+  ...
+# Subtest: successful graph changes both entities and no unrelated fields
+ok 48 - successful graph changes both entities and no unrelated fields
+  ---
+  duration_ms: 1.261545
+  type: 'test'
+  ...
+# Subtest: database value must match the native winning worker
+ok 49 - database value must match the native winning worker
+  ---
+  duration_ms: 0.55801
+  type: 'test'
+  ...
+# Subtest: rollback evidence must contain an earlier parent update in the same attempt
+ok 50 - rollback evidence must contain an earlier parent update in the same attempt
+  ---
+  duration_ms: 0.581358
+  type: 'test'
+  ...
+# Subtest: partial readiness files never release the barrier
+ok 51 - partial readiness files never release the barrier
+  ---
+  duration_ms: 3.314368
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 357.36852

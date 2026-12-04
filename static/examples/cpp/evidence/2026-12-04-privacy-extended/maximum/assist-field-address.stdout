@@ -1,0 +1,32 @@
+model input: /home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models
+using https://api.teaql.io/latest/cpp-assist-query/school.address
+# Field Assist: school.address
+
+Use the exact generated names below. SDK setters are not a client-writable allow-list. Do not accept internal IDs, versions, Context-root assignments or readonly/generated server fields from untrusted input. Choose writable business fields explicitly. Load complete scalar state before modifying a persisted entity. E reads preserve NULL and NotLoaded without SQL.
+
+- Model: `address()` / `updateAddress(std::string_view)`; changed `changedAddress()`; evaluation `evalAddress()`; expression `getAddress()`.
+- Scalar predicates: `withAddressIs`, `withAddressIsNot`, `withAddressGreaterThan`, `withAddressGreaterThanOrEqualTo`, `withAddressLessThan`, `withAddressLessThanOrEqualTo`. Arguments: `std::string_view`.
+- Range/set/null predicates: `withAddressBetween(lower, upper)`, `withAddressIn(std::span<const String>)`, `withAddressNotIn(std::span<const String>)`, `withAddressIsNull()`, `withAddressIsNotNull()`.
+- Projection/order/group: `selectAddress()`, `orderByAddressAsc()`, `orderByAddressDesc()`, `groupByAddress()`.
+- Group/count: `groupByAddress()`, `groupByAddressAs(alias)`, `groupByAddressWithFunction(alias, function)`, `countAddress()` and `countAddressAs(alias)`.
+- Scalar aggregate: `sumAddress()` uses alias `"sum_address"`; `sumAddressAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `avgAddress()` uses alias `"avg_address"`; `avgAddressAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `minAddress()` uses alias `"min_address"`; `minAddressAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `maxAddress()` uses alias `"max_address"`; `maxAddressAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Text predicates: `withAddressContaining(text)`, `withAddressStartingWith(text)`, `withAddressEndingWith(text)`.
+
+Null alias: `withAddressIsKnown()` selects SQL non-NULL, not E load availability.
+
+Null alias: `withAddressIsUnknown()` selects SQL NULL, not E load availability.
+
+A candidate predicate occupying a Null/Known name retains its literal candidate meaning; use the exact candidate entries above.
+
+Text predicate: `withAddressNotContaining(value)`.
+
+Text predicate: `withAddressNotStartingWith(value)`.
+
+Text predicate: `withAddressNotEndingWith(value)`.
+
+Text predicate: `withAddressSoundingLike(value)`.
+
+[Model/action index](../../../ASSIST.md)

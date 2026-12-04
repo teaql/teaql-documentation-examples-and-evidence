@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-extended/check_database.py", line 92, in <module>
+    print(json.dumps(inspect(args.database,args.state,before,args.unchanged),indent=2,ensure_ascii=False))
+                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-extended/check_database.py", line 69, in inspect
+    require(canonical_json(strict_json(school['audit_payload']))==canonical_json(NORMAL if state=='seed' else SECRET),'Full typed structured value changed')
+                           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-extended/check_database.py", line 31, in strict_json
+    return json.loads(text,object_pairs_hook=pairs,parse_constant=reject)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-standalone/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/json/__init__.py", line 365, in loads
+    return cls(**kw).decode(s)
+           ~~~~~~~~~~~~~~~~^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-standalone/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-standalone/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-extended/check_database.py", line 26, in pairs
+    require(key not in result,'Duplicate key in stored JSON')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-extended/check_database.py", line 20, in require
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Duplicate key in stored JSON

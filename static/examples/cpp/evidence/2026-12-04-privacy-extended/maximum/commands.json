@@ -1,0 +1,243 @@
+[
+  {
+    "label": "stamp-0",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "262db54783e8c87114f9d3287db9e0a16ae71b29920052e4ca0cf214f96c84d0",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "evaluate",
+    "args": [
+      "cargo-teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "evaluate"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "aa8307723e6add91b878bf40a874cfae2737bb5f0eaf8ba34c9f6472ac661bde",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "version",
+    "args": [
+      "cargo-teaql",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "version"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "8f9e41affb8e4df3381b5471363f7ca938dd8e0f1b08c30a25e55a45f2190394",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "stamp-3",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "262db54783e8c87114f9d3287db9e0a16ae71b29920052e4ca0cf214f96c84d0",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "generate",
+    "args": [
+      "cargo-teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-app-console",
+      "--output",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/workspace"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "854c04003b5360ec67ca53d26e277ea6ea5db90582da5b88097992a2b46f3a36",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "markers",
+    "args": [
+      "python3",
+      "tools/context_markers.py",
+      "--check"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "06cc85920ac69f25b0a3d0fde2bfa39dccab65468b0bcd3e6a85f17629572f7c",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "stamp-6",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "262db54783e8c87114f9d3287db9e0a16ae71b29920052e4ca0cf214f96c84d0",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "assist-query",
+    "args": [
+      "cargo-teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-assist-query/school"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "263a3bd2620228855d44aa7c385e574ee0481f3ebee68441140d26ecf8587b57",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "stamp-8",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "262db54783e8c87114f9d3287db9e0a16ae71b29920052e4ca0cf214f96c84d0",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "assist-write",
+    "args": [
+      "cargo-teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-assist-write/school"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "e62c2280a427f6c528935b3d1815bb7d9df99cc0b8208fce1952fbf8c7a3803e",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "stamp-10",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "262db54783e8c87114f9d3287db9e0a16ae71b29920052e4ca0cf214f96c84d0",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "assist-expression",
+    "args": [
+      "cargo-teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-assist-expression/school"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "7e5f9faa9a804cdf4aef9747812fbecc581198072a480a7cbb603010b06e01f9",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "stamp-12",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "262db54783e8c87114f9d3287db9e0a16ae71b29920052e4ca0cf214f96c84d0",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "assist-field-address",
+    "args": [
+      "cargo-teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-assist-query/school.address"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "00e80f9c6755bb63b27cf6d39043e828fad423c60597d07210f80a1c26122e5d",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "stamp-14",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "262db54783e8c87114f9d3287db9e0a16ae71b29920052e4ca0cf214f96c84d0",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "assist-field-contact_hint",
+    "args": [
+      "cargo-teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-assist-query/school.contact_hint"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "5805664b59741c66c7e9f2d2563abd333eef3e22a9aabe01bac3feb5eacde5be",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "stamp-16",
+    "args": [
+      "python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "262db54783e8c87114f9d3287db9e0a16ae71b29920052e4ca0cf214f96c84d0",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "assist-field-audit_payload",
+    "args": [
+      "cargo-teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "cpp-assist-query/school.audit_payload"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "6246e5ce56639d87bb2c1391a4d041675aa2747be1fe02f9b909eafd49d67967",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

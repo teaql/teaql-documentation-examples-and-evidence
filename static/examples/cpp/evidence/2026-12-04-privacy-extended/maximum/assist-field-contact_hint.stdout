@@ -1,0 +1,32 @@
+model input: /home/philip/workspace/align-teaql-cpp/.alignment/cache/privacy-max-length/models
+using https://api.teaql.io/latest/cpp-assist-query/school.contact_hint
+# Field Assist: school.contact_hint
+
+Use the exact generated names below. SDK setters are not a client-writable allow-list. Do not accept internal IDs, versions, Context-root assignments or readonly/generated server fields from untrusted input. Choose writable business fields explicitly. Load complete scalar state before modifying a persisted entity. E reads preserve NULL and NotLoaded without SQL.
+
+- Model: `contactHint()` / `updateContactHint(const std::optional<String>&)`; changed `changedContactHint()`; evaluation `evalContactHint()`; expression `getContactHint()`.
+- Scalar predicates: `withContactHintIs`, `withContactHintIsNot`, `withContactHintGreaterThan`, `withContactHintGreaterThanOrEqualTo`, `withContactHintLessThan`, `withContactHintLessThanOrEqualTo`. Arguments: `std::string_view`.
+- Range/set/null predicates: `withContactHintBetween(lower, upper)`, `withContactHintIn(std::span<const String>)`, `withContactHintNotIn(std::span<const String>)`, `withContactHintIsNull()`, `withContactHintIsNotNull()`.
+- Projection/order/group: `selectContactHint()`, `orderByContactHintAsc()`, `orderByContactHintDesc()`, `groupByContactHint()`.
+- Group/count: `groupByContactHint()`, `groupByContactHintAs(alias)`, `groupByContactHintWithFunction(alias, function)`, `countContactHint()` and `countContactHintAs(alias)`.
+- Scalar aggregate: `sumContactHint()` uses alias `"sum_contact_hint"`; `sumContactHintAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `avgContactHint()` uses alias `"avg_contact_hint"`; `avgContactHintAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `minContactHint()` uses alias `"min_contact_hint"`; `minContactHintAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `maxContactHint()` uses alias `"max_contact_hint"`; `maxContactHintAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Text predicates: `withContactHintContaining(text)`, `withContactHintStartingWith(text)`, `withContactHintEndingWith(text)`.
+
+Null alias: `withContactHintIsKnown()` selects SQL non-NULL, not E load availability.
+
+Null alias: `withContactHintIsUnknown()` selects SQL NULL, not E load availability.
+
+A candidate predicate occupying a Null/Known name retains its literal candidate meaning; use the exact candidate entries above.
+
+Text predicate: `withContactHintNotContaining(value)`.
+
+Text predicate: `withContactHintNotStartingWith(value)`.
+
+Text predicate: `withContactHintNotEndingWith(value)`.
+
+Text predicate: `withContactHintSoundingLike(value)`.
+
+[Model/action index](../../../ASSIST.md)

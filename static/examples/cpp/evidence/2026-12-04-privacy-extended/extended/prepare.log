@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-extended/prepare.py", line 26, in <module>
+    for action in ['write','expression']:cli('assist-'+action+'-'+field,'cpp-assist-'+action+'/school.'+field)
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-extended/prepare.py", line 18, in cli
+    stamp();return run(label,['cargo-teaql','--input',str(model),'--endpoint-prefix','https://api.teaql.io/latest/',target,*map(str,args)])
+                   ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/privacy-extended/prepare.py", line 14, in run
+    if p.returncode:raise ValueError(label+' failed; see retained stdout/stderr')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: assist-write-address failed; see retained stdout/stderr

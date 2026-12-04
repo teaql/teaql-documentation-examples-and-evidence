@@ -1,0 +1,29 @@
+PASS usage: privacy_extended seed|secret|clear|read-seed|read-secret|read-clear|helpers masked|plain DATABASE
+PASS known expected privacy policy
+PASS known business phase
+PASS retained School is present
+PASS exact persisted identity and optimistic version
+PASS business address remains intact
+PASS loaded contact text remains intact
+PASS typed JSON preserves complete business payload
+AUDIT_FIELD {"name":"audit_payload","masked":true,"truncated":false,"value":"[REDACTED]","rawLength":4,"outputLength":10}
+AUDIT_FIELD {"name":"contact_hint","masked":false,"truncated":false,"value":"Null","rawLength":4,"outputLength":4}
+AUDIT_FIELD {"name":"id","masked":false,"truncated":false,"value":"1","rawLength":1,"outputLength":1}
+AUDIT_FIELD {"name":"update_time","masked":false,"truncated":false,"value":"Timestamp(Timestamp(1796358449306))","rawLength":35,"outputLength":35}
+AUDIT_FIELD {"name":"version","masked":false,"truncated":false,"value":"3","rawLength":1,"outputLength":1}
+PASS exact persisted identity and optimistic version
+PASS business address remains intact
+PASS contact SQL NULL is loaded NULL
+PASS cleared structured field is loaded NULL
+PASS actual Save delivers custom safe event
+PASS actual changed field reaches custom safe sink
+PASS nullable field has explicit safe presentation state
+PASS SQL NULL safe display differs from expression NULL state
+PASS actual changed field reaches custom safe sink
+PASS nested credential in new or old JSON wins over plaintext setting
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PASS custom safe sink never receives synthetic password marker
+PRIVACY_EXTENDED_OK clear

@@ -1,0 +1,38 @@
+PASS usage: privacy_extended seed|secret|clear|read-seed|read-secret|read-clear|helpers masked|plain DATABASE
+PASS known expected privacy policy
+PASS helper absent input is not a serialized SQL NULL
+PASS exact numeric, short, boundary or Unicode mask
+PASS exact numeric, short, boundary or Unicode mask
+PASS exact numeric, short, boundary or Unicode mask
+PASS exact numeric, short, boundary or Unicode mask
+PASS exact numeric, short, boundary or Unicode mask
+PASS exact truncation edge and metadata
+PASS exact truncation edge and metadata
+PASS exact truncation edge and metadata
+PASS exact truncation edge and metadata
+PASS exact truncation edge and metadata
+PASS exact truncation edge and metadata
+PASS exact truncation edge and metadata
+PASS exact truncation edge and metadata
+PASS truncation counts Unicode scalar values instead of UTF-8 bytes
+PASS invalid UTF-8 is rejected rather than logged
+PASS empty, invalid or wrong-case acknowledgement does not reveal
+PASS empty, invalid or wrong-case acknowledgement does not reveal
+PASS empty, invalid or wrong-case acknowledgement does not reveal
+PASS explicit acknowledgement takes effect on the same owning LogManager
+PASS credential name redaction overrides acknowledgement
+PASS credential name redaction overrides acknowledgement
+PASS credential name redaction overrides acknowledgement
+PASS credential name redaction overrides acknowledgement
+PASS credential name redaction overrides acknowledgement
+PASS credential name redaction overrides acknowledgement
+PASS credential name redaction overrides acknowledgement
+PASS credential name redaction overrides acknowledgement
+PASS credential name redaction overrides acknowledgement
+PASS credential name redaction overrides acknowledgement
+PASS credential name redaction overrides acknowledgement
+PASS credential name redaction overrides acknowledgement
+PASS credential name redaction overrides acknowledgement
+PASS string-only helper does not parse opaque JSON text for nested credentials
+PASS plaintext acknowledgement is read per helper call, not cached as enabled
+PRIVACY_EXTENDED_OK helpers
