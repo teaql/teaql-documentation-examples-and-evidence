@@ -1,0 +1,28 @@
+{
+  "status": "FAIL_RETAINED",
+  "actualKeyedDifferences": [
+    {
+      "table": "school_data",
+      "id": 1,
+      "field": "address",
+      "before": "12 River Road, Springfield",
+      "after": "Committed despite audit delivery failure"
+    },
+    {
+      "table": "school_data",
+      "id": 1,
+      "field": "update_time",
+      "before": 1796379518588,
+      "after": 1796379519207
+    },
+    {
+      "table": "school_data",
+      "id": 1,
+      "field": "version",
+      "before": 1,
+      "after": 3
+    }
+  ],
+  "initialDatabase": "advanced oracle fixture, not documented basic consumer baseline",
+  "observation": "Only the intended address/version/update_time differ by primary key. Original checker sorts by whole-row JSON before normalization; address change can alter list order. No assertion or original checker changed."
+}

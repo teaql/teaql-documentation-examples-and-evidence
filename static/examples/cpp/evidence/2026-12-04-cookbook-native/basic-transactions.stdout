@@ -1,0 +1,17 @@
+PASS transaction target exists
+PASS application audit is deferred inside outer transaction
+PASS deliberate outer abort returns its typed error
+PASS transaction target exists
+PASS rollback preserves stored address and version
+PASS rollback discards application audit delivery
+PASS rollback retains the original pending edit for retry
+PASS application audit is deferred inside outer transaction
+PASS commit delivers the application audit once
+PASS commit clears the original pending ledger
+PASS transaction target exists
+PASS retry commits one version increment
+PASS failed application sink returns AuditAfterCommit
+PASS failing sink was invoked exactly once
+PASS transaction target exists
+PASS AuditAfterCommit preserves the committed row and version
+SCHOOL_CPP_TRANSACTIONS_OK

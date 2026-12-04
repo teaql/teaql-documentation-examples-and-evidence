@@ -1,0 +1,236 @@
+{
+  "status": "PASS_WITH_EXPLICIT_SCOPE",
+  "sdkBefore": {
+    "teaql-i18n.json": "191dfd4cb5d3b482aab322e8431916ea4d432c8c0e1f030081ea03137b2581c5",
+    "CMakeLists.txt": "07302a970c4420ba98953010d037000a7e68441b78635952517904ae0dcaa9a4",
+    "generated_sources.json": "0a276beab9cd8448ce62722767e36b5af929f19f887dcde349d37a53f8495ba5",
+    "MODEL_CONFIGURATION.json": "6452acde21c09f881a8feeb9abdc915b463d600350c4c30fc043a21849e2b2d4",
+    ".agent-no-read.md": "4cd975b66a1a446e627e0ed8c753f8cd9f248b7a48790e304f0336af05710ff3",
+    "include/order_workflow_service.hpp": "fd342dec55c7418d62c1d60e32cc030ddca572c7b5d72a91e435ce4124612597",
+    "include/order_workflow_service/runtime.hpp": "fcf4dac04fc6a3767754a8d03700b616348f61dc6e48fd5f667690394e95211e",
+    "include/order_workflow_service/expressions.hpp": "7de564c4a2a100abffa3cda810546b93e0b231f74e6a2a0d3fdfab2cce52df3e",
+    "include/order_workflow_service/support.hpp": "6ced2db301b1d7fd2a8368b2acd5ebfb545eec1a7635795ae298ee56ccf66fcf",
+    "include/order_workflow_service/queries.hpp": "641a2a45eaff7f465deafbaa8a69887fc2ad5c766c63c09a3dd7478f2d4b2320",
+    "include/order_workflow_service/sample_data.hpp": "e1fcf21926ea39124e195dcf3ede0492e054f150fcc0791dc641cb4bd86ac62d",
+    "include/order_workflow_service/checkers.hpp": "5a2f9f15b97d032deba1186e9e4768f414a0015d94099d9c10544a247f5f033a",
+    "include/order_workflow_service/models.hpp": "6d02cc248dce31a1cc0f1e95be5723cbf8dc3af32adb07f84c81641d5f071eb6"
+  },
+  "sourceSha256": "47ce0dde45ed983f02bc666d29e1a9036b6c03f6af585eb3a0644670b7645ba5",
+  "modelSha256": "3a853b6b1fd726edfe6bd34843ad0bd6441255a4e728a7a01c01aac039f24c5f",
+  "reusedOriginalGeneratedWorkspace": true,
+  "commands": [
+    {
+      "label": "order-conan",
+      "args": [
+        "conan",
+        "install",
+        ".",
+        "-r",
+        "teaql",
+        "--build=never",
+        "-pr:h",
+        "profiles/linux-x86_64-clang23-debug",
+        "-pr:b",
+        "profiles/linux-x86_64-clang23-debug",
+        "-of",
+        "build/conan",
+        "--format=json"
+      ],
+      "exitCode": 0,
+      "seconds": 0.301
+    },
+    {
+      "label": "order-configure",
+      "args": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build",
+        "-G",
+        "Ninja",
+        "-DCMAKE_TOOLCHAIN_FILE=conan/conan_toolchain.cmake",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DTEAQL_RUNTIME_MODE=release",
+        "-DTEAQL_RUNTIME_SOURCE="
+      ],
+      "exitCode": 0,
+      "seconds": 0.259
+    },
+    {
+      "label": "order-build",
+      "args": [
+        "cmake",
+        "--build",
+        "build",
+        "--target",
+        "teaql_console",
+        "teaql_console_smoke",
+        "--parallel",
+        "2"
+      ],
+      "exitCode": 0,
+      "seconds": 50.047
+    },
+    {
+      "label": "order-ctest",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "build",
+        "--output-on-failure",
+        "--no-tests=error"
+      ],
+      "exitCode": 0,
+      "seconds": 0.054
+    },
+    {
+      "label": "order-seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/order-workspace/build/cpp_app_console/teaql_console",
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/order.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "7e07cd65770ba17458ca69a6b3b9e4921a5cd3cee0812bc8f3cb400849e56015",
+      "stderrSha256": "57f3c3c3036debef1f967db94b88a3785f50093dc07d253b7e4bbb69f14674e7"
+    },
+    {
+      "label": "order-seed-sql-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "order",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/order.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "e9886b8a88c199c0216afef75863847c4d9966201b6d3c345a44373a4f4c5174",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "order-seed-sql-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "order",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/order.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "e9886b8a88c199c0216afef75863847c4d9966201b6d3c345a44373a4f4c5174",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "order-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/order-workspace/build/cpp_app_console/teaql_console",
+        "readback",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/order.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "1b1da74054455478e3728fe1ce0418a7cecad602892fe9dc8b4be495d51d3104",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "order-readback-sql-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "order",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/order.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples",
+        "--compare",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/cookbook-reader-v1/order-seed-sql-False.stdout"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "e9886b8a88c199c0216afef75863847c4d9966201b6d3c345a44373a4f4c5174",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "order-readback-sql-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "order",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/order.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples",
+        "--compare",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/cookbook-reader-v1/order-seed-sql-False.stdout"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "e9886b8a88c199c0216afef75863847c4d9966201b6d3c345a44373a4f4c5174",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "publicPackages": [
+    {
+      "ref": "teaql-cpp/0.2.0#3ce55b9c977b276de153c2bff21a06fa",
+      "rrev": "3ce55b9c977b276de153c2bff21a06fa",
+      "package_id": "16047f709f7eae972ee947284295db7356e030a9",
+      "prev": "70f89c0e6314d9891ff322131cf0e38a",
+      "settings": {
+        "os": "Linux",
+        "arch": "x86_64",
+        "compiler": "clang",
+        "compiler.cppstd": "20",
+        "compiler.libcxx": "libstdc++11",
+        "compiler.version": "23",
+        "build_type": "Debug"
+      },
+      "package_folder": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p"
+    },
+    {
+      "ref": "sqlite3/3.53.2#d20c5ad5f1ceb2c0f37c575ee47d51e6",
+      "rrev": "d20c5ad5f1ceb2c0f37c575ee47d51e6",
+      "package_id": "559fc8ddd98e69475ec7de66a7140feccb592016",
+      "prev": "d5ee8f31595abecc7328a6baaf6a203b",
+      "settings": {
+        "os": "Linux",
+        "arch": "x86_64",
+        "compiler": "clang",
+        "compiler.version": "23",
+        "build_type": "Debug"
+      },
+      "package_folder": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/sqlit92c0e21f0e23b/p"
+    }
+  ],
+  "runtimeSelection": {
+    "mode": "release",
+    "package_directory": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/cmake/teaql_cpp",
+    "runtime_version": "0.2.0"
+  },
+  "binarySha256": "8e124abb30e2371e3e3338cf0c73994a3f6da23fd49d050258fd729aa7cdc673",
+  "sdkAfter": {
+    "teaql-i18n.json": "191dfd4cb5d3b482aab322e8431916ea4d432c8c0e1f030081ea03137b2581c5",
+    "CMakeLists.txt": "07302a970c4420ba98953010d037000a7e68441b78635952517904ae0dcaa9a4",
+    "generated_sources.json": "0a276beab9cd8448ce62722767e36b5af929f19f887dcde349d37a53f8495ba5",
+    "MODEL_CONFIGURATION.json": "6452acde21c09f881a8feeb9abdc915b463d600350c4c30fc043a21849e2b2d4",
+    ".agent-no-read.md": "4cd975b66a1a446e627e0ed8c753f8cd9f248b7a48790e304f0336af05710ff3",
+    "include/order_workflow_service.hpp": "fd342dec55c7418d62c1d60e32cc030ddca572c7b5d72a91e435ce4124612597",
+    "include/order_workflow_service/runtime.hpp": "fcf4dac04fc6a3767754a8d03700b616348f61dc6e48fd5f667690394e95211e",
+    "include/order_workflow_service/expressions.hpp": "7de564c4a2a100abffa3cda810546b93e0b231f74e6a2a0d3fdfab2cce52df3e",
+    "include/order_workflow_service/support.hpp": "6ced2db301b1d7fd2a8368b2acd5ebfb545eec1a7635795ae298ee56ccf66fcf",
+    "include/order_workflow_service/queries.hpp": "641a2a45eaff7f465deafbaa8a69887fc2ad5c766c63c09a3dd7478f2d4b2320",
+    "include/order_workflow_service/sample_data.hpp": "e1fcf21926ea39124e195dcf3ede0492e054f150fcc0791dc641cb4bd86ac62d",
+    "include/order_workflow_service/checkers.hpp": "5a2f9f15b97d032deba1186e9e4768f414a0015d94099d9c10544a247f5f033a",
+    "include/order_workflow_service/models.hpp": "6d02cc248dce31a1cc0f1e95be5723cbf8dc3af32adb07f84c81641d5f071eb6"
+  },
+  "childrenCompletedAndReaped": true,
+  "observed": "Original Order graph confirmation/removal, total 2500, root version2, child tombstone -2, new-process readback",
+  "scope": "Reused exact original compiled source/complete generated model; not a renewal of seven-runtime campaigns or full isolation acceptance"
+}

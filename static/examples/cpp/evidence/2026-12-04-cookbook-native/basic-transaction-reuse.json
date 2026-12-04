@@ -1,0 +1,106 @@
+{
+  "status": "PASS",
+  "scope": "Documented basic-consumer baseline and original transaction checker, plus maintained checker",
+  "commands": [
+    {
+      "label": "basic-school-seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/workspace/build/cpp_app_console/teaql_console",
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/basic-school.sqlite"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "basic-school-readback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/workspace/build/cpp_app_console/teaql_console",
+        "readback",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/basic-school.sqlite"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "basic-school-sql-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/basic-school.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "basic-school-sql-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/basic-school.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "basic-transactions",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/workspace/build/cpp_app_console/teaql_school_transactions",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/basic-transactions.sqlite"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "basic-transactions-original-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_transactions.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/basic-school.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/basic-transactions.sqlite"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "basic-transactions-original-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_transactions.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/basic-school.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/basic-transactions.sqlite"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "basic-transactions-current-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/basic-school.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/basic-transactions.sqlite"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "basic-transactions-current-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/basic-school.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/basic-transactions.sqlite"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "childrenCompletedAndReaped": true,
+  "originalFailureRetained": "first-native-attempt.json",
+  "limitation": "Original comparator retains row-order false-rejection limitation on the advanced fixture; current comparator separately covers it and 28 negative checks"
+}

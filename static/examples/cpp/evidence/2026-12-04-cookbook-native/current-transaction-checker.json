@@ -1,0 +1,389 @@
+{
+  "status": "PASS",
+  "checkerSha256": "936e4ee92e65539e68561a76c5f991f55fb3b243300d3a736f1de468632c0a14",
+  "originalCheckerUnchanged": true,
+  "firstFailure": "transactions-sql-False.stderr",
+  "purpose": "Repair row-order false rejection while retaining every actual field assertion",
+  "commands": [
+    {
+      "label": "current-positive-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transactions.sqlite"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "optimization": false
+    },
+    {
+      "label": "current-positive-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transactions.sqlite"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "optimization": true
+    },
+    {
+      "label": "current-negative-wrong-address-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/wrong-address.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": false
+    },
+    {
+      "label": "current-negative-wrong-address-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/wrong-address.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": true
+    },
+    {
+      "label": "current-negative-wrong-version-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/wrong-version.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": false
+    },
+    {
+      "label": "current-negative-wrong-version-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/wrong-version.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": true
+    },
+    {
+      "label": "current-negative-wrong-update-time-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/wrong-update-time.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": false
+    },
+    {
+      "label": "current-negative-wrong-update-time-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/wrong-update-time.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": true
+    },
+    {
+      "label": "current-negative-changed-create-time-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/changed-create-time.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": false
+    },
+    {
+      "label": "current-negative-changed-create-time-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/changed-create-time.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": true
+    },
+    {
+      "label": "current-negative-changed-name-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/changed-name.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": false
+    },
+    {
+      "label": "current-negative-changed-name-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/changed-name.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": true
+    },
+    {
+      "label": "current-negative-other-address-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/other-address.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": false
+    },
+    {
+      "label": "current-negative-other-address-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/other-address.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": true
+    },
+    {
+      "label": "current-negative-other-capacity-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/other-capacity.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": false
+    },
+    {
+      "label": "current-negative-other-capacity-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/other-capacity.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": true
+    },
+    {
+      "label": "current-negative-other-active-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/other-active.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": false
+    },
+    {
+      "label": "current-negative-other-active-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/other-active.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": true
+    },
+    {
+      "label": "current-negative-root-name-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/root-name.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": false
+    },
+    {
+      "label": "current-negative-root-name-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/root-name.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": true
+    },
+    {
+      "label": "current-negative-root-version-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/root-version.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": false
+    },
+    {
+      "label": "current-negative-root-version-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/root-version.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": true
+    },
+    {
+      "label": "current-negative-constant-name-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/constant-name.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": false
+    },
+    {
+      "label": "current-negative-constant-name-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/constant-name.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": true
+    },
+    {
+      "label": "current-negative-id-floor-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/id-floor.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": false
+    },
+    {
+      "label": "current-negative-id-floor-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/id-floor.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": true
+    },
+    {
+      "label": "current-negative-missing-other-row-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/missing-other-row.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": false
+    },
+    {
+      "label": "current-negative-missing-other-row-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/missing-other-row.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": true
+    },
+    {
+      "label": "current-negative-extra-table-False",
+      "args": [
+        "python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/extra-table.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": false
+    },
+    {
+      "label": "current-negative-extra-table-True",
+      "args": [
+        "python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/check_transactions_current.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/associations.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/cookbook-native-reader-v1/transaction-controls/extra-table.sqlite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "optimization": true
+    }
+  ],
+  "positiveExecutions": 2,
+  "corruptionCopies": 14,
+  "negativeExecutions": 28,
+  "fixturesRetained": true,
+  "sourceFilesUnchanged": true
+}
