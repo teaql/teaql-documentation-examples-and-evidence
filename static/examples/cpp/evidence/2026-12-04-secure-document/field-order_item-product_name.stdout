@@ -1,0 +1,32 @@
+model input: /home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/models
+using https://api.teaql.io/latest/cpp-assist-query/order_item.product_name
+# Field Assist: order_item.product_name
+
+Use the exact generated names below. SDK setters are not a client-writable allow-list. Do not accept internal IDs, versions, Context-root assignments or readonly/generated server fields from untrusted input. Choose writable business fields explicitly. Load complete scalar state before modifying a persisted entity. E reads preserve NULL and NotLoaded without SQL.
+
+- Model: `productName()` / `updateProductName(std::string_view)`; changed `changedProductName()`; evaluation `evalProductName()`; expression `getProductName()`.
+- Scalar predicates: `withProductNameIs`, `withProductNameIsNot`, `withProductNameGreaterThan`, `withProductNameGreaterThanOrEqualTo`, `withProductNameLessThan`, `withProductNameLessThanOrEqualTo`. Arguments: `std::string_view`.
+- Range/set/null predicates: `withProductNameBetween(lower, upper)`, `withProductNameIn(std::span<const String>)`, `withProductNameNotIn(std::span<const String>)`, `withProductNameIsNull()`, `withProductNameIsNotNull()`.
+- Projection/order/group: `selectProductName()`, `orderByProductNameAsc()`, `orderByProductNameDesc()`, `groupByProductName()`.
+- Group/count: `groupByProductName()`, `groupByProductNameAs(alias)`, `groupByProductNameWithFunction(alias, function)`, `countProductName()` and `countProductNameAs(alias)`.
+- Scalar aggregate: `sumProductName()` uses alias `"sum_product_name"`; `sumProductNameAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `avgProductName()` uses alias `"avg_product_name"`; `avgProductNameAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `minProductName()` uses alias `"min_product_name"`; `minProductNameAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `maxProductName()` uses alias `"max_product_name"`; `maxProductNameAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Text predicates: `withProductNameContaining(text)`, `withProductNameStartingWith(text)`, `withProductNameEndingWith(text)`.
+
+Null alias: `withProductNameIsKnown()` selects SQL non-NULL, not E load availability.
+
+Null alias: `withProductNameIsUnknown()` selects SQL NULL, not E load availability.
+
+A candidate predicate occupying a Null/Known name retains its literal candidate meaning; use the exact candidate entries above.
+
+Text predicate: `withProductNameNotContaining(value)`.
+
+Text predicate: `withProductNameNotStartingWith(value)`.
+
+Text predicate: `withProductNameNotEndingWith(value)`.
+
+Text predicate: `withProductNameSoundingLike(value)`.
+
+[Model/action index](../../../ASSIST.md)

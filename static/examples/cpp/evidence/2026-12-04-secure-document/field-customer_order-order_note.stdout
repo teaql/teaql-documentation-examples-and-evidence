@@ -1,0 +1,32 @@
+model input: /home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/models
+using https://api.teaql.io/latest/cpp-assist-query/customer_order.order_note
+# Field Assist: customer_order.order_note
+
+Use the exact generated names below. SDK setters are not a client-writable allow-list. Do not accept internal IDs, versions, Context-root assignments or readonly/generated server fields from untrusted input. Choose writable business fields explicitly. Load complete scalar state before modifying a persisted entity. E reads preserve NULL and NotLoaded without SQL.
+
+- Model: `orderNote()` / `updateOrderNote(const std::optional<String>&)`; changed `changedOrderNote()`; evaluation `evalOrderNote()`; expression `getOrderNote()`.
+- Scalar predicates: `withOrderNoteIs`, `withOrderNoteIsNot`, `withOrderNoteGreaterThan`, `withOrderNoteGreaterThanOrEqualTo`, `withOrderNoteLessThan`, `withOrderNoteLessThanOrEqualTo`. Arguments: `std::string_view`.
+- Range/set/null predicates: `withOrderNoteBetween(lower, upper)`, `withOrderNoteIn(std::span<const String>)`, `withOrderNoteNotIn(std::span<const String>)`, `withOrderNoteIsNull()`, `withOrderNoteIsNotNull()`.
+- Projection/order/group: `selectOrderNote()`, `orderByOrderNoteAsc()`, `orderByOrderNoteDesc()`, `groupByOrderNote()`.
+- Group/count: `groupByOrderNote()`, `groupByOrderNoteAs(alias)`, `groupByOrderNoteWithFunction(alias, function)`, `countOrderNote()` and `countOrderNoteAs(alias)`.
+- Scalar aggregate: `sumOrderNote()` uses alias `"sum_order_note"`; `sumOrderNoteAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `avgOrderNote()` uses alias `"avg_order_note"`; `avgOrderNoteAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `minOrderNote()` uses alias `"min_order_note"`; `minOrderNoteAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `maxOrderNote()` uses alias `"max_order_note"`; `maxOrderNoteAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Text predicates: `withOrderNoteContaining(text)`, `withOrderNoteStartingWith(text)`, `withOrderNoteEndingWith(text)`.
+
+Null alias: `withOrderNoteIsKnown()` selects SQL non-NULL, not E load availability.
+
+Null alias: `withOrderNoteIsUnknown()` selects SQL NULL, not E load availability.
+
+A candidate predicate occupying a Null/Known name retains its literal candidate meaning; use the exact candidate entries above.
+
+Text predicate: `withOrderNoteNotContaining(value)`.
+
+Text predicate: `withOrderNoteNotStartingWith(value)`.
+
+Text predicate: `withOrderNoteNotEndingWith(value)`.
+
+Text predicate: `withOrderNoteSoundingLike(value)`.
+
+[Model/action index](../../../ASSIST.md)

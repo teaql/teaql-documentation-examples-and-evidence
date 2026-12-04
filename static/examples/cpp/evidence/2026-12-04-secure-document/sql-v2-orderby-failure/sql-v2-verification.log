@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/verify-secure-document-sql-v2.py", line 35, in <module>
+    c.execute('UPDATE "'+table+'" SET "'+column+'"=? WHERE rowid=(SELECT rowid FROM "'+table+'" ORDER BY 1,2 LIMIT 1)',(value,))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: 2nd ORDER BY term out of range - should be between 1 and 1

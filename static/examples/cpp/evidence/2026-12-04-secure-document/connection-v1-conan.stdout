@@ -1,0 +1,668 @@
+{
+    "graph": {
+        "nodes": {
+            "0": {
+                "ref": "conanfile",
+                "id": "0",
+                "recipe": "Consumer",
+                "package_id": null,
+                "prev": null,
+                "rrev": null,
+                "rrev_timestamp": null,
+                "prev_timestamp": null,
+                "remote": null,
+                "binary_remote": null,
+                "build_id": null,
+                "binary": null,
+                "invalid_build": false,
+                "info_invalid": null,
+                "name": null,
+                "user": null,
+                "channel": null,
+                "url": null,
+                "license": null,
+                "author": null,
+                "description": null,
+                "homepage": null,
+                "build_policy": null,
+                "upload_policy": null,
+                "revision_mode": "hash",
+                "provides": null,
+                "deprecated": null,
+                "win_bash": null,
+                "win_bash_run": null,
+                "default_options": null,
+                "options_description": null,
+                "version": null,
+                "topics": null,
+                "package_type": "unknown",
+                "languages": [],
+                "settings": {
+                    "os": "Linux",
+                    "arch": "x86_64",
+                    "compiler": "clang",
+                    "compiler.cppstd": "20",
+                    "compiler.libcxx": "libstdc++11",
+                    "compiler.version": "23",
+                    "build_type": "Debug"
+                },
+                "options": {},
+                "options_definitions": {},
+                "generators": [
+                    "CMakeDeps",
+                    "CMakeToolchain"
+                ],
+                "python_requires": null,
+                "system_requires": {},
+                "recipe_folder": null,
+                "source_folder": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace",
+                "build_folder": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/conan",
+                "generators_folder": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/conan",
+                "package_folder": null,
+                "immutable_package_folder": null,
+                "cpp_info": {
+                    "root": {
+                        "includedirs": [
+                            "include"
+                        ],
+                        "srcdirs": null,
+                        "libdirs": [
+                            "lib"
+                        ],
+                        "resdirs": [],
+                        "bindirs": [
+                            "bin"
+                        ],
+                        "builddirs": null,
+                        "frameworkdirs": null,
+                        "system_libs": null,
+                        "frameworks": null,
+                        "libs": null,
+                        "defines": null,
+                        "cflags": null,
+                        "cxxflags": null,
+                        "sharedlinkflags": null,
+                        "exelinkflags": null,
+                        "objects": null,
+                        "sources": null,
+                        "sysroot": null,
+                        "requires": null,
+                        "properties": null,
+                        "exe": null,
+                        "type": null,
+                        "location": null,
+                        "link_location": null,
+                        "languages": null
+                    }
+                },
+                "conf_info": {},
+                "label": "conanfile.txt",
+                "vendor": false,
+                "dependencies": {
+                    "1": {
+                        "ref": "teaql-cpp/0.2.0",
+                        "require": "teaql-cpp/0.2.0",
+                        "run": false,
+                        "libs": true,
+                        "skip": false,
+                        "test": false,
+                        "force": false,
+                        "direct": true,
+                        "build": false,
+                        "transitive_headers": null,
+                        "transitive_libs": null,
+                        "headers": true,
+                        "package_id_mode": null,
+                        "visible": true
+                    },
+                    "2": {
+                        "ref": "sqlite3/3.53.2",
+                        "require": "sqlite3/3.53.2",
+                        "run": false,
+                        "libs": true,
+                        "skip": false,
+                        "test": false,
+                        "force": false,
+                        "direct": false,
+                        "build": false,
+                        "transitive_headers": null,
+                        "transitive_libs": null,
+                        "headers": true,
+                        "package_id_mode": null,
+                        "visible": true
+                    }
+                },
+                "context": "host",
+                "test": false
+            },
+            "1": {
+                "ref": "teaql-cpp/0.2.0#3ce55b9c977b276de153c2bff21a06fa",
+                "id": "1",
+                "recipe": "Cache",
+                "package_id": "16047f709f7eae972ee947284295db7356e030a9",
+                "prev": "70f89c0e6314d9891ff322131cf0e38a",
+                "rrev": "3ce55b9c977b276de153c2bff21a06fa",
+                "rrev_timestamp": 1767225600.0,
+                "prev_timestamp": 1767225600.0,
+                "remote": null,
+                "binary_remote": null,
+                "build_id": null,
+                "binary": "Cache",
+                "invalid_build": false,
+                "info_invalid": null,
+                "name": "teaql-cpp",
+                "user": null,
+                "channel": null,
+                "url": null,
+                "license": "Apache-2.0",
+                "author": null,
+                "description": "TeaQL C++20 edge runtime with the SQLite provider",
+                "homepage": "https://github.com/teaql/teaql-cpp",
+                "build_policy": null,
+                "upload_policy": null,
+                "revision_mode": "hash",
+                "provides": null,
+                "deprecated": null,
+                "win_bash": null,
+                "win_bash_run": null,
+                "default_options": {
+                    "sqlite3/*:shared": false,
+                    "sqlite3/*:build_executable": false,
+                    "sqlite3/*:enable_column_metadata": true,
+                    "sqlite3/*:enable_soundex": true,
+                    "sqlite3/*:threadsafe": 1
+                },
+                "options_description": null,
+                "version": "0.2.0",
+                "topics": null,
+                "package_type": "static-library",
+                "languages": [],
+                "settings": {
+                    "os": "Linux",
+                    "arch": "x86_64",
+                    "compiler": "clang",
+                    "compiler.cppstd": "20",
+                    "compiler.libcxx": "libstdc++11",
+                    "compiler.version": "23",
+                    "build_type": "Debug"
+                },
+                "options": {},
+                "options_definitions": {},
+                "generators": [],
+                "python_requires": null,
+                "system_requires": {},
+                "recipe_folder": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql249b4cb94de57/e",
+                "source_folder": null,
+                "build_folder": null,
+                "generators_folder": null,
+                "package_folder": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p",
+                "immutable_package_folder": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p",
+                "cpp_info": {
+                    "root": {
+                        "includedirs": [
+                            "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/include"
+                        ],
+                        "srcdirs": null,
+                        "libdirs": [
+                            "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib"
+                        ],
+                        "resdirs": null,
+                        "bindirs": [
+                            "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/bin"
+                        ],
+                        "builddirs": [
+                            "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/cmake/teaql_cpp"
+                        ],
+                        "frameworkdirs": null,
+                        "system_libs": null,
+                        "frameworks": null,
+                        "libs": null,
+                        "defines": null,
+                        "cflags": null,
+                        "cxxflags": null,
+                        "sharedlinkflags": null,
+                        "exelinkflags": null,
+                        "objects": null,
+                        "sources": null,
+                        "sysroot": null,
+                        "requires": [],
+                        "properties": {
+                            "cmake_file_name": "teaql_cpp",
+                            "cmake_find_mode": "none"
+                        },
+                        "exe": null,
+                        "type": null,
+                        "location": null,
+                        "link_location": null,
+                        "languages": null
+                    }
+                },
+                "conf_info": {},
+                "label": "teaql-cpp/0.2.0",
+                "info": {
+                    "settings": {
+                        "os": "Linux",
+                        "arch": "x86_64",
+                        "compiler": "clang",
+                        "compiler.cppstd": "20",
+                        "compiler.libcxx": "libstdc++11",
+                        "compiler.version": "23",
+                        "build_type": "Debug"
+                    },
+                    "requires": [
+                        "sqlite3/3.53.Z"
+                    ]
+                },
+                "vendor": false,
+                "dependencies": {
+                    "2": {
+                        "ref": "sqlite3/3.53.2",
+                        "require": "sqlite3/3.53.2",
+                        "run": false,
+                        "libs": true,
+                        "skip": false,
+                        "test": false,
+                        "force": false,
+                        "direct": true,
+                        "build": false,
+                        "transitive_headers": true,
+                        "transitive_libs": true,
+                        "headers": true,
+                        "package_id_mode": "minor_mode",
+                        "visible": true
+                    }
+                },
+                "context": "host",
+                "test": false
+            },
+            "2": {
+                "ref": "sqlite3/3.53.2#d20c5ad5f1ceb2c0f37c575ee47d51e6",
+                "id": "2",
+                "recipe": "Cache",
+                "package_id": "559fc8ddd98e69475ec7de66a7140feccb592016",
+                "prev": "d5ee8f31595abecc7328a6baaf6a203b",
+                "rrev": "d20c5ad5f1ceb2c0f37c575ee47d51e6",
+                "rrev_timestamp": 1767225600.0,
+                "prev_timestamp": 1767225600.0,
+                "remote": null,
+                "binary_remote": null,
+                "build_id": null,
+                "binary": "Cache",
+                "invalid_build": false,
+                "info_invalid": null,
+                "name": "sqlite3",
+                "user": null,
+                "channel": null,
+                "url": "https://github.com/conan-io/conan-center-index",
+                "license": "Unlicense",
+                "author": null,
+                "description": "Self-contained, serverless, in-process SQL database engine.",
+                "homepage": "https://www.sqlite.org",
+                "build_policy": null,
+                "upload_policy": null,
+                "revision_mode": "hash",
+                "provides": null,
+                "deprecated": null,
+                "win_bash": null,
+                "win_bash_run": null,
+                "default_options": {
+                    "shared": false,
+                    "fPIC": true,
+                    "threadsafe": 1,
+                    "enable_column_metadata": true,
+                    "enable_dbstat_vtab": false,
+                    "enable_explain_comments": false,
+                    "enable_fts3": false,
+                    "enable_fts3_parenthesis": false,
+                    "enable_fts4": false,
+                    "enable_fts5": false,
+                    "enable_icu": false,
+                    "enable_json1": false,
+                    "enable_memsys5": false,
+                    "enable_soundex": false,
+                    "enable_preupdate_hook": false,
+                    "enable_rtree": true,
+                    "use_alloca": false,
+                    "use_uri": false,
+                    "omit_load_extension": false,
+                    "omit_deprecated": false,
+                    "enable_math_functions": true,
+                    "enable_unlock_notify": true,
+                    "enable_default_secure_delete": false,
+                    "disable_gethostuuid": false,
+                    "max_column": null,
+                    "max_variable_number": null,
+                    "max_blob_size": null,
+                    "build_executable": true,
+                    "enable_default_vfs": true,
+                    "enable_dbpage_vtab": false
+                },
+                "options_description": null,
+                "version": "3.53.2",
+                "topics": [
+                    "sqlite",
+                    "database",
+                    "sql",
+                    "serverless"
+                ],
+                "package_type": "static-library",
+                "languages": [],
+                "settings": {
+                    "os": "Linux",
+                    "arch": "x86_64",
+                    "compiler": "clang",
+                    "compiler.version": "23",
+                    "build_type": "Debug"
+                },
+                "options": {
+                    "build_executable": "False",
+                    "disable_gethostuuid": "False",
+                    "enable_column_metadata": "True",
+                    "enable_dbpage_vtab": "False",
+                    "enable_dbstat_vtab": "False",
+                    "enable_default_secure_delete": "False",
+                    "enable_default_vfs": "True",
+                    "enable_explain_comments": "False",
+                    "enable_fts3": "False",
+                    "enable_fts3_parenthesis": "False",
+                    "enable_fts4": "False",
+                    "enable_fts5": "False",
+                    "enable_icu": "False",
+                    "enable_json1": "False",
+                    "enable_math_functions": "True",
+                    "enable_memsys5": "False",
+                    "enable_preupdate_hook": "False",
+                    "enable_rtree": "True",
+                    "enable_soundex": "True",
+                    "enable_unlock_notify": "True",
+                    "fPIC": "True",
+                    "max_blob_size": null,
+                    "max_column": null,
+                    "max_variable_number": null,
+                    "omit_deprecated": "False",
+                    "omit_load_extension": "False",
+                    "shared": "False",
+                    "threadsafe": "1",
+                    "use_alloca": "False",
+                    "use_uri": "False"
+                },
+                "options_definitions": {
+                    "shared": [
+                        "True",
+                        "False"
+                    ],
+                    "fPIC": [
+                        "True",
+                        "False"
+                    ],
+                    "threadsafe": [
+                        "0",
+                        "1",
+                        "2"
+                    ],
+                    "enable_column_metadata": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_dbstat_vtab": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_explain_comments": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_fts3": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_fts3_parenthesis": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_fts4": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_fts5": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_icu": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_json1": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_memsys5": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_soundex": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_preupdate_hook": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_rtree": [
+                        "True",
+                        "False"
+                    ],
+                    "use_alloca": [
+                        "True",
+                        "False"
+                    ],
+                    "use_uri": [
+                        "True",
+                        "False"
+                    ],
+                    "omit_load_extension": [
+                        "True",
+                        "False"
+                    ],
+                    "omit_deprecated": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_math_functions": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_unlock_notify": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_default_secure_delete": [
+                        "True",
+                        "False"
+                    ],
+                    "disable_gethostuuid": [
+                        "True",
+                        "False"
+                    ],
+                    "max_column": [
+                        null,
+                        "ANY"
+                    ],
+                    "max_variable_number": [
+                        null,
+                        "ANY"
+                    ],
+                    "max_blob_size": [
+                        null,
+                        "ANY"
+                    ],
+                    "build_executable": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_default_vfs": [
+                        "True",
+                        "False"
+                    ],
+                    "enable_dbpage_vtab": [
+                        "True",
+                        "False"
+                    ]
+                },
+                "generators": [],
+                "python_requires": null,
+                "system_requires": {},
+                "recipe_folder": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/sqlite4453acbf6233/e",
+                "source_folder": null,
+                "build_folder": null,
+                "generators_folder": null,
+                "package_folder": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/sqlit92c0e21f0e23b/p",
+                "immutable_package_folder": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/sqlit92c0e21f0e23b/p",
+                "cpp_info": {
+                    "root": {
+                        "includedirs": [
+                            "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/sqlit92c0e21f0e23b/p/include"
+                        ],
+                        "srcdirs": null,
+                        "libdirs": [
+                            "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/sqlit92c0e21f0e23b/p/lib"
+                        ],
+                        "resdirs": null,
+                        "bindirs": [
+                            "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/sqlit92c0e21f0e23b/p/bin"
+                        ],
+                        "builddirs": null,
+                        "frameworkdirs": null,
+                        "system_libs": null,
+                        "frameworks": null,
+                        "libs": null,
+                        "defines": null,
+                        "cflags": null,
+                        "cxxflags": null,
+                        "sharedlinkflags": null,
+                        "exelinkflags": null,
+                        "objects": null,
+                        "sources": null,
+                        "sysroot": null,
+                        "requires": [],
+                        "properties": {
+                            "cmake_find_mode": "both",
+                            "cmake_file_name": "SQLite3",
+                            "cmake_target_name": "SQLite::SQLite3",
+                            "pkg_config_name": "sqlite3"
+                        },
+                        "exe": null,
+                        "type": null,
+                        "location": null,
+                        "link_location": null,
+                        "languages": null
+                    },
+                    "sqlite": {
+                        "includedirs": [
+                            "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/sqlit92c0e21f0e23b/p/include"
+                        ],
+                        "srcdirs": null,
+                        "libdirs": [
+                            "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/sqlit92c0e21f0e23b/p/lib"
+                        ],
+                        "resdirs": [],
+                        "bindirs": [
+                            "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/sqlit92c0e21f0e23b/p/bin"
+                        ],
+                        "builddirs": [],
+                        "frameworkdirs": [],
+                        "system_libs": [
+                            "pthread",
+                            "dl",
+                            "m"
+                        ],
+                        "frameworks": [],
+                        "libs": [
+                            "sqlite3"
+                        ],
+                        "defines": [],
+                        "cflags": [],
+                        "cxxflags": [],
+                        "sharedlinkflags": [],
+                        "exelinkflags": [],
+                        "objects": [],
+                        "sources": null,
+                        "sysroot": null,
+                        "requires": [],
+                        "properties": {
+                            "cmake_target_name": "SQLite::SQLite3",
+                            "pkg_config_name": "sqlite3"
+                        },
+                        "exe": null,
+                        "type": null,
+                        "location": null,
+                        "link_location": null,
+                        "languages": null
+                    }
+                },
+                "conf_info": {},
+                "label": "sqlite3/3.53.2",
+                "info": {
+                    "settings": {
+                        "os": "Linux",
+                        "arch": "x86_64",
+                        "compiler": "clang",
+                        "compiler.version": "23",
+                        "build_type": "Debug"
+                    },
+                    "options": {
+                        "build_executable": "False",
+                        "disable_gethostuuid": "False",
+                        "enable_column_metadata": "True",
+                        "enable_dbpage_vtab": "False",
+                        "enable_dbstat_vtab": "False",
+                        "enable_default_secure_delete": "False",
+                        "enable_default_vfs": "True",
+                        "enable_explain_comments": "False",
+                        "enable_fts3": "False",
+                        "enable_fts3_parenthesis": "False",
+                        "enable_fts4": "False",
+                        "enable_fts5": "False",
+                        "enable_icu": "False",
+                        "enable_json1": "False",
+                        "enable_math_functions": "True",
+                        "enable_memsys5": "False",
+                        "enable_preupdate_hook": "False",
+                        "enable_rtree": "True",
+                        "enable_soundex": "True",
+                        "enable_unlock_notify": "True",
+                        "fPIC": "True",
+                        "max_blob_size": null,
+                        "max_column": null,
+                        "max_variable_number": null,
+                        "omit_deprecated": "False",
+                        "omit_load_extension": "False",
+                        "shared": "False",
+                        "threadsafe": "1",
+                        "use_alloca": "False",
+                        "use_uri": "False"
+                    }
+                },
+                "vendor": false,
+                "conandata": {
+                    "sources": {
+                        "3.53.2": {
+                            "sha256": "8a310d0a16c7a90cacd4c884e70faa51c902afed2a89f63aaa0126ab83558a32",
+                            "url": "https://sqlite.org/2026/sqlite-amalgamation-3530200.zip"
+                        }
+                    }
+                },
+                "dependencies": {},
+                "context": "host",
+                "test": false
+            }
+        },
+        "root": {
+            "0": "None"
+        },
+        "overrides": {},
+        "resolved_ranges": {},
+        "replaced_requires": {},
+        "error": null
+    }
+}

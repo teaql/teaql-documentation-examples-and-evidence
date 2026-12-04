@@ -1,0 +1,27 @@
+model input: /home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/models
+using https://api.teaql.io/latest/cpp-assist-query/order_item.line_total_minor
+# Field Assist: order_item.line_total_minor
+
+Use the exact generated names below. SDK setters are not a client-writable allow-list. Do not accept internal IDs, versions, Context-root assignments or readonly/generated server fields from untrusted input. Choose writable business fields explicitly. Load complete scalar state before modifying a persisted entity. E reads preserve NULL and NotLoaded without SQL.
+
+- Model: `lineTotalMinor()` / `updateLineTotalMinor(const std::int64_t&)`; changed `changedLineTotalMinor()`; evaluation `evalLineTotalMinor()`; expression `getLineTotalMinor()`.
+- Scalar predicates: `withLineTotalMinorIs`, `withLineTotalMinorIsNot`, `withLineTotalMinorGreaterThan`, `withLineTotalMinorGreaterThanOrEqualTo`, `withLineTotalMinorLessThan`, `withLineTotalMinorLessThanOrEqualTo`. Arguments: `const std::int64_t&`.
+- Range/set/null predicates: `withLineTotalMinorBetween(lower, upper)`, `withLineTotalMinorIn(std::span<const std::int64_t>)`, `withLineTotalMinorNotIn(std::span<const std::int64_t>)`, `withLineTotalMinorIsNull()`, `withLineTotalMinorIsNotNull()`.
+- Projection/order/group: `selectLineTotalMinor()`, `orderByLineTotalMinorAsc()`, `orderByLineTotalMinorDesc()`, `groupByLineTotalMinor()`.
+- Group/count: `groupByLineTotalMinor()`, `groupByLineTotalMinorAs(alias)`, `groupByLineTotalMinorWithFunction(alias, function)`, `countLineTotalMinor()` and `countLineTotalMinorAs(alias)`.
+- Scalar aggregate: `sumLineTotalMinor()` uses alias `"sum_line_total_minor"`; `sumLineTotalMinorAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `avgLineTotalMinor()` uses alias `"avg_line_total_minor"`; `avgLineTotalMinorAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `minLineTotalMinor()` uses alias `"min_line_total_minor"`; `minLineTotalMinorAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Scalar aggregate: `maxLineTotalMinor()` uses alias `"max_line_total_minor"`; `maxLineTotalMinorAs(alias)` sets an explicit result alias. Use executeForRows for aggregate outputs.
+- Statistical aggregate: `standardDeviationLineTotalMinor()` and `standardDeviationLineTotalMinorAs(alias)`; SQLite requires the corresponding SQL function.
+- Statistical aggregate: `squareRootOfPopulationStandardDeviationLineTotalMinor()` and `squareRootOfPopulationStandardDeviationLineTotalMinorAs(alias)`; SQLite requires the corresponding SQL function.
+- Statistical aggregate: `sampleVarianceLineTotalMinor()` and `sampleVarianceLineTotalMinorAs(alias)`; SQLite requires the corresponding SQL function.
+- Statistical aggregate: `samplePopulationVarianceLineTotalMinor()` and `samplePopulationVarianceLineTotalMinorAs(alias)`; SQLite requires the corresponding SQL function.
+
+Null alias: `withLineTotalMinorIsKnown()` selects SQL non-NULL, not E load availability.
+
+Null alias: `withLineTotalMinorIsUnknown()` selects SQL NULL, not E load availability.
+
+A candidate predicate occupying a Null/Known name retains its literal candidate meaning; use the exact candidate entries above.
+
+[Model/action index](../../../ASSIST.md)

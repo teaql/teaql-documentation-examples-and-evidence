@@ -1,0 +1,35 @@
+[
+  {
+    "label": "build",
+    "args": [
+      "cmake",
+      "--build",
+      "build",
+      "--parallel",
+      "2"
+    ],
+    "exitCode": 0,
+    "sourceHashes": {
+      "main.cpp": "b8030fb4ed8ecaa9ec95a39adb07a3f0de7ff58f5cb35774bc2895ce3d8aa9ef",
+      "document_service.hpp": "db18f2cd647f43eae50cb723e309ff908c7dd83853db94c6d3adad273503bcba",
+      "document_support.hpp": "b928050873abc41f132da2ac6585dad31931e297d79fa9d4b9d5f272eca01fac",
+      "strict_json.hpp": "004961798cade589d6cfe8a270a3b98c7563ef90bf98bb1c02d800282afc61c3"
+    }
+  },
+  {
+    "label": "ctest",
+    "args": [
+      "ctest",
+      "--test-dir",
+      "build",
+      "--output-on-failure"
+    ],
+    "exitCode": 0,
+    "sourceHashes": {
+      "main.cpp": "b8030fb4ed8ecaa9ec95a39adb07a3f0de7ff58f5cb35774bc2895ce3d8aa9ef",
+      "document_service.hpp": "db18f2cd647f43eae50cb723e309ff908c7dd83853db94c6d3adad273503bcba",
+      "document_support.hpp": "b928050873abc41f132da2ac6585dad31931e297d79fa9d4b9d5f272eca01fac",
+      "strict_json.hpp": "004961798cade589d6cfe8a270a3b98c7563ef90bf98bb1c02d800282afc61c3"
+    }
+  }
+]

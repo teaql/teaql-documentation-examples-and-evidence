@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/verify-secure-document-sql.py", line 31, in <module>
+    c.execute('UPDATE "'+table+'" SET "'+column+'"=? WHERE rowid=(SELECT rowid FROM "'+table+'" ORDER BY 1,2 LIMIT 1)',(value,))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.DatabaseError: malformed database schema (order_status_data) - wrong number of arguments to function teaql_decimal_valid()

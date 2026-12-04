@@ -1,0 +1,11 @@
+{
+  "status": "FAIL",
+  "issue": "Document service callback exposes const UserContext, while current generated executeForOne requires mutable UserContext as compiler diagnostic states. Preserve SDK and bind the original mutable execution Context during trusted per-Context service assembly; verify callback identity before using it. No const_cast, SDK edit or runtime/generator patch.",
+  "diagnostic": "queries.hpp:2402 executeForOne(UserContext&) drops const qualifier",
+  "files": {
+    "connection-v1-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "connection-v1-build.stdout": "748b3a3d424a029a14b8f5a7eff7c472309abaaeab7a9227745129bcd91d4eaa",
+    "connection-probe.cpp": "7e786611ce70625d4c74bb65f81bd20218daef7c363a8169f3157ba46dff3ba5",
+    "connection-v1-build-commands.json": "946916082b71c532c5e5cbde3e23be0f985afe3749fb48cee77dde43e7ff8995"
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "label": "build",
+    "args": [
+      "cmake",
+      "--build",
+      "build",
+      "--parallel",
+      "2"
+    ],
+    "exitCode": 0,
+    "sourceSha256": "23897a275a392dad946663444a35c3cfc5ca3d3f8da0e1fd95f60b934abc9d55"
+  },
+  {
+    "label": "ctest",
+    "args": [
+      "ctest",
+      "--test-dir",
+      "build",
+      "--output-on-failure",
+      "--no-tests=error"
+    ],
+    "exitCode": 0,
+    "sourceSha256": "23897a275a392dad946663444a35c3cfc5ca3d3f8da0e1fd95f60b934abc9d55"
+  }
+]

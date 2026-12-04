@@ -1,0 +1,30 @@
+[
+  {
+    "label": "provenance",
+    "args": [
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-agent-kit/skills/build-teaql-app/scripts/model_provenance.py",
+      "stamp",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/models"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "7fc1e9102370e944f87c9537d7cef29fbcf9cab62b963175e280ed1f88e9185a",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "evaluation",
+    "args": [
+      "cargo",
+      "teaql",
+      "--input",
+      "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/models",
+      "--endpoint-prefix",
+      "https://api.teaql.io/latest/",
+      "evaluate"
+    ],
+    "exitCode": 0,
+    "stdoutSha256": "ffcebdeaef40e5e886640ad8ff79e74c0462bd2fb9da721fc43e80d0d27ff028",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

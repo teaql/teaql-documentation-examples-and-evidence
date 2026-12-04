@@ -1,0 +1,82 @@
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:6: trailing whitespace.
++class CommercePlatformCheckerLogic : public GeneratedCheckerLogic { public: using GeneratedCheckerLogic::GeneratedCheckerLogic; virtual void checkAndFixCommercePlatform(const UserContext&, CommercePlatform&, CheckObjectStatus, const ObjectLocation&, CheckResults&) const {} virtual std::span<const std::string_view> customContextFields() const { return {}; } virtual void fixCommercePlatform(const UserContext& user_context, CommercePlatform& entity, CheckObjectStatus status, const ObjectLocation& location, CheckResults& results) const { checkAndFixCommercePlatform(user_context, entity, status, location, results); } virtual void checkCommercePlatform(const UserContext&, const CommercePlatform&, CheckObjectStatus, const ObjectLocation&, CheckResults&) const {} }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:7: trailing whitespace.
++class NoopCommercePlatformChecker final : public CommercePlatformCheckerLogic { public: using CommercePlatformCheckerLogic::CommercePlatformCheckerLogic; }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:8: trailing whitespace.
++class CommercePlatformChecker final : public TypedChecker<CommercePlatform> { public: using allocator_type = Allocator; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:9: trailing whitespace.
++CommercePlatformChecker(std::allocator_arg_t, Allocator a) : CommercePlatformChecker(std::allocator_arg, a, detail::resource_arena(a.resource()).make<NoopCommercePlatformChecker>()) {} 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:10: trailing whitespace.
++template<class L> requires std::derived_from<L, CommercePlatformCheckerLogic> CommercePlatformChecker(std::allocator_arg_t, Allocator a, const L& value) : logic_(GeneratedFieldChecks::bind_logic<CommercePlatformCheckerLogic>(a, value)) {} 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:11: trailing whitespace.
++CommercePlatformChecker(std::allocator_arg_t, Allocator a, const CommercePlatformChecker& other) : logic_(std::allocator_arg, a, other.logic_) {} 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:42: trailing whitespace.
++private: ResourceBorrow<const CommercePlatformCheckerLogic> logic_; }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:43: trailing whitespace.
++class CommercePlatformBehavior : public EntityDataServiceBehavior { public: using allocator_type = Allocator; CommercePlatformBehavior(std::allocator_arg_t, Allocator) {} }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:44: trailing whitespace.
++class OrderStatusCheckerLogic : public GeneratedCheckerLogic { public: using GeneratedCheckerLogic::GeneratedCheckerLogic; virtual void checkAndFixOrderStatus(const UserContext&, OrderStatus&, CheckObjectStatus, const ObjectLocation&, CheckResults&) const {} virtual std::span<const std::string_view> customContextFields() const { return {}; } virtual void fixOrderStatus(const UserContext& user_context, OrderStatus& entity, CheckObjectStatus status, const ObjectLocation& location, CheckResults& results) const { checkAndFixOrderStatus(user_context, entity, status, location, results); } virtual void checkOrderStatus(const UserContext&, const OrderStatus&, CheckObjectStatus, const ObjectLocation&, CheckResults&) const {} }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:45: trailing whitespace.
++class NoopOrderStatusChecker final : public OrderStatusCheckerLogic { public: using OrderStatusCheckerLogic::OrderStatusCheckerLogic; }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:46: trailing whitespace.
++class OrderStatusChecker final : public TypedChecker<OrderStatus> { public: using allocator_type = Allocator; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:47: trailing whitespace.
++OrderStatusChecker(std::allocator_arg_t, Allocator a) : OrderStatusChecker(std::allocator_arg, a, detail::resource_arena(a.resource()).make<NoopOrderStatusChecker>()) {} 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:48: trailing whitespace.
++template<class L> requires std::derived_from<L, OrderStatusCheckerLogic> OrderStatusChecker(std::allocator_arg_t, Allocator a, const L& value) : logic_(GeneratedFieldChecks::bind_logic<OrderStatusCheckerLogic>(a, value)) {} 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:49: trailing whitespace.
++OrderStatusChecker(std::allocator_arg_t, Allocator a, const OrderStatusChecker& other) : logic_(std::allocator_arg, a, other.logic_) {} 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:70: trailing whitespace.
++private: ResourceBorrow<const OrderStatusCheckerLogic> logic_; }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:71: trailing whitespace.
++class OrderStatusBehavior : public EntityDataServiceBehavior { public: using allocator_type = Allocator; OrderStatusBehavior(std::allocator_arg_t, Allocator) {} }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:72: trailing whitespace.
++class CustomerOrderCheckerLogic : public GeneratedCheckerLogic { public: using GeneratedCheckerLogic::GeneratedCheckerLogic; virtual void checkAndFixCustomerOrder(const UserContext&, CustomerOrder&, CheckObjectStatus, const ObjectLocation&, CheckResults&) const {} virtual std::span<const std::string_view> customContextFields() const { return {}; } virtual void fixCustomerOrder(const UserContext& user_context, CustomerOrder& entity, CheckObjectStatus status, const ObjectLocation& location, CheckResults& results) const { checkAndFixCustomerOrder(user_context, entity, status, location, results); } virtual void checkCustomerOrder(const UserContext&, const CustomerOrder&, CheckObjectStatus, const ObjectLocation&, CheckResults&) const {} }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:73: trailing whitespace.
++class NoopCustomerOrderChecker final : public CustomerOrderCheckerLogic { public: using CustomerOrderCheckerLogic::CustomerOrderCheckerLogic; }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:74: trailing whitespace.
++class CustomerOrderChecker final : public TypedChecker<CustomerOrder> { public: using allocator_type = Allocator; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:75: trailing whitespace.
++CustomerOrderChecker(std::allocator_arg_t, Allocator a) : CustomerOrderChecker(std::allocator_arg, a, detail::resource_arena(a.resource()).make<NoopCustomerOrderChecker>()) {} 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:76: trailing whitespace.
++template<class L> requires std::derived_from<L, CustomerOrderCheckerLogic> CustomerOrderChecker(std::allocator_arg_t, Allocator a, const L& value) : logic_(GeneratedFieldChecks::bind_logic<CustomerOrderCheckerLogic>(a, value)) {} 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:77: trailing whitespace.
++CustomerOrderChecker(std::allocator_arg_t, Allocator a, const CustomerOrderChecker& other) : logic_(std::allocator_arg, a, other.logic_) {} 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:117: trailing whitespace.
++private: ResourceBorrow<const CustomerOrderCheckerLogic> logic_; }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:118: trailing whitespace.
++class CustomerOrderBehavior : public EntityDataServiceBehavior { public: using allocator_type = Allocator; CustomerOrderBehavior(std::allocator_arg_t, Allocator) {} }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:119: trailing whitespace.
++class OrderItemCheckerLogic : public GeneratedCheckerLogic { public: using GeneratedCheckerLogic::GeneratedCheckerLogic; virtual void checkAndFixOrderItem(const UserContext&, OrderItem&, CheckObjectStatus, const ObjectLocation&, CheckResults&) const {} virtual std::span<const std::string_view> customContextFields() const { return {}; } virtual void fixOrderItem(const UserContext& user_context, OrderItem& entity, CheckObjectStatus status, const ObjectLocation& location, CheckResults& results) const { checkAndFixOrderItem(user_context, entity, status, location, results); } virtual void checkOrderItem(const UserContext&, const OrderItem&, CheckObjectStatus, const ObjectLocation&, CheckResults&) const {} }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:120: trailing whitespace.
++class NoopOrderItemChecker final : public OrderItemCheckerLogic { public: using OrderItemCheckerLogic::OrderItemCheckerLogic; }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:121: trailing whitespace.
++class OrderItemChecker final : public TypedChecker<OrderItem> { public: using allocator_type = Allocator; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:122: trailing whitespace.
++OrderItemChecker(std::allocator_arg_t, Allocator a) : OrderItemChecker(std::allocator_arg, a, detail::resource_arena(a.resource()).make<NoopOrderItemChecker>()) {} 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:123: trailing whitespace.
++template<class L> requires std::derived_from<L, OrderItemCheckerLogic> OrderItemChecker(std::allocator_arg_t, Allocator a, const L& value) : logic_(GeneratedFieldChecks::bind_logic<OrderItemCheckerLogic>(a, value)) {} 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:124: trailing whitespace.
++OrderItemChecker(std::allocator_arg_t, Allocator a, const OrderItemChecker& other) : logic_(std::allocator_arg, a, other.logic_) {} 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:161: trailing whitespace.
++private: ResourceBorrow<const OrderItemCheckerLogic> logic_; }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/checkers.hpp:162: trailing whitespace.
++class OrderItemBehavior : public EntityDataServiceBehavior { public: using allocator_type = Allocator; OrderItemBehavior(std::allocator_arg_t, Allocator) {} }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/expressions.hpp:22: trailing whitespace.
++RuntimeExpression<std::size_t> size() const { return this->mapOperation("size()", [](EntityListBorrow<CommercePlatform> source) { return source.get().len(); }); } }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/expressions.hpp:36: trailing whitespace.
++RuntimeExpression<std::size_t> size() const { return this->mapOperation("size()", [](EntityListBorrow<OrderStatus> source) { return source.get().len(); }); } }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/expressions.hpp:59: trailing whitespace.
++RuntimeExpression<std::size_t> size() const { return this->mapOperation("size()", [](EntityListBorrow<CustomerOrder> source) { return source.get().len(); }); } }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/expressions.hpp:76: trailing whitespace.
++RuntimeExpression<std::size_t> size() const { return this->mapOperation("size()", [](EntityListBorrow<OrderItem> source) { return source.get().len(); }); } }; 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/models.hpp:121: trailing whitespace.
++CommercePlatform(std::allocator_arg_t, Allocator a, CommercePlatform&& other) : CommercePlatform(detail::move_to(a.resource(), std::move(other))) {} 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/models.hpp:234: trailing whitespace.
++OrderStatus(std::allocator_arg_t, Allocator a, OrderStatus&& other) : OrderStatus(detail::move_to(a.resource(), std::move(other))) {} 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/models.hpp:367: trailing whitespace.
++CustomerOrder(std::allocator_arg_t, Allocator a, CustomerOrder&& other) : CustomerOrder(detail::move_to(a.resource(), std::move(other))) {} 
+static/examples/cpp/evidence/2026-12-04-secure-document/sdk/include/order_workflow_service/models.hpp:556: trailing whitespace.
++OrderItem(std::allocator_arg_t, Allocator a, OrderItem&& other) : OrderItem(detail::move_to(a.resource(), std::move(other))) {} 
+static/examples/cpp/order/secure-document/verify.py:140: trailing whitespace.
++    

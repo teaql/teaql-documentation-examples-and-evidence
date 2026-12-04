@@ -1,0 +1,9 @@
+{
+  "status": "RECORDED_PROCEDURAL_FAILURE",
+  "command": "rg -n 'duplicate|Strict|strict' static/examples/cpp -g '*.hpp' -g '*.cpp'",
+  "issue": "An overly broad search for an application JSON boundary also matched archived generated sample_data.hpp files",
+  "use": "Those generated matches were not used to discover or implement an API",
+  "correction": "Subsequent searches explicitly name handwritten application files, generated ASSIST documents, or owned framework/generator source; emitted SDK identity work is limited to hashing/copying",
+  "generatedFilesEdited": false,
+  "scopeAuthorizationRequestedOrGranted": false
+}

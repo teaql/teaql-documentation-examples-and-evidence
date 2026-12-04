@@ -1,0 +1,49 @@
+[
+  {
+    "label": "conan",
+    "args": [
+      "conan",
+      "install",
+      ".",
+      "-r",
+      "teaql",
+      "--build=never",
+      "-pr:h",
+      "profiles/linux-x86_64-clang23-debug",
+      "-pr:b",
+      "profiles/linux-x86_64-clang23-debug",
+      "-of",
+      "build/conan",
+      "--format=json"
+    ],
+    "exitCode": 0
+  },
+  {
+    "label": "configure",
+    "args": [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_TOOLCHAIN_FILE=conan/conan_toolchain.cmake",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DTEAQL_RUNTIME_MODE=release",
+      "-DTEAQL_RUNTIME_SOURCE="
+    ],
+    "exitCode": 0
+  },
+  {
+    "label": "build",
+    "args": [
+      "cmake",
+      "--build",
+      "build",
+      "--parallel",
+      "2"
+    ],
+    "exitCode": 1
+  }
+]

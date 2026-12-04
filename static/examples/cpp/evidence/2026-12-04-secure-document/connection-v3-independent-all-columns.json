@@ -1,0 +1,174 @@
+{
+  "status": "CAPTURED_FOR_INDEPENDENT_CHECK",
+  "tables": {
+    "commerce_platform_data": [
+      {
+        "id": 1,
+        "name": "Example Order Platform",
+        "create_time": 1796368982237,
+        "update_time": 1796368982237,
+        "version": 1
+      }
+    ],
+    "customer_order_data": [
+      {
+        "id": 1,
+        "order_number": "ORD-2026-1001",
+        "buyer_reference": "BUYER-A",
+        "currency_code": "USD",
+        "total_minor": 3850,
+        "order_note": "Leave at reception",
+        "create_time": 1796368982296,
+        "update_time": 1796368982296,
+        "version": 1,
+        "commerce_platform": 1,
+        "order_status": 1001
+      },
+      {
+        "id": 2,
+        "order_number": "ORD-2026-1002",
+        "buyer_reference": "BUYER-A",
+        "currency_code": "USD",
+        "total_minor": 3850,
+        "order_note": null,
+        "create_time": 1796368982342,
+        "update_time": 1796368982342,
+        "version": 1,
+        "commerce_platform": 1,
+        "order_status": 1001
+      },
+      {
+        "id": 3,
+        "order_number": "ORD-2026-1003",
+        "buyer_reference": "BUYER-A",
+        "currency_code": "USD",
+        "total_minor": 3850,
+        "order_note": "",
+        "create_time": 1796368982388,
+        "update_time": 1796368982388,
+        "version": 1,
+        "commerce_platform": 1,
+        "order_status": 1001
+      }
+    ],
+    "order_item_data": [
+      {
+        "id": 1,
+        "sku_code": "SKU-NOTEBOOK",
+        "product_name": "Notebook",
+        "quantity": 2,
+        "unit_price_minor": 1250,
+        "line_total_minor": 2500,
+        "create_time": 1796368982312,
+        "update_time": 1796368982312,
+        "version": 1,
+        "customer_order": 1
+      },
+      {
+        "id": 2,
+        "sku_code": "SKU-PEN",
+        "product_name": "Pen",
+        "quantity": 3,
+        "unit_price_minor": 450,
+        "line_total_minor": 1350,
+        "create_time": 1796368982328,
+        "update_time": 1796368982328,
+        "version": 1,
+        "customer_order": 1
+      },
+      {
+        "id": 3,
+        "sku_code": "SKU-NOTEBOOK",
+        "product_name": "Notebook",
+        "quantity": 2,
+        "unit_price_minor": 1250,
+        "line_total_minor": 2500,
+        "create_time": 1796368982358,
+        "update_time": 1796368982358,
+        "version": 1,
+        "customer_order": 2
+      },
+      {
+        "id": 4,
+        "sku_code": "SKU-PEN",
+        "product_name": "Pen",
+        "quantity": 3,
+        "unit_price_minor": 450,
+        "line_total_minor": 1350,
+        "create_time": 1796368982373,
+        "update_time": 1796368982373,
+        "version": 1,
+        "customer_order": 2
+      },
+      {
+        "id": 5,
+        "sku_code": "SKU-NOTEBOOK",
+        "product_name": "Notebook",
+        "quantity": 2,
+        "unit_price_minor": 1250,
+        "line_total_minor": 2500,
+        "create_time": 1796368982404,
+        "update_time": 1796368982404,
+        "version": 1,
+        "customer_order": 3
+      },
+      {
+        "id": 6,
+        "sku_code": "SKU-PEN",
+        "product_name": "Pen",
+        "quantity": 3,
+        "unit_price_minor": 450,
+        "line_total_minor": 1350,
+        "create_time": 1796368982419,
+        "update_time": 1796368982419,
+        "version": 1,
+        "customer_order": 3
+      }
+    ],
+    "order_status_data": [
+      {
+        "id": 1001,
+        "name": "Draft",
+        "code": "DRAFT",
+        "display_order": "1",
+        "version": 1,
+        "commerce_platform": 1
+      },
+      {
+        "id": 1002,
+        "name": "Confirmed",
+        "code": "CONFIRMED",
+        "display_order": "2",
+        "version": 1,
+        "commerce_platform": 1
+      },
+      {
+        "id": 1003,
+        "name": "Cancelled",
+        "code": "CANCELLED",
+        "display_order": "3",
+        "version": 1,
+        "commerce_platform": 1
+      }
+    ],
+    "teaql_id_space": [
+      {
+        "type_name": "commerce_platform",
+        "current_level": 1
+      },
+      {
+        "type_name": "customer_order",
+        "current_level": 3
+      },
+      {
+        "type_name": "order_item",
+        "current_level": 6
+      },
+      {
+        "type_name": "order_status",
+        "current_level": 1003
+      }
+    ]
+  },
+  "databaseSha256": "b6e03df6a772786253ef16c102273242b4f5cacf185d1230ce0e00c15121c9d2"
+}

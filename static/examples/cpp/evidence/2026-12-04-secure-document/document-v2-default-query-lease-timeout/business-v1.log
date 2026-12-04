@@ -1,0 +1,22 @@
+init PASS
+open PASS
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/run-secure-document-business.py", line 54, in <module>
+    run('update','accept',request_file,'accepted.json',marker='ACCEPT_SUCCESS revision=2');accepted=load('accepted.json');require(accepted['newRevision']=='2' and accepted['body']['totalMinor']=='6350' and accepted['body']['lines'][0]['quantity']=='4','Actual quantity update or arithmetic differs');state=capture('updated');before=sha(database)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/run-secure-document-business.py", line 38, in run
+    p=subprocess.run(args,cwd=private,env=dict(os.environ,TEAQL_LOG_FORMAT='json',TEAQL_LOG_ENDPOINT=str(private/'runtime.log')),text=True,capture_output=True,timeout=120)
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-standalone/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-standalone/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 1223, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-standalone/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 2156, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-standalone/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 1270, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console', 'accept', '/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/business-v1/business.sqlite', '/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/business-v1', '/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/business-v1/quantity-request.json', '/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/business-v1/accepted.json']' timed out after 120 seconds

@@ -1,0 +1,241 @@
+{
+  "status": "PASS",
+  "scope": "Full original Order model; application-owned typed generated-Q/audited-save document service over public reference/document SPI",
+  "sourceHashes": {
+    "main.cpp": "b8030fb4ed8ecaa9ec95a39adb07a3f0de7ff58f5cb35774bc2895ce3d8aa9ef",
+    "document_support.hpp": "b928050873abc41f132da2ac6585dad31931e297d79fa9d4b9d5f272eca01fac",
+    "document_service.hpp": "db18f2cd647f43eae50cb723e309ff908c7dd83853db94c6d3adad273503bcba",
+    "strict_json.hpp": "004961798cade589d6cfe8a270a3b98c7563ef90bf98bb1c02d800282afc61c3"
+  },
+  "binarySha256": "6437ac08e7fbd827978b75b4be47357d9358a950331a9f614045a298be73fb9b",
+  "privateDirectory": "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business",
+  "commands": [
+    {
+      "label": "init",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console",
+        "init",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdoutSha256": "641888090353d7dc93748ae3421f82a94c57721bd13c7a9764b105b98b2797d4",
+      "stderrSha256": "57f3c3c3036debef1f967db94b88a3785f50093dc07d253b7e4bbb69f14674e7"
+    },
+    {
+      "label": "open",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console",
+        "open",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business",
+        "ORD-2026-1001",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/opened.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdoutSha256": "3ab47b6b3bf7d84a9cd700b5b6a53a245ee6f3d44c0fcadad8f35b71a4d2f87f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "update",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console",
+        "accept",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/quantity-request.json",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/accepted.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdoutSha256": "538b28a96c801c0634783909b0ee27f23f898e6e7d60d81200f3584286bd4c8f",
+      "stderrSha256": "d8be5e70ac1464105314578a1881fab55f4d5a62af0fcd5e61670ccfa137bb3a"
+    },
+    {
+      "label": "replay",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console",
+        "accept",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/quantity-request.json",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/replayed.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdoutSha256": "8fa5f530a1308ae050b6100f2d54b27835f0654fa5a87ffb0acb5ea192d40f23",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "stale",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console",
+        "accept",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/stale-request.json",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/stale-output.json"
+      ],
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "stdoutSha256": "fdcced3a1dc88efcf730b311a75d35f4134d763f1c12ddf2359d24400ab86681",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "fresh-open",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console",
+        "open",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business",
+        "ORD-2026-1001",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/fresh.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdoutSha256": "3ab47b6b3bf7d84a9cd700b5b6a53a245ee6f3d44c0fcadad8f35b71a4d2f87f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "readonly",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console",
+        "accept",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/readonly-request.json",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/readonly-output.json"
+      ],
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "stdoutSha256": "7865a30a8c6336a6c81e106353ae7d4cb2000004d2f8eda2c8b11cac651004ad",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "rollback",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console",
+        "accept",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/rollback-request.json",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/rollback-output.json",
+        "fixture-alice",
+        "1",
+        "rollback"
+      ],
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "stdoutSha256": "0b138e282f3a1fad97262fa9993fff0de4ebb948483e6296765e7ff6f019df81",
+      "stderrSha256": "d8be5e70ac1464105314578a1881fab55f4d5a62af0fcd5e61670ccfa137bb3a"
+    },
+    {
+      "label": "remove",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console",
+        "accept",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/remove-request.json",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/removed.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdoutSha256": "de035e5530ac7f3e4d77fc5d7af47fbcfb6074266eebd89f51fd28bd6985a893",
+      "stderrSha256": "d8be5e70ac1464105314578a1881fab55f4d5a62af0fcd5e61670ccfa137bb3a"
+    },
+    {
+      "label": "remove-replay",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console",
+        "accept",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/remove-request.json",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/removed-replay.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdoutSha256": "c1eebfae4975c2f87cda755ff001a719606fbf8ed2bb82f8ad2dcce7c12e3a21",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "noop-open",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console",
+        "open",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business",
+        "ORD-2026-1001",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/noop-open.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdoutSha256": "3ab47b6b3bf7d84a9cd700b5b6a53a245ee6f3d44c0fcadad8f35b71a4d2f87f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "noop",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console",
+        "accept",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/noop-request.json",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/noop-result.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdoutSha256": "de035e5530ac7f3e4d77fc5d7af47fbcfb6074266eebd89f51fd28bd6985a893",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "revoke",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console",
+        "permission",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business",
+        "deny"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdoutSha256": "6f70b65ac52b38925512b2d3cbf4cd270f928ba10bffcf31a9ddd3f55fee881e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "revoked-replay",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console",
+        "accept",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/remove-request.json",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/denied-output.json"
+      ],
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "stdoutSha256": "07dcbdb9e6958f0eafc029f567359970494005b82e9bdd03c48168b8f0574607",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "restore",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console",
+        "permission",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business/business.sqlite",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/portable-v1/business",
+        "allow"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdoutSha256": "6f70b65ac52b38925512b2d3cbf4cd270f928ba10bffcf31a9ddd3f55fee881e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "nativeCommands": 15,
+  "scenario": "initial/open/quantity/replay/stale/readonly/post-journal rollback/remove/replay/no-op/revoke/restore",
+  "finalDatabaseSha256": "61f03e6a6f0425db6b93f67bee8f79ccd8820f8446d631c670bc38f4d50b99e9"
+}

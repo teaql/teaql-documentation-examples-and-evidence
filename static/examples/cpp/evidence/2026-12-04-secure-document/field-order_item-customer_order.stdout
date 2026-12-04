@@ -1,0 +1,24 @@
+model input: /home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/models
+using https://api.teaql.io/latest/cpp-assist-query/order_item.customer_order
+# Field Assist: order_item.customer_order
+
+Use the exact generated names below. SDK setters are not a client-writable allow-list. Do not accept internal IDs, versions, Context-root assignments or readonly/generated server fields from untrusted input. Choose writable business fields explicitly. Load complete scalar state before modifying a persisted entity. E reads preserve NULL and NotLoaded without SQL.
+
+- Model: `customerOrderId()` / `updateCustomerOrderId(const std::uint64_t&)`; changed `changedCustomerOrderId()`; evaluation `evalCustomerOrderId()`; expression `getCustomerOrderId()`.
+- Scalar predicates: `withCustomerOrderIs`, `withCustomerOrderIsNot`, `withCustomerOrderGreaterThan`, `withCustomerOrderGreaterThanOrEqualTo`, `withCustomerOrderLessThan`, `withCustomerOrderLessThanOrEqualTo`. Arguments: `const std::uint64_t&`.
+- Range/set/null predicates: `withCustomerOrderBetween(lower, upper)`, `withCustomerOrderIn(std::span<const std::uint64_t>)`, `withCustomerOrderNotIn(std::span<const std::uint64_t>)`, `withCustomerOrderIsNull()`, `withCustomerOrderIsNotNull()`.
+- Projection/order/group: `selectCustomerOrderId()`, `orderByCustomerOrderIdAsc()`, `orderByCustomerOrderIdDesc()`, `groupByCustomerOrder()`.
+- Group/count: `groupByCustomerOrder()`, `groupByCustomerOrderAs(alias)`, `groupByCustomerOrderWithFunction(alias, function)`, `countCustomerOrder()` and `countCustomerOrderAs(alias)`.
+- Forward relation: `customerOrder()` returns const CustomerOrder*, `updateCustomerOrder(const CustomerOrder&)`; query `selectCustomerOrder()`, `selectCustomerOrderWith(CustomerOrderRequest<P>)`, `withCustomerOrder(CustomerOrderRequest<P>)`; expression `getCustomerOrder()`.
+
+Null alias: `withCustomerOrderIsKnown()` selects SQL non-NULL, not E load availability.
+
+Null alias: `withCustomerOrderIsUnknown()` selects SQL NULL, not E load availability.
+
+A candidate predicate occupying a Null/Known name retains its literal candidate meaning; use the exact candidate entries above.
+
+Relation evaluation: `evalCustomerOrder()`. Matching: `withCustomerOrderMatching(child)`, `withoutCustomerOrderMatching(child)`. Presence: `haveCustomerOrder()`, `haveNoCustomerOrder()`. Facets: `facetByCustomerOrderAs(name, child)`, `facetByCustomerOrderAsWithOptions(name, child, include_all_facets)`.
+
+Grouping/details: `groupByCustomerOrderWith(child)`, `groupByCustomerOrderWithDetails()`, `groupByCustomerOrderWithDetailsFrom(child)`. Roll-up: `rollUpToCustomerOrder()`, `rollUpToCustomerOrderWith(child)`.
+
+[Model/action index](../../../ASSIST.md)

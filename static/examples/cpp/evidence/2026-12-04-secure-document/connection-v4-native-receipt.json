@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "scope": "supplied connection/generated const-callback execution and actual uncommitted SQL then rollback; not secure-document acceptance",
+  "binarySha256": "3024cd1b6e1dcc83548229b395bbfecc43755e199060fe80ff739bb53851fc4c",
+  "sourceSha256": "23897a275a392dad946663444a35c3cfc5ca3d3f8da0e1fd95f60b934abc9d55",
+  "commands": [
+    {
+      "label": "native",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/secure-document/workspace/build/cpp_app_console/teaql_console",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/connection-v4.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "6d2b53638fab809d7a078a997bbeec1593c66c17c7dbb6bea07016cb579520c8",
+      "stderrSha256": "57f3c3c3036debef1f967db94b88a3785f50093dc07d253b7e4bbb69f14674e7"
+    },
+    {
+      "label": "sql",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/secure-document/check_connection_probe.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/connection-v4.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "eeeae7c072302161731913327198870d35243e5121247eca39a17d3faddd93cc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "sql-optimized",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/secure-document/check_connection_probe.py",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/private/secure-document/connection-v4.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "eeeae7c072302161731913327198870d35243e5121247eca39a17d3faddd93cc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "ordinaryOptimizedEquivalent": true,
+  "sdkFilesUnchanged": 13,
+  "databaseSha256": "37585f3f9957062ef7fe7163e5df8e79bd1b8453a303642c0d1c678cebe98105",
+  "privateDatabaseMode": "0o600"
+}

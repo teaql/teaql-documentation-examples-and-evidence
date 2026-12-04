@@ -1,0 +1,42 @@
+init PASS
+open PASS
+wrong-actor PASS
+wrong-root PASS
+wrong-environment PASS
+tampered-tag PASS
+unknown-key PASS
+missing-key PASS
+readonly-root PASS
+readonly-line PASS
+implicit-removal PASS
+unknown-row-key PASS
+reordered-rows PASS
+duplicate-row PASS
+duplicate-removed-key PASS
+unknown-removed-key PASS
+unknown-business PASS
+numeric-quantity PASS
+zero-quantity PASS
+negative-quantity PASS
+leading-zero PASS
+plus-sign PASS
+overflow PASS
+multiply-overflow PASS
+null-body PASS
+invalid-command PASS
+ttl-open PASS
+expired PASS
+rotate-key PASS
+retained-key PASS
+removed-key PASS
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/run-secure-document-boundaries-v1.py", line 97, in <module>
+    run('duplicate-json','accept',private/'duplicate-json-request.json','duplicate-json-result.json',expected_code=2,marker='DOCUMENT_VALIDATION_FAILED');require(sha(database)==before,'Duplicate JSON changed DB')
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/run-secure-document-boundaries-v1.py", line 54, in run
+    require(p.returncode==expected_code,'Actual native status differs: '+label)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/run-secure-document-boundaries-v1.py", line 8, in require
+    if not ok:raise ValueError(label)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Actual native status differs: duplicate-json

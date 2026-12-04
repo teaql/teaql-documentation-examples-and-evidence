@@ -1,0 +1,665 @@
+{
+  "databaseSha256": "888b9c1eb1094e97ef7075d17d9d55fe0e3cfe7f94cc411300195ba166c7ae3d",
+  "tables": {
+    "commerce_platform_data": {
+      "schema": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "name",
+          "type": "VARCHAR(100)",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "create_time",
+          "type": "TIMESTAMP",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "update_time",
+          "type": "TIMESTAMP",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "version",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "name": "Example Order Platform",
+          "create_time": 1796372837147,
+          "update_time": 1796372837147,
+          "version": 1
+        }
+      ]
+    },
+    "customer_order_data": {
+      "schema": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "order_number",
+          "type": "VARCHAR(100)",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "buyer_reference",
+          "type": "VARCHAR(100)",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "currency_code",
+          "type": "VARCHAR(100)",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "total_minor",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "order_note",
+          "type": "VARCHAR(100)",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "create_time",
+          "type": "TIMESTAMP",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "update_time",
+          "type": "TIMESTAMP",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "version",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "commerce_platform",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "order_status",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "order_number": "ORD-2026-1001",
+          "buyer_reference": "BUYER-A",
+          "currency_code": "USD",
+          "total_minor": 3850,
+          "order_note": "Leave at reception",
+          "create_time": 1796372837213,
+          "update_time": 1796372837213,
+          "version": 1,
+          "commerce_platform": 1,
+          "order_status": 1001
+        },
+        {
+          "id": 2,
+          "order_number": "ORD-2026-1002",
+          "buyer_reference": "BUYER-A",
+          "currency_code": "USD",
+          "total_minor": 3850,
+          "order_note": null,
+          "create_time": 1796372837257,
+          "update_time": 1796372837257,
+          "version": 1,
+          "commerce_platform": 1,
+          "order_status": 1001
+        },
+        {
+          "id": 3,
+          "order_number": "ORD-2026-1003",
+          "buyer_reference": "BUYER-A",
+          "currency_code": "USD",
+          "total_minor": 3850,
+          "order_note": "",
+          "create_time": 1796372837300,
+          "update_time": 1796372837300,
+          "version": 1,
+          "commerce_platform": 1,
+          "order_status": 1001
+        }
+      ]
+    },
+    "document_commands": {
+      "schema": [
+        {
+          "cid": 0,
+          "name": "subject",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "root_id",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "business_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 3
+        },
+        {
+          "cid": 3,
+          "name": "command_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 4
+        },
+        {
+          "cid": 4,
+          "name": "request_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "result_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "audit_reason",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "committed_at",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "rows": [
+        {
+          "subject": "fixture-alice",
+          "root_id": 1,
+          "business_id": "ORD-2026-1001",
+          "command_id": "retained-key-noop",
+          "audit_reason": "Apply or confirm an authorized Order document command",
+          "committed_at": 1796372839938,
+          "request_jsonSummary": {
+            "sha256": "0580283a4da5b72bd3b24bcadaf93d0793561325946ed3acc969d5fa301b1c50",
+            "bytes": 1667,
+            "credentialSha256": "14080405cc49de8ea335223d63b7df1ba12d049f1c6cdd20c591549dafb3e54d",
+            "credentialBytes": 1158,
+            "keyId": "v1",
+            "publicFixtureProjection": {
+              "body": {
+                "currencyCode": "USD",
+                "lines": [
+                  {
+                    "lineTotalMinor": "2500",
+                    "productName": "Notebook",
+                    "quantity": "2",
+                    "rowKey": "item-0922842e98d256e4a486e64d35a66cce",
+                    "skuCode": "SKU-NOTEBOOK",
+                    "unitPriceMinor": "1250"
+                  },
+                  {
+                    "lineTotalMinor": "1350",
+                    "productName": "Pen",
+                    "quantity": "3",
+                    "rowKey": "item-a7accc5b1836a4dd7727214a642cdff5",
+                    "skuCode": "SKU-PEN",
+                    "unitPriceMinor": "450"
+                  }
+                ],
+                "orderNote": "Leave at reception",
+                "orderNumber": "ORD-2026-1001",
+                "removedRowKeys": [],
+                "totalMinor": "3850"
+              },
+              "businessId": "ORD-2026-1001"
+            }
+          },
+          "result_jsonSummary": {
+            "sha256": "668a98fd6af7a4adf7a1c38267338f1606b58630f7c9b5dc69512d31d11657ed",
+            "bytes": 1708,
+            "credentialSha256": "daa73478fc84766fcfa4a19fa76890a6a69a97ccaf32ab30d093e2434ead9943",
+            "credentialBytes": 1158,
+            "keyId": "v2",
+            "publicFixtureProjection": {
+              "body": {
+                "currencyCode": "USD",
+                "lines": [
+                  {
+                    "lineTotalMinor": "2500",
+                    "productName": "Notebook",
+                    "quantity": "2",
+                    "rowKey": "item-698c71b6d7b6a596fd716f2fcc4e20ae",
+                    "skuCode": "SKU-NOTEBOOK",
+                    "unitPriceMinor": "1250"
+                  },
+                  {
+                    "lineTotalMinor": "1350",
+                    "productName": "Pen",
+                    "quantity": "3",
+                    "rowKey": "item-dcd07c7bbf11c1dba0cd827ee479d958",
+                    "skuCode": "SKU-PEN",
+                    "unitPriceMinor": "450"
+                  }
+                ],
+                "orderNote": "Leave at reception",
+                "orderNumber": "ORD-2026-1001",
+                "removedRowKeys": [],
+                "totalMinor": "3850"
+              },
+              "businessId": "ORD-2026-1001",
+              "newRevision": "1",
+              "previousRevision": "1"
+            }
+          }
+        }
+      ]
+    },
+    "document_permissions": {
+      "schema": [
+        {
+          "cid": 0,
+          "name": "subject",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "root_id",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "buyer_reference",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "allowed",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "rows": [
+        {
+          "subject": "fixture-alice",
+          "root_id": 1,
+          "buyer_reference": "BUYER-A",
+          "allowed": 1
+        },
+        {
+          "subject": "fixture-bob",
+          "root_id": 1,
+          "buyer_reference": "BUYER-B",
+          "allowed": 1
+        }
+      ]
+    },
+    "order_item_data": {
+      "schema": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "sku_code",
+          "type": "VARCHAR(100)",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "product_name",
+          "type": "VARCHAR(100)",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "quantity",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "unit_price_minor",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "line_total_minor",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "create_time",
+          "type": "TIMESTAMP",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "update_time",
+          "type": "TIMESTAMP",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "version",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "customer_order",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "sku_code": "SKU-NOTEBOOK",
+          "product_name": "Notebook",
+          "quantity": 2,
+          "unit_price_minor": 1250,
+          "line_total_minor": 2500,
+          "create_time": 1796372837229,
+          "update_time": 1796372837229,
+          "version": 1,
+          "customer_order": 1
+        },
+        {
+          "id": 2,
+          "sku_code": "SKU-PEN",
+          "product_name": "Pen",
+          "quantity": 3,
+          "unit_price_minor": 450,
+          "line_total_minor": 1350,
+          "create_time": 1796372837245,
+          "update_time": 1796372837245,
+          "version": 1,
+          "customer_order": 1
+        },
+        {
+          "id": 3,
+          "sku_code": "SKU-NOTEBOOK",
+          "product_name": "Notebook",
+          "quantity": 2,
+          "unit_price_minor": 1250,
+          "line_total_minor": 2500,
+          "create_time": 1796372837270,
+          "update_time": 1796372837270,
+          "version": 1,
+          "customer_order": 2
+        },
+        {
+          "id": 4,
+          "sku_code": "SKU-PEN",
+          "product_name": "Pen",
+          "quantity": 3,
+          "unit_price_minor": 450,
+          "line_total_minor": 1350,
+          "create_time": 1796372837287,
+          "update_time": 1796372837287,
+          "version": 1,
+          "customer_order": 2
+        },
+        {
+          "id": 5,
+          "sku_code": "SKU-NOTEBOOK",
+          "product_name": "Notebook",
+          "quantity": 2,
+          "unit_price_minor": 1250,
+          "line_total_minor": 2500,
+          "create_time": 1796372837313,
+          "update_time": 1796372837313,
+          "version": 1,
+          "customer_order": 3
+        },
+        {
+          "id": 6,
+          "sku_code": "SKU-PEN",
+          "product_name": "Pen",
+          "quantity": 3,
+          "unit_price_minor": 450,
+          "line_total_minor": 1350,
+          "create_time": 1796372837327,
+          "update_time": 1796372837327,
+          "version": 1,
+          "customer_order": 3
+        }
+      ]
+    },
+    "order_status_data": {
+      "schema": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "name",
+          "type": "VARCHAR(100)",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "code",
+          "type": "VARCHAR(100)",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "display_order",
+          "type": "DECIMAL_TEXT(19,7)",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "version",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "commerce_platform",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "rows": [
+        {
+          "id": 1001,
+          "name": "Draft",
+          "code": "DRAFT",
+          "display_order": "1",
+          "version": 1,
+          "commerce_platform": 1
+        },
+        {
+          "id": 1002,
+          "name": "Confirmed",
+          "code": "CONFIRMED",
+          "display_order": "2",
+          "version": 1,
+          "commerce_platform": 1
+        },
+        {
+          "id": 1003,
+          "name": "Cancelled",
+          "code": "CANCELLED",
+          "display_order": "3",
+          "version": 1,
+          "commerce_platform": 1
+        }
+      ]
+    },
+    "teaql_id_space": {
+      "schema": [
+        {
+          "cid": 0,
+          "name": "type_name",
+          "type": "VARCHAR(100)",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "current_level",
+          "type": "BIGINT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "rows": [
+        {
+          "type_name": "commerce_platform",
+          "current_level": 1
+        },
+        {
+          "type_name": "customer_order",
+          "current_level": 3
+        },
+        {
+          "type_name": "order_item",
+          "current_level": 6
+        },
+        {
+          "type_name": "order_status",
+          "current_level": 1003
+        }
+      ]
+    }
+  }
+}
