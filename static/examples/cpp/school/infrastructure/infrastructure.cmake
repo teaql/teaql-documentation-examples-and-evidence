@@ -1,0 +1,5 @@
+add_executable(teaql_infrastructure "${CMAKE_CURRENT_LIST_DIR}/main.cpp")
+target_link_libraries(teaql_infrastructure PRIVATE school_management_service)
+target_compile_options(teaql_infrastructure PRIVATE -Werror=dangling-gsl)
+add_executable(teaql_infrastructure_seed "${CMAKE_CURRENT_LIST_DIR}/school_fixture.cpp")
+target_link_libraries(teaql_infrastructure_seed PRIVATE school_management_service)

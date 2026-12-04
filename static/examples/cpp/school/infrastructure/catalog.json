@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "store-unconfigured",
+      "task": "Distinguish an absent generic store from durable cache acceptance"
+    },
+    {
+      "id": "store-registration",
+      "task": "Install an explicit Global-owned value store through checked UserContext registrations"
+    },
+    {
+      "id": "cache-load",
+      "task": "Read four active schools through a bounded actual SQLite request"
+    },
+    {
+      "id": "cache-scope",
+      "task": "Reject forged actor/root before backend lookup even with the exact cache key"
+    },
+    {
+      "id": "cache-keys",
+      "task": "Keep tenant/actor fixture key namespaces distinct"
+    },
+    {
+      "id": "ttl-seconds",
+      "task": "Observe nullopt, zero and positive unsigned-second retention"
+    },
+    {
+      "id": "ttl-replacement",
+      "task": "Replace both cached value and expiry"
+    },
+    {
+      "id": "cache-lifetime",
+      "task": "Retain integer/text values through explicit owner copies after source close"
+    },
+    {
+      "id": "cache-invalidation",
+      "task": "Explicitly remove the named cache entry"
+    },
+    {
+      "id": "local-lock-owner",
+      "task": "Respect owner identity and explicit release"
+    },
+    {
+      "id": "local-lock-lease",
+      "task": "Use millisecond expiry and reject expired-owner release"
+    },
+    {
+      "id": "local-lock-close",
+      "task": "Keep a non-expiring lease held after its owner Context closes"
+    },
+    {
+      "id": "remote-lock-absent",
+      "task": "Observe optional acknowledgements without any mutual exclusion"
+    },
+    {
+      "id": "http-absent",
+      "task": "Require an explicitly installed HTTP profile/service"
+    },
+    {
+      "id": "telemetry-default",
+      "task": "Distinguish no-op runtime telemetry from installed exporter delivery"
+    },
+    {
+      "id": "ttl-overflow",
+      "task": "Preserve typed duration overflow and source-defined poisoned-store behavior"
+    },
+    {
+      "id": "compiler-carrier",
+      "task": "Reject the retained dangling-view source and compile the owning-carrier correction"
+    },
+    {
+      "id": "sqlite-memory-distinction",
+      "task": "Run the complete School seed in anonymous SQLite memory and retain the expected empty-business fresh-process failure; distinguish SQLite from unsupported KSML mem"
+    }
+  ],
+  "observedMessages": {
+    "usage: teaql_infrastructure DATABASE": 1,
+    "default runtime telemetry is a no-op, not an exporter": 2,
+    "an HTTP SPI does not implicitly configure a transport profile": 2,
+    "the generic DataStore is not installed by generated SQLite configuration": 1,
+    "an unconfigured put is acknowledged without storing a value": 1,
+    "unconfigured store reads are misses in both contexts": 1,
+    "no concrete remote lock provider is installed": 1,
+    "unconfigured remote lock acknowledges both contexts and provides no exclusion": 1,
+    "unconfigured remote unlock is also an acknowledgement": 1,
+    "the new process-local store starts empty": 1,
+    "first context acquires the local loader lock": 1,
+    "second context cannot acquire another owner's local lock": 1,
+    "a different owner's unlock does not release the key": 1,
+    "application checks its trusted fixture actor and root before loading or caching": 1,
+    "the real bounded SQLite query returns four active schools": 1,
+    "cached value preserves its integer carrier": 5,
+    "explicit Global-owned DataStore is shared by checked registration": 1,
+    "another tenant key cannot read this cache entry": 1,
+    "another actor key cannot read this cache entry": 1,
+    "forged actor with the exact cached key is rejected before backend lookup": 1,
+    "explicit owner unlock lets the next context acquire": 1,
+    "a positive one-second TTL initially retains the entry": 1,
+    "zero-seconds TTL expires instead of disabling expiry": 1,
+    "positive TTL expires after the observed wait": 1,
+    "replacement with nullopt removes the previous expiry": 1,
+    "nullopt retention survives the same wait": 1,
+    "local lease uses millisecond expiry": 1,
+    "the live local lease excludes another owner": 1,
+    "another owner acquires after lease expiry": 1,
+    "expired owner cannot unlock the replacement owner's lease": 1,
+    "replacement owner can explicitly release its lease": 1,
+    "forged root with the exact cached key is rejected before backend lookup": 1,
+    "a zero-expiry local lease remains explicitly owned until released": 1,
+    "closing the owner Context does not silently release its non-expiring local lease": 1,
+    "Global-owned copied cache value survives the originating UserContext close": 1,
+    "cached School text is copied into the reader Context after the source closes": 1,
+    "explicit cache invalidation produces a miss": 1,
+    "overflowing unsigned-seconds TTL is rejected": 1,
+    "overflow preserves the source-defined poisoned-store failure": 1
+  },
+  "checksPerObservation": 45,
+  "observationProcesses": 2,
+  "qualification": "Single-process same-thread synthetic actor/root fixture; manual application cache authorization, no concrete cloud adapter or automatic security/namespace/invalidation claim"
+}

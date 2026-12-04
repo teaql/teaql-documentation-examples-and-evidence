@@ -1,0 +1,41 @@
+PASS usage: teaql_infrastructure DATABASE
+PASS default runtime telemetry is a no-op, not an exporter
+PASS an HTTP SPI does not implicitly configure a transport profile
+PASS default runtime telemetry is a no-op, not an exporter
+PASS an HTTP SPI does not implicitly configure a transport profile
+PASS the generic DataStore is not installed by generated SQLite configuration
+PASS an unconfigured put is acknowledged without storing a value
+PASS unconfigured store reads are misses in both contexts
+PASS no concrete remote lock provider is installed
+PASS unconfigured remote lock acknowledges both contexts and provides no exclusion
+PASS unconfigured remote unlock is also an acknowledgement
+PASS the new process-local store starts empty
+PASS first context acquires the local loader lock
+PASS second context cannot acquire another owner's local lock
+PASS a different owner's unlock does not release the key
+PASS application checks its trusted fixture actor and root before loading or caching
+PASS the real bounded SQLite query returns four active schools
+PASS cached value preserves its integer carrier
+PASS explicit Global-owned DataStore is shared by checked registration
+PASS another tenant key cannot read this cache entry
+PASS another actor key cannot read this cache entry
+PASS explicit owner unlock lets the next context acquire
+PASS cached value preserves its integer carrier
+PASS a positive one-second TTL initially retains the entry
+PASS zero-seconds TTL expires instead of disabling expiry
+PASS positive TTL expires after the observed wait
+PASS cached value preserves its integer carrier
+PASS replacement with nullopt removes the previous expiry
+PASS cached value preserves its integer carrier
+PASS nullopt retention survives the same wait
+PASS local lease uses millisecond expiry
+PASS the live local lease excludes another owner
+PASS another owner acquires after lease expiry
+PASS expired owner cannot unlock the replacement owner's lease
+PASS replacement owner can explicitly release its lease
+PASS cached value preserves its integer carrier
+PASS Global-owned copied cache value survives the originating UserContext close
+PASS explicit cache invalidation produces a miss
+PASS overflowing unsigned-seconds TTL is rejected
+PASS overflow preserves the source-defined poisoned-store failure
+INFRASTRUCTURE_BOUNDARIES_OK

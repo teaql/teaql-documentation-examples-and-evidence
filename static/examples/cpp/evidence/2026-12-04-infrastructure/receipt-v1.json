@@ -1,0 +1,207 @@
+{
+  "status": "PASS",
+  "commands": [
+    {
+      "name": "seed",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/cpp_app_console/teaql_infrastructure_seed",
+        "seed",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/infrastructure/infrastructure.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "b87ca9757de8c835b4ddbbff6a3cd3172ceaef37893d68799db688b10f3210b6",
+      "stderrSha256": "d2dbf921d29e192b8ea57e04f3e21ee6d0bf9b728d6e2b275fb82a326d1bff83"
+    },
+    {
+      "name": "baseline-sql-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/infrastructure/infrastructure.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "69797d84682272cc86b4038e0fc6c417a2ca28567f2b180a27b39c57c24ba808",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline-sql-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/infrastructure/infrastructure.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "69797d84682272cc86b4038e0fc6c417a2ca28567f2b180a27b39c57c24ba808",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "observe",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/cpp_app_console/teaql_infrastructure",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/infrastructure/infrastructure.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "c63ec2ac00bfcc0dfd5117cb892836d3d67d8b151f802972b735a918e63ec77e",
+      "stderrSha256": "01cc7e52ccfcbce2a4ac3d0312c1da621a3978e56dfb9b511e1960474b60a36b"
+    },
+    {
+      "name": "observe-sql-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/infrastructure/infrastructure.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples",
+        "--compare",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/infrastructure/baseline-sql-False.stdout"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "69797d84682272cc86b4038e0fc6c417a2ca28567f2b180a27b39c57c24ba808",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "observe-sql-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/infrastructure/infrastructure.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples",
+        "--compare",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/infrastructure/baseline-sql-False.stdout"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "69797d84682272cc86b4038e0fc6c417a2ca28567f2b180a27b39c57c24ba808",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "restart",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/school/workspace/build/cpp_app_console/teaql_infrastructure",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/infrastructure/infrastructure.sqlite"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "c63ec2ac00bfcc0dfd5117cb892836d3d67d8b151f802972b735a918e63ec77e",
+      "stderrSha256": "5a41b5303bbf3376e15acdd862ec32d6429c1040b6f6d703048765fd29e70168"
+    },
+    {
+      "name": "restart-sql-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/infrastructure/infrastructure.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples",
+        "--compare",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/infrastructure/baseline-sql-False.stdout"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "69797d84682272cc86b4038e0fc6c417a2ca28567f2b180a27b39c57c24ba808",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "restart-sql-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/check_database.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/infrastructure/infrastructure.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples",
+        "--compare",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/infrastructure/baseline-sql-False.stdout"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "69797d84682272cc86b4038e0fc6c417a2ca28567f2b180a27b39c57c24ba808",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "old-corruption-False",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/test_checker.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/infrastructure/infrastructure.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "f86f017736ec8ac9f3c112c79986ca3f43d5e219603cdc3c1c8893cef1aeca4f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "old-corruption-True",
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/static/examples/cpp/test_checker.py",
+        "--model",
+        "school",
+        "--database",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/infrastructure/infrastructure.sqlite",
+        "--fixtures",
+        "/home/philip/workspace/align-teaql-cpp/static/examples"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "f86f017736ec8ac9f3c112c79986ca3f43d5e219603cdc3c1c8893cef1aeca4f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "beforeSha256": "ddfa710ae75ca5cdcd9574e3f51d60fdb1fd01ac835527eb34e1334040b90c1b",
+  "afterSha256": "ddfa710ae75ca5cdcd9574e3f51d60fdb1fd01ac835527eb34e1334040b90c1b",
+  "sourceSha256": "de8e53794c7e1c0ea24fab4188fc0df6367fab0986f8938225037f528c0260d4",
+  "binaries": {
+    "teaql_infrastructure": "bae7198e493af159db05a2c039206a7f36b0a8eb6102e63f01241f7f08b4fbe9",
+    "teaql_infrastructure_seed": "c0fc20cf9f3546b8ba3ed811e90a6d9a8e0d1639120ff3584b71eb15046f20a9"
+  },
+  "runtimeSelection": {
+    "mode": "release",
+    "package_directory": "/home/philip/workspace/align-teaql-cpp/.alignment/cache/native-runner/conan-release/p/teaql1a721e9f388ff/p/lib/cmake/teaql_cpp",
+    "runtime_version": "0.2.0"
+  },
+  "sdk": {
+    "status": "PASS",
+    "files": {
+      ".agent-no-read.md": "4cd975b66a1a446e627e0ed8c753f8cd9f248b7a48790e304f0336af05710ff3",
+      "CMakeLists.txt": "d7cd9403e80a5077f70b47878469047fab261b23ab1d319108a429bdecd0ce54",
+      "MODEL_CONFIGURATION.json": "6452acde21c09f881a8feeb9abdc915b463d600350c4c30fc043a21849e2b2d4",
+      "generated_sources.json": "3b35f99d2f63491ac93f19e4c8e7f5f50c30464bb6b3d024bef0f503776829eb",
+      "include/school_management_service/checkers.hpp": "de029b5c366dd011dd157fb044892f1788e0ec4da12c73264b1fe998db222d7f",
+      "include/school_management_service/expressions.hpp": "8c52b3f32c2e93eea8f8a2ecf21034ca72ece0a6a7435e96ef363065203ae632",
+      "include/school_management_service/models.hpp": "888e651c0feed03ae30456975f1a9637d2e198beff8f9d050fdcf1babbca9052",
+      "include/school_management_service/queries.hpp": "09ce3c55f5ca1edb3944af598528d7df967dea62e855bcb481d5e842626d2f91",
+      "include/school_management_service/runtime.hpp": "5937c0b3d84ec04ea2f1c49a173ff73e8ea10d3c47a3aa28866aad4c85a1895e",
+      "include/school_management_service/sample_data.hpp": "f0ad3920ac84c1044fad934babc54857a8a6340301d759be849b0e6a7a445b45",
+      "include/school_management_service/support.hpp": "1103eb3a3d09ded8720530338530a886424a4fd9cc1871d08efc1b6e7c13f0f4",
+      "include/school_management_service.hpp": "c3c1b9276d503edef10b69d0d20817a409152bbda1dcd013b10f0e2528e1a2dc",
+      "teaql-i18n.json": "785b10a761a7e3d13b88878bc8702546b19f9bc637d28e76fa780fc79f97ca3d"
+    }
+  },
+  "pythonVersion": "3.13.18"
+}
