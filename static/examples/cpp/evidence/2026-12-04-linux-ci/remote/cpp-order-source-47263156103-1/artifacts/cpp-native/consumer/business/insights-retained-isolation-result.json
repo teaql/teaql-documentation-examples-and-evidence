@@ -1,0 +1,132 @@
+{
+  "mode": "isolation",
+  "pages": [
+    {
+      "offset": 0,
+      "buyer": "BUYER-EXPORT",
+      "currency": "USD",
+      "rows": [
+        {
+          "id": 1,
+          "orderNumber": "ORD-EXPORT-0001",
+          "buyer": "BUYER-EXPORT",
+          "totalMinor": 3950,
+          "version": 1
+        },
+        {
+          "id": 2,
+          "orderNumber": "ORD-EXPORT-0002",
+          "buyer": "BUYER-EXPORT",
+          "totalMinor": 3950,
+          "version": 1
+        },
+        {
+          "id": 5,
+          "orderNumber": "ORD-EXPORT-0005",
+          "buyer": "BUYER-EXPORT",
+          "totalMinor": 3950,
+          "version": 1
+        }
+      ],
+      "total": 8,
+      "plan": "ID_SET_BUILD",
+      "observedCount": 8
+    },
+    {
+      "offset": 0,
+      "buyer": "BUYER-CONTROL",
+      "currency": "USD",
+      "rows": [
+        {
+          "id": 4,
+          "orderNumber": "ORD-EXPORT-0004",
+          "buyer": "BUYER-CONTROL",
+          "totalMinor": 3950,
+          "version": 1
+        }
+      ],
+      "total": 1,
+      "plan": "ID_SET_BUILD",
+      "observedCount": 1
+    },
+    {
+      "offset": 3,
+      "buyer": "BUYER-EXPORT",
+      "currency": "USD",
+      "rows": [
+        {
+          "id": 7,
+          "orderNumber": "ORD-EXPORT-0007",
+          "buyer": "BUYER-EXPORT",
+          "totalMinor": 3950,
+          "version": 1
+        },
+        {
+          "id": 8,
+          "orderNumber": "ORD-EXPORT-0008",
+          "buyer": "BUYER-EXPORT",
+          "totalMinor": 3950,
+          "version": 1
+        },
+        {
+          "id": 3,
+          "orderNumber": "ORD-EXPORT-0003",
+          "buyer": "BUYER-EXPORT",
+          "totalMinor": 5200,
+          "version": 1
+        }
+      ],
+      "total": 8,
+      "plan": "ID_SET_HIT",
+      "observedCount": 8
+    }
+  ],
+  "events": [
+    {
+      "op": "get",
+      "key": "teaql:id-set:v1:0c80066179d8ba80",
+      "hit": false
+    },
+    {
+      "op": "get",
+      "key": "teaql:id-set:v1:0c80066179d8ba80",
+      "hit": false
+    },
+    {
+      "op": "put",
+      "key": "teaql:id-set:v1:0c80066179d8ba80",
+      "ids": [
+        1,
+        2,
+        5,
+        7,
+        8,
+        3,
+        6,
+        9
+      ]
+    },
+    {
+      "op": "get",
+      "key": "teaql:id-set:v1:26cf66780ec87e71",
+      "hit": false
+    },
+    {
+      "op": "get",
+      "key": "teaql:id-set:v1:26cf66780ec87e71",
+      "hit": false
+    },
+    {
+      "op": "put",
+      "key": "teaql:id-set:v1:26cf66780ec87e71",
+      "ids": [
+        4
+      ]
+    },
+    {
+      "op": "get",
+      "key": "teaql:id-set:v1:0c80066179d8ba80",
+      "hit": true
+    }
+  ]
+}

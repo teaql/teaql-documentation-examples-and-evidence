@@ -1,0 +1,36 @@
+model input: /home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/models
+using https://api.teaql.io/latest/cpp-assist-query/commerce_platform
+# commerce_platform: query
+
+Fetch a specific `commerce_platform` using its generated query, then execute with the same UserContext that created it. Initialize the trusted runtime and schema first.
+
+```cpp
+#include <order_workflow_service.hpp>
+#include <cstdint>
+
+namespace order_workflow_service::assist_workflows::commerce_platform {
+inline const ::teaql::SmartList<CommercePlatform>& queryById(
+    ::teaql::UserContext& user_context, std::uint64_t id) {
+    auto Q = user_context.queries<query_factory>();
+    auto request = Q.commercePlatformsMinimal()
+        .withIdIs(id)
+        .comment("what: look up the requested commerce_platform ID")
+        .purpose("why: show the caller the authorized commerce_platform");
+    return require_value(request.executeForList(user_context).wait());
+}
+}
+```
+
+Read projected values before the owning UserContext closes. See [E reads](expression.md) and [List Page](list_page.md) for field access and paging.
+
+## Model fields
+
+[`id`](fields/id.md), [`name`](fields/name.md), [`create_time`](fields/create_time.md), [`update_time`](fields/update_time.md), [`tenant_key`](fields/tenant_key.md), [`version`](fields/version.md), [`order_status_list`](fields/order_status_list.md), [`customer_order_list`](fields/customer_order_list.md)
+
+See the [model index](../../ASSIST.md) for relation selection, grouping, roll-ups, facets and Context ownership.
+
+## Field-specific Query Assist
+
+Use `cpp-assist-query/<entity>.<field>` with one of the model fields.
+
+create_time, customer_order_list, id, name, order_status_list, tenant_key, update_time, version

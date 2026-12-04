@@ -1,0 +1,8 @@
+SCHOOL_CASE {"case":"continuous-ascending","value":{"pages":[["Riverside Primary School","North Primary School"],["West Primary School","Lakeside Secondary School"],["Hill Secondary School"]],"plans":["OFFSET_FALLBACK:FIRST_PAGE","CURSOR_SEEK","CURSOR_SEEK"]}}
+SCHOOL_CASE {"case":"continuous-descending","value":{"pages":[["Hill Secondary School","Lakeside Secondary School"],["West Primary School","North Primary School"],["Riverside Primary School"]],"plans":["OFFSET_FALLBACK:FIRST_PAGE","CURSOR_SEEK","CURSOR_SEEK"]}}
+SCHOOL_CASE {"case":"continuous-cache-miss","value":{"pages":[["West Primary School","Lakeside Secondary School"],["Hill Secondary School"]],"plans":["OFFSET_FALLBACK:CACHE_MISS","CURSOR_SEEK"]}}
+SCHOOL_CASE {"case":"id-set-jump","value":{"pages":[["North Primary School"],["Lakeside Secondary School","Riverside Primary School"],["Hill Secondary School","West Primary School"],[]],"plans":["ID_SET_BUILD","ID_SET_HIT","ID_SET_HIT","ID_SET_HIT"],"totals":[5,5,5,5],"observedCounts":[5,5,5,5]}}
+SCHOOL_CASE {"case":"id-set-empty","value":{"pages":[[],[]],"plans":["ID_SET_BUILD","ID_SET_HIT"],"totals":[0,0],"observedCounts":[0,0]}}
+SCHOOL_CASE {"case":"id-set-overflow","value":{"pages":[["Hill Secondary School","West Primary School"]],"plans":["ID_SET_FALLBACK_LIMIT_EXCEEDED"],"totals":[5],"observedCounts":[4]}}
+SCHOOL_CASE {"case":"id-set-isolation","value":{"pages":[["Lakeside Secondary School","Riverside Primary School"],["Lakeside Secondary School"],["Lakeside Secondary School","Riverside Primary School"]],"plans":["ID_SET_BUILD","ID_SET_BUILD","ID_SET_HIT"],"totals":[4,1,4],"observedCounts":[4,1,4]}}
+SCHOOL_CPP_ORACLE_OK pagination

@@ -1,0 +1,2974 @@
+[
+  {
+    "name": "bootstrap",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "bootstrap",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bootstrap.log",
+    "sha256": "6a7f668b6c376b8e5982d1d2507c31058682d54476122c99c05b17fd46ef78f6"
+  },
+  {
+    "name": "bootstrap-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "bootstrap"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bootstrap-sql.log",
+    "sha256": "70f0a07eaacce2086f9fbf32f4da1a30f4ff953a44a1743824ae2ef875bcf1b8"
+  },
+  {
+    "name": "seed",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "seed",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "seed.log",
+    "sha256": "f6ee1f0c623308d3e9c8fcacb8475f228994e7c10c0f5b1f904cfcbb4dd53522"
+  },
+  {
+    "name": "seed-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "seed"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "seed-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "seed-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "seed-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "seed-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "seed-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "list-a",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-a-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "list-a.log",
+    "sha256": "91c382626d138ce3a566552bc323335d28c80fc17ab73f509c3f6b5b7e1e3810"
+  },
+  {
+    "name": "list-a-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-a-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-a-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "list-a-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "list-a-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-a-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "list-a-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "list-a-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-a-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "list-a-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "list-b",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-b-request.json",
+      "b"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "list-b.log",
+    "sha256": "a009c6799b90d69a0e042278a40c4aaa5d1cb2feb8fff837835d020cb0b33f20"
+  },
+  {
+    "name": "list-b-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-b-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-b-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "list-b-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "list-b-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-b-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "list-b-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "list-b-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-b-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "list-b-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "list-c",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-c-request.json",
+      "c"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "list-c.log",
+    "sha256": "6bb7e7ed41a58f324d7c1b68d018a07d7a68a785fbb6e723ef501aefbf1b311e"
+  },
+  {
+    "name": "list-c-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-c-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-c-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "list-c-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "list-c-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-c-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "list-c-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "list-c-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-c-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "list-c-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "list-d",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-d-request.json",
+      "d"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "list-d.log",
+    "sha256": "6e43705e1704d11c0efd6186a85ff23d1d46c3582010eb620c6820f6d8fdbc2c"
+  },
+  {
+    "name": "list-d-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-d-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-d-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "list-d-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "list-d-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-d-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "list-d-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "list-d-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/list-d-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "list-d-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "summary-a",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-a-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "summary-a.log",
+    "sha256": "b6b80557bd83150dfacc4c879ac6b30c078c216435c4f92098003acc3c86a8aa"
+  },
+  {
+    "name": "summary-a-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-a-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-a-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "summary-a-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "summary-a-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-a-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "summary-a-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "summary-a-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-a-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "summary-a-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "summary-b",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-b-request.json",
+      "b"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "summary-b.log",
+    "sha256": "1001f2308f0a0f2f597c692f7ec53ecbca1646612bbb269a2efd3d938b41b423"
+  },
+  {
+    "name": "summary-b-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-b-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-b-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "summary-b-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "summary-b-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-b-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "summary-b-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "summary-b-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-b-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "summary-b-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "summary-c",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-c-request.json",
+      "c"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "summary-c.log",
+    "sha256": "4cfa9ad1b193c94f4ed4596d1a32c397e76dd8795933a6d2e22fd25c37d4b5f7"
+  },
+  {
+    "name": "summary-c-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-c-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-c-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "summary-c-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "summary-c-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-c-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "summary-c-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "summary-c-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-c-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "summary-c-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "summary-d",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-d-request.json",
+      "d"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "summary-d.log",
+    "sha256": "fecd323db84b8e1ccad59e95d074686becab1c590d5d25df918c9ce13ec9d207"
+  },
+  {
+    "name": "summary-d-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-d-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-d-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "summary-d-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "summary-d-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-d-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "summary-d-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "summary-d-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/summary-d-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "summary-d-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "own-detail",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/own-detail-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "own-detail.log",
+    "sha256": "0fac7c00a8eb2e21d973b87b7371743e96087d38f2d96cdced58fc08f7e5ae9a"
+  },
+  {
+    "name": "own-detail-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/own-detail-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/own-detail-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "own-detail-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "own-detail-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/own-detail-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "own-detail-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "own-detail-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/own-detail-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "own-detail-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "scoped-business-key",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/scoped-business-key-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "scoped-business-key.log",
+    "sha256": "d3a08838cd9b039376aa56553171a782323871b9de3725574cc301d3f299135b"
+  },
+  {
+    "name": "scoped-business-key-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/scoped-business-key-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/scoped-business-key-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "scoped-business-key-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "scoped-business-key-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/scoped-business-key-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "scoped-business-key-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "scoped-business-key-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/scoped-business-key-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "scoped-business-key-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "own-item",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/own-item-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "own-item.log",
+    "sha256": "1f3fb202c83bcd5a47970aa622275b94df346e6182a27a0b72a65ba0a2f5ea62"
+  },
+  {
+    "name": "own-item-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/own-item-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/own-item-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "own-item-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "own-item-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/own-item-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "own-item-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "own-item-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/own-item-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "own-item-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "foreignBuyer-detail",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignBuyer-detail-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreignBuyer-detail.log",
+    "sha256": "476630f3c5837b133be2395884aa1c39a995a642bca6d0d672d83a99efdc6d09"
+  },
+  {
+    "name": "foreignBuyer-detail-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignBuyer-detail-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignBuyer-detail-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreignBuyer-detail-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "foreignBuyer-detail-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignBuyer-detail-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreignBuyer-detail-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "foreignBuyer-detail-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignBuyer-detail-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreignBuyer-detail-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "foreignBuyer-write",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignBuyer-write-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreignBuyer-write.log",
+    "sha256": "f37c6d62ae0ac226d675fe15f93f3f0c121f115dbd68efe48a4ae8c0a093a580"
+  },
+  {
+    "name": "foreignBuyer-write-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignBuyer-write-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignBuyer-write-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreignBuyer-write-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "foreignBuyer-write-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignBuyer-write-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreignBuyer-write-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "foreignBuyer-write-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignBuyer-write-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreignBuyer-write-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "foreignTenant-detail",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignTenant-detail-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreignTenant-detail.log",
+    "sha256": "1bf62b2d4fd7f060b6a44cd8b3679276780b6295a93ddcb8b520db5e0ac87c91"
+  },
+  {
+    "name": "foreignTenant-detail-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignTenant-detail-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignTenant-detail-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreignTenant-detail-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "foreignTenant-detail-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignTenant-detail-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreignTenant-detail-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "foreignTenant-detail-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignTenant-detail-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreignTenant-detail-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "foreignTenant-write",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignTenant-write-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreignTenant-write.log",
+    "sha256": "b28c7a8564791aecc2bd7778a97c76d4fe808ca3a965bffd7cb9386b303081db"
+  },
+  {
+    "name": "foreignTenant-write-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignTenant-write-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignTenant-write-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreignTenant-write-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "foreignTenant-write-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignTenant-write-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreignTenant-write-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "foreignTenant-write-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreignTenant-write-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreignTenant-write-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "missing-order",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/missing-order-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "missing-order.log",
+    "sha256": "f7f26713e6a70cca3a3d3a49ae683305c439bd1aa49e0ca811ee8e87dde4e465"
+  },
+  {
+    "name": "missing-order-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/missing-order-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/missing-order-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "missing-order-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "missing-order-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/missing-order-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "missing-order-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "missing-order-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/missing-order-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "missing-order-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "foreign-parent-item",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreign-parent-item-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreign-parent-item.log",
+    "sha256": "f861110f0bc6eeb7fa3cebf754872ce0e7a5f6184421f92ff42b9a9f9f5b2492"
+  },
+  {
+    "name": "foreign-parent-item-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreign-parent-item-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreign-parent-item-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreign-parent-item-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "foreign-parent-item-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreign-parent-item-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreign-parent-item-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "foreign-parent-item-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreign-parent-item-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreign-parent-item-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "foreign-item",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreign-item-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreign-item.log",
+    "sha256": "7a446d1ca21e154953757272f9616a4654e74a965d8ccf7f6c776657517b5aac"
+  },
+  {
+    "name": "foreign-item-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreign-item-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreign-item-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreign-item-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "foreign-item-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreign-item-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreign-item-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "foreign-item-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreign-item-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreign-item-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "foreign-item-write",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreign-item-write-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreign-item-write.log",
+    "sha256": "3e5b1e10746f0797f84ac6954791e19836c04f0b7c36ded53838313202befee2"
+  },
+  {
+    "name": "foreign-item-write-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreign-item-write-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreign-item-write-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreign-item-write-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "foreign-item-write-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreign-item-write-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreign-item-write-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "foreign-item-write-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/foreign-item-write-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "foreign-item-write-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forged-tenant",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-tenant-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-tenant.log",
+    "sha256": "a3b67064a888e4499dcd34df6a63eff352ea81450aec3e5c1ec0b2d40b17323e"
+  },
+  {
+    "name": "forged-tenant-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-tenant-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-tenant-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-tenant-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "forged-tenant-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-tenant-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-tenant-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forged-tenant-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-tenant-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-tenant-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forged-buyer",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-buyer-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-buyer.log",
+    "sha256": "0bcaa127ce91b865af91e0eb7ee3c171be8d7e5316e7e39bd0e324aede78542c"
+  },
+  {
+    "name": "forged-buyer-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-buyer-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-buyer-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-buyer-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "forged-buyer-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-buyer-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-buyer-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forged-buyer-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-buyer-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-buyer-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forged-actor",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-actor-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-actor.log",
+    "sha256": "23e0d1251ec176a0a9074de3790341d96bc2a5462aacd2c4d89ace9c505f87ea"
+  },
+  {
+    "name": "forged-actor-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-actor-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-actor-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-actor-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "forged-actor-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-actor-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-actor-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forged-actor-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-actor-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-actor-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forged-permissions",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-permissions-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-permissions.log",
+    "sha256": "64a5943ca207d761e3f62cb04b7f6b1f2e412344292a9fa6c2b17325746c6518"
+  },
+  {
+    "name": "forged-permissions-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-permissions-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-permissions-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-permissions-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "forged-permissions-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-permissions-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-permissions-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forged-permissions-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-permissions-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-permissions-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forged-policy",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-policy-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-policy.log",
+    "sha256": "67b538c20113b6557eac697883ffe1aca6cdd6adffc373c750943934d688afb0"
+  },
+  {
+    "name": "forged-policy-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-policy-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-policy-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-policy-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "forged-policy-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-policy-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-policy-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forged-policy-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-policy-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-policy-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forged-userContext",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-userContext-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-userContext.log",
+    "sha256": "15410a68da4890e6920d4753a00ce528f9ca5ed463e4814a16dc318c3231d753"
+  },
+  {
+    "name": "forged-userContext-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-userContext-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-userContext-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-userContext-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "forged-userContext-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-userContext-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-userContext-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forged-userContext-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forged-userContext-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forged-userContext-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forbidden-patch-tenant",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-tenant-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-tenant.log",
+    "sha256": "967dc1d7df0125525b3ef0929e9fa910a12174c3b9256f83176e886831a98fb3"
+  },
+  {
+    "name": "forbidden-patch-tenant-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-tenant-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-tenant-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-tenant-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "forbidden-patch-tenant-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-tenant-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-tenant-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forbidden-patch-tenant-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-tenant-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-tenant-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forbidden-patch-buyer",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-buyer-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-buyer.log",
+    "sha256": "086c1f673de1152ba1e760de08a9e9684edf5873ae57a318962bf40726278c86"
+  },
+  {
+    "name": "forbidden-patch-buyer-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-buyer-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-buyer-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-buyer-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "forbidden-patch-buyer-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-buyer-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-buyer-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forbidden-patch-buyer-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-buyer-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-buyer-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forbidden-patch-totalMinor",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-totalMinor-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-totalMinor.log",
+    "sha256": "686d6cc3df24e930df3e7919bdd16a5b224354d5a849c10895a02319d883fd90"
+  },
+  {
+    "name": "forbidden-patch-totalMinor-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-totalMinor-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-totalMinor-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-totalMinor-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "forbidden-patch-totalMinor-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-totalMinor-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-totalMinor-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forbidden-patch-totalMinor-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-totalMinor-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-totalMinor-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forbidden-patch-orderStatus",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-orderStatus-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-orderStatus.log",
+    "sha256": "ac14c018309b86285c62e54d8471bce613616f285954db2d5ec51aab2574451d"
+  },
+  {
+    "name": "forbidden-patch-orderStatus-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-orderStatus-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-orderStatus-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-orderStatus-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "forbidden-patch-orderStatus-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-orderStatus-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-orderStatus-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forbidden-patch-orderStatus-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-orderStatus-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-orderStatus-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forbidden-patch-id",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-id-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-id.log",
+    "sha256": "826392907e4bb8d73b3bd0120b328832587bf81c64a28111074b07d1fabf8231"
+  },
+  {
+    "name": "forbidden-patch-id-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-id-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-id-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-id-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "forbidden-patch-id-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-id-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-id-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forbidden-patch-id-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-id-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-id-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forbidden-patch-version",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-version-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-version.log",
+    "sha256": "51b9f438f048a9ae4022eef7378147ad330fb3f26db9c9d0a1d8480d33a9f160"
+  },
+  {
+    "name": "forbidden-patch-version-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-version-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-version-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-version-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "forbidden-patch-version-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-version-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-version-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forbidden-patch-version-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-version-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-version-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forbidden-patch-unknown",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-unknown-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-unknown.log",
+    "sha256": "443801f2a0c5ad4bfed82b47cc306cc1d892a0fc53bc782d0a7bd89fb633fa59"
+  },
+  {
+    "name": "forbidden-patch-unknown-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-unknown-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-unknown-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-unknown-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "forbidden-patch-unknown-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-unknown-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-unknown-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "forbidden-patch-unknown-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/forbidden-patch-unknown-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "forbidden-patch-unknown-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "unknown-filter",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/unknown-filter-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "unknown-filter.log",
+    "sha256": "d7110a0d98c66beaa9f6cc2d44bc547e0d9d810c109f47212d2be7ea522dae6d"
+  },
+  {
+    "name": "unknown-filter-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/unknown-filter-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/unknown-filter-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "unknown-filter-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "unknown-filter-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/unknown-filter-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "unknown-filter-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "unknown-filter-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/unknown-filter-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "unknown-filter-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "bounds-zero",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-zero-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-zero.log",
+    "sha256": "3089ec640faa3361b47d48dd56520b05c1deedc8e2cad62358f3c831842f60b1"
+  },
+  {
+    "name": "bounds-zero-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-zero-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-zero-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-zero-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "bounds-zero-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-zero-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-zero-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "bounds-zero-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-zero-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-zero-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "bounds-over",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-over-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-over.log",
+    "sha256": "a996994331bed9b3dd7d8cdfa6bce61ff15a669f52568fef3eb38eb0b01591d3"
+  },
+  {
+    "name": "bounds-over-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-over-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-over-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-over-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "bounds-over-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-over-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-over-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "bounds-over-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-over-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-over-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "bounds-negative",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-negative-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-negative.log",
+    "sha256": "ee579d3094b208b58890a44b2ef6444f66c94c74f368a1afc60c9b30b2913c40"
+  },
+  {
+    "name": "bounds-negative-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-negative-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-negative-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-negative-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "bounds-negative-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-negative-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-negative-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "bounds-negative-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-negative-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-negative-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "bounds-fractional",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-fractional-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-fractional.log",
+    "sha256": "d63206e49b253eed2941ce3cf10702a90ad1c8af71c1094e4d04e7d3fb5729d1"
+  },
+  {
+    "name": "bounds-fractional-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-fractional-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-fractional-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-fractional-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "bounds-fractional-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-fractional-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-fractional-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "bounds-fractional-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-fractional-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-fractional-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "bounds-null",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-null-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-null.log",
+    "sha256": "b6a182c8339e4eee5c6b479a1388c5d0946da29de56168b5664a3a38790f69bd"
+  },
+  {
+    "name": "bounds-null-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-null-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-null-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-null-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "bounds-null-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-null-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-null-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "bounds-null-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-null-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-null-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "bounds-boolean",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-boolean-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-boolean.log",
+    "sha256": "724ec55d1991f7640c924777dd8dee4607826c33ce08fc102d5fa8562eae15fc"
+  },
+  {
+    "name": "bounds-boolean-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-boolean-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-boolean-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-boolean-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "bounds-boolean-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-boolean-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-boolean-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "bounds-boolean-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-boolean-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-boolean-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "bounds-string",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-string-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-string.log",
+    "sha256": "82fa202ba55ce618224fa099e7b6e8f64d6bbccedca012c7317d25048ecde0a8"
+  },
+  {
+    "name": "bounds-string-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-string-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-string-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-string-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "bounds-string-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-string-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-string-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "bounds-string-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/bounds-string-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "bounds-string-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "missing-session",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/missing-session-request.json",
+      ""
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "missing-session.log",
+    "sha256": "61f1fa557403df9f8628cf220cf82d7e77e3db9bde83768e97f4c7c21ebadae9"
+  },
+  {
+    "name": "missing-session-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/missing-session-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/missing-session-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "missing-session-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "missing-session-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/missing-session-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "missing-session-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "missing-session-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/missing-session-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "missing-session-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "unknown-session",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/unknown-session-request.json",
+      "forged"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "unknown-session.log",
+    "sha256": "917c48e5816bcfada0b0b89aba4ed8cec12d2c0dbbb55fc9da59629b2a792577"
+  },
+  {
+    "name": "unknown-session-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/unknown-session-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/unknown-session-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "unknown-session-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "unknown-session-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/unknown-session-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "unknown-session-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "unknown-session-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/unknown-session-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "unknown-session-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "readonly-write",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/readonly-write-request.json",
+      "readonly"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "readonly-write.log",
+    "sha256": "3c6c6d69d346dad854f13da0fb3cf85c15e26ebfb9243b289c49918a4e9eff47"
+  },
+  {
+    "name": "readonly-write-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/readonly-write-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/readonly-write-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "readonly-write-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "readonly-write-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/readonly-write-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "readonly-write-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "readonly-write-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/readonly-write-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "readonly-write-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "authorized-note-write-clone",
+    "args": [
+      "python3",
+      "-c",
+      "import sqlite3,sys;from pathlib import Path;s=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True);t=sqlite3.connect(sys.argv[2]);s.backup(t);t.close();s.close()",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-note-write.sqlite"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "authorized-note-write-clone.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "authorized-note-write",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-note-write.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-note-write-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "authorized-note-write.log",
+    "sha256": "37bd401c8a0b7a55a64e07783b3cd4d268b674ad60eb3340e427fe728f275965"
+  },
+  {
+    "name": "authorized-note-write-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-note-write.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-note-write-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-note-write-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "authorized-note-write-sql.log",
+    "sha256": "aa0af5b505450cbc54d9e3af3bb2136a9e3c0603a41461984e58a5d9b4779d1b"
+  },
+  {
+    "name": "authorized-note-write-readback",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-note-write.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-note-write-readback-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "authorized-note-write-readback.log",
+    "sha256": "bc5aa80ae119f4d296159af601d2bb9e441af4c1fd2833a96f2c59d76b3dab86"
+  },
+  {
+    "name": "authorized-note-write-readback-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-note-write.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-note-write-readback-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-note-write-readback-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "authorized-note-write-readback-sql.log",
+    "sha256": "aa0af5b505450cbc54d9e3af3bb2136a9e3c0603a41461984e58a5d9b4779d1b"
+  },
+  {
+    "name": "authorized-note-write-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-note-write.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-note-write-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "authorized-note-write-native-sql-ordinary.log",
+    "sha256": "d89cdc75444df54c8779901e1c23501943b5ec08c4afb9d85c8ab1444192e5c9"
+  },
+  {
+    "name": "authorized-note-write-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-note-write.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-note-write-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "authorized-note-write-native-sql-optimized.log",
+    "sha256": "d89cdc75444df54c8779901e1c23501943b5ec08c4afb9d85c8ab1444192e5c9"
+  },
+  {
+    "name": "authorized-item-write-clone",
+    "args": [
+      "python3",
+      "-c",
+      "import sqlite3,sys;from pathlib import Path;s=sqlite3.connect(Path(sys.argv[1]).resolve().as_uri()+\"?mode=ro\",uri=True);t=sqlite3.connect(sys.argv[2]);s.backup(t);t.close();s.close()",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-item-write.sqlite"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "authorized-item-write-clone.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "authorized-item-write",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-item-write.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-item-write-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "authorized-item-write.log",
+    "sha256": "9776bd61756ea0606f0fd2123d59bf7552d765da33be000d5f0617f5f546b79f"
+  },
+  {
+    "name": "authorized-item-write-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-item-write.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-item-write-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-item-write-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "authorized-item-write-sql.log",
+    "sha256": "d9e2df89d9e36ce528ee5a52b9236a7b3d03a26ba62f8c9139f91e4cff4fa3dc"
+  },
+  {
+    "name": "authorized-item-write-readback",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "request",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-item-write.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-item-write-readback-request.json",
+      "a"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "authorized-item-write-readback.log",
+    "sha256": "f02a06c5560b1143544be133ab2322e9e1bf5aae8dcfcc664dd0170cb3977577"
+  },
+  {
+    "name": "authorized-item-write-readback-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-item-write.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-item-write-readback-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-item-write-readback-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "authorized-item-write-readback-sql.log",
+    "sha256": "d9e2df89d9e36ce528ee5a52b9236a7b3d03a26ba62f8c9139f91e4cff4fa3dc"
+  },
+  {
+    "name": "authorized-item-write-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-item-write.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-item-write-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "authorized-item-write-native-sql-ordinary.log",
+    "sha256": "cb37f274628191d4611e2d8ff014baebd2121bbcb5d9e1b9b5636468fdee1404"
+  },
+  {
+    "name": "authorized-item-write-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-item-write.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/authorized-item-write-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "authorized-item-write-native-sql-optimized.log",
+    "sha256": "cb37f274628191d4611e2d8ff014baebd2121bbcb5d9e1b9b5636468fdee1404"
+  },
+  {
+    "name": "cache-switch",
+    "args": [
+      "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+      "cache",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/cache-switch-request.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "cache-switch.log",
+    "sha256": "77064c4aaa84996e86f248615c691d3823ca34029d0c6d29f708bd03dc23146d"
+  },
+  {
+    "name": "cache-switch-sql",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "check",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/cache-switch-spec.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/cache-switch-result.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "cache-switch-sql.log",
+    "sha256": "75734b0869cfdd9c337e7fbefb311a3d9c337fb56cdf4667b7647936bd8a3fe7"
+  },
+  {
+    "name": "cache-switch-native-sql-ordinary",
+    "args": [
+      "python3",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/cache-switch-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "cache-switch-native-sql-ordinary.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  },
+  {
+    "name": "cache-switch-native-sql-optimized",
+    "args": [
+      "python3",
+      "-O",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/cpp/order/isolation/check_database.py",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+      "/home/runner/work/teaql-io-site/teaql-io-site/static/examples/order/p2-isolation/fixture.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/native-baseline.json",
+      "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/cache-switch-spec.json"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "log": "cache-switch-native-sql-optimized.log",
+    "sha256": "4d5434d81b4e43fbbc2e0c3a3370d4d12bb479e8f8a6c3d8bfce9f80bf02c2c9"
+  }
+]

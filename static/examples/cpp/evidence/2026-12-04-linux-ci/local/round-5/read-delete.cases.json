@@ -1,0 +1,156 @@
+{
+  "status": "PASS",
+  "stage": "read-delete",
+  "cases": [
+    {
+      "case": "read-delete",
+      "status": "PASS",
+      "differences": [],
+      "actual": {
+        "visible": 0,
+        "deleted": 1
+      },
+      "expected": {
+        "visible": 0,
+        "deleted": 1
+      }
+    },
+    {
+      "case": "deleted-groups",
+      "status": "PASS",
+      "differences": [],
+      "actual": [
+        {
+          "type": 1001,
+          "count": 3,
+          "total": 1750,
+          "average": 583.3333333333334
+        },
+        {
+          "type": 1002,
+          "count": 1,
+          "total": 1200,
+          "average": 1200
+        }
+      ],
+      "expected": [
+        {
+          "type": 1001,
+          "count": 3,
+          "total": 1750,
+          "average": 583.3333333333334
+        },
+        {
+          "type": 1002,
+          "count": 1,
+          "total": 1200,
+          "average": 1200
+        }
+      ]
+    },
+    {
+      "case": "deleted-metrics",
+      "status": "PASS",
+      "differences": [],
+      "actual": {
+        "PRIMARY": {
+          "count": 3,
+          "total": 1750
+        },
+        "SECONDARY": {
+          "count": 1,
+          "total": 1200
+        }
+      },
+      "expected": {
+        "PRIMARY": {
+          "count": 3,
+          "total": 1750
+        },
+        "SECONDARY": {
+          "count": 1,
+          "total": 1200
+        }
+      }
+    },
+    {
+      "case": "deleted-facets",
+      "status": "PASS",
+      "differences": [],
+      "actual": {
+        "includeAll": {
+          "PRIMARY": 3,
+          "SECONDARY": 1
+        },
+        "matchedOnly": {
+          "PRIMARY": 3,
+          "SECONDARY": 1
+        },
+        "platforms": {
+          "Campus Learning Platform": 4
+        },
+        "rows": [
+          "Lakeside Secondary School",
+          "Riverside Primary School"
+        ]
+      },
+      "expected": {
+        "includeAll": {
+          "PRIMARY": 3,
+          "SECONDARY": 1
+        },
+        "matchedOnly": {
+          "PRIMARY": 3,
+          "SECONDARY": 1
+        },
+        "platforms": {
+          "Campus Learning Platform": 4
+        },
+        "rows": [
+          "Lakeside Secondary School",
+          "Riverside Primary School"
+        ]
+      }
+    },
+    {
+      "case": "deleted-children",
+      "status": "PASS",
+      "differences": [],
+      "actual": {
+        "PRIMARY": [
+          "Riverside Primary School",
+          "West Primary School"
+        ],
+        "SECONDARY": [
+          "Lakeside Secondary School"
+        ]
+      },
+      "expected": {
+        "PRIMARY": [
+          "Riverside Primary School",
+          "West Primary School"
+        ],
+        "SECONDARY": [
+          "Lakeside Secondary School"
+        ]
+      }
+    },
+    {
+      "case": "deleted-child-tombstones",
+      "status": "PASS",
+      "differences": [],
+      "actual": {
+        "PRIMARY": [],
+        "SECONDARY": [
+          "Hill Secondary School"
+        ]
+      },
+      "expected": {
+        "PRIMARY": [],
+        "SECONDARY": [
+          "Hill Secondary School"
+        ]
+      }
+    }
+  ]
+}

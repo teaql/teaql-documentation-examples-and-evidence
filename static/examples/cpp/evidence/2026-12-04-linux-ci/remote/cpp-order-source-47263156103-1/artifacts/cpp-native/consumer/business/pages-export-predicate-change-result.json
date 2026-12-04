@@ -1,0 +1,43 @@
+{
+  "mode": "predicate",
+  "pages": [
+    {
+      "offset": 0,
+      "buyer": "BUYER-EXPORT",
+      "rows": [
+        {
+          "id": 1,
+          "orderNumber": "ORD-EXPORT-0001",
+          "buyer": "BUYER-EXPORT",
+          "totalMinor": 3950,
+          "version": 1
+        },
+        {
+          "id": 2,
+          "orderNumber": "ORD-EXPORT-0002",
+          "buyer": "BUYER-EXPORT",
+          "totalMinor": 3950,
+          "version": 1
+        },
+        {
+          "id": 3,
+          "orderNumber": "ORD-EXPORT-0003",
+          "buyer": "BUYER-EXPORT",
+          "totalMinor": 5200,
+          "version": 1
+        }
+      ],
+      "total": 8,
+      "plan": "OFFSET_FALLBACK:FIRST_PAGE"
+    },
+    {
+      "offset": 3,
+      "buyer": "BUYER-CONTROL",
+      "rows": [],
+      "total": 1,
+      "plan": "OFFSET_FALLBACK:CACHE_MISS"
+    }
+  ],
+  "fallbackCount": 2,
+  "seekCount": 0
+}

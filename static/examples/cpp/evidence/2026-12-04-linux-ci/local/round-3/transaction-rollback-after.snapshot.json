@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "phase": "transaction-rollback",
+  "snapshotSha256": "ffedcf1ede35ed8a76016c165d4ae1aa5e63153673302c73cd4a083d39753f65",
+  "tables": {
+    "platform_data": [
+      {
+        "id": 1,
+        "name": "Campus Learning Platform",
+        "base_url": "https://campus.example.com",
+        "create_time": 1796356115056,
+        "update_time": 1796356115056,
+        "version": 1
+      }
+    ],
+    "school_data": [
+      {
+        "id": 1,
+        "name": "Riverside Primary School",
+        "address": "12 River Road, Springfield",
+        "established_date": "1995-09-01",
+        "student_capacity": 801,
+        "active": 1,
+        "create_time": 1796356115102,
+        "update_time": 1796356115211,
+        "version": 2,
+        "platform": 1,
+        "school_type": 1001
+      },
+      {
+        "id": 2,
+        "name": "North Primary School",
+        "address": "12 River Road, Springfield",
+        "established_date": "1995-09-01",
+        "student_capacity": 300,
+        "active": 1,
+        "create_time": 1796356115117,
+        "update_time": 1796356115117,
+        "version": 1,
+        "platform": 1,
+        "school_type": 1001
+      },
+      {
+        "id": 3,
+        "name": "West Primary School",
+        "address": "12 River Road, Springfield",
+        "established_date": "1995-09-01",
+        "student_capacity": 500,
+        "active": 1,
+        "create_time": 1796356115132,
+        "update_time": 1796356115132,
+        "version": 1,
+        "platform": 1,
+        "school_type": 1001
+      },
+      {
+        "id": 4,
+        "name": "Lakeside Secondary School",
+        "address": "12 River Road, Springfield",
+        "established_date": "1995-09-01",
+        "student_capacity": 1200,
+        "active": 1,
+        "create_time": 1796356115146,
+        "update_time": 1796356115146,
+        "version": 1,
+        "platform": 1,
+        "school_type": 1002
+      },
+      {
+        "id": 5,
+        "name": "Hill Secondary School",
+        "address": "12 River Road, Springfield",
+        "established_date": "1995-09-01",
+        "student_capacity": 500,
+        "active": 0,
+        "create_time": 1796356115160,
+        "update_time": 1796356115160,
+        "version": 1,
+        "platform": 1,
+        "school_type": 1002
+      }
+    ],
+    "school_type_data": [
+      {
+        "id": 1001,
+        "name": "Primary",
+        "code": "PRIMARY",
+        "display_order": "1",
+        "version": 1,
+        "platform": 1
+      },
+      {
+        "id": 1002,
+        "name": "Secondary",
+        "code": "SECONDARY",
+        "display_order": "2",
+        "version": 1,
+        "platform": 1
+      }
+    ],
+    "teaql_id_space": [
+      {
+        "type_name": "platform",
+        "current_level": 1
+      },
+      {
+        "type_name": "school",
+        "current_level": 5
+      },
+      {
+        "type_name": "school_type",
+        "current_level": 1002
+      }
+    ]
+  }
+}

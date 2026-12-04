@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "controls": 4,
+  "guardBypasses": 0,
+  "nativeActorCacheRootControls": 4,
+  "databaseSha256": "c5ab3fa8edfa79464d25e463d4aaf86144434b2af9ebcd4663d1c7422b63b9eb",
+  "binarySha256": "2ec23fbecee89024481db15069fe92467f91c358f458f16156bf5a446d7ec3a4",
+  "records": [
+    {
+      "name": "actor-only-cache",
+      "args": [
+        "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+        "cache-actor",
+        "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+        "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/extras/request.json"
+      ],
+      "exitCode": 0,
+      "logSha256": "805dc3f70a42f811db01469d95935518eba32d745983ad9a339b3143b75ef6e0"
+    },
+    {
+      "name": "actor-rebinding",
+      "args": [
+        "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+        "binding-negative",
+        "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/business/seed.sqlite",
+        "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/extras/request.json"
+      ],
+      "exitCode": 0,
+      "logSha256": "8b2412a759b5870fff2737f063ef6269e027cbec2c1916e61a67c40334a2981a"
+    },
+    {
+      "name": "missing",
+      "args": [
+        "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+        "request",
+        "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/extras/missing.sqlite",
+        "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/extras/request.json",
+        "a"
+      ],
+      "exitCode": 0,
+      "logSha256": "5d38b18e57a5f483f314dcb26b9402071b0213aa52e32d8eb12c5286e5269b48"
+    },
+    {
+      "name": "ambiguous",
+      "args": [
+        "/home/runner/work/teaql-io-site/teaql-io-site/.cpp-native-consumer/workspace/build/cpp_app_console/teaql_order_isolation",
+        "request",
+        "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/extras/ambiguous.sqlite",
+        "/home/runner/work/teaql-io-site/teaql-io-site/artifacts/cpp-native/consumer/extras/request.json",
+        "a"
+      ],
+      "exitCode": 0,
+      "logSha256": "fcbf323ee0afab54777c23bd857dd15f386d9cf40aff27b9d17c1605b54fbabf"
+    }
+  ]
+}
