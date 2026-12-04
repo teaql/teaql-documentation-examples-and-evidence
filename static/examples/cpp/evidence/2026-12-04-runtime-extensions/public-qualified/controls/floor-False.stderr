@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/runtime-extensions/check_database.py", line 75, in <module>
+    print(json.dumps(snapshot(Path(sys.argv[1]),sys.argv[2]),sort_keys=True))
+                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/runtime-extensions/check_database.py", line 70, in snapshot
+    require(tables['teaql_id_space']==[dict(type_name='platform',current_level=1),dict(type_name='school',current_level=floor),dict(type_name='school_type',current_level=1002)],'Exact per-entity floor including rejected creations')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/runtime-extensions/check_database.py", line 17, in require
+    raise ValueError(message)
+ValueError: Exact per-entity floor including rejected creations

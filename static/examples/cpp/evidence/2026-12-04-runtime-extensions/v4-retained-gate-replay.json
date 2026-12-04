@@ -1,0 +1,29 @@
+{
+  "status": "EXPECTED_REJECTIONS",
+  "databaseSha256": "7e7ecc22e0225155011326444749e4324ccb4954932724eca76e1221fb90c065",
+  "checkerSha256": "2af381137aaceaa25ff338780d313326f6f9729fe0f8b904548ac47e325352bc",
+  "records": [
+    {
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/runtime-extensions/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/runtime-extensions/public-v4/extensions.sqlite",
+        "read-policy"
+      ],
+      "exitCode": 1,
+      "optimized": false
+    },
+    {
+      "args": [
+        "/home/philip/workspace/align-teaql-cpp/.alignment/cache/python-bin/python3",
+        "-O",
+        "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/runtime-extensions/check_database.py",
+        "/home/philip/workspace/align-teaql-cpp/artifacts/cpp-alignment/runtime-extensions/public-v4/extensions.sqlite",
+        "read-policy"
+      ],
+      "exitCode": 1,
+      "optimized": true
+    }
+  ],
+  "qualification": "Current checker replays the unchanged read-policy assertion against the retained original v4 database; not the original invocation"
+}

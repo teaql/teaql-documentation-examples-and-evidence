@@ -1,0 +1,8 @@
+{
+  "nativeExitCode": 0,
+  "sqlGate": "FAIL Exact constant fields and version",
+  "cause": "Business read incorrectly repeated readiness, which intentionally reconciles model constant Primary and increments version2 to3",
+  "remedy": "Retain original configured-only read assertion, move readiness to seed and explicit reconciliation phases, add separate exact constant reconciliation assertions",
+  "database": "public-v4/extensions.sqlite",
+  "snapshot": "public-v4-read-policy-failure-sql.json"
+}

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/runtime-extensions/check_database.py", line 74, in <module>
+    print(json.dumps(snapshot(Path(sys.argv[1]),sys.argv[2]),sort_keys=True))
+                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/runtime-extensions/check_database.py", line 50, in snapshot
+    require({k:platform[k] for k in ['id','name','base_url','version']}==dict(id=1,name='Campus Learning Platform',base_url='https://campus.example.com',version=1),'Exact root values')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/runtime-extensions/check_database.py", line 16, in require
+    raise ValueError(message)
+ValueError: Exact root values

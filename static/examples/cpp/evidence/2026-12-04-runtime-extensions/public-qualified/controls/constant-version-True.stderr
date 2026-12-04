@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/runtime-extensions/check_database.py", line 75, in <module>
+    print(json.dumps(snapshot(Path(sys.argv[1]),sys.argv[2]),sort_keys=True))
+                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/runtime-extensions/check_database.py", line 55, in snapshot
+    require(tables['school_type_data']==[dict(id=1001,name='Reviewed Primary' if reviewed else 'Primary',code='PRIMARY',display_order='1',version=3 if reconciled else 2 if reviewed else 1,platform=1),dict(id=1002,name='Secondary',code='SECONDARY',display_order='2',version=1,platform=1)],'Exact constant fields and version')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/philip/workspace/align-teaql-cpp/.alignment/workspaces/teaql-documentation-examples-and-evidence/static/examples/cpp/school/runtime-extensions/check_database.py", line 17, in require
+    raise ValueError(message)
+ValueError: Exact constant fields and version

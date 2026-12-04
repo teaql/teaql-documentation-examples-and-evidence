@@ -1,0 +1,28 @@
+PASS usage: teaql_runtime_extensions seed|restart|read DATABASE
+PASS known phase
+{"event":"runtime.start","level":"INFO","log_name":"teaql","message":"TeaQL runtime started","runtime":"cpp","timestamp":"2026-12-04T00:12:24.359Z"}
+RUNTIME_EXTENSION_BEGIN standalone-registries
+PASS standalone generated repository registries are independent canonical-name allocations
+PASS repository registry keys remain case-sensitive canonical entity names
+PASS allocating a registry does not install it
+PASS explicit registration exposes the known entity
+PASS LocalSchemaProvider returns fresh descriptors and rejects case-mismatched names
+PASS custom module preserves every generated Checker
+PASS custom module preserves every generated Checker
+PASS custom module preserves every generated Checker
+{"category":"AUDIT","entity":"Platform","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"6"},{"field":"table_name","masked":false,"truncated":false,"value":"platform_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-04T00:12:24.365Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-04T00:12:24.365Z","trace_id":null}
+{"category":"AUDIT","entity":"Platform","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"6"},{"field":"table_name","masked":false,"truncated":false,"value":"platform_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-04T00:12:24.365Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-04T00:12:24.365Z","trace_id":null}
+{"category":"AUDIT","entity":"School","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"11"},{"field":"table_name","masked":false,"truncated":false,"value":"school_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-04T00:12:24.366Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-04T00:12:24.366Z","trace_id":null}
+{"category":"AUDIT","entity":"School","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"11"},{"field":"table_name","masked":false,"truncated":false,"value":"school_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-04T00:12:24.366Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-04T00:12:24.366Z","trace_id":null}
+{"category":"AUDIT","entity":"SchoolType","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"6"},{"field":"table_name","masked":false,"truncated":false,"value":"school_type_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-04T00:12:24.366Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-04T00:12:24.366Z","trace_id":null}
+{"category":"AUDIT","entity":"SchoolType","entity_id":null,"event":"audit.event","fields":[{"field":"field_count","masked":false,"truncated":false,"value":"6"},{"field":"table_name","masked":false,"truncated":false,"value":"school_type_data"}],"level":"INFO","log_name":"teaql","message":"TeaQL audit event","outcome":"success","runtime":"cpp","timestamp":"2026-12-04T00:12:24.367Z","trace_chain":[]}
+{"category":"AUDIT","error_code":null,"event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-04T00:12:24.367Z","trace_id":null}
+{"affected_rows":null,"audit_reason":null,"category":"SQL","comment":"what: locate generated Domain Root","elapsed_us":135,"event":"sql.success","level":"INFO","log_name":"teaql","message":"TeaQL SQL execution","omission_reason":null,"outcome":"success","purpose":"why: idempotent runtime bootstrap","result_count":0,"runtime":"cpp","sql":"-- TeaQL SAFE\nSELECT id, version, name, base_url, create_time, update_time FROM platform_data WHERE ((version > 0) AND (id = 1)) LIMIT 10000","timestamp":"2026-12-04T00:12:24.376Z","trace_chain":[{"detail":"why: idempotent runtime bootstrap","kind":"Purpose","name":"Platform"},{"detail":"what: locate generated Domain Root","kind":"Comment","name":"Platform"}],"trace_path":[{"detail":"query","kind":"Operation","name":"Platform"},{"detail":"","kind":"Request","name":"Platform"},{"detail":"","kind":"Provider","name":"sqlite"},{"detail":"","kind":"Sql","name":"select"}]}
+{"category":"QUERY","event":"operation.success","level":"INFO","log_name":"teaql","message":"TeaQL operation success","outcome":"success","runtime":"cpp","timestamp":"2026-12-04T00:12:24.376Z"}
+PASS resolver receives actual native actor
+PASS resolver receives actual native actor
