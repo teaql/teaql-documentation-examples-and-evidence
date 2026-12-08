@@ -1,0 +1,780 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-08",
+  "scope": "Fresh Linux public Python and Go console consumers; not seven-current-version qualification",
+  "pythonVersion": "0.7.0",
+  "pythonHost": "3.13.18",
+  "goCoreVersion": "v0.7.0",
+  "goStandardVersion": "v0.3.1",
+  "goToolchain": "go1.27.4",
+  "cli": "2.0.14",
+  "publicGenerator": "20261203.115143/f8e3f230",
+  "collectorImage": "otel/opentelemetry-collector-contrib@sha256:1f2c54a30e713fac6b3ae77a1ec84010c2007e29ced8ec666214fc2f6739c1cc",
+  "modelEvaluation": {
+    "errors": 0,
+    "warnings": 0,
+    "suggestions": 0
+  },
+  "pythonCases": [
+    {
+      "case": "default",
+      "business": {
+        "status": "PASS",
+        "platform_reads": 2,
+        "platform_name": "Campus Learning Platform",
+        "first_seed_audits": 3,
+        "repeat_seed_audits": 0,
+        "ordinary_sql_logs": 0,
+        "telemetry": "NoopRuntimeTelemetry",
+        "sdk_loaded": false
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "ab31884ce3182714eaabf557399c261f269d4807242443025871e9456a87d8be"
+      },
+      "stdoutSha256": "cbba2a7525168004dd44a896c4ae8c572d2682e79337e677a730a193a9a05b1d",
+      "stderrSha256": "993c45d09ec7a8555a577fa8f9f34db8e3bbabad2cf4fe3c0d1eac7241c04768"
+    },
+    {
+      "case": "enabled",
+      "business": {
+        "status": "PASS",
+        "platform_reads": 2,
+        "platform_name": "Campus Learning Platform",
+        "first_seed_audits": 3,
+        "repeat_seed_audits": 0,
+        "ordinary_sql_logs": 0,
+        "telemetry": "StandardTelemetry",
+        "sdk_loaded": true,
+        "export_health": {
+          "failed_records": {
+            "traces": 0,
+            "logs": 0,
+            "metrics": 0
+          },
+          "responses": {
+            "traces": {
+              "rejected": 0,
+              "partial_success": 0,
+              "warning": 0,
+              "invalid_response": 0
+            },
+            "logs": {
+              "rejected": 0,
+              "partial_success": 0,
+              "warning": 0,
+              "invalid_response": 0
+            },
+            "metrics": {
+              "rejected": 0,
+              "partial_success": 0,
+              "warning": 0,
+              "invalid_response": 0
+            }
+          },
+          "loss_reasons": {
+            "traces": {
+              "queue_overflow": 0,
+              "export_failure": 0,
+              "shutdown": 0,
+              "handoff_failure": 0
+            },
+            "logs": {
+              "queue_overflow": 0,
+              "export_failure": 0,
+              "shutdown": 0,
+              "handoff_failure": 0
+            },
+            "metrics": {
+              "queue_overflow": 0,
+              "export_failure": 0,
+              "shutdown": 0,
+              "handoff_failure": 0
+            }
+          },
+          "queues": {
+            "traces": {
+              "offered": 31,
+              "admitted": 31,
+              "completed": 31,
+              "outstanding": 0,
+              "exporting": 0,
+              "overflow": 0,
+              "post_shutdown": 0,
+              "handoff_failed": 0,
+              "retired": 0
+            },
+            "logs": {
+              "offered": 45,
+              "admitted": 45,
+              "completed": 45,
+              "outstanding": 0,
+              "exporting": 0,
+              "overflow": 0,
+              "post_shutdown": 0,
+              "handoff_failed": 0,
+              "retired": 0
+            }
+          }
+        }
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "f38333abc04d8592167a1a8a1dd435a43f2af4a243758dc231422d5772f385a8"
+      },
+      "stdoutSha256": "bf877a1892f18ffd89ac6bc03e8721742d8932d0ded304a0c5c29d12e11957df",
+      "stderrSha256": "bcb8df0baa12c53a96313ea93218ac7dadd69fcfdf95cba14ac7766e019a919e"
+    },
+    {
+      "case": "explicit-false",
+      "business": {
+        "status": "PASS",
+        "platform_reads": 2,
+        "platform_name": "Campus Learning Platform",
+        "first_seed_audits": 3,
+        "repeat_seed_audits": 0,
+        "ordinary_sql_logs": 0,
+        "telemetry": "NoopRuntimeTelemetry",
+        "sdk_loaded": false
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "2f9328370708084c218b69b71fdbc07abda0c93ee2ba6e4da4d6ae55826130f1"
+      },
+      "stdoutSha256": "cbba2a7525168004dd44a896c4ae8c572d2682e79337e677a730a193a9a05b1d",
+      "stderrSha256": "993c45d09ec7a8555a577fa8f9f34db8e3bbabad2cf4fe3c0d1eac7241c04768"
+    },
+    {
+      "case": "empty-enable",
+      "business": {
+        "status": "PASS",
+        "platform_reads": 2,
+        "platform_name": "Campus Learning Platform",
+        "first_seed_audits": 3,
+        "repeat_seed_audits": 0,
+        "ordinary_sql_logs": 0,
+        "telemetry": "NoopRuntimeTelemetry",
+        "sdk_loaded": false
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "44c286806dd65518e73c8ce29dfa76a8c74c53c29518640b5441a9005db1502c"
+      },
+      "stdoutSha256": "cbba2a7525168004dd44a896c4ae8c572d2682e79337e677a730a193a9a05b1d",
+      "stderrSha256": "993c45d09ec7a8555a577fa8f9f34db8e3bbabad2cf4fe3c0d1eac7241c04768"
+    },
+    {
+      "case": "invalid-enable",
+      "business": {
+        "status": "PASS",
+        "platform_reads": 2,
+        "platform_name": "Campus Learning Platform",
+        "first_seed_audits": 3,
+        "repeat_seed_audits": 0,
+        "ordinary_sql_logs": 0,
+        "telemetry": "NoopRuntimeTelemetry",
+        "sdk_loaded": false
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "37917a8b18d666fd8e6bea8f0cd98038be5443f7ff6e38e5c76578cc71cc9f81"
+      },
+      "stdoutSha256": "cbba2a7525168004dd44a896c4ae8c572d2682e79337e677a730a193a9a05b1d",
+      "stderrSha256": "e38d105e7c38a095e71f25d741e094b0848a7996323b1b7eebe8e5048f5e634c"
+    },
+    {
+      "case": "missing-service",
+      "business": {
+        "status": "PASS",
+        "platform_reads": 2,
+        "platform_name": "Campus Learning Platform",
+        "first_seed_audits": 3,
+        "repeat_seed_audits": 0,
+        "ordinary_sql_logs": 0,
+        "telemetry": "NoopRuntimeTelemetry",
+        "sdk_loaded": false
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "6885e22f67d7f73fb955250ae3668ac2ccae66ecdc2ee6a71c5b1aae22d94f56"
+      },
+      "stdoutSha256": "cbba2a7525168004dd44a896c4ae8c572d2682e79337e677a730a193a9a05b1d",
+      "stderrSha256": "d45f91a7f0dc72ce8871cca31c0fc3b55d5e5f82f51b2ffb37eaa0afedd04337"
+    },
+    {
+      "case": "empty-service",
+      "business": {
+        "status": "PASS",
+        "platform_reads": 2,
+        "platform_name": "Campus Learning Platform",
+        "first_seed_audits": 3,
+        "repeat_seed_audits": 0,
+        "ordinary_sql_logs": 0,
+        "telemetry": "NoopRuntimeTelemetry",
+        "sdk_loaded": false
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "c659c74b67707ddba8f7828ecd8f865d8aaab75817dc7553ce9c429a9cba9ded"
+      },
+      "stdoutSha256": "cbba2a7525168004dd44a896c4ae8c572d2682e79337e677a730a193a9a05b1d",
+      "stderrSha256": "d45f91a7f0dc72ce8871cca31c0fc3b55d5e5f82f51b2ffb37eaa0afedd04337"
+    },
+    {
+      "case": "invalid-service",
+      "business": {
+        "status": "PASS",
+        "platform_reads": 2,
+        "platform_name": "Campus Learning Platform",
+        "first_seed_audits": 3,
+        "repeat_seed_audits": 0,
+        "ordinary_sql_logs": 0,
+        "telemetry": "NoopRuntimeTelemetry",
+        "sdk_loaded": false
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "bfabbd93ddd7f1ecca0c6c8a87dcc9c8d0cd7e4ee5cb35dcd615601f0e0fd416"
+      },
+      "stdoutSha256": "cbba2a7525168004dd44a896c4ae8c572d2682e79337e677a730a193a9a05b1d",
+      "stderrSha256": "d45f91a7f0dc72ce8871cca31c0fc3b55d5e5f82f51b2ffb37eaa0afedd04337"
+    },
+    {
+      "case": "missing-endpoint",
+      "business": {
+        "status": "PASS",
+        "platform_reads": 2,
+        "platform_name": "Campus Learning Platform",
+        "first_seed_audits": 3,
+        "repeat_seed_audits": 0,
+        "ordinary_sql_logs": 0,
+        "telemetry": "NoopRuntimeTelemetry",
+        "sdk_loaded": false
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "25410d8803e086a8f1ae2bc88768f741e5ff2caaf30853efe1b44400bf9592f0"
+      },
+      "stdoutSha256": "cbba2a7525168004dd44a896c4ae8c572d2682e79337e677a730a193a9a05b1d",
+      "stderrSha256": "e0dc0f3dec564a637c9fa6700b3d61ff4d58bab7d09e8f3034b185d5bf7fbb4c"
+    },
+    {
+      "case": "empty-endpoint",
+      "business": {
+        "status": "PASS",
+        "platform_reads": 2,
+        "platform_name": "Campus Learning Platform",
+        "first_seed_audits": 3,
+        "repeat_seed_audits": 0,
+        "ordinary_sql_logs": 0,
+        "telemetry": "NoopRuntimeTelemetry",
+        "sdk_loaded": false
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "86cb31548ec9cd7ef775428ff2df58e09f60542369954caeb174d67f3c7dd5f3"
+      },
+      "stdoutSha256": "cbba2a7525168004dd44a896c4ae8c572d2682e79337e677a730a193a9a05b1d",
+      "stderrSha256": "e0dc0f3dec564a637c9fa6700b3d61ff4d58bab7d09e8f3034b185d5bf7fbb4c"
+    },
+    {
+      "case": "invalid-endpoint",
+      "business": {
+        "status": "PASS",
+        "platform_reads": 2,
+        "platform_name": "Campus Learning Platform",
+        "first_seed_audits": 3,
+        "repeat_seed_audits": 0,
+        "ordinary_sql_logs": 0,
+        "telemetry": "NoopRuntimeTelemetry",
+        "sdk_loaded": false
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "ff8696119a276c53d05d332ca530ae69f6d3432227da896fe83a9b674d526595"
+      },
+      "stdoutSha256": "cbba2a7525168004dd44a896c4ae8c572d2682e79337e677a730a193a9a05b1d",
+      "stderrSha256": "e0dc0f3dec564a637c9fa6700b3d61ff4d58bab7d09e8f3034b185d5bf7fbb4c"
+    },
+    {
+      "case": "unavailable-collector",
+      "business": {
+        "status": "PASS",
+        "platform_reads": 2,
+        "platform_name": "Campus Learning Platform",
+        "first_seed_audits": 3,
+        "repeat_seed_audits": 0,
+        "ordinary_sql_logs": 0,
+        "telemetry": "StandardTelemetry",
+        "sdk_loaded": true,
+        "export_health": {
+          "failed_records": {
+            "traces": 31,
+            "logs": 45,
+            "metrics": 10
+          },
+          "responses": {
+            "traces": {
+              "rejected": 0,
+              "partial_success": 0,
+              "warning": 0,
+              "invalid_response": 0
+            },
+            "logs": {
+              "rejected": 0,
+              "partial_success": 0,
+              "warning": 0,
+              "invalid_response": 0
+            },
+            "metrics": {
+              "rejected": 0,
+              "partial_success": 0,
+              "warning": 0,
+              "invalid_response": 0
+            }
+          },
+          "loss_reasons": {
+            "traces": {
+              "queue_overflow": 0,
+              "export_failure": 31,
+              "shutdown": 0,
+              "handoff_failure": 0
+            },
+            "logs": {
+              "queue_overflow": 0,
+              "export_failure": 45,
+              "shutdown": 0,
+              "handoff_failure": 0
+            },
+            "metrics": {
+              "queue_overflow": 0,
+              "export_failure": 10,
+              "shutdown": 0,
+              "handoff_failure": 0
+            }
+          },
+          "queues": {
+            "traces": {
+              "offered": 31,
+              "admitted": 31,
+              "completed": 31,
+              "outstanding": 0,
+              "exporting": 0,
+              "overflow": 0,
+              "post_shutdown": 0,
+              "handoff_failed": 0,
+              "retired": 0
+            },
+            "logs": {
+              "offered": 45,
+              "admitted": 45,
+              "completed": 45,
+              "outstanding": 0,
+              "exporting": 0,
+              "overflow": 0,
+              "post_shutdown": 0,
+              "handoff_failed": 0,
+              "retired": 0
+            }
+          }
+        }
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "c56c04a6ef5d79b45969e09bd122e98ca9c94054fd5d2f53dabcf03a2b899585"
+      },
+      "stdoutSha256": "d13dea8c4c13609a6f38a428e82dca62e2c5c7d438132fa0d8000bebaf076658",
+      "stderrSha256": "f648e7edf44fe6a5e28500d66811f430ecf77443a0bfeb79586d2c1aa74d10f9"
+    },
+    {
+      "case": "module-unavailable",
+      "business": {
+        "status": "PASS",
+        "platform_reads": 2,
+        "platform_name": "Campus Learning Platform",
+        "first_seed_audits": 3,
+        "repeat_seed_audits": 0,
+        "ordinary_sql_logs": 0,
+        "telemetry": "NoopRuntimeTelemetry",
+        "sdk_loaded": false
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "16a43259af476d56a387a27e167f7afe752e379cc3c9ff802957a0cd09077590"
+      },
+      "stdoutSha256": "cbba2a7525168004dd44a896c4ae8c572d2682e79337e677a730a193a9a05b1d",
+      "stderrSha256": "efc0d323dbdf3188a3b362861a217e5fbf2ee8e6fcb5ba7f6d0505842cc52060"
+    },
+    {
+      "case": "enabled-mask",
+      "business": {
+        "status": "PASS",
+        "platform_reads": 2,
+        "platform_name": "Campus Learning Platform",
+        "first_seed_audits": 3,
+        "repeat_seed_audits": 0,
+        "ordinary_sql_logs": 0,
+        "telemetry": "StandardTelemetry",
+        "sdk_loaded": true,
+        "export_health": {
+          "failed_records": {
+            "traces": 0,
+            "logs": 0,
+            "metrics": 0
+          },
+          "responses": {
+            "traces": {
+              "rejected": 0,
+              "partial_success": 0,
+              "warning": 0,
+              "invalid_response": 0
+            },
+            "logs": {
+              "rejected": 0,
+              "partial_success": 0,
+              "warning": 0,
+              "invalid_response": 0
+            },
+            "metrics": {
+              "rejected": 0,
+              "partial_success": 0,
+              "warning": 0,
+              "invalid_response": 0
+            }
+          },
+          "loss_reasons": {
+            "traces": {
+              "queue_overflow": 0,
+              "export_failure": 0,
+              "shutdown": 0,
+              "handoff_failure": 0
+            },
+            "logs": {
+              "queue_overflow": 0,
+              "export_failure": 0,
+              "shutdown": 0,
+              "handoff_failure": 0
+            },
+            "metrics": {
+              "queue_overflow": 0,
+              "export_failure": 0,
+              "shutdown": 0,
+              "handoff_failure": 0
+            }
+          },
+          "queues": {
+            "traces": {
+              "offered": 31,
+              "admitted": 31,
+              "completed": 31,
+              "outstanding": 0,
+              "exporting": 0,
+              "overflow": 0,
+              "post_shutdown": 0,
+              "handoff_failed": 0,
+              "retired": 0
+            },
+            "logs": {
+              "offered": 45,
+              "admitted": 45,
+              "completed": 45,
+              "outstanding": 0,
+              "exporting": 0,
+              "overflow": 0,
+              "post_shutdown": 0,
+              "handoff_failed": 0,
+              "retired": 0
+            }
+          }
+        }
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "7beefc1c1024aa63edddc33ac9458742c77d4c469169e57c4ee2647e32bebca2"
+      },
+      "stdoutSha256": "bf877a1892f18ffd89ac6bc03e8721742d8932d0ded304a0c5c29d12e11957df",
+      "stderrSha256": "05213140811a374427ab766d2121323be214f40ac7951443cbe921f35d2cfea7"
+    }
+  ],
+  "goCases": [
+    {
+      "case": "go-default",
+      "business": {
+        "flush_failed": false,
+        "platform_name": "Campus Learning Platform",
+        "platform_reads": 2,
+        "shutdown_failed": false,
+        "status": "PASS",
+        "telemetry": "runtime.NoopRuntimeTelemetry"
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "f134b4705933898686941293f168a4dfd2f084d21364af86f032b939c264fd4f"
+      },
+      "stdoutSha256": "cd47774e0933535c977242abe49a741a60d117161a36b9b6330c06fac548cf6c",
+      "stderrSha256": "77ec9fa56831a62438c1a628e85e9f63c74ea39973d705a673e107d1ffeac07d"
+    },
+    {
+      "case": "go-enabled",
+      "business": {
+        "flush_failed": false,
+        "platform_name": "Campus Learning Platform",
+        "platform_reads": 2,
+        "shutdown_failed": false,
+        "status": "PASS",
+        "telemetry": "*standard.Telemetry"
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "7582193690c9b22622c36a6f10121f976d7efd3b0a6140c5cb26a54132c598b6"
+      },
+      "stdoutSha256": "2b4a4bf432fe050962e83cc22490c26b3bb3cf737e4f5c9e77c4ab6a6265ecc6",
+      "stderrSha256": "c2432cb0ed4d2a693d5ac16ba80cc110a134e49d92bc3a1330bc5dcee3f10a50"
+    },
+    {
+      "case": "go-unavailable",
+      "business": {
+        "flush_failed": false,
+        "platform_name": "Campus Learning Platform",
+        "platform_reads": 2,
+        "shutdown_failed": false,
+        "status": "PASS",
+        "telemetry": "*standard.Telemetry"
+      },
+      "database": {
+        "status": "PASS",
+        "platforms": 1,
+        "school_types": 2,
+        "schools": 0,
+        "versions_unchanged": true,
+        "database_sha256": "700e660cf46b35eb0c08063511c68b2381c7e103426b05f78a2c9dda42c7aadc"
+      },
+      "stdoutSha256": "2b4a4bf432fe050962e83cc22490c26b3bb3cf737e4f5c9e77c4ab6a6265ecc6",
+      "stderrSha256": "24c719917568f83ac1bc92125c739417448f72f56064bbfd964b7ad9bdf7f217"
+    }
+  ],
+  "receivedSignals": {
+    "python": {
+      "status": "PASS",
+      "service": "teaql-docs-python-enabled",
+      "spans": 31,
+      "logs": 45,
+      "sql_logs": 14,
+      "metric_series": 5,
+      "metric_names": [
+        "teaql.runtime.operation.count",
+        "teaql.runtime.operation.duration",
+        "teaql.telemetry.export.lost",
+        "teaql.telemetry.export.rejected",
+        "teaql.telemetry.export.response"
+      ],
+      "span_families": {
+        "teaql.provider": 14,
+        "teaql.query": 8,
+        "teaql.mutation": 6,
+        "teaql.audit": 3
+      },
+      "all_sql_logs_have_received_spans": true,
+      "sample": {
+        "traceId": "c27a05ce306f3a55e64648c3ee087a1d",
+        "spanId": "7c69635694d3c181",
+        "sql": "-- TeaQL MASKED; NOT REPLAYABLE\nSELECT id, version, name FROM platform_data WHERE ((version >= 1) AND (id = 1)) LIMIT 1",
+        "comment": "Read the seeded school platform",
+        "purpose": "Verify the platform is ready for this application"
+      }
+    },
+    "go": {
+      "status": "PASS",
+      "service": "teaql-docs-go-enabled",
+      "spans": 39,
+      "logs": 53,
+      "sql_logs": 14,
+      "metric_series": 5,
+      "metric_names": [
+        "teaql.runtime.operation.count",
+        "teaql.runtime.operation.duration",
+        "teaql.telemetry.export.lost",
+        "teaql.telemetry.export.rejected",
+        "teaql.telemetry.export.response"
+      ],
+      "span_families": {
+        "teaql.provider": 22,
+        "teaql.query": 8,
+        "teaql.mutation": 6,
+        "teaql.audit": 3
+      },
+      "all_sql_logs_have_received_spans": true,
+      "sample": {
+        "traceId": "7564abb3328620b7e0a7dbc5a1f4741b",
+        "spanId": "5c504e00b216b2ee",
+        "sql": "-- TeaQL MASKED; NOT REPLAYABLE\nSELECT id, version, name FROM platform_data WHERE ((version >= 1) AND (id = 1)) LIMIT 1",
+        "comment": "Read the seeded school platform",
+        "purpose": "Verify the platform is ready for this application"
+      }
+    },
+    "masked": {
+      "status": "PASS",
+      "service": "teaql-docs-python-masked",
+      "spans": 31,
+      "logs": 45,
+      "sql_logs": 14,
+      "metric_series": 5,
+      "metric_names": [
+        "teaql.runtime.operation.count",
+        "teaql.runtime.operation.duration",
+        "teaql.telemetry.export.lost",
+        "teaql.telemetry.export.rejected",
+        "teaql.telemetry.export.response"
+      ],
+      "span_families": {
+        "teaql.provider": 14,
+        "teaql.query": 8,
+        "teaql.mutation": 6,
+        "teaql.audit": 3
+      },
+      "all_sql_logs_have_received_spans": true,
+      "sample": {
+        "traceId": "606f202b86466e91f6c3821923990b2c",
+        "spanId": "2f783ed527d7ed05",
+        "sql": "-- TeaQL MASKED; NOT REPLAYABLE\nSELECT id, version, name FROM platform_data WHERE ((version >= 1) AND (id = 1)) LIMIT 1",
+        "comment": "Read the seeded school platform",
+        "purpose": "Verify the platform is ready for this application"
+      }
+    }
+  },
+  "sdkFingerprints": [
+    {
+      "profile": "python",
+      "files": {
+        "teaql-i18n.json": "785b10a761a7e3d13b88878bc8702546b19f9bc637d28e76fa780fc79f97ca3d",
+        "README.md": "03876c123444af56065da4de460e084216a56caeba764af08bbdf5b0c5175f84",
+        "Q.py": "32d715a390697c2918fb06e89a77041c9a915482882ea1f8137e722fe576cf14",
+        "STANDARD_TELEMETRY.md": "03391e8a7ff96c207269a3374437d7a95a16ac6563c58d6b054ab38e3bda3712",
+        "runtime_module.py": "e4bc5caed99fddf62704ccae53739d7354c8d43229f909984856ed150f9e3d58",
+        "generated_search_models.py": "9a119d9fa9cb1442f3ecf332107306b71e483945619e0263eff6ecc24258d452",
+        "pyproject.toml": "1b02300eaeeaf886c43525c57d06336e369755652f02d86ac235fe681e0f8b50",
+        "AGENTS.md": "ca588e01c85e786201367f4bb450e40b9489132ffe237c04c9fbea705eae9ba8",
+        "E.py": "6b0228a1ba820c82f549a7089e0c118161beeced5176375e823a92ff10d91707",
+        "requests/platform_request.py": "01960e9a4f2876a770caaf2be8656038c69d7998dc18931dbf5a3e692a5063eb",
+        "requests/school_request.py": "6227f50c8b9328e2c51088565ff2069e6b2657bcec38dcb5e00238981b85abeb",
+        "requests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "requests/school_type_request.py": "ee5ebae405254daeb962866b182e271b4ea1ec482f105d4a7a8cf773c91f4d7e",
+        "teaql/model-provenance.json": "fff353a51732581f2cc6bb0227da8cbb571985ac8a924547335171cf82b6edaf",
+        "teaql/checker-model.json": "8e28ee16cddc21191816ed05999142fccb870bf42795f5a1f21268ebd4469e71",
+        "models/school.py": "13b28a00450306e6683f6fc793147e6f8154bf0e5378e7d663eda0d804ea7070",
+        "models/platform.py": "483cb0476dec1ed280bab1917eb7176de115e8e2d46263484d8040204bf291ba",
+        "models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "models/school_type.py": "012ecad367db6b6cf20208779a196b3d75ffcc77dc6d34e0fd67c8787fd32d58"
+      },
+      "unchanged": true
+    },
+    {
+      "profile": "go",
+      "files": {
+        "entity_json.go": "7b39c65a147e4d1de344d209261e130f34cfd848a13e300df7ce83cd666865a6",
+        "go.mod": "5b26713f2e0bd12974b9d2c76a12cee5f0b9b543ba1ce4e7297c732bbb4d794b",
+        "e.go": "4dbf656a5c4fdebe4e877166353cab849a94d21de06967086915cd26b155a435",
+        "lib.go": "8d4d2db09bce758d256d63814b47a05922467445e11a2d91fee0daef9cbff5e0",
+        "runtime.go": "e447a585b17067f223c708c67e96d8d1cdd8ce123016fc3d43b4f7217d2b55a0",
+        "q.go": "53e0fd84b305502c98cd533ffe6280568083b0bfb73d37615756758885f0c975",
+        "school_type/request.go": "79e72de0f2825ce99a8df201771fbdff9ae889c9e0a9304ea752a032763befd5",
+        "school_type/entity.go": "cc304d286f6686f9d6332040f296148591e00a2d15d217c578658b835c8b398b",
+        "school_type/expression.go": "d1e5cffeed58408d4c035a9992e2120a7c36261e54eaf99ebe274f0394a279e6",
+        "school_type/checker.go": "fede55c385b25274234d30c25971ff0f0bb123b83e44784843f0a23d260fe4b6",
+        "school_type/behavior.go": "a05e868f84fe6ef03c85c6ea73938887bb3758ff7dea74942ec5ef9d50e2ce28",
+        "internal/expressiongraph/graph.go": "037dac587eabaa9cf9fd12e0f8af15431d101148b8694b433d5af0a0867bd329",
+        "internal/generatedsearch/search_models.go": "a31452e7f781ecbae548883b080afaca0bae9e099486ee87a1c5989228384164",
+        "internal/generatedjson/model.go": "b33aa1f3a994d0d6fef96f217d726f17de47ca488c3445981e3e365a45c5c9aa",
+        "teaql/model-provenance.json": "fff353a51732581f2cc6bb0227da8cbb571985ac8a924547335171cf82b6edaf",
+        "teaql/checker-model.json": "d20402b2a81d6497d189de0395c924d04c3d06a2c4eb8e432df61a84ced90b51",
+        "school/request.go": "4332ba0eac2e0d30d421d7e0144fa61276addcf1389c65a9d4367b506c3b0ac1",
+        "school/entity.go": "629351d1c3d5aaeab6ed1fb66751062234d16029281b62c9bcb13d24a73b06cc",
+        "school/expression.go": "1b7684780a9e5286cfeae5d8468f8257039d6d0843e9fd1049e0d4d55e24c748",
+        "school/checker.go": "7eeb520f1f690e5abb2a56446ad5f919a96839d7709297d0d7887493a906d6df",
+        "school/behavior.go": "67f8698be5914f10037b8369505c8b792df48e74dbd2cf26fc281ea44254c0e6",
+        "platform/request.go": "968d5229e6b8dd3724b6a087df6b43a0f9b42dc410981c27cdb84592969f5ab0",
+        "platform/entity.go": "53ae3d79eb98550e177c8c4da14457ea4f9b5f57b08cc2fefb2ede1ca8c0487f",
+        "platform/expression.go": "8ff3a8831738474483ede8debb758a959733a79d7bcb42980b53a4547ad5269c",
+        "platform/checker.go": "ae95114ab80d2d5e2793f9392cf55f54a5c9fd68401a6a24946d7a8f4368a1bd",
+        "platform/behavior.go": "a2bf9efebdfc883eb0e6457f2f79646f578212889cf9a1fd20f91f0a1a1be5a8"
+      },
+      "unchanged": true
+    }
+  ],
+  "firstGoBuild": {
+    "exitCode": 1,
+    "stderrSha256": "823c1f4794d90e76279c8cc0af3045a4bf80e50f70fddde5737076163ab5d432",
+    "diagnostic": "missing go.sum entry for github.com/mattn/go-sqlite3",
+    "repair": "go mod tidy in editable application; no SDK edit",
+    "finalBuildExitCode": 0
+  },
+  "captureFiles": {
+    "logs.jsonl": "68cb4f3ca2f6c9913bb1ddebd3f910fe6d005b25f898cf2e261c975f882f6477",
+    "metrics.jsonl": "219fdcf989eb50ade29126659e3838409ebe1b666125640f0e22a091772105ad",
+    "traces.jsonl": "9f9392b147ed4800cb6d3f8f780262f4b528b37de374bd053ad955fa344ce791"
+  }
+}
