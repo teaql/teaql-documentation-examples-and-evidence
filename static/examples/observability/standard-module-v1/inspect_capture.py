@@ -58,7 +58,7 @@ def inspect(directory, service, forbidden=()):
                    == "Read the seeded school platform"), sql[0])
     values = attributes(sample["attributes"])
     return {"status": "PASS", "service": service, "spans": len(spans), "logs": len(logs),
-            "sql_logs": len(sql), "metric_series": len(names), "metric_names": sorted(names),
+            "sql_logs": len(sql), "metric_names_count": len(names), "metric_names": sorted(names),
             "span_families": dict(Counter(span["name"] for span in spans)),
             "all_sql_logs_have_received_spans": True,
             "sample": {"traceId": sample["traceId"], "spanId": sample["spanId"],
